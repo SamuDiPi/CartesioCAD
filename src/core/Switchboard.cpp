@@ -1458,6 +1458,7 @@ struct Painter {
         auto p = std::make_unique<PolylineEntity>(std::move(v), true);
         p->setLayer(layer);
         p->setColor(kColorByLayer);
+        p->setLineweight(kLineweightByLayer);
         out.push_back(std::move(p));
     }
     void line(int layer, Vec2 a, Vec2 b)
@@ -1465,6 +1466,7 @@ struct Painter {
         auto l = std::make_unique<LineEntity>(a, b);
         l->setLayer(layer);
         l->setColor(kColorByLayer);
+        l->setLineweight(kLineweightByLayer);
         out.push_back(std::move(l));
     }
     void text(int layer, Vec2 p, double h, const std::string& s, double rot = 0.0, bool centered = false)
@@ -1476,6 +1478,7 @@ struct Painter {
         }
         t->setLayer(layer);
         t->setColor(kColorByLayer);
+        t->setLineweight(kLineweightByLayer);
         out.push_back(std::move(t));
     }
     // Quota disegnata con linee e testo (leggibile a qualsiasi scala di stampa del fronte).
@@ -1497,10 +1500,15 @@ struct Painter {
     }
 };
 
-int ensureLayer(Document& doc, const char* name, int color)
+// Layer del fronte: se manca si crea con colore e spessore (centesimi di mm); se c'è restano le scelte dell'utente.
+int ensureLayer(Document& doc, const char* name, int color, int lineweight = kLineweightDefault)
 {
     const int i = doc.findLayer(name);
-    return i >= 0 ? i : doc.addLayer(Layer{name, color, true});
+    if (i >= 0)
+        return i;
+    Layer layer{name, color, true};
+    layer.lineweight = lineweight;
+    return doc.addLayer(layer);
 }
 
 std::string deviceLabel(const BoardDevice& d)
@@ -1571,13 +1579,19 @@ std::vector<std::string> boardBlocks(const BoardLayout& L)
 std::vector<std::unique_ptr<Entity>> drawBoardFront(Document& doc, const BoardLayout& L, Vec2 origin, BBox* extent)
 {
     std::vector<std::unique_ptr<Entity>> out;
-    Painter p{out, ensureLayer(doc, "FQ-CARPENTERIA", 7), ensureLayer(doc, "FQ-APPARECCHI", 4),
-              ensureLayer(doc, "FQ-TESTI", 7), ensureLayer(doc, "FQ-QUOTE", 3)};
-    const int blocks = ensureLayer(doc, "FQ-BLOCCHI", 7);
-    const int risers = ensureLayer(doc, "FQ-RISALITE", 30);
-    const int bars = ensureLayer(doc, "FQ-SBARRE", 1);
-    // Blocco centrato (nel suo ingombro) in un riquadro; falso se il blocco non c'è.
-    const auto insertBlock = [&](const std::string& name, double x, double y, double w, double h, bool bottomLeft) {
+    // Colori e spessori (stampa e PDF): contorni delle colonne 0,35 grigi, strutture 0,25 grigie, piastre 0,18
+    // grigio chiaro, apparecchi 0,25, sbarre 0,35 rosse, testi e vani cavi 0,18, quote 0,13.
+    Painter p{out, ensureLayer(doc, "FQ-CARPENTERIA", 8, 35), ensureLayer(doc, "FQ-APPARECCHI", 4, 25),
+              ensureLayer(doc, "FQ-TESTI", 7, 18), ensureLayer(doc, "FQ-QUOTE", 3, 13)};
+    const int blocks = ensureLayer(doc, "FQ-BLOCCHI", 7, 25);
+    const int structures = ensureLayer(doc, "FQ-STRUTTURE", 8, 25);
+    const int plates = ensureLayer(doc, "FQ-PIASTRE", 9, 18);
+    const int risers = ensureLayer(doc, "FQ-RISALITE", 30, 18);
+    const int bars = ensureLayer(doc, "FQ-SBARRE", 1, 35);
+    // Blocco centrato (nel suo ingombro) in un riquadro, sul layer `layer` (apparecchi se -1); falso se il blocco
+    // non c'è.
+    const auto insertBlock = [&](const std::string& name, double x, double y, double w, double h, bool bottomLeft,
+                                 int layer = -1) {
         BBox b;
         if (!blockExtent(doc, name, &b))
             return false;
@@ -1585,8 +1599,9 @@ std::vector<std::unique_ptr<Entity>> drawBoardFront(Document& doc, const BoardLa
         const Vec2 anchor = bottomLeft ? Vec2{x, y} - b.min : Vec2{x + w / 2.0, y + h / 2.0} - (b.min + b.max) * 0.5;
         auto insert = std::make_unique<InsertEntity>(name, anchor + block->base);
         insert->block = block;
-        insert->setLayer(blocks);
+        insert->setLayer(layer >= 0 ? layer : blocks);
         insert->setColor(kColorByLayer);
+        insert->setLineweight(kLineweightByLayer);
         out.push_back(std::move(insert));
         return true;
     };
@@ -1619,8 +1634,9 @@ std::vector<std::unique_ptr<Entity>> drawBoardFront(Document& doc, const BoardLa
                               (withPlinth ? origin.y : y0) - frameBox.min.y};
             auto insert = std::make_unique<InsertEntity>(c.enclosure.block, anchor + block->base);
             insert->block = block;
-            insert->setLayer(blocks);
+            insert->setLayer(structures);
             insert->setColor(kColorByLayer);
+            insert->setLineweight(kLineweightByLayer);
             out.push_back(std::move(insert));
             frameBlock = true;
         }
@@ -1646,7 +1662,7 @@ std::vector<std::unique_ptr<Entity>> drawBoardFront(Document& doc, const BoardLa
             const double top = y0 + height - 150.0, bottom = y0 + 150.0;
             const char* poles[] = {"L1", "L2", "L3", "N"};
             // Sistema sbarre del catalogo, centrato; altrimenti i poli schematici.
-            if (!insertBlock(c.busbarBlock, cx, bottom + 60.0, c.width, top - bottom - 60.0, false))
+            if (!insertBlock(c.busbarBlock, cx, bottom + 60.0, c.width, top - bottom - 60.0, false, bars))
                 for (int k = 0; k < 4; ++k) {
                     const double px = cx + 50.0 + inner * (k + 0.5) / 4.0 - pack / 2.0;
                     p.rect(bars, px, bottom + 60.0, pack, top - bottom - 60.0);
@@ -1670,11 +1686,11 @@ std::vector<std::unique_ptr<Entity>> drawBoardFront(Document& doc, const BoardLa
             // Piastra del costruttore (file DIN e riserve) o apparecchio che ha già la sua piastra: niente riquadro.
             const bool platedDevice = s.devices.size() == 1 && L.devices[static_cast<std::size_t>(s.devices[0])].plate
                                       && doc.findBlock(L.devices[static_cast<std::size_t>(s.devices[0])].block) != nullptr;
-            bool plate = !s.plate.empty() && insertBlock(s.plate, left, bottom, inner, s.height, false);
+            bool plate = !s.plate.empty() && insertBlock(s.plate, left, bottom, inner, s.height, false, plates);
             if (!s.plateStack.empty()) {
                 double py = top;
                 for (const auto& [name, h] : s.plateStack) {
-                    plate = insertBlock(name, left, py - h, inner, h, false) || plate;
+                    plate = insertBlock(name, left, py - h, inner, h, false, plates) || plate;
                     py -= h;
                 }
             }

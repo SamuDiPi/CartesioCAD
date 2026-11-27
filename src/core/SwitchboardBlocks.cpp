@@ -26,14 +26,20 @@ std::string num(double v)
     return buf;
 }
 
-// Disegno di un blocco: oggetti sul layer 0, colore DaBlocco (prendono il colore dell'inserimento).
+// Disegno di un blocco: oggetti sul layer 0, colore DaBlocco. I contorni prendono lo spessore dell'inserimento
+// (DaBlocco), i dettagli sono sottili (0,13 mm): `detail()` per i dettagli, `outline()` per tornare ai contorni.
 struct Pen {
     std::vector<std::unique_ptr<Entity>>& out;
+    int lineweight = kLineweightByBlock;
+
+    void detail() { lineweight = 13; }
+    void outline() { lineweight = kLineweightByBlock; }
     template <typename T>
     void add(std::unique_ptr<T> e)
     {
         e->setLayer(0);
         e->setColor(kColorByBlock);
+        e->setLineweight(lineweight);
         out.push_back(std::move(e));
     }
     void line(Vec2 a, Vec2 b) { add(std::make_unique<LineEntity>(a, b)); }
@@ -42,39 +48,80 @@ struct Pen {
         add(std::make_unique<PolylineEntity>(
             std::vector<PolyVertex>{{{x, y}}, {{x + w, y}}, {{x + w, y + h}}, {{x, y + h}}}, true));
     }
+    // Rettangolo con gli angoli arrotondati di raggio r (archi come curvatura dei tratti).
+    void rounded(double x, double y, double w, double h, double r)
+    {
+        r = std::min(r, std::min(w, h) / 2.0);
+        if (r <= 0.0) {
+            rect(x, y, w, h);
+            return;
+        }
+        constexpr double b = 0.41421356237309503;   // tan(22,5°): un quarto di cerchio
+        add(std::make_unique<PolylineEntity>(
+            std::vector<PolyVertex>{{{x + r, y}}, {{x + w - r, y}, b}, {{x + w, y + r}}, {{x + w, y + h - r}, b},
+                                    {{x + w - r, y + h}}, {{x + r, y + h}, b}, {{x, y + h - r}}, {{x, y + r}, b}},
+            true));
+    }
     void circle(Vec2 c, double r) { add(std::make_unique<CircleEntity>(c, r)); }
     void text(Vec2 p, double h, const std::string& s)
     {
-        auto t = std::make_unique<TextEntity>(p, h, s);
+        auto t = std::make_unique<TextEntity>(Vec2{p.x, p.y - h / 2.0}, h, s);
         t->hAlign = TextEntity::Middle;
-        t->alignPoint = p;
+        t->alignPoint = Vec2{p.x, p.y - h / 2.0};
         add(std::move(t));
+    }
+    // Vite: testa e taglio a croce.
+    void screw(Vec2 c, double r)
+    {
+        circle(c, r);
+        line({c.x - r * 0.6, c.y}, {c.x + r * 0.6, c.y});
+        line({c.x, c.y - r * 0.6}, {c.x, c.y + r * 0.6});
     }
     void screws(double x, double y, double w, double h, double r = 4.0)
     {
         const double m = std::max(r + 4.0, std::min(14.0, std::min(w, h) * 0.12));
+        const int keep = lineweight;
+        detail();
         for (const Vec2 c : {Vec2{x + m, y + m}, Vec2{x + w - m, y + m}, Vec2{x + m, y + h - m}, Vec2{x + w - m, y + h - m}})
-            circle(c, r);
+            screw(c, r);
+        lineweight = keep;
     }
 };
 
 // ---------------------------------------------------------------- modulari (larghezza w, alti 90 mm)
 
+// Corpo modulare: sagoma, parte che si vede dal pannello finestrato, coprimorsetti con le viti, aggancio alla guida.
 void modularFrame(Pen& p, double w, int poles)
 {
-    p.rect(0.0, 0.0, w, kModH);
-    p.rect(0.0, 22.5, w, 45.0);   // parte che si vede dal pannello finestrato
-    for (int i = 0; i < std::max(1, poles); ++i) {
-        const double cx = (i + 0.5) * w / std::max(1, poles);
-        p.circle({cx, 9.0}, 3.0);
-        p.circle({cx, kModH - 9.0}, 3.0);
+    p.outline();
+    p.rounded(0.0, 0.0, w, kModH, 2.0);
+    p.detail();
+    p.rect(0.0, 22.5, w, 45.0);
+    p.rect(1.0, 3.0, w - 2.0, 14.0);              // coprimorsetti sotto e sopra
+    p.rect(1.0, kModH - 17.0, w - 2.0, 14.0);
+    const int n = std::max(1, poles);
+    for (int i = 0; i < n; ++i) {
+        const double cx = (i + 0.5) * w / n;
+        p.screw({cx, 10.0}, 3.0);
+        p.screw({cx, kModH - 10.0}, 3.0);
+        if (i > 0) {
+            const double x = i * w / n;
+            p.line({x, 3.0}, {x, 17.0});
+            p.line({x, kModH - 17.0}, {x, kModH - 3.0});
+        }
     }
+    p.rect(w / 2.0 - 3.0, -1.5, 6.0, 1.5);           // aggancio alla guida
 }
 
+// Leva con le marcature I (in alto, chiuso) e O.
 void toggle(Pen& p, double cx, double width = 7.0)
 {
-    p.rect(cx - width / 2.0, 34.0, width, 22.0);
-    p.rect(cx - width / 2.0 + 1.5, 46.0, width - 3.0, 8.0);   // leva in alto (chiuso)
+    p.outline();
+    p.rounded(cx - width / 2.0, 33.0, width, 22.0, 1.5);
+    p.detail();
+    p.rounded(cx - width / 2.0 + 1.2, 44.5, width - 2.4, 9.0, 1.0);
+    p.text({cx, 60.0}, 2.6, "I");
+    p.text({cx, 29.5}, 2.6, "O");
 }
 
 void drawBreaker(Pen& p, int poles, double mpp)
@@ -82,8 +129,11 @@ void drawBreaker(Pen& p, int poles, double mpp)
     const double w = poles * mpp * kMod;
     modularFrame(p, w, poles);
     for (int i = 0; i < poles; ++i)
-        toggle(p, (i + 0.5) * w / poles);
-    p.rect(2.0, 58.0, w - 4.0, 6.0);   // targhetta
+        toggle(p, (i + 0.5) * w / poles, std::min(8.0, w / poles * 0.5));
+    p.detail();
+    p.rect(2.0, 63.0, w - 4.0, 3.5);   // portaetichetta
+    for (int i = 0; i < poles; ++i)    // indicatore di stato dei contatti
+        p.rect((i + 0.5) * w / poles - 2.0, 24.5, 4.0, 2.5);
 }
 
 void drawResidual(Pen& p, int poles, double modules)
@@ -91,13 +141,17 @@ void drawResidual(Pen& p, int poles, double modules)
     const double w = modules * kMod;
     modularFrame(p, w, poles);
     const double split = w * 0.55;   // a sinistra l'interruttore, a destra il blocco differenziale
-    p.line({split, 22.5}, {split, 67.5});
+    p.detail();
+    p.line({split, 3.0}, {split, kModH - 3.0});
     for (int i = 0; i < poles; ++i)
-        toggle(p, (i + 0.5) * split / poles, std::min(7.0, split / poles * 0.6));
+        toggle(p, (i + 0.5) * split / poles, std::min(7.0, split / poles * 0.55));
+    p.detail();
     const double rx = split + (w - split) / 2.0;
     p.circle({rx, 56.0}, 3.5);              // tasto di prova
-    p.rect(rx - 6.0, 30.0, 12.0, 8.0);      // indicatore di intervento
-    p.rect(split + 3.0, 41.0, w - split - 6.0, 6.0);
+    p.text({rx, 56.0}, 3.0, "T");
+    p.rect(rx - 6.0, 29.0, 12.0, 7.0);      // indicatore di intervento
+    p.rounded(split + 3.0, 40.0, w - split - 6.0, 8.0, 1.0);   // dati del differenziale
+    p.rect(2.0, 63.0, split - 4.0, 3.5);
 }
 
 void drawSwitch(Pen& p, int poles, double mpp)
@@ -105,8 +159,13 @@ void drawSwitch(Pen& p, int poles, double mpp)
     const double w = poles * mpp * kMod;
     modularFrame(p, w, poles);
     const double tw = std::min(w - 4.0, 12.0 + 4.0 * poles);
-    p.rect((w - tw) / 2.0, 33.0, tw, 24.0);   // leva larga di manovra
-    p.rect((w - tw) / 2.0 + 2.0, 46.0, tw - 4.0, 9.0);
+    p.outline();
+    p.rounded((w - tw) / 2.0, 32.0, tw, 24.0, 2.0);   // leva larga di manovra
+    p.detail();
+    p.rounded((w - tw) / 2.0 + 2.0, 45.0, tw - 4.0, 9.0, 1.5);
+    p.text({w / 2.0, 60.0}, 2.6, "I");
+    p.text({w / 2.0, 28.5}, 2.6, "O");
+    p.rect(2.0, 63.0, w - 4.0, 3.5);
 }
 
 void drawFuse(Pen& p, int poles, double mpp)
@@ -116,20 +175,29 @@ void drawFuse(Pen& p, int poles, double mpp)
     const double pw = w / poles;
     for (int i = 0; i < poles; ++i) {
         const double x = i * pw;
-        p.rect(x + 2.0, 26.0, pw - 4.0, 38.0);         // portello
-        p.rect(x + 5.0, 36.0, pw - 10.0, 16.0);        // finestra del fusibile
-        p.circle({x + pw / 2.0, 59.0}, 2.0);
+        p.outline();
+        p.rounded(x + 2.0, 25.0, pw - 4.0, 40.0, 1.5);   // portello
+        p.detail();
+        p.rounded(x + 4.5, 34.0, pw - 9.0, 18.0, 2.0);   // finestra con il fusibile
+        p.rounded(x + pw / 2.0 - 2.0, 36.0, 4.0, 14.0, 2.0);
+        p.rect(x + pw / 2.0 - 3.0, 57.0, 6.0, 4.0);      // presa del portello
+        p.circle({x + pw / 2.0, 29.0}, 1.5);             // spia di fusibile interrotto
     }
 }
 
 void drawSpd(Pen& p, int poles)
 {
-    const double w = std::max(1, poles) * kMod;
+    const int n = std::max(1, poles);
+    const double w = n * kMod;
     modularFrame(p, w, poles);
-    for (int i = 0; i < std::max(1, poles); ++i) {
+    for (int i = 0; i < n; ++i) {
         const double x = i * kMod;
-        p.rect(x + 2.0, 25.0, kMod - 4.0, 40.0);        // cartuccia
-        p.rect(x + 5.0, 50.0, kMod - 10.0, 8.0);        // indicatore di fine vita
+        p.outline();
+        p.rounded(x + 2.0, 24.0, kMod - 4.0, 42.0, 1.5);   // cartuccia estraibile
+        p.detail();
+        p.rect(x + 5.0, 50.0, kMod - 10.0, 7.0);           // indicatore di fine vita
+        p.line({x + 6.0, 34.0}, {x + kMod - 6.0, 34.0});   // impugnatura
+        p.line({x + 6.0, 31.0}, {x + kMod - 6.0, 31.0});
     }
 }
 
@@ -137,36 +205,45 @@ void drawMeter(Pen& p, double modules)
 {
     const double w = modules * kMod;
     modularFrame(p, w, 0);
-    p.rect(6.0, 44.0, w - 12.0, 18.0);   // display
-    for (int i = 0; i < 3; ++i)
-        p.circle({w * (i + 1) / 4.0, 32.0}, 3.0);
+    p.detail();
+    p.rounded(5.0, 42.0, w - 10.0, 20.0, 1.5);   // display
+    p.rect(8.0, 46.0, w - 16.0, 12.0);
+    for (int i = 0; i < 3; ++i)                   // tasti
+        p.rounded(w * (i + 1) / 4.0 - 4.0, 28.0, 8.0, 6.0, 1.0);
+    p.circle({w - 7.0, 37.0}, 1.2);               // spia
 }
 
 void drawSupply(Pen& p, double modules)
 {
     const double w = modules * kMod;
     modularFrame(p, w, 0);
-    // simbolo alternata/continua
-    std::vector<PolyVertex> wave;
+    p.detail();
+    std::vector<PolyVertex> wave;   // simbolo alternata/continua
     for (int i = 0; i <= 16; ++i) {
         const double t = i / 16.0;
         wave.push_back({{w * 0.2 + t * w * 0.25, 52.0 + 5.0 * std::sin(t * 2.0 * 3.14159265358979)}});
     }
     p.add(std::make_unique<PolylineEntity>(std::move(wave), false));
     p.line({w * 0.55, 54.0}, {w * 0.8, 54.0});
-    p.line({w * 0.55, 49.0}, {w * 0.8, 49.0});
-    p.circle({w * 0.3, 32.0}, 2.5);   // spie
-    p.circle({w * 0.7, 32.0}, 2.5);
+    for (int i = 0; i < 3; ++i)
+        p.line({w * (0.55 + i * 0.09), 49.0}, {w * (0.55 + i * 0.09 + 0.05), 49.0});
+    p.circle({w * 0.3, 32.0}, 2.0);   // spie
+    p.circle({w * 0.7, 32.0}, 2.0);
+    p.rect(2.0, 63.0, w - 4.0, 3.5);
 }
 
 void drawRelay(Pen& p, double modules)
 {
     const double w = modules * kMod;
     modularFrame(p, w, 0);
-    p.rect(4.0, 50.0, w - 8.0, 12.0);   // display
-    p.circle({w * 0.3, 36.0}, 5.0);     // regolazioni
-    p.circle({w * 0.7, 36.0}, 5.0);
-    p.circle({w * 0.5, 28.0}, 2.5);     // prova
+    p.detail();
+    p.rounded(3.0, 50.0, w - 6.0, 12.0, 1.0);   // display
+    for (const double cx : {w * 0.3, w * 0.7}) {   // regolazioni con l'indice
+        p.circle({cx, 38.0}, 5.0);
+        p.line({cx, 38.0}, {cx + 3.0, 42.0});
+    }
+    p.circle({w * 0.3, 27.0}, 2.0);   // prova e ripristino
+    p.circle({w * 0.7, 27.0}, 2.0);
 }
 
 void drawAux(Pen& p, double modules)
@@ -179,13 +256,16 @@ void drawAux(Pen& p, double modules)
 void drawTerminals(Pen& p)
 {
     const double w = 6.0 * kMod;   // un tratto di guida con 12 morsetti
+    p.outline();
     p.rect(0.0, 22.5, w, 45.0);
+    p.detail();
+    p.rect(0.0, 42.0, w, 6.0);     // striscia dei segnafili
     for (int i = 0; i < 12; ++i) {
         const double x = i * w / 12.0;
         if (i > 0)
             p.line({x, 22.5}, {x, 67.5});
-        p.circle({x + w / 24.0, 32.0}, 2.5);
-        p.circle({x + w / 24.0, 58.0}, 2.5);
+        p.screw({x + w / 24.0, 32.0}, 2.4);
+        p.screw({x + w / 24.0, 58.0}, 2.4);
     }
 }
 
@@ -214,98 +294,177 @@ void drawMoulded(Pen& p, const Frame& f, int poles, char variant)
     const double bw = poles == 4 ? f.w4 : f.w3, bh = f.h;
     const bool residual = variant == 'R';
     const double ph = plateHeight(bh, residual);
+    p.outline();
     p.rect(0.0, 0.0, kPlateW, ph);
     p.screws(0.0, 0.0, kPlateW, ph);
     const double extra = residual ? 70.0 : 0.0;
     const double bx = (kPlateW - bw) / 2.0, by = (ph - bh - extra) / 2.0 + extra;
-    p.rect(bx, by, bw, bh);                                  // corpo
-    p.rect(bx + 6.0, by + bh * 0.18, bw - 12.0, bh * 0.64);  // coperchio frontale
+    const double sh = bh * 0.14;                          // coprimorsetti
+    p.rounded(bx, by, bw, bh, 6.0);                      // corpo
+    p.detail();
+    p.rect(bx - 2.0, by - 4.0, bw + 4.0, bh + 8.0);      // finestra della piastra
+    p.line({bx, by + sh}, {bx + bw, by + sh});
+    p.line({bx, by + bh - sh}, {bx + bw, by + bh - sh});
     const double pw = bw / poles;
-    for (int i = 0; i < poles; ++i) {                        // attacchi
+    for (int i = 0; i < poles; ++i) {                    // attacchi con le viti
         const double cx = bx + (i + 0.5) * pw;
-        p.circle({cx, by + bh * 0.08}, std::min(6.0, pw * 0.18));
-        p.circle({cx, by + bh * 0.92}, std::min(6.0, pw * 0.18));
+        const double r = std::min(5.5, pw * 0.16);
+        p.screw({cx, by + sh / 2.0}, r);
+        p.screw({cx, by + bh - sh / 2.0}, r);
+        if (i > 0) {
+            p.line({bx + i * pw, by}, {bx + i * pw, by + sh});
+            p.line({bx + i * pw, by + bh - sh}, {bx + i * pw, by + bh});
+        }
     }
-    if (variant == 'S') {                                     // manovra rotativa
+    p.rounded(bx + 8.0, by + sh + 6.0, bw - 16.0, bh - 2.0 * sh - 12.0, 4.0);   // mostrina
+    if (variant == 'S') {                                 // manovra rotativa con le posizioni I e O
         const Vec2 c{bx + bw / 2.0, by + bh / 2.0};
         const double r = std::min(bw, bh) * 0.24;
+        p.outline();
         p.circle(c, r);
-        p.rect(c.x - r * 0.25, c.y - r * 0.95, r * 0.5, r * 1.9);
+        p.detail();
+        p.circle(c, r * 0.78);
+        p.rounded(c.x - r * 0.22, c.y - r * 0.95, r * 0.44, r * 1.9, r * 0.2);
+        p.text({c.x, c.y + r + 7.0}, 5.0, "I");
+        p.text({c.x + r + 7.0, c.y}, 5.0, "O");
+        p.rect(c.x - r * 1.25, c.y - r - 10.0, r * 0.5, 8.0);   // lucchettabile
     } else {
-        p.rect(bx + bw / 2.0 - 9.0, by + bh * 0.52, 18.0, bh * 0.26);   // leva
-        p.rect(bx + bw / 2.0 - 6.0, by + bh * 0.62, 12.0, bh * 0.13);
-        p.rect(bx + bw * 0.18, by + bh * 0.22, bw * 0.64, bh * 0.22);   // sganciatore
-        p.rect(bx + bw * 0.24, by + bh * 0.30, bw * 0.22, bh * 0.08);   // regolazioni
-        p.circle({bx + bw * 0.66, by + bh * 0.33}, std::min(6.0, bh * 0.04));
+        p.outline();
+        p.rounded(bx + bw / 2.0 - 10.0, by + bh * 0.50, 20.0, bh * 0.30, 3.0);   // sede della leva
+        p.detail();
+        p.rounded(bx + bw / 2.0 - 6.0, by + bh * 0.62, 12.0, bh * 0.15, 2.0);    // leva
+        p.text({bx + bw / 2.0, by + bh * 0.84}, 4.0, "I");
+        p.text({bx + bw / 2.0, by + bh * 0.46}, 4.0, "O");
+        const double ux = bx + bw * 0.14, uy = by + bh * 0.20, uw = bw * 0.72, uh = bh * 0.22;   // sganciatore
+        p.rounded(ux, uy, uw, uh, 2.0);
+        p.circle({ux + uw * 0.22, uy + uh * 0.5}, std::min(7.0, uh * 0.3));   // regolazioni
+        p.line({ux + uw * 0.22, uy + uh * 0.5}, {ux + uw * 0.22, uy + uh * 0.5 + std::min(7.0, uh * 0.3)});
+        p.circle({ux + uw * 0.48, uy + uh * 0.5}, std::min(7.0, uh * 0.3));
+        p.line({ux + uw * 0.48, uy + uh * 0.5}, {ux + uw * 0.48 + std::min(5.0, uh * 0.2), uy + uh * 0.5 + std::min(5.0, uh * 0.2)});
+        p.circle({ux + uw * 0.75, uy + uh * 0.68}, 2.0);   // spie
+        p.circle({ux + uw * 0.85, uy + uh * 0.68}, 2.0);
+        p.circle({ux + uw * 0.80, uy + uh * 0.28}, 3.0);   // pulsante di prova
+        p.rect(bx + bw - 30.0, by + bh * 0.52, 18.0, bh * 0.18);   // targa dati
     }
-    if (residual) {                                            // blocco differenziale sotto
+    if (residual) {                                        // blocco differenziale sotto
         const double ay = by - extra + 6.0;
-        p.rect(bx, ay, bw, extra - 10.0);
-        p.circle({bx + bw * 0.3, ay + (extra - 10.0) / 2.0}, 5.0);
-        p.rect(bx + bw * 0.55, ay + 12.0, bw * 0.3, extra - 34.0);
+        p.outline();
+        p.rounded(bx, ay, bw, extra - 10.0, 5.0);
+        p.detail();
+        p.circle({bx + bw * 0.28, ay + (extra - 10.0) / 2.0}, 9.0);   // sensibilità
+        p.line({bx + bw * 0.28, ay + (extra - 10.0) / 2.0}, {bx + bw * 0.28 + 6.0, ay + (extra - 10.0) / 2.0 + 6.0});
+        p.circle({bx + bw * 0.50, ay + (extra - 10.0) / 2.0}, 4.0);   // prova
+        p.text({bx + bw * 0.50, ay + (extra - 10.0) / 2.0}, 4.0, "T");
+        p.rect(bx + bw * 0.62, ay + 12.0, bw * 0.28, extra - 34.0);   // indicatore
     }
 }
 
-// Aperto estraibile: telaio, fronte, sganciatore con display, pulsanti, leva di carica, finestre di stato.
+// Aperto estraibile: parte fissa, parte mobile, camere d'arco, sganciatore con display e tasti, pulsanti I e O,
+// leva di carica, indicatori, posizione e manovella di estrazione, lucchetto.
 void drawAir(Pen& p, const Frame& f, int poles)
 {
     const double w = poles == 4 ? f.w4 : f.w3, h = f.h;
-    p.rect(0.0, 0.0, w, h);                          // parte fissa
-    p.rect(15.0, 15.0, w - 30.0, h - 30.0);          // parte mobile
-    for (int i = 0; i < 6; ++i)                      // camere d'arco
-        p.line({30.0 + i * (w - 60.0) / 5.0, h - 15.0}, {30.0 + i * (w - 60.0) / 5.0, h - 60.0});
-    p.line({15.0, h - 60.0}, {w - 15.0, h - 60.0});
-    p.rect(35.0, h * 0.42, w * 0.32, h * 0.32);      // sganciatore
-    p.rect(45.0, h * 0.60, w * 0.32 - 20.0, h * 0.09);   // display
-    for (int i = 0; i < 3; ++i)
-        p.circle({55.0 + i * (w * 0.32 - 40.0) / 2.0, h * 0.50}, 5.0);
-    p.circle({w * 0.55, h * 0.62}, 12.0);            // apertura e chiusura
-    p.circle({w * 0.55, h * 0.48}, 12.0);
-    p.rect(w * 0.72, h * 0.30, 26.0, h * 0.38);      // leva di carica
-    p.rect(w * 0.62, h * 0.30, 30.0, 14.0);          // stato
-    p.rect(w * 0.62, h * 0.36, 30.0, 14.0);
-    p.circle({w / 2.0, 38.0}, 9.0);                  // manovella di estrazione
-    p.rect(w / 2.0 - 40.0, 22.0, 24.0, 12.0);        // posizione
+    p.outline();
+    p.rounded(0.0, 0.0, w, h, 6.0);                       // parte fissa
+    p.rounded(14.0, 14.0, w - 28.0, h - 28.0, 5.0);       // parte mobile
+    p.detail();
+    p.line({14.0, h - 66.0}, {w - 14.0, h - 66.0});
+    for (int i = 0; i < 2 * poles; ++i) {                 // camere d'arco
+        const double x = 30.0 + i * (w - 60.0) / (2 * poles - 1);
+        p.line({x, h - 22.0}, {x, h - 58.0});
+    }
+    const double ux = 32.0, uy = h * 0.40, uw = w * 0.34, uh = h * 0.34;   // sganciatore
+    p.rounded(ux, uy, uw, uh, 4.0);
+    p.rect(ux + 10.0, uy + uh * 0.58, uw - 20.0, uh * 0.30);              // display
+    for (int i = 0; i < 4; ++i)
+        p.rounded(ux + 10.0 + i * (uw - 20.0) / 4.0 + 2.0, uy + uh * 0.32, (uw - 20.0) / 4.0 - 4.0, uh * 0.14, 2.0);
+    p.circle({ux + 16.0, uy + 12.0}, 3.0);                                // spie
+    p.circle({ux + 28.0, uy + 12.0}, 3.0);
+    const double bxc = w * 0.56;
+    p.outline();
+    p.circle({bxc, h * 0.64}, 13.0);                      // chiusura
+    p.circle({bxc, h * 0.47}, 13.0);                      // apertura
+    p.detail();
+    p.text({bxc, h * 0.64}, 9.0, "I");
+    p.text({bxc, h * 0.47}, 9.0, "O");
+    p.outline();
+    p.rounded(w * 0.72, h * 0.28, 28.0, h * 0.42, 4.0);   // leva di carica
+    p.detail();
+    for (int i = 0; i < 4; ++i)
+        p.line({w * 0.72 + 6.0, h * 0.32 + i * 8.0}, {w * 0.72 + 22.0, h * 0.32 + i * 8.0});
+    p.rect(w * 0.62 - 15.0, h * 0.30, 30.0, 13.0);       // stato: carico, chiuso
+    p.rect(w * 0.62 - 15.0, h * 0.36, 30.0, 13.0);
+    p.circle({w / 2.0, 40.0}, 9.0);                       // manovella di estrazione
+    p.circle({w / 2.0, 40.0}, 4.0);
+    p.rect(w / 2.0 - 48.0, 30.0, 28.0, 14.0);             // posizione: inserito, prova, estratto
+    p.rect(w / 2.0 + 22.0, 30.0, 18.0, 16.0);             // lucchetto
+    p.circle({w / 2.0 + 31.0, 41.0}, 3.0);
 }
 
 // ---------------------------------------------------------------- piastre, sbarre, carpenterie
 
 void drawDinPlate(Pen& p, double w)
 {
+    p.outline();
     p.rect(0.0, 0.0, w, 150.0);
     p.screws(0.0, 0.0, w, 150.0, 3.5);
-    p.rect(30.0, 52.5, w - 60.0, 45.0);   // finestra degli apparecchi
+    p.detail();
+    p.rect(30.0, 52.5, w - 60.0, 45.0);                   // finestra degli apparecchi
+    p.line({24.0, 75.0}, {30.0, 75.0});                   // guida DIN ai lati
+    p.line({w - 30.0, 75.0}, {w - 24.0, 75.0});
 }
 
 void drawBlankPlate(Pen& p, double w, double h)
 {
+    p.outline();
     p.rect(0.0, 0.0, w, h);
     p.screws(0.0, 0.0, w, h, 3.5);
+    if (h >= 150.0) {                                      // portaetichetta
+        p.detail();
+        p.rect(w / 2.0 - 40.0, h - 30.0, 80.0, 12.0);
+    }
 }
 
 void drawBusbars(Pen& p, double w)
 {
     constexpr double h = 1650.0;
     const double bar = w >= 140.0 ? 14.0 : 8.0;
+    p.outline();
     for (int k = 0; k < 4; ++k) {
         const double x = (k + 0.5) * w / 4.0 - bar / 2.0;
         p.rect(x, 0.0, bar, h);
     }
-    for (double y = 100.0; y < h; y += 400.0)   // supporti isolanti
-        p.rect(0.0, y, w, 30.0);
+    p.detail();
+    for (double y = 100.0; y < h; y += 400.0) {           // supporti isolanti con i fissaggi
+        p.rounded(0.0, y, w, 30.0, 4.0);
+        p.screw({8.0, y + 15.0}, 3.0);
+        p.screw({w - 8.0, y + 15.0}, 3.0);
+    }
+    const char* poles[] = {"L1", "L2", "L3", "N"};
+    for (int k = 0; k < 4; ++k)
+        p.text({(k + 0.5) * w / 4.0, h + 12.0}, 8.0, poles[k]);
 }
 
 void drawEnclosure(Pen& p, double w, double h)
 {
+    p.outline();
     p.rect(0.0, 0.0, w, h);
-    p.rect(0.0, 0.0, 20.0, h);              // montanti
+    p.rect(0.0, 0.0, 20.0, h);                            // montanti
     p.rect(w - 20.0, 0.0, 20.0, h);
-    p.rect(20.0, h - 50.0, w - 40.0, 50.0); // traverse
+    p.rect(20.0, h - 50.0, w - 40.0, 50.0);               // traverse
     p.rect(20.0, 0.0, w - 40.0, 40.0);
-    p.rect(25.0, 45.0, w - 50.0, h - 100.0);   // porta
-    p.rect(w - 48.0, h / 2.0 - 60.0, 12.0, 120.0);   // maniglia
-    p.rect(26.0, h * 0.2, 6.0, 40.0);       // cerniere
+    p.rounded(25.0, 45.0, w - 50.0, h - 100.0, 4.0);      // porta
+    p.detail();
+    p.rect(35.0, 55.0, w - 70.0, h - 120.0);              // bordo interno della porta
+    for (const double y : {h - 90.0, 75.0})               // feritoie di ventilazione
+        for (int i = 0; i < 6; ++i)
+            p.rounded(w / 2.0 - 60.0, y + i * 3.0 - 9.0, 120.0, 1.5, 0.7);
+    p.rounded(w - 50.0, h / 2.0 - 65.0, 14.0, 130.0, 6.0);   // maniglia
+    p.circle({w - 43.0, h / 2.0 + 40.0}, 4.0);               // serratura
+    p.rect(26.0, h * 0.2, 6.0, 40.0);                        // cerniere
     p.rect(26.0, h * 0.8 - 40.0, 6.0, 40.0);
+    if (w >= 300.0)
+        p.text({w / 2.0, 20.0}, 14.0, std::to_string(static_cast<int>(w)));   // larghezza sulla traversa
 }
 
 // ---------------------------------------------------------------- tabella dei blocchi

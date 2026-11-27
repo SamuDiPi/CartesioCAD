@@ -267,10 +267,18 @@ QString MainWindow::runSwitchboardFront(const SwitchboardRequest& r, std::vector
         double x = ext.isValid() ? ext.max.x / scale + 2000.0 : 0.0;
         const double y = ext.isValid() ? ext.min.y / scale : 0.0;
         std::vector<std::unique_ptr<Entity>> all;
+        const std::size_t layersBefore = doc.layers().size();
         for (const BoardLayout& L : layouts)
             for (const std::string& name : boardBlocks(L))
                 if (!doc.findBlock(name) && !addGenericBlock(doc, name))
                     importBlock(doc, library, name, 1.0);
+        // I layer arrivati con i blocchi delle librerie: linee sottili (0,18) se non hanno uno spessore proprio.
+        // Cambia solo il layer nel disegno, non i file delle librerie.
+        for (std::size_t i = layersBefore; i < doc.layers().size(); ++i)
+            if (doc.layers()[i].lineweight == kLineweightDefault) {
+                doc.layer(static_cast<int>(i)).lineweight = 18;
+                doc.touch();
+            }
         for (const BoardLayout& L : layouts) {
             BBox box;
             for (auto& e : drawBoardFront(doc, L, {x, y}, &box)) {
