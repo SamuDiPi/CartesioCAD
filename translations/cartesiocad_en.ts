@@ -6921,8 +6921,120 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>Switchboard front %1: %2, %3 x %4 x %5 mm, IP%6, form %7, modules %8 of %9%10.</translation>
     </message>
     <message>
+        <source>Strumento sconosciuto: %1.</source>
+        <translation>Unknown tool: %1.</translation>
+    </message>
+    <message>
+        <source>pdf: percorso completo di uno schema unifilare .pdf.</source>
+        <translation>pdf: full path of a single-line diagram .pdf.</translation>
+    </message>
+    <message>
+        <source>Il file %1 non esiste.</source>
+        <translation>The file %1 does not exist.</translation>
+    </message>
+    <message>
+        <source>Il PDF supera 200 MB.</source>
+        <translation>The PDF is larger than 200 MB.</translation>
+    </message>
+    <message>
+        <source>Nessuno schema: indicare pdf (percorso completo dello schema unifilare in PDF).</source>
+        <translation>No diagram: give pdf (full path of the single-line diagram PDF).</translation>
+    </message>
+    <message>
+        <source>famiglia %1 non dichiarata nel catalogo degli apparecchi (famiglie: %2; oppure automatica).</source>
+        <translation>family %1 is not declared in the device catalog (families: %2; or automatica).</translation>
+    </message>
+    <message>
+        <source>nessuna</source>
+        <translation>none</translation>
+    </message>
+    <message>
+        <source>ip: 0 (proposto dall&apos;ambiente) oppure un grado da 20 a 69.</source>
+        <translation>ip: 0 (proposed from the environment) or a rating from 20 to 69.</translation>
+    </message>
+    <message>
+        <source>forma: 1, 2a, 2b, 3a, 3b, 4a, 4b (vuota = proposta dalla corrente).</source>
+        <translation>forma: 1, 2a, 2b, 3a, 3b, 4a, 4b (empty = proposed from the current).</translation>
+    </message>
+    <message>
+        <source>riserva_percento: da 0 a 100.</source>
+        <translation>riserva_percento: from 0 to 100.</translation>
+    </message>
+    <message>
+        <source>ambiente, montaggio o risalita: valore non ammesso (vedi lo schema dello strumento).</source>
+        <translation>ambiente, montaggio or risalita: value not allowed (see the tool schema).</translation>
+    </message>
+    <message>
+        <source>vano_cavi_mm: 0 (calcolato dai cavi) oppure da 150 a 1200.</source>
+        <translation>vano_cavi_mm: 0 (calculated from the cables) or from 150 to 1200.</translation>
+    </message>
+    <message>
+        <source>disegno: nuovo oppure aperto.</source>
+        <translation>disegno: nuovo or aperto.</translation>
+    </message>
+    <message>
+        <source>Fronte quadro proposto dall&apos;assistente IA</source>
+        <translation>Switchboard front proposed by the AI assistant</translation>
+    </message>
+    <message>
+        <source>%1: %2, %3 x %4 x %5 mm, IP%6, forma %7, %8 apparecchi (%9 con blocco generico, %10 con la voce più vicina)%11</source>
+        <translation>%1: %2, %3 x %4 x %5 mm, IP%6, form %7, %8 devices (%9 with a generic block, %10 with the nearest entry)%11</translation>
+    </message>
+    <message>
         <source>carpenteria da scegliere</source>
         <translation>enclosure to be chosen</translation>
+    </message>
+    <message>
+        <source>, famiglia %1</source>
+        <translation>, family %1</translation>
+    </message>
+    <message>
+        <source>   avviso: %1</source>
+        <translation>   warning: %1</translation>
+    </message>
+    <message>
+        <source>L&apos;utente ha applicato la proposta: %1 quadri disegnati %2 (Ctrl+Z annulla)%3.</source>
+        <translation>The user applied the proposal: %1 switchboards drawn %2 (Ctrl+Z undoes)%3.</translation>
+    </message>
+    <message>
+        <source>in un disegno nuovo</source>
+        <translation>in a new drawing</translation>
+    </message>
+    <message>
+        <source>nel disegno aperto</source>
+        <translation>in the open drawing</translation>
+    </message>
+    <message>
+        <source>; file: %1</source>
+        <translation>; files: %1</translation>
+    </message>
+    <message>
+        <source>Schema: %1. Con OK si disegnano i fronti %2%3. Ingombri tipici e portate indicative da confermare sul catalogo del costruttore; il disegno si annulla con Ctrl+Z.</source>
+        <translation>Diagram: %1. OK draws the fronts %2%3. Typical sizes and indicative ratings to be confirmed in the manufacturer&apos;s catalog; Ctrl+Z undoes the drawing.</translation>
+    </message>
+    <message>
+        <source> e si scrivono accanto al PDF %1</source>
+        <translation> and writes next to the PDF %1</translation>
+    </message>
+    <message>
+        <source>la distinta CSV</source>
+        <translation>the CSV bill of materials</translation>
+    </message>
+    <message>
+        <source>il file IFC</source>
+        <translation>the IFC file</translation>
+    </message>
+    <message>
+        <source> e </source>
+        <translation> and </translation>
+    </message>
+    <message>
+        <source>L&apos;utente ha rifiutato la proposta: nessun disegno e nessun file.</source>
+        <translation>The user rejected the proposal: no drawing and no files.</translation>
+    </message>
+    <message>
+        <source>Nessuna risposta dall&apos;utente entro %1 minuti: proposta ritirata, nessun disegno.</source>
+        <translation>No answer from the user within %1 minutes: proposal withdrawn, no drawing.</translation>
     </message>
     <message>
         <source>, %1 colonne</source>

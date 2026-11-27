@@ -48,6 +48,14 @@ Il connettore resta acceso ai prossimi avvii finché non si toglie la spunta. Se
 
 I calcoli sono quelli di CanaloCAD: valori indicativi che il progettista deve verificare.
 
+### Fronte quadro
+
+- **Cataloghi** (`fronte_quadro_cataloghi`): quali cataloghi usa il fronte quadro, le famiglie di blocchi (marche) con le parole che le riconoscono nello schema, quante voci per tipo hanno il blocco, i file mancanti e le carpenterie disponibili.
+- **Calcolare i fronti** (`fronte_quadro_calcola`) dallo schema unifilare in PDF, senza disegnare né scrivere file: per ogni quadro apparecchi riconosciuti con il blocco scelto (famiglia, generico, voce più vicina), carpenteria, ingombro, IP, forma, colonne con le file, sbarre principali e verticali con configurazione e portata, vani cavi con il riempimento, avvisi. Si possono cambiare le stesse scelte della finestra Fronte quadro: quadri, marca dei blocchi, IP, forma, riserva, ambiente, montaggio, risalita, larghezza dei vani cavi, sbarre verticali, morsettiera; quelle non indicate restano le ultime usate. Esempio: *"con lo schema dei quadri calcola i fronti in forma 3b e vani da 300 e dimmi quali colonne di sbarre sono più vicine alla portata"*.
+- **Proporre i fronti** (`fronte_quadro_proponi`): CartesioCAD mostra quadri, carpenterie e avvisi e, solo con **OK**, disegna i fronti (in un disegno nuovo o in quello aperto) e scrive accanto al PDF la distinta CSV e il file IFC4.
+
+L'importazione di una libreria del costruttore resta un comando dell'utente (Importa libreria), perché richiede di valutare le condizioni d'uso della libreria. Ingombri e portate delle sbarre sono indicativi, da confermare sul catalogo e sul sistema certificato del costruttore.
+
 Claude non può aprire, cercare o cancellare file, non esegue script e non usa la rete per conto di CartesioCAD.
 
 ### Privacy e sicurezza

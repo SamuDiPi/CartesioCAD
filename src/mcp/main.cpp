@@ -332,6 +332,58 @@ const char* const kTools = R"JSON(
    },
    "required": ["azione"]
   }
+ },
+ {
+  "name": "fronte_quadro_cataloghi",
+  "description": "Fronte quadro: i cataloghi in uso (apparecchi e carpenterie), le famiglie di blocchi (marche) con le parole che le riconoscono nello schema, quante voci per tipo e famiglia hanno il loro blocco, le voci con il file assente, le carpenterie disponibili e l'ultimo schema usato. I blocchi generici di CartesioCAD valgono sempre dove il catalogo non ha una voce esatta. Sola lettura.",
+  "inputSchema": {"type": "object", "properties": {}}
+ },
+ {
+  "name": "fronte_quadro_calcola",
+  "description": "Fronte quadro dallo schema unifilare in PDF, senza disegnare e senza scrivere file: per ogni quadro apparecchi riconosciuti (tipo, poli, corrente, moduli) con il blocco scelto (famiglia, generico, voce più vicina), montaggio, carpenteria, ingombro, IP, forma, colonne (apparecchi con le loro file, sbarre verticali con configurazione e portata, vani cavi con riempimento), sbarre principali e avvisi. I parametri assenti prendono le scelte salvate dell'ultima finestra Fronte quadro. Ingombri e portate indicativi.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "pdf": {"type": "string", "description": "percorso completo dello schema unifilare in PDF (assente = l'ultimo usato)"},
+    "quadri": {"type": "string", "description": "sigle dei quadri separate da virgola (vuoto = tutti)"},
+    "famiglia": {"type": "string", "description": "marca dei blocchi per tutti i quadri, una famiglia del catalogo (elenco con fronte_quadro_cataloghi) oppure automatica (dallo schema)"},
+    "ip": {"type": "integer", "minimum": 0, "maximum": 69, "description": "grado IP (0 = proposto dall'ambiente)"},
+    "forma": {"type": "string", "enum": ["", "1", "2a", "2b", "3a", "3b", "4a", "4b"], "description": "forma di segregazione (vuota = proposta dalla corrente di arrivo)"},
+    "riserva_percento": {"type": "number", "minimum": 0, "maximum": 100},
+    "ambiente": {"type": "string", "enum": ["locale_tecnico", "ordinario", "esterno", "lavaggio"]},
+    "montaggio": {"type": "string", "enum": ["automatico", "parete", "pavimento", "cassetta"]},
+    "risalita": {"type": "string", "enum": ["automatica", "nessuna", "per_colonna", "unica"], "description": "risalita dei cavi nei quadri a pavimento: automatica (un vano ogni due colonne quando basta), nessuna, un vano per colonna, una sola colonna cavi"},
+    "vano_cavi_mm": {"type": "number", "description": "larghezza dei vani cavi (0 = calcolata dai cavi; di solito 300 o 400)"},
+    "sbarre_verticali": {"type": "boolean", "description": "colonne delle sbarre verticali con la portata (forme 2a e oltre)"},
+    "morsettiera": {"type": "boolean", "description": "morsettiera nelle file in basso"}
+   }
+  }
+ },
+ {
+  "name": "fronte_quadro_proponi",
+  "description": "Fronte quadro: propone all'utente il disegno dei fronti dei quadri dallo schema unifilare in PDF, con la distinta CSV e il file IFC4 accanto al PDF. Stessi parametri di fronte_quadro_calcola (conviene calcolare prima). CartesioCAD mostra all'utente quadri, carpenterie e avvisi e disegna e scrive i file solo se l'utente preme OK; la risposta dice cosa ha deciso. Il disegno si annulla con Ctrl+Z.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "descrizione": {"type": "string", "description": "frase breve per l'utente: cosa fa la proposta"},
+    "pdf": {"type": "string"},
+    "quadri": {"type": "string"},
+    "famiglia": {"type": "string"},
+    "ip": {"type": "integer", "minimum": 0, "maximum": 69},
+    "forma": {"type": "string", "enum": ["", "1", "2a", "2b", "3a", "3b", "4a", "4b"]},
+    "riserva_percento": {"type": "number", "minimum": 0, "maximum": 100},
+    "ambiente": {"type": "string", "enum": ["locale_tecnico", "ordinario", "esterno", "lavaggio"]},
+    "montaggio": {"type": "string", "enum": ["automatico", "parete", "pavimento", "cassetta"]},
+    "risalita": {"type": "string", "enum": ["automatica", "nessuna", "per_colonna", "unica"]},
+    "vano_cavi_mm": {"type": "number"},
+    "sbarre_verticali": {"type": "boolean"},
+    "morsettiera": {"type": "boolean"},
+    "disegno": {"type": "string", "enum": ["nuovo", "aperto"], "description": "in un disegno nuovo (default) o in quello aperto"},
+    "distinta": {"type": "boolean", "description": "scrive la distinta CSV accanto al PDF (default sì)"},
+    "ifc": {"type": "boolean", "description": "scrive il file IFC4 accanto al PDF (default sì)"}
+   },
+   "required": ["descrizione"]
+  }
  }
 ]
 )JSON";

@@ -112,7 +112,7 @@ bool writeText(const QString& path, const std::string& text, bool bom)
 
 } // namespace
 
-QString MainWindow::runSwitchboardFront(const SwitchboardRequest& r)
+QString MainWindow::runSwitchboardFront(const SwitchboardRequest& r, std::vector<BoardLayout>* result)
 {
     QFile pdf(r.pdf);
     if (!pdf.open(QIODevice::ReadOnly))
@@ -300,8 +300,46 @@ QString MainWindow::runSwitchboardFront(const SwitchboardRequest& r)
     }
     print(tr("Fronte quadro: %1 quadri. Ingombri tipici: confermarli sul catalogo della carpenteria e degli apparecchi.")
               .arg(layouts.size()));
-    guideCommandFinished(QStringLiteral("FRONTEQUADRO"), false);   // passo della Guida
+    if (r.draw)
+        guideCommandFinished(QStringLiteral("FRONTEQUADRO"), false);   // passo della Guida
+    if (result)
+        *result = std::move(layouts);
     return QString();
+}
+
+SwitchboardRequest MainWindow::savedSwitchboardRequest()
+{
+    QSettings s = frontSettings();
+    SwitchboardRequest r;
+    r.pdf = s.value(QStringLiteral("FronteQuadro/pdf")).toString();
+    r.catalog = s.value(QStringLiteral("FronteQuadro/catalog")).toString();
+    r.devices = s.value(QStringLiteral("FronteQuadro/devices")).toString();
+    const QStringList documents{QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation),
+                                QDir::home().filePath(QStringLiteral("Documents"))};
+    const auto standard = [&documents](const QString& relative) {
+        for (const QString& folder : documents) {
+            const QString path = QDir(folder).filePath(relative);
+            if (QFileInfo::exists(path))
+                return QDir::toNativeSeparators(path);
+        }
+        return QString();
+    };
+    if (r.catalog.isEmpty())
+        r.catalog = standard(QStringLiteral("CartesioCAD-cataloghi/carpenterie.csv"));
+    if (r.devices.isEmpty())
+        r.devices = standard(QStringLiteral("CartesioCAD-blocchi/apparecchi.csv"));
+    r.family = s.value(QStringLiteral("FronteQuadro/family")).toString();
+    r.options.environment = static_cast<BoardEnvironment>(std::clamp(s.value(QStringLiteral("FronteQuadro/environment"), 0).toInt(), 0, 3));
+    r.options.mounting = static_cast<BoardMounting>(std::clamp(s.value(QStringLiteral("FronteQuadro/mounting"), 0).toInt(), 0, 3));
+    r.options.ip = s.value(QStringLiteral("FronteQuadro/ip"), 0).toInt();
+    r.options.form = s.value(QStringLiteral("FronteQuadro/form")).toString().toStdString();
+    r.options.reserve = s.value(QStringLiteral("FronteQuadro/reserve"), 25).toInt() / 100.0;
+    r.options.terminals = s.value(QStringLiteral("FronteQuadro/terminals"), true).toBool();
+    r.options.risers = static_cast<RiserMode>(std::clamp(s.value(QStringLiteral("FronteQuadro/risers"), 0).toInt(), 0, 3));
+    r.options.riserWidth = std::clamp(s.value(QStringLiteral("FronteQuadro/riserWidth"), 0).toInt(), 0, 1200);
+    r.options.busbars = s.value(QStringLiteral("FronteQuadro/busbars"), true).toBool();
+    r.newDrawing = s.value(QStringLiteral("FronteQuadro/newDrawing"), true).toBool();
+    return r;
 }
 
 void MainWindow::showSwitchboardFront()

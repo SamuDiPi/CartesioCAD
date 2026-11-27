@@ -132,6 +132,7 @@ if(CARTESIO_BUILD_APP)
         src/app/CommandLineTool.cpp
         src/app/MainWindowSwitchboard.cpp
         src/app/MainWindowLibraryImport.cpp
+        src/app/MainWindowClaudeSwitchboard.cpp
         src/app/ConvertFile.h
         src/app/MainWindowDiag.cpp
         src/app/MainWindowConvert.cpp

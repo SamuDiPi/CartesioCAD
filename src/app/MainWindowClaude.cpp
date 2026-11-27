@@ -1153,6 +1153,8 @@ void MainWindow::handleClaudeTool(const QString& tool, const QJsonObject& args, 
         d = canaloFrom_;   // dalla scheda CanaloCAD: il disegno da cui ci si è arrivati
     if ((tool.startsWith(QLatin1String("canalo_")) || tool == QLatin1String("impianto_tratte")) && handleCanaloTool(tool, args, d, reply))
         return;
+    if (handleSwitchboardTool(tool, args, reply))   // fronte_quadro_*: non serve un disegno aperto
+        return;
     if (!d) {
         reply(false, tr("In CartesioCAD non c'è nessun disegno aperto."));
         return;

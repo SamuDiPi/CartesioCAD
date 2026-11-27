@@ -148,7 +148,10 @@ private:
     void showSwitchboardFront();
     void showLibraryImport();
     QString runLibraryImport(const LibraryImportRequest& request, bool interactive);
-    QString runSwitchboardFront(const SwitchboardRequest& request);
+    // `result` (facoltativo) riceve i quadri calcolati (anche senza disegno: request.draw = false).
+    QString runSwitchboardFront(const SwitchboardRequest& request, std::vector<BoardLayout>* result = nullptr);
+    // Richiesta con le scelte salvate dell'ultima finestra Fronte quadro (cataloghi predefiniti dai Documenti).
+    static SwitchboardRequest savedSwitchboardRequest();
     bool saveBlockEdit(DrawingWidget* editor);
     void closeBlockEditor();
     void newDrawing();
@@ -293,6 +296,8 @@ private:
     void proposeClaudeChanges(DrawingWidget* d, const QJsonObject& args, ClaudeLink::Reply reply);
     // Strumenti canalo_* (CanaloCAD): true se "tool" è uno di questi (la risposta la dà lui).
     bool handleCanaloTool(const QString& tool, const QJsonObject& args, DrawingWidget* d, ClaudeLink::Reply& reply);
+    // Strumenti fronte_quadro_* (fronte quadro dallo schema unifilare): true se "tool" è uno di questi.
+    bool handleSwitchboardTool(const QString& tool, const QJsonObject& args, ClaudeLink::Reply& reply);
     QString configureClaudeDesktop();
     static QString claudeCodeCommand();
     void showClaudeDialog();
