@@ -2403,34 +2403,18 @@
     }
 
 
-    function processSingleCADFile(file) {
+    // Primo passo: legge il file senza toccare il progetto (durante l'attesa la pagina resta viva).
+    function loadCADFile(file) {
       const buf = file.arrayBuffer();
       const uint8 = new Uint8Array(buf);
       const rawAscii = extractRawAscii(uint8);
       const headerVer = rawAscii.substring(0, 6).trim();
 
       if (file.name.toLowerCase().endsWith(".dxf") || (rawAscii.includes("SECTION") && rawAscii.includes("ENTITIES"))) {
-        const log = parseDXFTextContent(rawAscii, file.name);
-        return { success: true, log };
+        return { name: file.name, dxfText: rawAscii };
       }
 
-      if (!globalLibreDwgInstance) {
-        globalLibreDwgInstance = loadLibreDwgWasmInstance();
-      }
-
-      const fileType = (globalLibreDwgLib && globalLibreDwgLib.Dwg_File_Type) ? globalLibreDwgLib.Dwg_File_Type.DWG : 0;
-      let dwgDataPtr;
-      try {
-        dwgDataPtr = globalLibreDwgInstance.dwg_read_data(buf, fileType);
-      } catch (eRead) {
-        dwgDataPtr = globalLibreDwgInstance.dwg_read_data(uint8, fileType);
-      }
-
-      if (!dwgDataPtr) {
-        throw new Error(`Il file DWG (${headerVer}) non è stato decodificato dal parser (puntatore nullo).`);
-      }
-
-      const db = globalLibreDwgInstance.convert(dwgDataPtr);
+      const db = readDwgInWorker(buf, file.name);
       let allEntities = (db && Array.isArray(db.entities)) ? [...db.entities] : [];
       if (allEntities.length === 0 && db && db.tables && db.tables.BLOCK_RECORD && Array.isArray(db.tables.BLOCK_RECORD.entries)) {
         db.tables.BLOCK_RECORD.entries.forEach(br => {
@@ -2438,12 +2422,17 @@
         });
       }
 
-      if (allEntities.length > 0) {
-        const log = processRealWasmEntities(allEntities, file.name, headerVer);
-        return { success: true, log };
-      } else {
+      if (allEntities.length === 0) {
         throw new Error(`Lettura completata, ma 0 entità visibili estratte dal DWG (${headerVer}).`);
       }
+      return { name: file.name, entities: allEntities, headerVer };
+    }
+
+    // Secondo passo, senza attese: mette nella scheda attiva ciò che loadCADFile ha letto.
+    function applyCADFile(data) {
+      const log = data.entities ? processRealWasmEntities(data.entities, data.name, data.headerVer)
+                                : parseDXFTextContent(data.dxfText, data.name);
+      return { success: true, log };
     }
 
     function importCADFile(inputEl) {
@@ -2468,6 +2457,7 @@
       }
 
       let loadedCount = 0;
+      let cancelled = false;
       const logs = [];
       const errorMsgs = [];
 
@@ -2475,8 +2465,27 @@
         const file = files[fIdx];
         if (banner) banner.textContent = `Caricamento file ${fIdx + 1}/${files.length}: "${file.name}"...`;
 
+        let data;
+        try {
+          data = loadCADFile(file);
+        } catch (err) {
+          if (err && err.cancelled) {   // Annulla: non si leggono nemmeno i file dopo
+            cancelled = true;
+            logs.push(`Lettura annullata: "${file.name}"`);
+            break;
+          }
+          const msg = (err && err.message) ? err.message : String(err);
+          logs.push(`ERRORE "${file.name}": ${msg}`);
+          errorMsgs.push(`${file.name}: ${msg}`);
+          console.error(`Errore caricamento ${file.name}:`, err);
+          continue;
+        }
+
+        // Da qui alla fine del giro nessuna attesa: si parte dal progetto com'è adesso (durante la lettura può essere
+        // cambiato) e il disegno entra tutto insieme nella sua scheda.
+        projectSections[currentSectionIdx] = cloneStateSnapshot(state);
         const isCurrentEmpty = state.cables.length === 0 && state.title.startsWith("NUOVA CANALINA");
-        if (fIdx > 0 || !isCurrentEmpty) {
+        if (loadedCount > 0 || !isCurrentEmpty) {
           const newSec = cloneStateSnapshot(state);
           newSec.cables = [];
           newSec.title = file.name.replace(/\.(dwg|dxf)$/i, "");
@@ -2488,7 +2497,7 @@
         }
 
         try {
-          const res = processSingleCADFile(file);
+          const res = applyCADFile(data);
           if (res && res.log) logs.push(res.log);
           projectSections[currentSectionIdx] = cloneStateSnapshot(state);
           loadedCount++;
@@ -2512,7 +2521,10 @@
 
 
       if (banner) {
-        if (loadedCount > 0 && errorMsgs.length === 0) {
+        if (cancelled) {
+          banner.textContent = `Lettura annullata: caricati ${loadedCount} file CAD su ${files.length}` + (errorMsgs.length ? ` (${errorMsgs.length} errori: ${errorMsgs[0]})` : "");
+          banner.className = "mono text-xs px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold";
+        } else if (loadedCount > 0 && errorMsgs.length === 0) {
           banner.textContent = `✓ Caricati con successo ${loadedCount} file CAD in ${projectSections.length} schede canalina distinte!`;
           banner.className = "mono text-xs px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold";
         } else if (loadedCount > 0 && errorMsgs.length > 0) {
