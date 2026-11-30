@@ -98,7 +98,7 @@ jobs:
       - name: Scheda CanaloCAD con Qt WebEngine senza schermo (sezione -> pagina -> tavola e progetto nel disegno)
         run: |
           cd prova
-          printf 'LOGFILEON %s/scheda.txt\nOPEN "%s/disegno.dxf"\n-CANALOSEZIONE FG16_4G10*2,FG16_3G2.5*4\nSELECTALL\nCANALOINVIA "%s/sezione.dxf"\n-CANALOSCHEDA "%s/sezione.dxf" "%s/tavola.dxf"\nSAVEAS "%s/con_scheda.dxf"\nQUIT\n' "$PWD" "$PWD" "$PWD" "$PWD" "$PWD" "$PWD" > scheda.scr
+          printf 'LOGFILEON %s/scheda.txt\nOPEN "%s/disegno.dxf"\n-CANALOSEZIONE FG16_4G10*2,FG16_3G2.5*4\nSELECTALL\nCANALOINVIA "%s/sezione.dxf"\n-CANALOSCHEDA "%s/sezione.dxf" "%s/tavola.dxf" "%s/salvato.dwg" "%s/cli.pdf"\nSAVEAS "%s/con_scheda.dxf"\nQUIT\n' "$PWD" "$PWD" "$PWD" "$PWD" "$PWD" "$PWD" "$PWD" "$PWD" > scheda.scr
           # Chromium vuole un vero sistema grafico: schermo virtuale X (Xvfb) con l'OpenGL software di Mesa, e una
           # sessione D-Bus. La sua sandbox in Flatpak passa dal portale del desktop, che qui non c'è: solo in questa
           # prova si spegne (QTWEBENGINE_DISABLE_SANDBOX); sui computer degli utenti resta accesa.
@@ -118,6 +118,10 @@ jobs:
           fi
           grep -q "sezione importata nella pagina" scheda.txt
           grep -q "progetto salvato nel disegno" scheda.txt
+          # DWG e PDF letti dai worker isolati della pagina (nel PDF i testi possono essere disegnati come linee).
+          grep -qE "salvato.dwg: [1-9][0-9]* oggetti letti nel worker" scheda.txt
+          grep -qE "cli.pdf: [0-9]+ oggetti letti nel worker" scheda.txt
+          grep -q "rete bloccata dalla pagina" scheda.txt
           grep -q "#SCHEDA" con_scheda.dxf
           test -s tavola.dxf
           if grep -E "of null|corrupted|double free|free\(\)" scheda.log; then echo "errori alla chiusura"; exit 1; fi

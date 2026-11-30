@@ -708,7 +708,7 @@ QImage MainWindow::canaloSheetImage(const QByteArray& dxf, QString* error)
     return renderPlotPreview(sheet, job, 300.0 / 25.4, error);
 }
 
-void MainWindow::canaloTabSelfTest(const QString& section, const QString& sheet)
+void MainWindow::canaloTabSelfTest(const QString& section, const QString& sheet, const QStringList& files)
 {
 #if defined(Q_OS_WIN) || defined(CARTESIO_HAS_WEBENGINE)
     QString why;
@@ -813,7 +813,36 @@ void MainWindow::canaloTabSelfTest(const QString& section, const QString& sheet)
                                       .arg(QJsonDocument::fromJson(pv.toString().toUtf8()).object().value(QStringLiteral("projectSections")).toArray().size()));
                         } else
                             print(tr("-CANALOSCHEDA: progetto non salvato nel disegno %1").arg(error4));
-                        loop.quit();
+                        if (files.isEmpty()) {
+                            loop.quit();
+                            return;
+                        }
+                        // DWG e PDF letti dai worker della pagina, e rete chiusa dalla sua Content Security Policy.
+                        QJsonArray list;
+                        for (const QString& path : files) {
+                            QFile file(path);
+                            const QByteArray bytes = file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+                            list.append(QJsonArray{QFileInfo(path).fileName(), QString::fromLatin1(bytes.toBase64())});
+                        }
+                        host.runAsync(QStringLiteral(
+                            "(async (files) => { const out = [];"
+                            " for (const [name, data] of files) { try { const buf = bytesFromBase64(data).buffer;"
+                            " const n = /[.]pdf$/i.test(name) ? (await readPdfTextInWorker(buf, name)).flat().length"
+                            " : (await readDwgInWorker(buf, name)).entities.length;"
+                            " out.push(name + ': ' + n + ' oggetti letti nel worker'); }"
+                            " catch (e) { out.push(name + ': lettura non riuscita, ' + e.message); } }"
+                            " const blocked = new Promise(r => { document.addEventListener('securitypolicyviolation',"
+                            " e => r(e.violatedDirective), { once: true }); setTimeout(() => r(''), 3000); });"
+                            " fetch('http://127.0.0.1:9/').catch(() => {});"
+                            " out.push((await blocked) === 'connect-src' ? 'rete bloccata dalla pagina' : 'rete NON bloccata dalla pagina');"
+                            " return out; })(%1)").arg(QString::fromUtf8(QJsonDocument(list).toJson(QJsonDocument::Compact))),
+                            [&](const QJsonValue& read, const QString& error5) {
+                                if (!error5.isEmpty())
+                                    print(tr("-CANALOSCHEDA: %1").arg(error5));
+                                for (const QJsonValue& line : read.toArray())
+                                    print(QStringLiteral("-CANALOSCHEDA: ") + line.toString());
+                                loop.quit();
+                            });
                     });
                 });
             });

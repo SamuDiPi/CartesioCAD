@@ -381,7 +381,7 @@ private:
     QImage canaloSheetImage(const QByteArray& dxf, QString* error = nullptr);
     // Prova senza schermo (-CANALOSCHEDA sezione.dxf tavola.dxf): la pagina in una finestra nascosta importa la
     // sezione e restituisce la tavola, come fanno "Invia sezione" e "Inserisci nel disegno" nella scheda.
-    void canaloTabSelfTest(const QString& section, const QString& sheet);
+    void canaloTabSelfTest(const QString& section, const QString& sheet, const QStringList& files = {});
     QWidget* canaloPlaceholder_ = nullptr;     // pagina dello stack per la scheda CanaloCAD
     CanaloTab* canaloTab_ = nullptr;           // finestra nativa con la pagina
     QPointer<DrawingWidget> canaloFrom_;       // disegno in cui inserire la tavola

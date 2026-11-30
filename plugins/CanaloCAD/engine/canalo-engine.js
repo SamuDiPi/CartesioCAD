@@ -3077,12 +3077,10 @@
       const allPdfItems = [];
       try {
         const buf = file.arrayBuffer();
-        const pdfjsLib = loadPdfJs();
-        const pdf = openPdfDocument(pdfjsLib, buf);
-        for (let p = 1; p <= pdf.numPages; p++) {
-          const page = pdf.getPage(p);
-          const tc = page.getTextContent();
-          const items = tc.items.map(it => ({ str: it.str.trim(), x: it.transform[4], y: it.transform[5] })).filter(it => it.str.length > 0);
+        // Prima si legge tutto il PDF, poi si usano i testi senza altre attese.
+        const pages = readPdfTextInWorker(buf, file.name);
+        for (const texts of pages) {
+          const items = texts.map(it => ({ str: it.str.trim(), x: it.x, y: it.y })).filter(it => it.str.length > 0);
           allPdfItems.push(...items);
 
           // Riconosce qualsiasi intestazione colonna di schema unifilare (es. "QGBT-P C-22", "QP1-DX-N C-4", ecc.)
@@ -3201,6 +3199,13 @@
           openPdfImportScopeModal(file.name, linesCount, allPdfItems);
         }
       } catch (err) {
+        if (err && err.cancelled) {
+          if (banner) {
+            banner.textContent = `Lettura annullata: "${file.name}"`;
+            banner.className = "mono text-xs px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold";
+          }
+          return;
+        }
         console.error("Errore lettura PDF:", err);
         if (banner) {
           banner.textContent = `Errore lettura PDF "${file.name}": ${err.message || err}`;

@@ -1886,7 +1886,11 @@ bool MainWindow::runScript(const QString& path)
             }
             if (word == QLatin1String("-CANALOSCHEDA")) {   // scheda CanaloCAD senza schermo: sezione.dxf -> tavola.dxf
                 const QString section = resolve(nextToken());
-                canaloTabSelfTest(section, resolve(nextToken()));
+                const QString sheet = resolve(nextToken());
+                QStringList files;   // sulla stessa riga: DWG e PDF da leggere nella pagina
+                while (i > 0 && i < n && text[i - 1] != QLatin1Char(10))
+                    files << resolve(nextToken());
+                canaloTabSelfTest(section, sheet, files);
                 continue;
             }
             if (d && word == QLatin1String("-CANALOVERIFICA")) {   // senza finestra: dati del tratto predefiniti
