@@ -47,8 +47,12 @@ bool waitForConverter(QProcess& process, const QString& what, QString* failure)
     progress.setMinimumDuration(1000);
     QElapsedTimer timer;
     timer.start();
-    while (!process.waitForFinished(100)) {
+    // Il processo può finire durante processEvents: da lì waitForFinished risponde sempre false (è già chiuso), quindi
+    // conta anche lo stato. Senza, il salvataggio restava bloccato fino al tempo massimo e poi falliva.
+    while (process.state() != QProcess::NotRunning && !process.waitForFinished(100)) {
         QCoreApplication::processEvents(QEventLoop::AllEvents, 50);
+        if (process.state() == QProcess::NotRunning)
+            break;
         const int seconds = static_cast<int>(timer.elapsed() / 1000);
         if (seconds >= 1)
             progress.setLabelText(QObject::tr("%1... %2:%3\nCon LibreDWG i disegni grandi richiedono anche alcuni minuti.")

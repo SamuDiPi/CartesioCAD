@@ -4441,6 +4441,30 @@ void testMalformedFiles()
         CHECK(readDxfText(dxf("", hatch + mline), doc).ok);
         CHECK(!doc.entities().empty() && doc.entities().front()->type() == EntityType::Hatch);
     }
+    {   // modifiche allo stile della singola direttrice (DSTYLE): freccia e scala, conservate salvando
+        const std::string leader = "0\nLEADER\n5\nA1\n8\n0\n3\nGRANDE\n71\n1\n10\n0\n20\n0\n10\n50\n20\n0\n";
+        const std::string open = "1001\nACAD\n1000\nDSTYLE\n1002\n{\n", close = "1002\n}\n";
+        const std::string style = "0\nTABLE\n2\nDIMSTYLE\n0\nDIMSTYLE\n2\nGRANDE\n41\n60.0\n40\n0.0\n0\nENDTAB\n";
+        const auto arrow = [&](const std::string& extra) {
+            Document doc;
+            const std::string file = "0\nSECTION\n2\nTABLES\n" + style + "0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" + leader + extra
+                + "0\nENDSEC\n0\nEOF\n";
+            CHECK(readDxfText(file, doc).ok && doc.entities().size() == 1);
+            const auto path = std::filesystem::temp_directory_path() / "cartesio_dstyle.dxf";
+            CHECK(writeDxf(doc, path, nullptr, nullptr, DxfVersion::R2000));
+            Document back;
+            CHECK(readDxf(path, back).ok && back.entities().size() == 1);
+            std::filesystem::remove(path);
+            const double a = static_cast<const LeaderEntity&>(*doc.entities().front()).arrowSize;
+            CHECK(approx(static_cast<const LeaderEntity&>(*back.entities().front()).arrowSize, a));
+            return a;
+        };
+        CHECK(approx(arrow(""), 60.0));
+        CHECK(approx(arrow(open + "1070\n41\n1040\n6.0\n1070\n40\n1040\n1.0\n1070\n176\n1070\n70\n1070\n341\n1005\n0\n" + close), 6.0));
+        CHECK(approx(arrow(open + "1070\n176\n1070\n41\n1070\n41\n1040\n3.0\n1070\n40\n1040\n2.0\n" + close), 6.0));
+        CHECK(approx(arrow("1001\nALTRO\n1000\nDSTYLE\n1002\n{\n1070\n41\n1040\n6.0\n" + close), 60.0));
+        CHECK(approx(arrow(open + "1070\n41\n1040\n-5\n1070\n40\n"), 60.0));   // valori non validi o elenco interrotto
+    }
     {   // freccia in più che punta a un'altra freccia in più, e due direttrici con lo stesso testo: ogni oggetto
         // si toglie una volta sola e non si usa dopo averlo tolto.
         const auto leader = [](const std::string& handle, double y, const std::string& extra) {

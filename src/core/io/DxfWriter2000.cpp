@@ -141,6 +141,7 @@ private:
     void blocks();
     void spaceContent(int space, unsigned owner, bool paper, LayoutOut* layout);
     void viewport(const ViewportEntity* vp, const Layout& layout, unsigned owner, int id, LayoutOut* out);
+    void leaderArrow(double size);
     void objects();
     void layoutObject(const LayoutOut& l);
     void plotSettings(const PlotSettings& s, Vec2 imageOrigin);
@@ -1070,6 +1071,7 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
         pair(213, 0.0); pair(223, 0.0); pair(233, 0.0);
         if (textHandle)
             pair(340, hex(textHandle));
+        leaderArrow(l.arrowSize);
         if (!l.style.empty() || l.landingGap >= 0.0 || (!l.textStyle.empty() && l.textStyle != "Standard")) {
             pair(1001, "CARTESIOCAD");   // stile della direttrice e del testo
             pair(1000, "MLEADERSTYLE");
@@ -1122,12 +1124,28 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
             pair(211, 1.0); pair(221, 0.0); pair(231, 0.0);
             pair(212, 0.0); pair(222, 0.0); pair(232, 0.0);
             pair(213, 0.0); pair(223, 0.0); pair(233, 0.0);
+            leaderArrow(l.arrowSize);
             pair(1001, "CARTESIOCAD");
             pair(1000, "MLEADERLEG");
             pair(1005, hex(handle));
         }
     }
     return handle;
+}
+
+// Freccia della singola direttrice: modifiche allo stile (DIMASZ e DIMSCALE) nei dati estesi ACAD.
+void Writer2000::leaderArrow(double size)
+{
+    if (!(size > 0.0))
+        return;
+    pair(1001, "ACAD");
+    pair(1000, "DSTYLE");
+    pair(1002, "{");
+    pair(1070, 41);
+    pair(1040, size);
+    pair(1070, 40);
+    pair(1040, 1.0);
+    pair(1002, "}");
 }
 
 // Finestra di un layout. id 1 = vista generale del foglio, obbligatoria per ogni layout.

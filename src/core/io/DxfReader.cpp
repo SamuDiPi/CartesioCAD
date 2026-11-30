@@ -1629,8 +1629,43 @@ std::unique_ptr<Entity> Reader::readLeader(const Record& r)
     if (leader->points.size() < 2)
         return nullptr;
     const DimStyle* style = doc_.findDimStyle(r.text(3).value_or("Standard"));
-    const double scale = style && style->scale > 0.0 ? style->scale : 1.0;
-    leader->arrowSize = r.integer(71, 1) != 0 ? (style ? style->arrowSize : 2.5) * scale : 0.0;
+    double scale = style ? style->scale : 1.0;
+    double arrow = style ? style->arrowSize : 2.5;
+    // Modifiche allo stile della singola direttrice (dati estesi ACAD, DSTYLE): coppie codice (1070) e valore.
+    // Servono la freccia (41, DIMASZ) e la scala (40, DIMSCALE).
+    {
+        std::string app;
+        bool overrides = false;
+        std::optional<int> variable;
+        for (const auto& [code, value] : r.values) {
+            if (code == 1001) {
+                app = value;
+                overrides = false;
+            } else if (app != "ACAD" || code < 1000) {
+                continue;
+            } else if (code == 1000 && !overrides) {
+                overrides = value == "DSTYLE";
+                variable.reset();
+            } else if (overrides && code == 1002) {
+                if (value == "}")
+                    overrides = false;
+            } else if (overrides && !variable) {
+                variable = code == 1070 ? toInt(toNumber(value), 0) : 0;
+            } else if (overrides) {
+                const double number = code == 1040 ? toNumber(value).value_or(-1.0) : -1.0;
+                if (std::isfinite(number) && number >= 0.0) {
+                    if (*variable == 41)
+                        arrow = number;
+                    else if (*variable == 40)
+                        scale = number;
+                }
+                variable.reset();
+            }
+        }
+    }
+    if (!(scale > 0.0))
+        scale = 1.0;
+    leader->arrowSize = r.integer(71, 1) != 0 ? arrow * scale : 0.0;
     leader->textHeight = r.num(40, style ? style->textHeight * scale : 2.5);
     if (r.integer(73, 3) == 0)
         if (const auto handle = r.text(340); handle)
