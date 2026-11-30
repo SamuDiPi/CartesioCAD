@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # Compila i convertitori DWG di GNU LibreDWG (GPL-3.0-or-later) per Windows dai sorgenti ufficiali, con le
-# correzioni di sicurezza di patches/libredwg/, e li mette in third_party/libredwg-<versione>, da dove CMake li
+# modifiche di patches/libredwg/ (sicurezza e layer non stampabili), e li mette in third_party/libredwg-<versione>, da dove CMake li
 # copia accanto a CartesioCAD.exe. Gli eseguibili sono del tutto statici (anche libiconv): partono da soli, senza
 # DLL accanto e senza MSYS2 nel PATH. Lo script lo controlla con objdump.
 #
 # Si usa al posto di scripts/fetch-libredwg.sh quando una vulnerabilità nota non è ancora corretta nelle versioni
-# pubblicate da LibreDWG (CVE-2026-111167, novembre 2026: non corretta nemmeno nelle istantanee).
+# pubblicate da LibreDWG (CVE-2026-111167: non corretta nemmeno nella 0.15 del 28/11/2026).
 #
 # Uso (dalla cartella del progetto, con MSYS2 in C:\msys64):  scripts/build-libredwg.sh
 set -euo pipefail
 
-VERSION="0.14.8413"
+VERSION="0.15"
 ARCHIVE="libredwg-${VERSION}.tar.xz"
 URL="https://github.com/LibreDWG/libredwg/releases/download/${VERSION}/${ARCHIVE}"
-SHA256="7a1103de47fdc191882586a515d577876a71264ba607369e57751cd29cb2e0f4"
+SHA256="fa24ad4798fcb68ac3432bc6658f037a58d094bde764fa2ca32d86a25266b48d"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${ROOT}/third_party/libredwg-${VERSION}"
@@ -31,13 +31,16 @@ for p in "${ROOT}"/patches/libredwg/*.patch; do
     patch -d "${SRC}" -p1 --forward < "$p"
 done
 
-# Compilazione nell'ambiente UCRT64 di MSYS2 (stesso compilatore di CartesioCAD).
+# Compilazione nell'ambiente UCRT64 di MSYS2 (stesso compilatore di CartesioCAD). Niente --enable-release: dalla 0.15
+# vuole libplot (per dwgplot, che non serve); senza la cartella .git la versione di rilascio (IS_RELEASE) si imposta
+# da sola, e qui lo si controlla.
 win_src="$(cygpath -m "${SRC}")"
 MSYSTEM=UCRT64 CHERE_INVOKING=1 "${MSYS}/usr/bin/bash.exe" -lc "
     set -e
     cd '${win_src}'
-    ./configure --disable-shared --enable-static --disable-bindings --disable-python --enable-release \
+    ./configure --disable-shared --enable-static --disable-bindings --disable-python \
         --host=x86_64-w64-mingw32 >/dev/null
+    grep -q '^#define IS_RELEASE 1' src/config.h
     make -j\$(nproc) -C src >/dev/null
     # -all-static: libtool collega in modo statico anche le librerie di MSYS2 (libiconv).
     make -C programs dwg2dxf.exe dxf2dwg.exe LDFLAGS='-all-static' >/dev/null

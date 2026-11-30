@@ -6,11 +6,11 @@
 # Uso (da MSYS2 o Git Bash, nella cartella del progetto):  scripts/fetch-libredwg.sh
 set -euo pipefail
 
-VERSION="0.14.8413"   # istantanea dopo la 0.14 stabile: corregge CVE-2026-15520 e CVE-2026-62250
+VERSION="0.15"
 ARCHIVE="libredwg-${VERSION}-win64.zip"
 URL="https://github.com/LibreDWG/libredwg/releases/download/${VERSION}/${ARCHIVE}"
 # Impronta del pacchetto ufficiale (pubblicata da GitHub per il file del rilascio).
-SHA256="0bd11dcdef710f09110922f9d667bec29bbba21eff3598cb1855de14a16f0197"
+SHA256="d1470a554df855d6adc6423e6e6dc564ff1ac64506d552c34816ce6b454e23da"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${ROOT}/third_party/libredwg-${VERSION}"

@@ -75,20 +75,24 @@ modules:
       - --disable-bindings
       - --disable-python
       - --disable-shared
-      - --enable-release
     # Dei programmi di LibreDWG servono solo i due convertitori, accanto a CartesioCAD nella cartella libredwg.
     post-install:
+      # Niente --enable-release: dalla 0.15 vuole libplot (per dwgplot, che non serve). Dai sorgenti senza .git la
+      # versione di rilascio si imposta da sola, e qui lo si controlla.
+      - grep -q '^#define IS_RELEASE 1' src/config.h
       - install -Dm755 /app/bin/dwg2dxf /app/lib/cartesiocad/libredwg/dwg2dxf
       - install -Dm755 /app/bin/dxf2dwg /app/lib/cartesiocad/libredwg/dxf2dwg
       - install -Dm644 COPYING /app/lib/cartesiocad/licenze/libredwg/COPYING
       - rm -f /app/bin/dwg* /app/bin/dxf* /app/bin/dxfwrite
     sources:
       - type: archive
-        url: https://github.com/LibreDWG/libredwg/releases/download/0.14.8413/libredwg-0.14.8413.tar.xz
-        sha256: 7a1103de47fdc191882586a515d577876a71264ba607369e57751cd29cb2e0f4
-      # Correzioni di sicurezza non ancora pubblicate da LibreDWG (le stesse della versione per Windows).
+        url: https://github.com/LibreDWG/libredwg/releases/download/0.15/libredwg-0.15.tar.xz
+        sha256: fa24ad4798fcb68ac3432bc6658f037a58d094bde764fa2ca32d86a25266b48d
+      # Modifiche non ancora pubblicate da LibreDWG (le stesse della versione per Windows).
       - type: patch
         path: ../../patches/libredwg/0001-acds-bound-schema-prop-type-CVE-2026-111167.patch
+      - type: patch
+        path: ../../patches/libredwg/0002-dxf-layer-plot-flag.patch
 
   - name: cartesiocad
     buildsystem: cmake-ninja

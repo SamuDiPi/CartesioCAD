@@ -18,12 +18,12 @@ Poppler 26.11.0 (lettura dei PDF degli schemi; libreria libpoppler-cpp)
   Sito:      https://poppler.freedesktop.org
   Sorgenti:  https://poppler.freedesktop.org/poppler-26.11.0.tar.xz
 
-LibreDWG 0.14.8413 (GNU; programmi separati dwg2dxf e dxf2dwg, usati per leggere e scrivere i file DWG)
+LibreDWG 0.15 (GNU; programmi separati dwg2dxf e dxf2dwg, usati per leggere e scrivere i file DWG)
   Licenza:   GPL-3.0-or-later (testo in licenze/libredwg/COPYING)
   Sito:      https://www.gnu.org/software/libredwg/
-  Sorgenti:  https://github.com/LibreDWG/libredwg/releases/download/0.14.8413/libredwg-0.14.8413.tar.xz
-             con le correzioni di sicurezza in patches/libredwg/ del repository di CartesioCAD
-             (CVE-2026-111167, non ancora corretta nelle versioni di LibreDWG)
+  Sorgenti:  https://github.com/LibreDWG/libredwg/releases/download/0.15/libredwg-0.15.tar.xz
+             con le modifiche in patches/libredwg/ del repository di CartesioCAD (CVE-2026-111167, non
+             ancora corretta nelle versioni di LibreDWG, e layer non stampabili conservati nei DWG salvati)
 
 Font Hershey (caratteri del font a tratti incorporato in CartesioCAD)
   Licenza:   uso libero per qualsiasi scopo, con queste attribuzioni:

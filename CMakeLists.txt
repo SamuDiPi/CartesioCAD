@@ -292,7 +292,7 @@ if(CARTESIO_BUILD_APP)
 
     # Supporto DWG: i convertitori di LibreDWG (compilati con le correzioni da scripts/build-libredwg.sh, o
     # quelli ufficiali di scripts/fetch-libredwg.sh) vengono copiati nella cartella "libredwg" accanto all'eseguibile.
-    set(CARTESIO_LIBREDWG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libredwg-0.14.8413"
+    set(CARTESIO_LIBREDWG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/third_party/libredwg-0.15"
         CACHE PATH "Cartella con dwg2dxf e dxf2dwg (e libredwg-0.dll se non sono statici)")
     if(WIN32 AND EXISTS "${CARTESIO_LIBREDWG_DIR}/dwg2dxf.exe")
         set(libredwg_files

@@ -3584,8 +3584,8 @@ It is advisable to save a copy.</translation>
         <translation>Poppler %1 for the schematic PDFs (GPL-2.0-or-later)</translation>
     </message>
     <message>
-        <source>LibreDWG 0.14.8413 per i file DWG (GPL-3.0-or-later)</source>
-        <translation>LibreDWG 0.14.8413 for DWG files (GPL-3.0-or-later)</translation>
+        <source>LibreDWG 0.15 per i file DWG (GPL-3.0-or-later)</source>
+        <translation>LibreDWG 0.15 for DWG files (GPL-3.0-or-later)</translation>
     </message>
     <message>
         <source>%1, plugin (GPL-3.0-or-later)</source>

@@ -134,14 +134,15 @@ spdx_texts() {   # copia i testi standard delle licenze SPDX citate
     echo "  Sorgenti:  src/app/BuiltinStrokeFont.inc"
     if [ -d "$DEST/libredwg" ]; then
         echo
-        echo "LibreDWG 0.14.8413 (GNU; istantanea successiva alla 0.14 stabile, con le correzioni di sicurezza)"
+        echo "LibreDWG 0.15 (GNU; con le modifiche indicate sotto)"
         echo "  File:      $(cd "$DEST" && ls libredwg/*.exe libredwg/*.dll 2>/dev/null | tr '\n' ' ')"
         echo "             (programmi separati, usati per leggere e scrivere i file DWG)"
         echo "  Licenza:   GPL-3.0-or-later (testo in licenze/libredwg/COPYING)"
         echo "  Sito:      https://www.gnu.org/software/libredwg/"
-        echo "  Sorgenti:  https://github.com/LibreDWG/libredwg/releases/download/0.14.8413/libredwg-0.14.8413.tar.xz"
-        echo "             con le correzioni in patches/libredwg/ del repository di CartesioCAD (CVE-2026-111167,"
-        echo "             non ancora corretta nelle versioni di LibreDWG); compilati con scripts/build-libredwg.sh"
+        echo "  Sorgenti:  https://github.com/LibreDWG/libredwg/releases/download/0.15/libredwg-0.15.tar.xz"
+        echo "             con le modifiche in patches/libredwg/ del repository di CartesioCAD (CVE-2026-111167, non"
+        echo "             ancora corretta nelle versioni di LibreDWG, e layer non stampabili conservati nei DWG"
+        echo "             salvati); compilati con scripts/build-libredwg.sh"
         cp -n "$TEXTS/GPL-3.0-only.txt" "$DEST/licenze/testi/" || true
         if [ -f "$DEST/libredwg/COPYING" ]; then
             mkdir -p "$DEST/licenze/libredwg"
@@ -151,7 +152,7 @@ spdx_texts() {   # copia i testi standard delle licenze SPDX citate
             cp -n "$ROOT"/patches/libredwg/*.patch "$SOURCES/" 2>/dev/null || true
         fi
         if [ -n "$SOURCES" ]; then
-            [ -f "$SOURCES/libredwg-0.14.8413.tar.xz" ] || curl -fsSL -o "$SOURCES/libredwg-0.14.8413.tar.xz" "https://github.com/LibreDWG/libredwg/releases/download/0.14.8413/libredwg-0.14.8413.tar.xz"
+            [ -f "$SOURCES/libredwg-0.15.tar.xz" ] || curl -fsSL -o "$SOURCES/libredwg-0.15.tar.xz" "https://github.com/LibreDWG/libredwg/releases/download/0.15/libredwg-0.15.tar.xz"
         fi
     fi
 

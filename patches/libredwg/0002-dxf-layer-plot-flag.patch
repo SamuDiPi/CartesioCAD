@@ -1,0 +1,27 @@
+CartesioCAD, 2026-11-30: DXF import, keep the plot flag of the layers (group 290).
+The encoder forced plotflag = 1, so non-plotting layers became plottable in the DWG.
+A missing group 290 still means plottable.
+
+--- a/src/dwg.spec
++++ b/src/dwg.spec
+@@ -3292,7 +3292,7 @@
+         FIELD_VALUE (frozen_in_new) = FIELD_VALUE (flag) & 2;
+         FIELD_VALUE (locked)        = FIELD_VALUE (flag) & 4;
+         FIELD_VALUE (is_xref_ref)   = FIELD_VALUE (flag) & 64;
+-        FIELD_VALUE (plotflag) = 1;
++        /* CartesioCAD, 2026-11-30: keep the DXF plot flag (290), see new_object */
+       }
+       // R13/R14 have no plot flag and lineweight: plot, with DEFAULT
+       IF_ENCODE_FROM_PRE_2000
+--- a/src/in_dxf.c
++++ b/src/in_dxf.c
+@@ -12555,6 +12555,9 @@
+             LOG_ERROR ("Unknown DXF AcDbSymbolTableRecord %s, skipping", name);
+             return pair;
+           }
++          /* CartesioCAD, 2026-11-30: a missing group 290 means plottable */
++          if (obj->fixedtype == DWG_TYPE_LAYER)
++            obj->tio.object->tio.LAYER->plotflag = 1;
+         }
+     }
+ 
