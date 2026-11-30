@@ -362,7 +362,7 @@ void CadView::updateCursor(QPointF screenPos)
 void CadView::paintEntityWorld(QPainter& p, const Entity& e) const
 {
     p.save();
-    p.setTransform(worldTransform());
+    p.setTransform(worldTransform(), true);
     Style style;
     paintEntity(p, e, style);
     p.restore();
@@ -802,7 +802,7 @@ void CadView::paintSoftware(QPainter& p)
                            h / 2.0 - (cacheCenter_.y - center_.y) * scale_ - h / 2.0 * k);
         p.fillRect(rect(), shownSpace_ != 0 ? layoutBackground() : appOptions().modelBackground);
         p.save();
-        p.setTransform(t);
+        p.setTransform(t, true);
         p.setRenderHint(QPainter::SmoothPixmapTransform, false);
         p.drawPixmap(0, 0, sceneCache_);
         p.restore();
@@ -834,6 +834,8 @@ void CadView::paintSoftware(QPainter& p)
 }
 
 // Elementi dinamici sopra il disegno: evidenziazione, anteprima, mirino, pulsanti di navigazione...
+// Le trasformazioni si combinano con quella del pittore (mai sostituirla): Qt Quick ci mette il ridimensionamento
+// dello schermo (125%, 150%...), e senza di esso evidenziazione e anteprime cadono lontano dal disegno.
 void CadView::drawOverlays(QPainter& p)
 {
     p.setRenderHint(QPainter::Antialiasing, true);
@@ -846,7 +848,7 @@ void CadView::drawOverlays(QPainter& p)
     }
     if (compare_ && shownSpace_ == 0) {
         p.save();
-        p.setTransform(worldTransform());
+        p.setTransform(worldTransform(), true);
         if (compare_->showThere) {
             Style removed;
             removed.override = QColor(225, 85, 205);   // tolto: magenta
@@ -867,7 +869,7 @@ void CadView::drawOverlays(QPainter& p)
     if (hover_ != 0) {
         if (const Entity* e = doc_.find(hover_)) {
             p.save();
-            p.setTransform(worldTransform());
+            p.setTransform(worldTransform(), true);
             Style style;
             const int aci = doc_.displayColor(*e);
             style.override = shownSpace_ != 0 && aci == 7 ? QColor(60, 60, 60) : theme::aciColor(aci).lighter(115);
@@ -892,7 +894,7 @@ void CadView::drawOverlays(QPainter& p)
 
     if (const Command* command = commands_.active()) {
         p.save();
-        p.setTransform(worldTransform());
+        p.setTransform(worldTransform(), true);
         Style style;
         style.override = shownSpace_ != 0 ? QColor(0, 0, 0, 200) : kPreviewColor;
         for (const auto& e : command->preview(cursor_))
@@ -2735,6 +2737,7 @@ void CadView::syncGpuItems(DrawingItem* scene, DrawingItem* selection, GpuItemsS
             place(scene, d);
             place(selection, ds);
             sync.moved = true;
+            ++fastViewMoves_;
             return;
         }
     }

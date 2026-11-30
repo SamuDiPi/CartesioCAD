@@ -180,6 +180,7 @@ public:
     // Diagnosi: oggetti sovrapposti sotto il mirino e menu della maniglia calda.
     std::size_t hoverCandidateCount() const { return hoverCandidates_.size(); }
     EntityId hoveredEntity() const { return hover_; }
+    int fastViewMoves() const { return fastViewMoves_; }   // prove: quante volte la texture pronta è stata spostata
     bool gripMenuOpen() const { return gripMenuOpen_ && hotGrip_.has_value(); }
     void openGripMenuNow();
     // Diagnosi: centro della voce `index` del menu della maniglia (coordinate della vista).
@@ -319,6 +320,7 @@ private:
     void drawOverlays(QPainter& p);
     QTimer* settleTimer_ = nullptr;
     bool interacting_ = false;
+    int fastViewMoves_ = 0;
     Vec2 cacheCenter_;
     double cacheScale_ = 1.0;
     double lastRenderMs_ = 0.0;   // durata dell'ultimo ridisegno completo (decide come fare pan e zoom)

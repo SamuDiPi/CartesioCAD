@@ -89,9 +89,10 @@ public:
 
     // Diagnosi senza schermo: la scena principale con Direct3D 11 (il disegno su GPU, come a schermo).
     // `frames` fotogrammi in più dopo i primi due, ognuno preceduto da step(i): msPerFrame riceve il tempo medio
-    // (prove automatiche della reattività).
+    // (prove automatiche della reattività). `dpr` è il ridimensionamento dello schermo (1,25 = 125%): l'immagine
+    // ha size * dpr pixel.
     QImage renderOffscreenGpu(QSize size, QString* error = nullptr, const std::function<void(int)>& step = {},
-                              int frames = 0, double* msPerFrame = nullptr);
+                              int frames = 0, double* msPerFrame = nullptr, double dpr = 1.0);
 
     // Stato dei pannelli fra una sessione e l'altra.
     QByteArray saveState() const;

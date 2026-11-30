@@ -775,6 +775,55 @@ bool MainWindow::runScript(const QString& path)
             }
             continue;
         }
+        // Diagnosi (non documentato): la finestra QML su GPU con il mouse sopra un oggetto, dopo la rotellina:
+        // -MOUSEGPUPNG file scala scatti attesa x. Scala = ridimensionamento dello schermo (1.25 = 125%); attesa in
+        // ms fra l'ultimo scatto e il mouse (0 = vista ancora in movimento); il mouse va sulla verticale x del
+        // disegno, a metà altezza. Usata da tests/grafica/prova_grafica.py.
+        if (d && word == QLatin1String("-MOUSEGPUPNG")) {
+            const QString target = resolve(nextToken());
+            const double dpr = std::clamp(nextToken().toDouble(), 1.0, 4.0);
+            const int wheels = std::clamp(nextToken().toInt(), 0, 50);
+            const int wait = std::clamp(nextToken().toInt(), 0, 5000);
+            const double x = nextToken().toDouble();
+            if (!mainView_) {
+                print(tr("-MOUSEGPUPNG: solo con la finestra unica QML."));
+                continue;
+            }
+            CadView* v = d->view();
+            // La vista è mostrata anche dalla finestra principale: stessa dimensione, altrimenti le due tele se la
+            // contendono e disegno ed evidenziazione non coincidono solo per colpa della prova.
+            showNormal();
+            resize(1400, 900);
+            for (QElapsedTimer t = [] { QElapsedTimer e; e.start(); return e; }(); t.elapsed() < 500;)
+                QCoreApplication::processEvents(QEventLoop::AllEvents, 10);
+            const QSize before = v->size();
+            const int movesBefore = v->fastViewMoves();
+            QString info;
+            const QImage image = mainView_->renderOffscreenGpu(mainView_->size(), &info, [v, wheels, wait, x](int k) {
+                if (k < wheels) {
+                    const QPointF p(v->width() * 0.4, v->height() * 0.6);
+                    QWheelEvent e(p, v->mapToGlobal(p), QPoint(), QPoint(0, 120), Qt::NoButton, Qt::NoModifier,
+                                  Qt::NoScrollPhase, false);
+                    QCoreApplication::sendEvent(v, &e);
+                } else if (k == wheels) {
+                    QElapsedTimer t;
+                    t.start();
+                    while (t.elapsed() < wait)
+                        QCoreApplication::processEvents(QEventLoop::AllEvents, 10);
+                } else {
+                    const QPointF s(v->screenPoint({x, 0.0}).x(), v->height() * 0.5);
+                    QMouseEvent move(QEvent::MouseMove, s, v->mapToGlobal(s), Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+                    QCoreApplication::sendEvent(v, &move);
+                }
+            }, wheels + 2, nullptr, dpr);
+            if (!image.isNull())
+                image.save(target);
+            print(QStringLiteral("-MOUSEGPUPNG: evidenziato %1, spostamenti rapidi %2, vista %3, %4x%5 (%6)")
+                      .arg(v->hoveredEntity()).arg(v->fastViewMoves() - movesBefore)
+                      .arg(v->size() == before ? QStringLiteral("stabile") : QStringLiteral("cambiata"))
+                      .arg(image.width()).arg(image.height()).arg(info));
+            continue;
+        }
         // Diagnosi (non documentato): OTRACK con un punto agganciato. -OTRACK ax,ay x,y
         if (d && word == QLatin1String("-OTRACK")) {
             const auto a = nextToken().split(QLatin1Char(','));

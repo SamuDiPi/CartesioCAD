@@ -180,8 +180,9 @@ namespace cartesio {
 
 // Diagnosi senza schermo: tutta la scena principale disegnata con Direct3D 11 (come a schermo con la GPU).
 QImage MainView::renderOffscreenGpu(QSize size, QString* error, const std::function<void(int)>& step, int frames,
-                                    double* msPerFrame)
+                                    double* msPerFrame, double dpr)
 {
+    const QSize pixels(qRound(size.width() * dpr), qRound(size.height() * dpr));
     const auto fail = [error](const QString& message) {
         if (error)
             *error = message;
@@ -204,9 +205,9 @@ QImage MainView::renderOffscreenGpu(QSize size, QString* error, const std::funct
         return fail(QStringLiteral("Direct3D 11 non disponibile"));
     QRhi* rhi = control.rhi();
     std::unique_ptr<QRhiTexture> texture(
-        rhi->newTexture(QRhiTexture::RGBA8, size, 1, QRhiTexture::RenderTarget | QRhiTexture::UsedAsTransferSource));
+        rhi->newTexture(QRhiTexture::RGBA8, pixels, 1, QRhiTexture::RenderTarget | QRhiTexture::UsedAsTransferSource));
     texture->create();
-    std::unique_ptr<QRhiRenderBuffer> depth(rhi->newRenderBuffer(QRhiRenderBuffer::DepthStencil, size, 1));
+    std::unique_ptr<QRhiRenderBuffer> depth(rhi->newRenderBuffer(QRhiRenderBuffer::DepthStencil, pixels, 1));
     depth->create();
     QRhiTextureRenderTargetDescription description{QRhiColorAttachment(texture.get())};
     description.setDepthStencilBuffer(depth.get());
@@ -214,7 +215,9 @@ QImage MainView::renderOffscreenGpu(QSize size, QString* error, const std::funct
     std::unique_ptr<QRhiRenderPassDescriptor> pass(target->newCompatibleRenderPassDescriptor());
     target->setRenderPassDescriptor(pass.get());
     target->create();
-    window.setRenderTarget(QQuickRenderTarget::fromRhiRenderTarget(target.get()));
+    QQuickRenderTarget renderTarget = QQuickRenderTarget::fromRhiRenderTarget(target.get());
+    renderTarget.setDevicePixelRatio(dpr);
+    window.setRenderTarget(renderTarget);
     QImage image;
     // Due fotogrammi: il primo crea i nodi (il disegno si aggancia alla finestra), il secondo è quello completo.
     QElapsedTimer timer;
