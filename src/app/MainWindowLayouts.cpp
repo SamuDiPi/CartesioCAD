@@ -1071,6 +1071,36 @@ bool MainWindow::runScript(const QString& path)
                 print(QStringLiteral("-AZIONE %1: %2").arg(wanted, found ? QStringLiteral("premuta") : QStringLiteral("non trovata")));
                 continue;
             }
+            // Diagnosi: -CERCA testo ("_" = spazio) scrive i comandi trovati; -BARRA 0/1/2 cambia la modalità della barra.
+            if (word == QLatin1String("-CERCA")) {
+                const QString query = nextToken().replace(u'_', u' ');
+                for (const CommandEntry& e : searchCommands(commandCatalog(), query))
+                    print(QStringLiteral("-CERCA %1: %2 | %3 | %4 | %5").arg(query, e.name, e.where, e.command, e.id));
+                continue;
+            }
+            if (word == QLatin1String("-BARRA")) {
+                // 3 = chiusa e aperta per il momento, come dopo un clic sulla prima scheda
+                const int mode = std::clamp(nextToken().toInt(), 0, 3);
+                ribbon_->setMode(std::min(mode, 2));
+                if (mode == 3)
+                    ribbon_->tabClicked(0);
+                print(QStringLiteral("-BARRA: %1 %2").arg(ribbon_->expanded()).arg(ribbon_->floating()));
+                QCoreApplication::processEvents();
+                continue;
+            }
+            // -PREFERENZE ESPORTA|IMPORTA file
+            if (word == QLatin1String("-PREFERENZE")) {
+                const bool save = nextToken().toUpper() == QLatin1String("ESPORTA");
+                const QString path = resolve(nextToken());
+                QString problem;
+                const bool done = save ? exportPreferences(path, &problem) : importPreferences(path, &problem);
+                print(QStringLiteral("-PREFERENZE: %1").arg(done ? QStringLiteral("ok") : problem));
+                continue;
+            }
+            if (word == QLatin1String("-ALIAS")) {
+                print(QStringLiteral("-ALIAS: %1").arg(resolveAlias(nextToken())));
+                continue;
+            }
             if (word == QLatin1String("-SCHEDA")) {   // diagnosi: seleziona una scheda della barra ("_" = spazio)
                 if (ribbon_)
                     ribbon_->selectTab(nextToken().replace(u'_', u' '));
@@ -2084,7 +2114,12 @@ bool MainWindow::runScript(const QString& path)
                 const QString which = nextToken().toUpper();
                 const QString target = resolve(nextToken());
                 std::unique_ptr<QWidget> dialog;
-                if (which == QLatin1String("COLORE"))
+                if (which.startsWith(QLatin1String("CERCA:"))) {
+                    auto finder = std::make_unique<CommandSearch>(commandCatalog(), this);
+                    finder->isFavorite = [](const QString& id) { return uiCustom().favorites.contains(id); };
+                    finder->search(which.mid(6).replace(u'_', u' '));
+                    dialog = std::move(finder);
+                } else if (which == QLatin1String("COLORE"))
                     dialog = std::make_unique<ColorDialog>(3, true, this);
                 else if (which == QLatin1String("STILIQUOTA") && d)
                     dialog = std::make_unique<DimStyleDialog>(d, this);
@@ -2099,6 +2134,10 @@ bool MainWindow::runScript(const QString& path)
                 } else if (which == QLatin1String("SEGNALA")) {
                     FormDialog::grabNext(target);
                     showReportDialog();
+                    continue;
+                } else if (which.section(QLatin1Char(':'), 0, 0) == QLatin1String("PERSONALIZZA")) {
+                    FormDialog::grabNext(target);
+                    showCustomize(which.section(QLatin1Char(':'), 1).toInt());
                     continue;
                 } else if (which == QLatin1String("ESTRAIDATI")) {
                     FormDialog::grabNext(target);

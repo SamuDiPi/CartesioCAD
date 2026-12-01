@@ -2,10 +2,12 @@
 
 #include "app/AppOptions.h"
 #include "app/ClaudeLink.h"
+#include "app/CommandSearch.h"
 #include "app/DraftSettings.h"
 #include "core/DataExport.h"
 #include "core/Switchboard.h"
 #include "app/PlotDialog.h"
+#include "app/UiCustom.h"
 #include "app/Updater.h"
 #include "core/Entity.h"
 #include "core/Vec2.h"
@@ -13,6 +15,7 @@
 #include <QDateTime>
 #include <QImage>
 #include <QJsonValue>
+#include <QKeySequence>
 #include <QMainWindow>
 #include <QUrl>
 #include <QPointer>
@@ -264,6 +267,30 @@ private:
     void selectAll();
     // Finestra Opzioni (OPZIONI) e applicazione delle opzioni cambiate.
     void showOptions(int tab = -1);
+    // Personalizzazione (MainWindowCustomize.cpp): vedi UiCustom.
+    std::vector<CommandEntry> commandCatalog() const;
+    void collectActions();
+    QList<QAction*> actionsFor(const QStringList& ids) const;
+    QMap<QString, QKeySequence> effectiveShortcuts(const UiCustom& custom) const;
+    void applyCustomization();
+    void showCommandSearch();
+    void showCustomize(int page = 0);
+    void showActionMenu(QAction* action, const QPoint& globalPos);
+    void toggleFavorite(const QString& id);
+    QString resolveAlias(const QString& text) const;
+    QList<Workspace> builtinWorkspaces() const;
+    Workspace currentWorkspace(const QString& name) const;
+    void applyWorkspace(const Workspace& workspace);
+    void fillWorkspaceMenu(QMenu* menu);
+    bool saveWorkspace(QWidget* parent);
+    bool exportPreferences(const QString& path, QString* error) const;
+    bool importPreferences(const QString& path, QString* error);
+    QMap<QString, QAction*> actionsById_;
+    QMap<QString, QKeySequence> defaultShortcuts_;
+    QList<QAction*> statusToggles_;
+    QSet<QString> commandWords_;
+    QAction* searchAct_ = nullptr;
+    QAction* customizeAct_ = nullptr;
     void applyOptions();
     // Salvataggio automatico dei disegni modificati (opzione), in una cartella temporanea.
     void autosave();

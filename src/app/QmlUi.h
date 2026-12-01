@@ -255,7 +255,7 @@ class StatusBar : public QQuickWidget {
     Q_PROPERTY(QString lockTip READ lockTip NOTIFY changed)
     Q_PROPERTY(bool annoVisible READ annoVisible NOTIFY changed)
     Q_PROPERTY(QString annoScale READ annoScale NOTIFY changed)
-    Q_PROPERTY(QVariantList toggles READ toggles CONSTANT)
+    Q_PROPERTY(QVariantList toggles READ toggles NOTIFY togglesChanged)
     Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
     Q_PROPERTY(QString loadingText READ loadingText NOTIFY loadingChanged)
 
@@ -305,6 +305,7 @@ public:
 
 signals:
     void changed();
+    void togglesChanged();
     void coordinatesChanged();
     void spaceClicked();
     void viewportScaleClicked(QPoint globalPos);

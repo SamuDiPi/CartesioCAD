@@ -25,7 +25,7 @@ enum class Icon {
     ScaleAdd, ScaleEdit, LibraryIcon, ReferenceIcon, LayerIsolate, OptionsIcon, AuditIcon, SimilarIcon,
     DuplicateIcon, RecoverIcon, CompareIcon, PreviousIcon, NextIcon, AssistantIcon, CircuitsIcon, PlantIcon,
     RouteIcon, CheckIcon, SwitchboardIcon, ImportIcon, TrayIcon, TrayCheckIcon, CanaloIcon, SendIcon,
-    InsertSheetIcon, LastSheetIcon, AxesIcon, TilesIcon, JoinTilesIcon,
+    InsertSheetIcon, LastSheetIcon, AxesIcon, TilesIcon, JoinTilesIcon, SearchIcon, CustomizeIcon, WorkspaceIcon,
 };
 
 QIcon icon(Icon id);

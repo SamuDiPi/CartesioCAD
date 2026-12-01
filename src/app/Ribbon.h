@@ -23,6 +23,8 @@ class RibbonPanel : public QObject {
     Q_PROPERTY(int priority READ priority CONSTANT)
     // Icona del pannello chiuso (quella del suo primo comando).
     Q_PROPERTY(QString icon READ iconUrl NOTIFY changed)
+    // Testo al posto dei comandi quando il pannello è vuoto (preferiti).
+    Q_PROPERTY(QString hint READ hint CONSTANT)
 
 public:
     RibbonPanel(const QString& title, QObject* parent) : QObject(parent), title_(title) {}
@@ -30,7 +32,11 @@ public:
     // Pulsante grande: icona 32 px con il testo sotto.
     void addLargeButton(QAction* action);
     // Colonna di pulsanti piccoli (fino a 3): icona 16 px e testo a destra.
-    void addSmallColumn(std::initializer_list<QAction*> actions, bool showText = true);
+    void addSmallColumn(const QList<QAction*>& actions, bool showText = true);
+    // Sostituisce tutti i comandi (preferiti): due per colonna, con il nome.
+    void setActions(const QList<QAction*>& actions);
+    void setHint(const QString& text) { hint_ = text; }
+    QString hint() const { return hint_; }
     // Colonna di elenchi a discesa, con sotto (facoltative) file di pulsanti piccoli senza testo.
     void addComboColumn(std::initializer_list<ComboModel*> combos, std::vector<std::vector<QAction*>> rows = {});
 
@@ -53,6 +59,7 @@ private:
     std::vector<std::vector<QAction*>> actionColumns_;   // per il menu del pannello chiuso
     std::vector<std::vector<ComboModel*>> comboColumns_;
     QString title_;
+    QString hint_;
     QVariantList columns_;
     int priority_ = 0;
 };
@@ -63,6 +70,12 @@ class Ribbon : public QQuickWidget {
     Q_PROPERTY(QObject* appAction READ appAction NOTIFY changed)
     Q_PROPERTY(QVariantList quickActions READ quickActions NOTIFY changed)
     Q_PROPERTY(QString title READ title NOTIFY titleChanged)
+    Q_PROPERTY(QObject* searchAction READ searchAction NOTIFY changed)
+    // Barra con nomi e icone, solo icone, o chiusa (UiCustom::RibbonMode). Chiusa, i comandi si aprono sopra il disegno
+    // cliccando una scheda; le schede dell'editor di testo e del confronto restano aperte.
+    Q_PROPERTY(int mode READ mode NOTIFY modeChanged)
+    Q_PROPERTY(bool expanded READ expanded NOTIFY modeChanged)
+    Q_PROPERTY(bool floating READ floating NOTIFY modeChanged)
     // Scheda da selezionare (una contestuale appena mostrata, o quella di prima quando si nasconde).
     Q_PROPERTY(int selectedTab READ selectedTab NOTIFY selectedTabChanged)
     // Pulsante evidenziato dai percorsi guidati (testo del pulsante, vuoto = nessuno).
@@ -70,6 +83,7 @@ class Ribbon : public QQuickWidget {
 
 public:
     static constexpr int kHeight = 140;   // anche in MainView.qml
+    static constexpr int kHeaderHeight = 41;
 
     explicit Ribbon(QWidget* parent = nullptr);
 
@@ -77,6 +91,22 @@ public:
     RibbonPanel* addPanel(const QString& tab, const QString& title);
     // Pulsante dell'applicazione (con il suo menu) e pulsanti della barra di accesso rapido.
     void setQuickAccess(QAction* app, const QList<QAction*>& actions);
+    void setQuickActions(const QList<QAction*>& actions);
+    void setSearchAction(QAction* action);
+    QObject* searchAction() const { return search_; }
+    // Scheda dei preferiti: sempre presente, con un suggerimento se è vuota.
+    void setFavorites(const QString& tab, const QString& panel, const QList<QAction*>& actions, const QString& hint);
+    // Tutti i pulsanti con il posto ("Scheda > Pannello"): quelli delle schede nascoste solo se avviano un comando.
+    std::vector<std::pair<QString, QAction*>> actions() const;
+
+    void setMode(int mode);
+    int mode() const { return mode_; }
+    bool expanded() const { return mode_ != 2 || opened_ || contextualShown(); }
+    // Aperta solo per il momento: sta sopra il disegno, senza spostarlo.
+    bool floating() const { return mode_ == 2 && opened_ && !contextualShown(); }
+    Q_INVOKABLE void closeFloating();
+    Q_INVOKABLE void toggleClosed() { emit modeRequested(mode_ == 2 ? 0 : 2); }
+    Q_INVOKABLE void actionMenu(QObject* item, int globalX, int globalY);
     void setTitle(const QString& title);
     // Scheda contestuale (es. "Editor di testo"): nascosta finché non serve; mostrata, diventa quella selezionata,
     // nascosta torna la scheda di prima.
@@ -95,13 +125,10 @@ public:
         selectedTab_ = currentShown_ = index;
         lastUserTab_ = title;
         emit selectedTabChanged();
+        updateHeight();
     }
     // Scheda scelta dall'utente (dal QML): serve a tornarci quando si chiude quella contestuale.
-    Q_INVOKABLE void tabClicked(int index)
-    {
-        lastUserTab_ = visibleTitle(index);
-        currentShown_ = index;
-    }
+    Q_INVOKABLE void tabClicked(int index);
 
     QVariantList tabs() const;
     // Struttura della barra: una riga "Scheda > Pannello > Pulsante [COMANDO]" per pulsante e voce di menu
@@ -125,8 +152,13 @@ signals:
     void selectedTabChanged();
     void highlightChanged();
     void helpRequested();
+    void modeChanged();
+    void modeRequested(int mode);
+    void actionMenuRequested(QAction* action, QPoint globalPos);
 
 private:
+    bool contextualShown() const;
+    void updateHeight();
     struct Tab {
         QString title;
         QList<RibbonPanel*> panels;
@@ -143,6 +175,10 @@ private:
     QVariantList quick_;
     QString title_;
     QString highlight_;
+    QObject* search_ = nullptr;
+    RibbonPanel* favorites_ = nullptr;
+    int mode_ = 0;
+    bool opened_ = false;
 };
 
 } // namespace cartesio

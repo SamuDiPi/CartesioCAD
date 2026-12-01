@@ -5,6 +5,8 @@ import CartesioCAD
 Rectangle {
     id: root
     color: Theme.window
+    readonly property int headerHeight: 41
+    readonly property int expandedHeight: 140   // come Ribbon::kHeight
     property int currentTab: 0
     onCurrentTabChanged: scheduleFit()
 
@@ -71,7 +73,8 @@ Rectangle {
                 items.push(it)
         }
         const widths = items.map((it) => [it.fullWidth, it.compactWidth, it.collapsedWidth])
-        const levels = items.map(() => 0)
+        const first = ribbon.mode === 1 ? 1 : 0   // solo icone: i nomi non compaiono mai
+        const levels = items.map(() => first)
         const available = panels.width
         const fits = () => place(items, widths, levels, false) <= available
         // Al quadrato: meglio chiudere più gruppi secondari che togliere i nomi a uno principale.
@@ -85,7 +88,7 @@ Rectangle {
             for (let compact = 0; closed + compact <= order.length; ++compact) {
                 let loss = 0
                 for (let k = 0; k < order.length; ++k) {
-                    levels[order[k]] = k < closed ? 2 : k < closed + compact ? 1 : 0
+                    levels[order[k]] = k < closed ? 2 : k < closed + compact ? 1 : first
                     loss += [0, 1, 2.2][levels[order[k]]] * weight(order[k])
                 }
                 if ((best === null || loss < best.loss) && fits())
@@ -97,7 +100,7 @@ Rectangle {
         // Lo spazio rimasto va ai pannelli più importanti: si riaprono quanto possibile.
         for (let k = order.length - 1; k >= 0; --k) {
             const i = order[k]
-            for (let level = 0; level < levels[i]; ++level) {
+            for (let level = first; level < levels[i]; ++level) {
                 const before = levels[i]
                 levels[i] = level
                 if (fits())
@@ -113,6 +116,7 @@ Rectangle {
     Connections {
         target: ribbon
         function onSelectedTabChanged() { root.currentTab = ribbon.selectedTab }
+        function onModeChanged() { root.scheduleFit() }
     }
 
     // ---------------------------------------------------------------- componenti
@@ -207,16 +211,23 @@ Rectangle {
         TipArea {
             id: area
             anchors.fill: parent
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
             tip: tool.action ? tool.action.tooltip : ""
             onClicked: (mouse) => {
                 if (!tool.action)
                     return
+                if (mouse.button === Qt.RightButton) {
+                    const at = mapToGlobal(mouse.x, mouse.y)
+                    ribbon.actionMenu(tool.action, at.x, at.y)
+                    return
+                }
                 // Con un menu: la freccia lo apre, il resto esegue il comando.
                 if (tool.action.hasMenu && mouse.x > tool.width - 18) {
                     const p = tool.mapToGlobal(0, tool.height)
                     tool.action.popup(p.x, p.y)
                 } else {
                     tool.action.trigger()
+                    ribbon.closeFloating()
                 }
             }
         }
@@ -353,8 +364,9 @@ Rectangle {
             return total
         }
         readonly property int collapsedWidth: Math.ceil(collapsedLabel.implicitWidth) + 46
-        readonly property int fullWidth: Math.max(contentWidth(true), Math.ceil(titleText.implicitWidth)) + 17
-        readonly property int compactWidth: Math.max(contentWidth(false), Math.ceil(titleText.implicitWidth)) + 17
+        readonly property int hintWidth: hintText.visible ? Math.ceil(hintText.implicitWidth) + 12 : 0
+        readonly property int fullWidth: Math.max(contentWidth(true), Math.ceil(titleText.implicitWidth), hintWidth) + 17
+        readonly property int compactWidth: Math.max(contentWidth(false), Math.ceil(titleText.implicitWidth), hintWidth) + 17
         width: level === 2 ? collapsedWidth : level === 1 ? compactWidth : fullWidth
         onCollapsedWidthChanged: root.scheduleFit()
         height: parent ? parent.height : 98
@@ -452,6 +464,15 @@ Rectangle {
             }
         }
         Text {
+            id: hintText
+            visible: panel.level < 2 && panel.groups.length === 0 && text.length > 0
+            x: 14
+            y: 24
+            text: panel.model ? panel.model.hint : ""
+            color: Theme.muted
+            font.pixelSize: 12
+        }
+        Text {
             id: titleText
             visible: panel.level < 2
             x: 14
@@ -476,7 +497,7 @@ Rectangle {
     Rectangle {
         id: header
         width: parent.width
-        height: 41
+        height: root.headerHeight
         color: Theme.bar
         Row {
             id: quickRow
@@ -519,7 +540,7 @@ Rectangle {
             anchors.left: quickRow.right
             anchors.leftMargin: 10
             height: parent.height
-            width: Math.min(tabRow.width, helpButton.x - x - 10)
+            width: Math.max(0, Math.min(tabRow.width, searchBox.x - x - 10))
             contentWidth: tabRow.width
             contentHeight: height
             clip: true
@@ -585,7 +606,7 @@ Rectangle {
         Text {
             anchors.left: tabFlick.right
             anchors.leftMargin: 16
-            anchors.right: helpButton.left
+            anchors.right: searchBox.left
             anchors.rightMargin: 16
             anchors.verticalCenter: parent.verticalCenter
             visible: width > 90
@@ -594,6 +615,57 @@ Rectangle {
             font.pixelSize: 12
             horizontalAlignment: Text.AlignRight
             elide: Text.ElideMiddle
+        }
+        // Ricerca dei comandi: nelle finestre strette resta la sola lente.
+        Rectangle {
+            id: searchBox
+            readonly property bool wide: root.width >= 1400
+            anchors.right: closeButton.left
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+            width: wide ? 210 : 32
+            height: 28
+            radius: 7
+            color: searchArea.containsMouse ? Theme.hover : wide ? Theme.field : "transparent"
+            border.color: searchArea.containsMouse ? Theme.hoverBorder2 : wide ? Theme.fieldBorder : "transparent"
+            Image {
+                x: 7
+                anchors.verticalCenter: parent.verticalCenter
+                source: ribbon.searchAction ? ribbon.searchAction.icon : ""
+                sourceSize: Qt.size(18, 18)
+                width: 18; height: 18
+            }
+            Text {
+                visible: searchBox.wide
+                x: 32
+                anchors.verticalCenter: parent.verticalCenter
+                text: qsTr("Cerca un comando")
+                color: Theme.muted
+                font.pixelSize: 12
+            }
+            TipArea {
+                id: searchArea
+                anchors.fill: parent
+                tip: ribbon.searchAction ? ribbon.searchAction.tooltip : ""
+                onClicked: ribbon.searchAction.trigger()
+            }
+        }
+        // Chiude la barra alle sole schede, o la riapre.
+        Rectangle {
+            id: closeButton
+            anchors.right: helpButton.left
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+            width: 28; height: 28
+            radius: 7
+            color: closeArea.containsMouse ? Theme.hover : "transparent"
+            Text { anchors.centerIn: parent; text: ribbon.mode === 2 ? "▾" : "▴"; color: Theme.muted3; font.pixelSize: 13 }
+            TipArea {
+                id: closeArea
+                anchors.fill: parent
+                tip: ribbon.mode === 2 ? qsTr("Tieni aperta la barra dei comandi") : qsTr("Chiudi la barra: i comandi si aprono cliccando una scheda")
+                onClicked: ribbon.toggleClosed()
+            }
         }
         // Guida (F1): sempre lì, si apre solo se la si chiede.
         Rectangle {
@@ -629,8 +701,9 @@ Rectangle {
     Flickable {
         id: panels
         y: header.height
+        visible: ribbon.expanded
         width: parent.width
-        height: parent.height - y - 1
+        height: root.expandedHeight - y - 1
         contentWidth: panelRow.width
         contentHeight: height
         clip: true

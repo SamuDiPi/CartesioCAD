@@ -6,6 +6,7 @@
 #include <QPointer>
 #include <QMenu>
 
+#include <algorithm>
 #include <functional>
 
 namespace cartesio {
@@ -24,16 +25,29 @@ void RibbonPanel::addLargeButton(QAction* action)
     emit changed();
 }
 
-void RibbonPanel::addSmallColumn(std::initializer_list<QAction*> actions, bool showText)
+void RibbonPanel::addSmallColumn(const QList<QAction*>& actions, bool showText)
 {
     QVariantList list;
-    actionColumns_.emplace_back(actions);
+    actionColumns_.emplace_back(actions.begin(), actions.end());
     comboColumns_.emplace_back();
     for (QAction* a : actions)
         list.append(QVariant::fromValue(item(a)));
     columns_.append(QVariantMap{{QStringLiteral("kind"), QStringLiteral("small")},
                                 {QStringLiteral("actions"), list},
                                 {QStringLiteral("showText"), showText}});
+    emit changed();
+}
+
+void RibbonPanel::setActions(const QList<QAction*>& actions)
+{
+    // Il QML può ancora mostrare i pulsanti di prima: si eliminano al prossimo giro.
+    for (ActionItem* old : findChildren<ActionItem*>())
+        old->deleteLater();
+    actionColumns_.clear();
+    comboColumns_.clear();
+    columns_.clear();
+    for (int i = 0; i < actions.size(); i += 2)
+        addSmallColumn(actions.mid(i, 2));
     emit changed();
 }
 
@@ -138,10 +152,93 @@ RibbonPanel* Ribbon::addPanel(const QString& tab, const QString& title)
 void Ribbon::setQuickAccess(QAction* app, const QList<QAction*>& actions)
 {
     app_ = new ActionItem(app, this);
+    setQuickActions(actions);
+}
+
+void Ribbon::setQuickActions(const QList<QAction*>& actions)
+{
+    const QVariantList old = quick_;
     quick_.clear();
     for (QAction* a : actions)
         quick_.append(QVariant::fromValue(static_cast<QObject*>(new ActionItem(a, this))));
     emit changed();
+    for (const QVariant& v : old)
+        v.value<QObject*>()->deleteLater();
+}
+
+void Ribbon::setSearchAction(QAction* action)
+{
+    search_ = new ActionItem(action, this);
+    emit changed();
+}
+
+void Ribbon::setFavorites(const QString& tab, const QString& panel, const QList<QAction*>& actions, const QString& hint)
+{
+    if (!favorites_) {
+        favorites_ = addPanel(tab, panel);
+        favorites_->setHint(hint);
+    }
+    favorites_->setActions(actions);
+}
+
+std::vector<std::pair<QString, QAction*>> Ribbon::actions() const
+{
+    std::vector<std::pair<QString, QAction*>> out;
+    for (const Tab& t : tabs_)
+        for (RibbonPanel* p : t.panels) {
+            if (p == favorites_)
+                continue;
+            for (const auto& column : p->actionColumns())
+                for (QAction* a : column)
+                    if (a && (t.shown || a->objectName().startsWith(QLatin1String("cmd."))))
+                        out.emplace_back(t.title + QStringLiteral(" > ") + p->title(), a);
+        }
+    return out;
+}
+
+bool Ribbon::contextualShown() const
+{
+    const QString title = visibleTitle(currentShown_);
+    return std::any_of(tabs_.begin(), tabs_.end(), [&title](const Tab& t) { return t.contextual && t.title == title; });
+}
+
+void Ribbon::updateHeight()
+{
+    if (!qmlRootUi())   // nella scena unica l'altezza la decide MainView.qml
+        setFixedHeight(expanded() ? kHeight : kHeaderHeight);
+    emit modeChanged();
+}
+
+void Ribbon::setMode(int mode)
+{
+    if (mode_ == mode)
+        return;
+    mode_ = mode;
+    opened_ = false;
+    updateHeight();
+}
+
+void Ribbon::closeFloating()
+{
+    if (!opened_)
+        return;
+    opened_ = false;
+    updateHeight();
+}
+
+void Ribbon::tabClicked(int index)
+{
+    // Barra chiusa: un altro clic sulla stessa scheda la richiude.
+    opened_ = mode_ == 2 && !(opened_ && index == currentShown_);
+    lastUserTab_ = visibleTitle(index);
+    currentShown_ = index;
+    updateHeight();
+}
+
+void Ribbon::actionMenu(QObject* item, int globalX, int globalY)
+{
+    if (const auto* a = qobject_cast<ActionItem*>(item); a && a->action())
+        emit actionMenuRequested(a->action(), QPoint(globalX, globalY));
 }
 
 void Ribbon::setTitle(const QString& title)
@@ -272,6 +369,7 @@ void Ribbon::showContextual(const QString& tab, bool on, bool select)
             selectedTab_ = std::max(0, index);
             currentShown_ = selectedTab_;
             emit selectedTabChanged();
+            updateHeight();
         }
 }
 

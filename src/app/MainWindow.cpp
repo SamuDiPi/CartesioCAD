@@ -163,7 +163,7 @@ const QStringList kUiCommands = {
     QStringLiteral("QSELECT"), QStringLiteral("SELRAPIDA"), QStringLiteral("DIAGGPU"), QStringLiteral("XRIF"),
     QStringLiteral("XREF"), QStringLiteral("XR"), QStringLiteral("EXTERNALREFERENCES"), QStringLiteral("ER"),
     QStringLiteral("RIFERIMENTI"), QStringLiteral("IMAGEATTACH"), QStringLiteral("IAT"), QStringLiteral("IMMAGINE"),
-    QStringLiteral("-BENCH"),
+    QStringLiteral("-BENCH"), QStringLiteral("PERSONALIZZA"), QStringLiteral("CERCACOMANDO"),
     QStringLiteral("PS"),
 };
 
@@ -231,6 +231,9 @@ MainWindow::MainWindow(QWidget* parent)
     completions.removeDuplicates();
     completions.sort();
     commandLine_->setCompletions(completions);
+    commandWords_ = QSet<QString>(completions.begin(), completions.end());
+    collectActions();
+    applyCustomization();
 
     QSettings store = settingsStore();
     restoreGeometry(store.value("window/geometry").toByteArray());
@@ -268,10 +271,7 @@ QAction* MainWindow::makeAction(const QString& text, const QIcon& ic, const QKey
     auto* action = new QAction(ic, text, this);
     if (!shortcut.isEmpty())
         action->setShortcut(shortcut);
-    QString tooltip = tip.isEmpty() ? text : tip;
-    if (!shortcut.isEmpty())
-        tooltip += QStringLiteral(" (%1)").arg(shortcut.toString(QKeySequence::NativeText));
-    action->setToolTip(tooltip);
+    action->setToolTip(tip.isEmpty() ? text : tip);   // la scorciatoia, che si può cambiare, la aggiunge ActionItem
     addAction(action);   // le scorciatoie funzionano anche se il pulsante non è visibile
     return action;
 }
@@ -280,6 +280,7 @@ QAction* MainWindow::makeCommand(const QString& text, const QIcon& ic, const QSt
                                  const QKeySequence& shortcut)
 {
     QAction* action = makeAction(text, ic, shortcut, QStringLiteral("%1\nComando: %2").arg(text, command));
+    action->setObjectName(QStringLiteral("cmd.") + command);
     connect(action, &QAction::triggered, this, [this, command] { runCommand(command); });
     drawingActions_ << action;
     return action;
@@ -467,6 +468,34 @@ void MainWindow::createActions()
     dynAct_ = makeToggle(tr("Input dinamico"), icon(Icon::DynInput), QKeySequence(Qt::Key_F12),
                          &DraftSettings::dynInput);
     lwAct_ = makeToggle(tr("Mostra spessori di linea"), icon(Icon::Lineweight), {}, &DraftSettings::lwDisplay);
+
+    searchAct_ = makeAction(tr("Cerca un comando"), icon(Icon::SearchIcon), QKeySequence(QStringLiteral("Ctrl+K")));
+    connect(searchAct_, &QAction::triggered, this, [this] { showCommandSearch(); });
+    customizeAct_ = makeAction(tr("Personalizza"), icon(Icon::CustomizeIcon), {},
+                               tr("Preferiti, scorciatoie, alias, tema e spazi di lavoro\nComando: PERSONALIZZA"));
+    connect(customizeAct_, &QAction::triggered, this, [this] { showCustomize(); });
+
+    // Identificativi per preferiti, accesso rapido e scorciatoie: si salvano, quindi non vanno cambiati.
+    // Quelli dei comandi sono "cmd." più il nome del comando (makeCommand).
+    for (const auto& [action, id, command] : std::initializer_list<std::tuple<QAction*, const char*, const char*>>{
+             {newAct_, "file.new", "NEW"}, {openAct_, "file.open", "OPEN"}, {saveAct_, "file.save", "QSAVE"},
+             {saveAsAct_, "file.saveas", "SAVEAS"}, {closeAct_, "file.close", "CLOSE"}, {exitAct_, "file.exit", "QUIT"},
+             {nextTabAct_, "file.next", ""}, {plotAct_, "print.plot", "PLOT"}, {previewAct_, "print.preview", "PREVIEW"},
+             {pdfAct_, "print.pdf", "EXPORTPDF"}, {publishAct_, "print.publish", "PUBLISH"},
+             {pageSetupAct_, "print.pagesetup", "PAGESETUP"}, {layoutNewAct_, "layout.new", ""},
+             {scriptAct_, "tools.script", "SCRIPT"}, {selectAllAct_, "edit.selectall", "SELECTALL"},
+             {layerPropsAct_, "layer.manager", "LAYER"}, {layerFromObjectAct_, "layer.current", "LAYMCUR"},
+             {layerAllOnAct_, "layer.allon", "LAYON"}, {zoomExtentsAct_, "view.extents", ""},
+             {zoomInAct_, "view.zoomin", ""}, {zoomOutAct_, "view.zoomout", ""},
+             {propertiesAct_, "panel.properties", "PROPERTIES"}, {commandLineAct_, "panel.commandline", ""},
+             {historyAct_, "panel.history", "TEXTSCR"}, {guideAct_, "panel.guide", "GUIDA"}, {helpAct_, "help.commands", "HELP"},
+             {gridAct_, "draft.grid", ""}, {snapAct_, "draft.snap", ""}, {orthoAct_, "draft.ortho", ""},
+             {polarAct_, "draft.polar", ""}, {osnapAct_, "draft.osnap", ""}, {otrackAct_, "draft.otrack", ""},
+             {dynAct_, "draft.dyn", ""}, {lwAct_, "draft.lineweight", ""}, {searchAct_, "ui.search", ""},
+             {customizeAct_, "ui.customize", "PERSONALIZZA"}}) {
+        action->setObjectName(QString::fromLatin1(id));
+        action->setProperty("command", QString::fromLatin1(command));
+    }
 }
 
 // ============================================================ parte superiore
@@ -491,6 +520,7 @@ QWidget* MainWindow::buildTopArea()
     recentMenu_ = appMenu->addMenu(tr("Documenti recenti"));
     appMenu->addSeparator();
     appMenu->addAction(tr("Opzioni..."), this, [this] { showOptions(); });
+    appMenu->addAction(customizeAct_);
     appMenu->addAction(guideAct_);
     updateAct_ = appMenu->addAction(tr("Controlla aggiornamenti..."), this, [this] {
         if (pendingUpdate_)
@@ -507,7 +537,15 @@ QWidget* MainWindow::buildTopArea()
     appMenu->addAction(exitAct_);
     auto* appAct = new QAction(icon(Icon::AppMark), tr("CartesioCAD"), this);
     appAct->setMenu(appMenu);
-    ribbon->setQuickAccess(appAct, {newAct_, openAct_, saveAct_, saveAsAct_, undoAct_, redoAct_});
+    ribbon->setQuickAccess(appAct, {});   // i pulsanti li mette applyCustomization
+    ribbon->setSearchAction(searchAct_);
+    connect(ribbon, &Ribbon::modeRequested, this, [this](int mode) {
+        uiCustom().ribbonMode = mode;
+        uiCustom().save();
+        applyCustomization();
+    });
+    connect(ribbon, &Ribbon::actionMenuRequested, this,
+            [this](QAction* action, QPoint pos) { showActionMenu(action, pos); });
 
     // Scheda Inizio con la stessa disposizione: Disegna, Edita, Annotazione, Layer, Blocco,
     // Proprietà, Utilità, Appunti. I pulsanti con la freccia aprono le varianti del comando.
@@ -671,9 +709,12 @@ QWidget* MainWindow::buildTopArea()
     setupCompareTab(ribbon);
     setupCanalo(ribbon);
     setupTextEditorTab(ribbon);   // contestuale: in fondo, compare solo mentre si scrive
-    // Organizzazione di CartesioCAD: dal disegno alla stampa, poi impianto, strumenti e schermo.
+    // I preferiti si riempiono con applyCustomization, quando ci sono tutti i comandi.
+    ribbon->setFavorites(tr("Preferiti"), tr("Comandi preferiti"), {},
+                         tr("Tasto destro su un comando della barra per aggiungerlo qui"));
+    // Organizzazione di CartesioCAD: dal disegno alla stampa, poi impianto, strumenti, schermo e preferiti.
     ribbon->arrange({tr("Disegno"), tr("Testi e quote"), tr("Inserimenti"), tr("Tavola"), tr("Stampa e PDF"), tr("Impianto"),
-                     tr("Strumenti"), tr("Schermo")},
+                     tr("Strumenti"), tr("Schermo"), tr("Preferiti")},
                     {{tr("Disegno"), {tr("Linee e forme"), tr("Modifica"), tr("Layer"), tr("Proprietà"), tr("Copia e incolla"),
                                       tr("Blocchi"), tr("Gruppi"), tr("Annotazioni"), tr("Misure")}},
                      {tr("Testi e quote"), {tr("Testo"), tr("Quote"), tr("Direttrici"), tr("Tabelle"), tr("Assi"),
@@ -1288,7 +1329,8 @@ void MainWindow::buildStatusBar()
     }
     polarAct_->setMenu(polarMenu);
 
-    status_->setToggles({gridAct_, snapAct_, orthoAct_, polarAct_, osnapAct_, otrackAct_, dynAct_, lwAct_, commandLineAct_});
+    statusToggles_ = {gridAct_, snapAct_, orthoAct_, polarAct_, osnapAct_, otrackAct_, dynAct_, lwAct_, commandLineAct_};
+    status_->setToggles(statusToggles_);
     // Annulla durante l'apertura: la lettura finisce nel suo thread, ma il disegno non si apre.
     connect(status_, &StatusBar::loadingCancelled, this, [this] {
         for (const auto& job : opening_)
@@ -2130,8 +2172,10 @@ void MainWindow::onTabChanged(int index)
 
 void MainWindow::submitCommandLine()
 {
-    const QString text = commandLine_->input()->text();
+    QString text = commandLine_->input()->text();
     commandLine_->input()->clear();
+    if (!current() || !current()->commandRunning())   // le risposte a un comando non sono abbreviazioni
+        text = resolveAlias(text);
     if (DrawingWidget* d = current()) {
         d->submit(text);
     } else if (!handleUiCommand(text.trimmed().toUpper())) {
@@ -2164,6 +2208,10 @@ bool MainWindow::handleUiCommand(const QString& word)
         later([this] { chooseTiles(); });
     else if (is({"COMPARE", "DWGCOMPARE", "CONFRONTADWG", "CONFRONTA"}))
         later([this] { startCompare(); });
+    else if (is({"PERSONALIZZA"}))
+        later([this] { showCustomize(); });
+    else if (is({"CERCACOMANDO"}))
+        later([this] { showCommandSearch(); });
     else if (is({"OPEN", "APRI"}))
         later([this] { open(); });
     else if (is({"QSAVE", "SAVE", "SALVA"}))

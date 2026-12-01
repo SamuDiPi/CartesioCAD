@@ -23,6 +23,7 @@ void MainWindow::setupCompareTab(Ribbon* ribbon)
     RibbonPanel* collaborate = ribbon->addPanel(tr("Strumenti"), tr("Revisioni"));
     QAction* compareAct = makeAction(tr("Confronta\ndisegni"), icon(Icon::CompareIcon), {},
                                      tr("Confronta il disegno con un'altra revisione (DWG o DXF): differenze colorate"));
+    compareAct->setObjectName(QStringLiteral("tools.compare"));
     connect(compareAct, &QAction::triggered, this, [this] { startCompare(); });
     collaborate->addLargeButton(compareAct);
 

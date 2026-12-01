@@ -69,6 +69,7 @@ public:
 
     // --- Riga di comando
     // True se il comando attivo aspetta testo libero (lo spazio non vale come Invio).
+    bool commandRunning() const { return commands_.active() != nullptr; }
     bool wantsText() const { return commands_.active() && commands_.active()->wantsText(); }
     // Testo fino a fine riga: lo spazio è un carattere normale.
     bool wantsLine() const { return wantsText() && commands_.active()->textIsLine(); }

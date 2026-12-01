@@ -153,6 +153,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     RibbonPanel* scales = ribbon->addPanel(tr("Testi e quote"), tr("Scale"));
     QAction* addCurrent = makeAction(tr("Aggiungi\nscala corrente"), icon(Icon::ScaleAdd), {},
                                      tr("Aggiunge la scala di annotazione corrente agli oggetti annotativi selezionati"));
+    addCurrent->setObjectName(QStringLiteral("scale.addcurrent"));
     connect(addCurrent, &QAction::triggered, this, [this] {
         DrawingWidget* d = current();
         if (!d)
@@ -195,6 +196,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     viewsCombo_ = new ComboModel(180, this);
     viewsCombo_->setToolTip(tr("Viste salvate del disegno: sceglierne una per ripristinarla"));
     QAction* newView = makeAction(tr("Nuova vista"), icon(Icon::ZoomExtents), {}, tr("Salva con un nome quello che si vede ora"));
+    newView->setObjectName(QStringLiteral("view.new"));
     connect(newView, &QAction::triggered, this, [this] {
         DrawingWidget* d = current();
         if (!d)
@@ -211,6 +213,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
         d->notifyChanged();
     });
     QAction* manageViews = makeAction(tr("Gestione viste"), icon(Icon::ListIcon), {}, tr("Ripristina, rinomina o elimina le viste con nome"));
+    manageViews->setObjectName(QStringLiteral("view.manage"));
     connect(manageViews, &QAction::triggered, this, [this] { manageNamedViews(); });
     views->addComboColumn({viewsCombo_}, {{newView, manageViews}});
     connect(viewsCombo_, &ComboModel::activated, this, [this](int index) {
@@ -230,10 +233,12 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
         });
     QAction* tilesAct = makeAction(tr("Configurazione\nfinestre"), icon(Icon::TilesIcon), {},
                                    tr("Divide lo spazio modello in più viste (VPORTS): un clic su una vista la rende attiva"));
+    tilesAct->setObjectName(QStringLiteral("view.tiles"));
     connect(tilesAct, &QAction::triggered, this, [this] { chooseTiles(); });
     tilesAct->setMenu(tilesMenu);
     tilesPanel->addLargeButton(tilesAct);
     QAction* joinTiles = makeAction(tr("Unisci"), icon(Icon::JoinTilesIcon), {}, tr("Torna a una vista sola"));
+    joinTiles->setObjectName(QStringLiteral("view.jointiles"));
     connect(joinTiles, &QAction::triggered, this, [this] {
         if (DrawingWidget* d = current())
             d->setTiles(DrawingWidget::Tiles::One);
@@ -260,6 +265,12 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     QAction* switchAct = makeAction(tr("Scambia\nfinestre"), icon(Icon::LayoutNew), {}, tr("Passa a un altro disegno aperto"));
     switchAct->setMenu(switchMenu);
     uiPanel->addLargeButton(switchAct);
+    auto* spacesMenu = new QMenu(this);
+    connect(spacesMenu, &QMenu::aboutToShow, this, [this, spacesMenu] { fillWorkspaceMenu(spacesMenu); });
+    QAction* spacesAct = makeAction(tr("Spazi di\nlavoro"), icon(Icon::WorkspaceIcon), {},
+                                    tr("Pannelli e scheda adatti al lavoro da fare: disegno, impianti, stampa o i tuoi"));
+    spacesAct->setMenu(spacesMenu);
+    uiPanel->addLargeButton(spacesAct);
     uiPanel->addLargeButton(optionToggle(tr("Schede\nFile"), icon(Icon::New), tr("Schede dei disegni aperti"), &AppOptions::showFileTabs));
     uiPanel->addLargeButton(optionToggle(tr("Schede\nLayout"), icon(Icon::LayoutNew), tr("Schede Modello e Layout nella barra di stato"),
                                          &AppOptions::showLayoutTabs));
@@ -267,12 +278,15 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     // ================================================================ Gestisci
     RibbonPanel* custom = ribbon->addPanel(tr("Strumenti"), tr("Personalizzazione"));
     QAction* optionsAct = makeAction(tr("Opzioni"), icon(Icon::OptionsIcon), {}, tr("Opzioni del programma"));
+    optionsAct->setObjectName(QStringLiteral("ui.options"));
     connect(optionsAct, &QAction::triggered, this, [this] { showOptions(); });
     custom->addLargeButton(optionsAct);
+    custom->addLargeButton(customizeAct_);
     custom->addLargeButton(scriptAct_);
     RibbonPanel* assistant = ribbon->addPanel(tr("Strumenti"), tr("Assistente"));
     QAction* claudeAct = makeAction(tr("Assistente IA"), icon(Icon::AssistantIcon), {},
                                     tr("Assistente IA: connettore per Claude Desktop, l'app di Anthropic, che legge il disegno e propone modifiche"));
+    claudeAct->setObjectName(QStringLiteral("tools.assistant"));
     connect(claudeAct, &QAction::triggered, this, [this] { showClaudeDialog(); });
     assistant->addLargeButton(claudeAct);
     RibbonPanel* cleanup = ribbon->addPanel(tr("Strumenti"), tr("Pulizia"));
@@ -286,6 +300,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     plotPanel->addLargeButton(publishAct_);
     plotPanel->addLargeButton(previewAct_);
     QAction* plotLog = makeAction(tr("Visualizza dettagli"), icon(Icon::ListIcon), {}, tr("Apre il registro delle stampe"));
+    plotLog->setObjectName(QStringLiteral("print.log"));
     connect(plotLog, &QAction::triggered, this, [this] {
         const QString file = plotLogFile();
         if (!QFileInfo::exists(file)) {
@@ -295,6 +310,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
         QDesktopServices::openUrl(QUrl::fromLocalFile(file));
     });
     QAction* plotters = makeAction(tr("Gestione plotter"), icon(Icon::PlotIcon), {}, tr("Stampanti e tabelle stili di stampa (Opzioni)"));
+    plotters->setObjectName(QStringLiteral("print.plotters"));
     connect(plotters, &QAction::triggered, this, [this] { showOptions(2); });
     plotPanel->addSmallColumn({pageSetupAct_, plotLog, plotters});
     RibbonPanel* exportPanel = ribbon->addPanel(tr("Stampa e PDF"), tr("PDF"));

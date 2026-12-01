@@ -444,11 +444,14 @@ StatusBar::StatusBar(QWidget* parent) : QQuickWidget(parent), layoutTabs_(new Ta
 
 void StatusBar::setToggles(const QList<QAction*>& actions)
 {
+    const QVariantList old = toggles_;
     toggles_.clear();
     for (QAction* a : actions)
         toggles_.append(QVariant::fromValue(static_cast<QObject*>(new ActionItem(a, this))));
-    // Il QML si carica dopo: gli interruttori sono costanti.
-    if (!qmlRootUi())
+    emit togglesChanged();
+    for (const QVariant& v : old)
+        v.value<QObject*>()->deleteLater();
+    if (!qmlRootUi() && source().isEmpty())
         setSource(QUrl(QStringLiteral("qrc:/qml/StatusBar.qml")));
 }
 

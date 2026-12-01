@@ -78,14 +78,25 @@ Rectangle {
 
     Loader {
         id: ribbonView
+        z: 10
         width: parent.width
-        height: 140   // come Ribbon::kHeight
+        height: ribbon.expanded ? 140 : 41   // come Ribbon::kHeight e kHeaderHeight
         source: "qrc:/qml/Ribbon.qml"
+    }
+    // Barra chiusa e aperta per il momento: sta sopra il disegno, un clic fuori la richiude. Con CanaloCAD, che è una
+    // finestra nativa sempre davanti, sposta invece l'area in basso.
+    readonly property bool ribbonOver: ribbon.floating && !main.canaloVisible
+    MouseArea {
+        z: 9
+        anchors.fill: parent
+        visible: root.ribbonOver
+        acceptedButtons: Qt.AllButtons
+        onPressed: ribbon.closeFloating()
     }
 
     Loader {
         id: tabsView
-        anchors.top: ribbonView.bottom
+        y: root.ribbonOver ? 41 : ribbonView.height
         width: parent.width
         height: tabs.shown ? 32 : 0
         visible: tabs.shown

@@ -108,6 +108,11 @@ if(CARTESIO_BUILD_APP)
         src/app/MainWindow.h
         src/app/MainWindow.cpp
         src/app/MainWindowLayouts.cpp
+        src/app/MainWindowCustomize.cpp
+        src/app/UiCustom.h
+        src/app/UiCustom.cpp
+        src/app/CommandSearch.h
+        src/app/CommandSearch.cpp
         src/app/Plot.cpp
         src/app/PlotEngine.h
         src/app/PlotDialog.h
@@ -224,7 +229,7 @@ if(CARTESIO_BUILD_APP)
         FILES src/app/qml/Theme.qml src/app/qml/Ribbon.qml src/app/qml/CommandLine.qml src/app/qml/FileTabs.qml
               src/app/qml/StatusBar.qml src/app/qml/PropertiesPalette.qml src/app/qml/LayerManager.qml
               src/app/qml/CircuitsPanel.qml src/app/qml/PlantPanel.qml src/app/qml/CanaloPanel.qml src/app/qml/GuidePanel.qml src/app/qml/BlockLibrary.qml src/app/qml/FormDialog.qml src/app/qml/StartPage.qml
-              src/app/qml/PlotDialog.qml src/app/qml/MainView.qml
+              src/app/qml/PlotDialog.qml src/app/qml/MainView.qml src/app/qml/CommandSearch.qml
               src/app/qml/PlotPreview.qml src/app/qml/StyleEditor.qml src/app/qml/UiCheckBox.qml src/app/qml/UiComboBox.qml
               src/app/qml/UiSpinBox.qml src/app/qml/UiPushButton.qml src/app/qml/UiLineEdit.qml src/app/qml/UiBox.qml)
     # Interfaccia in inglese: translations/cartesiocad_en.ts compilato (lrelease) nelle risorse (:/i18n). Si aggiorna

@@ -42,8 +42,25 @@ Rectangle {
                         : (fbArea.pressed ? Theme.checked : fbArea.containsMouse ? Theme.hover : Theme.field)
         border.color: primary ? Theme.accent : fbArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
         opacity: enabled ? 1 : 0.5
+        activeFocusOnTab: true
+        Keys.onSpacePressed: clicked()
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
+        FocusFrame { shown: fb.activeFocus }
         Text { id: caption; anchors.centerIn: parent; text: fb.label; color: fb.primary && fb.enabled ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
         MouseArea { id: fbArea; anchors.fill: parent; hoverEnabled: true; onClicked: fb.clicked() }
+    }
+
+    // Cornice dell'elemento scelto con la tastiera.
+    component FocusFrame: Rectangle {
+        property bool shown: false
+        visible: shown
+        anchors.fill: parent
+        anchors.margins: -3
+        radius: 5
+        color: "transparent"
+        border.color: Theme.text
+        border.width: 2
     }
 
     component Field: Rectangle {
@@ -64,6 +81,7 @@ Rectangle {
         active: input.activeFocus
         TextInput {
             id: input
+            activeFocusOnTab: true
             x: 6
             width: parent.width - 12
             anchors.verticalCenter: parent.verticalCenter
@@ -131,9 +149,14 @@ Rectangle {
             id: cr
             property var f
             property bool on: f.value
+            readonly property int indent: f && f.indent ? f.indent * 22 : 0
+            function toggle() { on = !on; form.edit(f.id, on) }
             height: 24
+            activeFocusOnTab: true
+            Keys.onSpacePressed: toggle()
+            FocusFrame { shown: cr.activeFocus }
             Row {
-                x: (cr.f.indent || 0) * 22
+                x: cr.indent
                 spacing: 8
                 anchors.verticalCenter: parent.verticalCenter
                 Rectangle {
@@ -144,7 +167,7 @@ Rectangle {
                     Text { anchors.centerIn: parent; text: "✓"; visible: cr.on; color: Theme.accentInk; font.pixelSize: 11; font.bold: true }
                 }
                 Text {
-                    width: cr.width - 30 - (cr.f.indent || 0) * 22
+                    width: cr.width - 30 - cr.indent
                     text: cr.f.label
                     color: Theme.text
                     font.pixelSize: 12
@@ -156,7 +179,7 @@ Rectangle {
                 id: checkArea
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: { cr.on = !cr.on; form.edit(cr.f.id, cr.on) }
+                onClicked: cr.toggle()
             }
         }
     }
@@ -280,6 +303,11 @@ Rectangle {
             id: ch
             Field {
                 id: box
+                function open() { const p = box.mapToGlobal(0, box.height); form.popupChoice(ch.f.id, p.x, p.y, box.width) }
+                activeFocusOnTab: true
+                Keys.onSpacePressed: open()
+                Keys.onDownPressed: open()
+                FocusFrame { shown: box.activeFocus }
                 width: parent.width
                 anchors.verticalCenter: parent.verticalCenter
                 active: choiceArea.containsMouse
@@ -297,7 +325,7 @@ Rectangle {
                     id: choiceArea
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: { const p = box.mapToGlobal(0, box.height); form.popupChoice(ch.f.id, p.x, p.y, box.width) }
+                    onClicked: box.open()
                 }
             }
         }
@@ -428,7 +456,13 @@ Rectangle {
             id: er
             property var f
             property bool on: f.value
+            function toggle() { on = !on; form.edit(f.id, on) }
             height: 32
+            activeFocusOnTab: true
+            Keys.onSpacePressed: toggle()
+            Keys.onReturnPressed: toggle()
+            Keys.onEnterPressed: toggle()
+            FocusFrame { shown: er.activeFocus }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: (er.on ? "\u25BE  " : "\u25B8  ") + er.f.label
@@ -439,7 +473,7 @@ Rectangle {
                 id: expanderArea
                 anchors.fill: parent
                 hoverEnabled: true
-                onClicked: { er.on = !er.on; form.edit(er.f.id, er.on) }
+                onClicked: er.toggle()
             }
         }
     }
@@ -471,8 +505,8 @@ Rectangle {
             id: lr
             property var f
             height: 220
-            color: Theme.drawing
-            border.color: Theme.fieldBorder
+            color: Theme.row
+            border.color: listView.activeFocus ? Theme.accent : Theme.fieldBorder
             ListView {
                 id: listView
                 anchors.fill: parent
@@ -481,6 +515,11 @@ Rectangle {
                 model: lr.f.items
                 currentIndex: lr.f.index
                 boundsBehavior: Flickable.StopAtBounds
+                activeFocusOnTab: true
+                function choose(i) { currentIndex = i; positionViewAtIndex(i, ListView.Contain); form.edit(lr.f.id, i) }
+                Keys.onDownPressed: if (currentIndex + 1 < count) choose(currentIndex + 1)
+                Keys.onUpPressed: if (currentIndex > 0) choose(currentIndex - 1)
+                Keys.onSpacePressed: if (currentIndex >= 0) form.activate(lr.f.id, currentIndex)
                 delegate: Rectangle {
                     required property string modelData
                     required property int index
@@ -492,7 +531,7 @@ Rectangle {
                         id: itemArea
                         anchors.fill: parent
                         hoverEnabled: true
-                        onClicked: { listView.currentIndex = index; form.edit(lr.f.id, index) }
+                        onClicked: { listView.forceActiveFocus(); listView.currentIndex = index; form.edit(lr.f.id, index) }
                         onDoubleClicked: { listView.currentIndex = index; form.edit(lr.f.id, index); form.activate(lr.f.id, index) }
                     }
                 }
@@ -645,6 +684,9 @@ Rectangle {
                 border.color: index === form.currentPage ? Theme.fieldBorder : "transparent"
                 Rectangle { visible: index === form.currentPage; anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.accent }
                 Text { id: tabText; anchors.centerIn: parent; text: modelData.title; color: index === form.currentPage ? Theme.text : Theme.muted2; font.pixelSize: 12 }
+                activeFocusOnTab: true
+                Keys.onSpacePressed: form.currentPage = index
+                FocusFrame { shown: parent.activeFocus }
                 MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: form.currentPage = index }
             }
         }
@@ -694,6 +736,9 @@ Rectangle {
                     font.bold: step.current
                     elide: Text.ElideRight
                 }
+                activeFocusOnTab: true
+                Keys.onSpacePressed: root.goToStep(step.index)
+                FocusFrame { shown: step.activeFocus }
                 MouseArea { id: stepArea; anchors.fill: parent; hoverEnabled: true; onClicked: root.goToStep(step.index) }
             }
         }
