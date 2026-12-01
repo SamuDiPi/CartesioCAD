@@ -8,12 +8,21 @@ Rectangle {
     focus: true
 
     readonly property var page: form.pages.length > form.currentPage ? form.pages[form.currentPage] : ({ rows: [] })
-    readonly property int labelWidth: Math.min(270, Math.round(width * 0.42))
+    readonly property int labelWidth: Math.min(270, Math.round((form.steps ? rows.width : width) * 0.42))
+    readonly property bool lastStep: form.currentPage >= form.pages.length - 1
 
     Keys.onEscapePressed: form.button(form.buttons.length === 1 ? 8 : 2)
     Keys.onReturnPressed: defaultButton()
     Keys.onEnterPressed: defaultButton()
+    // Un numero appena scritto vale quando il campo perde il fuoco: va fatto prima di cambiare passo o finire.
+    function goToStep(index) { root.forceActiveFocus(); form.goToPage(index) }
+    function finishSteps() { root.forceActiveFocus(); form.button(1) }
     function defaultButton() {
+        if (form.steps) {
+            if (root.lastStep) finishSteps()
+            else goToStep(form.currentPage + 1)
+            return
+        }
         for (let b of form.buttons)
             if (b.id === 1 || b.id === 8) { form.button(b.id); return }
     }
@@ -39,10 +48,11 @@ Rectangle {
 
     component Field: Rectangle {
         property bool active: false
+        property bool wrong: false
         implicitHeight: 24
         radius: 2
         color: Theme.field
-        border.color: active ? Theme.accent : Theme.fieldBorder
+        border.color: wrong ? Theme.error : active ? Theme.accent : Theme.fieldBorder
     }
 
     component LineEdit: Field {
@@ -301,6 +311,7 @@ Rectangle {
                 width: parent.width
                 anchors.verticalCenter: parent.verticalCenter
                 text: tr.f.value
+                wrong: !!tr.f && form.errors[String(tr.f.id)] !== undefined
                 placeholder: tr.f.placeholder || ""
                 onCommitted: function(value) { form.edit(tr.f.id, value) }
                 onTextChanged: form.edit(tr.f.id, text)
@@ -396,6 +407,7 @@ Rectangle {
                 width: pr.width - x - browseButton.width - 6
                 anchors.verticalCenter: parent.verticalCenter
                 text: pr.f.value
+                wrong: !!pr.f && form.errors[String(pr.f.id)] !== undefined
                 placeholder: pr.f.placeholder || ""
                 onTextChanged: form.edit(pr.f.id, text)
             }
@@ -405,6 +417,29 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 label: pr.f.browseText
                 onClicked: form.browse(pr.f.id)
+            }
+        }
+    }
+
+    // Apre e chiude i campi collegati.
+    Component {
+        id: expanderRow
+        Item {
+            id: er
+            property var f
+            property bool on: f.value
+            height: 32
+            Text {
+                anchors.verticalCenter: parent.verticalCenter
+                text: (er.on ? "\u25BE  " : "\u25B8  ") + er.f.label
+                color: expanderArea.containsMouse ? Theme.text : Theme.accentText
+                font.pixelSize: 12
+            }
+            MouseArea {
+                id: expanderArea
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: { er.on = !er.on; form.edit(er.f.id, er.on) }
             }
         }
     }
@@ -594,7 +629,7 @@ Rectangle {
     // Linguette delle schede (solo con più di una).
     Row {
         id: tabs
-        visible: form.pages.length > 1
+        visible: form.pages.length > 1 && !form.steps
         x: 10; y: 8
         height: visible ? 28 : 0
         spacing: 2
@@ -615,14 +650,109 @@ Rectangle {
         }
     }
 
+    // Procedura: i passi a sinistra (numero, oppure la spunta per quelli fatti).
+    Column {
+        id: stepList
+        visible: form.steps
+        x: 10; y: 10
+        width: visible ? 160 : 0
+        spacing: 2
+        Repeater {
+            model: form.steps ? form.pages : []
+            Rectangle {
+                id: step
+                required property var modelData
+                required property int index
+                readonly property bool current: index === form.currentPage
+                readonly property bool done: !current && index < form.reachedPage
+                width: stepList.width
+                height: 38
+                radius: 4
+                color: current ? Theme.raised : stepArea.containsMouse ? Theme.tabHover : "transparent"
+                Rectangle {
+                    id: stepMark
+                    x: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: 22; height: 22; radius: 11
+                    color: step.current ? Theme.accent : "transparent"
+                    border.color: step.current ? Theme.accent : step.done ? Theme.accentText : Theme.fieldBorder
+                    Text {
+                        anchors.centerIn: parent
+                        text: step.done ? "✓" : step.index + 1
+                        color: step.current ? Theme.accentInk : step.done ? Theme.accentText : Theme.muted
+                        font.pixelSize: 12
+                        font.bold: step.current
+                    }
+                }
+                Text {
+                    x: 40
+                    width: parent.width - 46
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: step.modelData.title
+                    color: step.current ? Theme.text : Theme.muted2
+                    font.pixelSize: 13
+                    font.bold: step.current
+                    elide: Text.ElideRight
+                }
+                MouseArea { id: stepArea; anchors.fill: parent; hoverEnabled: true; onClicked: root.goToStep(step.index) }
+            }
+        }
+    }
+
+    // Procedura: i dati scelti a destra, sempre visibili.
     Rectangle {
-        id: body
-        anchors.top: tabs.visible ? tabs.bottom : parent.top
-        anchors.topMargin: tabs.visible ? 0 : 8
-        anchors.left: parent.left
+        id: summaryPanel
+        visible: form.steps
+        anchors.top: parent.top
         anchors.right: parent.right
         anchors.bottom: footer.top
         anchors.margins: 10
+        width: visible ? 230 : 0
+        color: Theme.raised
+        border.color: Theme.separator
+        radius: 3
+        Flickable {
+            anchors.fill: parent
+            anchors.margins: 12
+            contentHeight: summaryColumn.height
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            Column {
+                id: summaryColumn
+                width: parent.width
+                spacing: 8
+                Text { text: qsTr("Dati scelti"); color: Theme.text; font.pixelSize: 12; font.bold: true }
+                Repeater {
+                    model: form.summary
+                    Column {
+                        id: chosen
+                        required property var modelData
+                        width: summaryColumn.width
+                        Text { text: chosen.modelData.label; color: Theme.muted; font.pixelSize: 11 }
+                        Text {
+                            width: parent.width
+                            text: chosen.modelData.value
+                            textFormat: Text.PlainText
+                            color: Theme.text
+                            font.pixelSize: 12
+                            wrapMode: Text.Wrap
+                            maximumLineCount: 2
+                            elide: Text.ElideRight
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Rectangle {
+        id: body
+        anchors.top: tabs.visible ? tabs.bottom : parent.top
+        anchors.left: form.steps ? stepList.right : parent.left
+        anchors.right: form.steps ? summaryPanel.left : parent.right
+        anchors.bottom: footer.top
+        anchors.margins: 10
+        anchors.topMargin: form.steps ? 10 : tabs.visible ? 0 : 8
         color: Theme.bar
         border.color: Theme.separator
         radius: 3
@@ -640,41 +770,59 @@ Rectangle {
                 spacing: 6
                 Repeater {
                     model: root.page.rows
-                    Loader {
-                        id: rowLoader
+                    Column {
+                        id: rowItem
                         required property var modelData
+                        readonly property string error: form.errors[String(modelData.id)] || ""
                         width: rows.width
-                        property var rowData: modelData
-                        enabled: form.enabledFields[String(modelData.id)] !== false
-                        opacity: enabled ? 1 : 0.45
-                        sourceComponent: {
-                            switch (modelData.kind) {
-                            case "group": return groupRow
-                            case "check": return checkRow
-                            case "number": return numberRow
-                            case "slider": return sliderRow
-                            case "color": return colorRow
-                            case "choice": return choiceRow
-                            case "text": return textRow
-                            case "textarea": return textAreaRow
-                            case "path": return pathRow
-                            case "note": return noteRow
-                            case "list": return listRow
-                            case "gallery": return galleryRow
-                            case "buttons": return buttonsRowComponent
-                            case "aci": return aciRow
+                        visible: form.hiddenFields[String(modelData.id)] !== true
+                        Loader {
+                            id: rowLoader
+                            width: rowItem.width
+                            property var rowData: rowItem.modelData
+                            enabled: form.enabledFields[String(rowItem.modelData.id)] !== false
+                            opacity: enabled ? 1 : 0.45
+                            sourceComponent: {
+                                switch (rowItem.modelData.kind) {
+                                case "group": return groupRow
+                                case "check": return checkRow
+                                case "number": return numberRow
+                                case "slider": return sliderRow
+                                case "color": return colorRow
+                                case "choice": return choiceRow
+                                case "text": return textRow
+                                case "textarea": return textAreaRow
+                                case "path": return pathRow
+                                case "expander": return expanderRow
+                                case "note": return noteRow
+                                case "list": return listRow
+                                case "gallery": return galleryRow
+                                case "buttons": return buttonsRowComponent
+                                case "aci": return aciRow
+                                }
+                                return null
                             }
-                            return null
-                        }
-                        onLoaded: { item.f = rowLoader.rowData; item.width = Qt.binding(() => rowLoader.width) }
-                        Connections {
-                            target: form
-                            function onFieldChanged(id, data) {
-                                if (id === rowLoader.modelData.id && rowLoader.item) {
-                                    rowLoader.rowData = data
-                                    rowLoader.item.f = data
+                            onLoaded: { item.f = rowLoader.rowData; item.width = Qt.binding(() => rowLoader.width) }
+                            Connections {
+                                target: form
+                                function onFieldChanged(id, data) {
+                                    if (id === rowItem.modelData.id && rowLoader.item) {
+                                        rowLoader.rowData = data
+                                        rowLoader.item.f = data
+                                    }
                                 }
                             }
+                        }
+                        Text {
+                            visible: rowItem.error.length > 0
+                            x: root.labelWidth
+                            width: rowItem.width - x
+                            topPadding: 3
+                            text: rowItem.error
+                            textFormat: Text.PlainText
+                            color: Theme.error
+                            font.pixelSize: 11
+                            wrapMode: Text.Wrap
                         }
                     }
                 }
@@ -700,8 +848,26 @@ Rectangle {
         anchors.margins: 10
         height: 26
         spacing: 8
+        FlatButton {
+            visible: form.steps
+            label: qsTr("Annulla")
+            onClicked: form.button(2)
+        }
+        FlatButton {
+            visible: form.steps
+            enabled: form.currentPage > 0
+            label: qsTr("Indietro")
+            onClicked: root.goToStep(form.currentPage - 1)
+        }
+        FlatButton {
+            visible: form.steps
+            primary: true
+            label: !form.steps ? "" : root.lastStep ? form.buttons[0].text
+                                                    : qsTr("Avanti: %1").arg(form.pages[form.currentPage + 1].title)
+            onClicked: root.defaultButton()
+        }
         Repeater {
-            model: form.buttons
+            model: form.steps ? [] : form.buttons
             FlatButton {
                 required property var modelData
                 label: modelData.text

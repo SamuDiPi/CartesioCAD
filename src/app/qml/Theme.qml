@@ -22,6 +22,7 @@ QtObject {
     readonly property color accentDown: "#e8654a"
     readonly property color accentText: "#ffb4a1"   // testo color corallo su sfondo scuro
     readonly property color accentInk: "#1d0f0b"     // testo sopra il corallo: il bianco si leggerebbe male
+    readonly property color error: "#ff9fb2"        // errori: più rosa del corallo, sempre con il messaggio
     readonly property color selection: "#8a4a3a"    // testo selezionato (bianco sopra)
     readonly property color checked: "#5a3a32"
     readonly property color hover: "#343a41"

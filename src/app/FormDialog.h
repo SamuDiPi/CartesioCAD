@@ -23,12 +23,19 @@ class FormDialog : public QDialog {
     Q_PROPERTY(int currentPage READ currentPage WRITE setCurrentPage NOTIFY currentPageChanged)
     Q_PROPERTY(QVariantList buttons READ buttonList CONSTANT)
     Q_PROPERTY(QVariantMap enabledFields READ enabledFields NOTIFY enabledChanged)
+    Q_PROPERTY(QVariantMap hiddenFields READ hiddenFields NOTIFY enabledChanged)
+    // Procedura a passi (setSteps): una scheda per passo, i dati scelti a destra, gli errori accanto ai campi.
+    Q_PROPERTY(bool steps READ steps CONSTANT)
+    Q_PROPERTY(int reachedPage READ reachedPage NOTIFY currentPageChanged)
+    Q_PROPERTY(QVariantList summary READ summary NOTIFY summaryChanged)
+    Q_PROPERTY(QVariantMap errors READ errors NOTIFY errorsChanged)
 
 public:
     enum Button { Ok = 1, Cancel = 2, Apply = 4, Close = 8 };
     enum PathMode { Folder, OpenFile, SaveFile, AddFolder };   // AddFolder: aggiunge con ";" all'elenco
 
     FormDialog(const QString& title, int buttons, QWidget* parent = nullptr);
+    ~FormDialog() override;
 
     // Costruzione: le schede (una sola = senza linguette), i gruppi e i campi, nell'ordine.
     void page(const QString& title);
@@ -66,6 +73,18 @@ public:
     // Tavolozza dell'indice colore ACI (con DaLayer/DaBlocco se `byLayer`).
     int aci(int value, bool byLayer, std::function<void(int)> set);
 
+    // Riga che apre e chiude i campi collegati con showWhen (opzioni avanzate).
+    int expander(const QString& label, bool open);
+    void showWhen(int field, int expanderField);
+
+    // Le schede diventano passi da fare in ordine, con Indietro e Avanti. `summary` dà i dati scelti (nome, valore);
+    // `check` controlla una scheda e restituisce i campi sbagliati con il messaggio: finché ce ne sono non si va avanti
+    // e OK non chiude.
+    using Summary = QList<QPair<QString, QString>>;
+    void setSteps(std::function<Summary()> summary, std::function<QMap<int, QString>(int page)> check);
+    // Testo mostrato nel campo (per un elenco a discesa, la voce scelta).
+    QString fieldText(int field) const;
+
     // Abilita `field` solo quando la spunta `checkField` è attiva.
     void enableWhen(int field, int checkField);
     // Cambi dal C++ (elenchi aggiornati, testo di una nota, valore...).
@@ -79,8 +98,9 @@ public:
     // Testo di un pulsante al posto di quello normale (es. "Apri su GitHub" invece di "OK").
     void setButtonText(Button button, const QString& text);
 
-    // Diagnosi senza schermo: il prossimo dialogo che si apre si salva come immagine in `path` e si chiude.
-    static void grabNext(const QString& path);
+    // Diagnosi senza schermo: il prossimo dialogo che si apre preme `forward` volte Avanti, si salva come immagine in
+    // `path` e si chiude.
+    static void grabNext(const QString& path, int forward = 0);
 
     // Chiamata su OK e Applica.
     std::function<void()> onApply;
@@ -90,9 +110,15 @@ public:
     void setCurrentPage(int index);
     QVariantList buttonList() const;
     QVariantMap enabledFields() const;
+    QVariantMap hiddenFields() const;
+    bool steps() const { return static_cast<bool>(summary_); }
+    int reachedPage() const { return reachedPage_; }
+    QVariantList summary() const;
+    QVariantMap errors() const { return errors_; }
 
     // Dal QML.
     Q_INVOKABLE void edit(int field, const QVariant& value);
+    Q_INVOKABLE void goToPage(int index);   // passi: in avanti solo se quelli prima sono a posto
     Q_INVOKABLE void browse(int field);
     Q_INVOKABLE void pickColor(int field);
     Q_INVOKABLE void activate(int field, int index);
@@ -105,6 +131,8 @@ signals:
     void pagesChanged();
     void currentPageChanged();
     void enabledChanged();
+    void summaryChanged();
+    void errorsChanged();
     // Un campo cambiato dal C++: il QML aggiorna la riga.
     void fieldChanged(int field, const QVariantMap& data);
 
@@ -119,11 +147,18 @@ private:
         std::function<void(int)> activated;
         std::vector<std::function<void()>> actions;
         int enabledBy = -1;
+        int shownBy = -1;
     };
     int add(QVariantMap data, std::function<void(const QVariant&)> set);
     QMap<int, QString> buttonTexts_;
     void changed(int field);
+    void applyEdit(int field, const QVariant& value);
+    bool checkPagesBefore(int end);   // si ferma sulla prima scheda con errori
 
+    std::function<Summary()> summary_;
+    std::function<QMap<int, QString>(int)> check_;
+    QVariantMap errors_;   // campo -> messaggio
+    int reachedPage_ = 0;
     QStringList pageTitles_;
     std::vector<Field> fields_;
     int currentPage_ = 0;

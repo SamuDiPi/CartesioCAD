@@ -2,8 +2,8 @@
 
 ## La finestra
 
-- **Barra multifunzione** in alto: le schede *Disegno, Testi e quote, Inserimenti, Stampa e PDF, Impianto, Strumenti, Schermo* (più *Tavola* quando si lavora in un layout) raccolgono i comandi per argomento. Alcune schede compaiono solo quando servono (*Editor di testo* mentre si scrive un testo, *Confronto* durante il confronto di due disegni). Se la finestra è stretta, i pannelli che non ci stanno si chiudono in un pulsante con il loro nome: cliccandolo si apre il menu con i comandi.
-- **Pulsante dell'applicazione** (il logo rosso in alto a sinistra): Nuovo, Apri, Salva, Salva con nome, Utilità disegno (Controlla, Recupera, Archivia per l'invio), Documenti recenti, Opzioni, Guida, Informazioni, Chiudi, Esci.
+- **Barra multifunzione** in alto: le schede *Disegno, Testi e quote, Inserimenti, Stampa e PDF, Impianto, Strumenti, Schermo* (più *Tavola* quando si lavora in un layout) raccolgono i comandi per argomento. Alcune schede compaiono solo quando servono (*Editor di testo* mentre si scrive un testo, *Confronto* durante il confronto di due disegni). I comandi stanno su due righe, i principali con il loro nome. Se la finestra è stretta, i pannelli meno importanti mostrano solo le icone (il nome compare passandoci sopra) o si chiudono in un pulsante con il loro nome: cliccandolo si apre il menu con i comandi.
+- **Pulsante dell'applicazione** (il logo color corallo in alto a sinistra): Nuovo, Apri, Salva, Salva con nome, Utilità disegno (Controlla, Recupera, Archivia per l'invio), Documenti recenti, Opzioni, Guida, Informazioni, Chiudi, Esci.
 - **Barra di accesso rapido** accanto al logo: Nuovo, Apri, Salva, Salva con nome, Annulla, Ripristina.
 - **Schede dei disegni**: un disegno aperto per scheda; la scheda *Inizia* è la pagina iniziale. Si possono trascinare file DWG, DXF o script sulla finestra per aprirli.
 - **Area di disegno** al centro, con i pulsanti di navigazione (Pan, Zoom estensioni, Zoom avanti, Zoom indietro) e l'icona degli assi.

@@ -2104,8 +2104,9 @@ bool MainWindow::runScript(const QString& path)
                     FormDialog::grabNext(target);
                     showDataExport();
                     continue;
-                } else if (which == QLatin1String("FRONTEQUADRO")) {
-                    FormDialog::grabNext(target);
+                } else if (which.section(QLatin1Char(':'), 0, 0) == QLatin1String("FRONTEQUADRO")) {
+                    // FRONTEQUADRO:3 = dopo aver premuto Avanti fino al passo 3 (si ferma dove c'è un errore)
+                    FormDialog::grabNext(target, std::max(0, which.section(QLatin1Char(':'), 1).toInt() - 1));
                     showSwitchboardFront();
                     continue;
                 } else if (which == QLatin1String("IMPORTALIBRERIA")) {

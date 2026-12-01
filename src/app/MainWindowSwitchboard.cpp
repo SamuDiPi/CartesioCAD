@@ -395,55 +395,117 @@ void MainWindow::showSwitchboardFront()
     bool csv = s.value(QStringLiteral("FronteQuadro/csv"), true).toBool();
 
     FormDialog dialog(tr("Fronte quadro"), FormDialog::Ok | FormDialog::Cancel, this);
-    dialog.group(tr("Schema"));
-    dialog.path(tr("Schema unifilare (PDF):"), r.pdf, FormDialog::OpenFile, QString(), tr("PDF (*.pdf)"));
+    dialog.page(tr("Schema"));
+    dialog.group(tr("Schema unifilare"));
+    const int pdfField = dialog.path(tr("Schema unifilare (PDF):"), r.pdf, FormDialog::OpenFile, QString(), tr("PDF (*.pdf)"));
     dialog.text(tr("Quadri:"), r.boards, tr("vuoto = tutti; oppure sigle separate da virgola"));
-    dialog.group(tr("Quadro"));
-    dialog.choice(tr("Ambiente:"),
-                  {{tr("Locale tecnico (IP31)"), 0}, {tr("Ambiente ordinario o pubblico (IP43)"), 1},
-                   {tr("Esterno (IP55)"), 2}, {tr("Lavaggi o polveri (IP65)"), 3}},
-                  environment, [&environment](const QVariant& v) { environment = v.toInt(); });
+    dialog.note(tr("Gli apparecchi si riconoscono dall'esecuzione, dai poli e dalla corrente scritti nello schema."));
+
+    dialog.page(tr("Quadro"));
+    dialog.group(tr("Caratteristiche del quadro"));
+    const int environmentField = dialog.choice(
+        tr("Ambiente:"),
+        {{tr("Locale tecnico (IP31)"), 0}, {tr("Ambiente ordinario o pubblico (IP43)"), 1},
+         {tr("Esterno (IP55)"), 2}, {tr("Lavaggi o polveri (IP65)"), 3}},
+        environment, [&environment](const QVariant& v) { environment = v.toInt(); });
     dialog.integer(tr("Grado IP (0 = dall'ambiente):"), 0, 68, ip);
-    dialog.choice(tr("Forma di segregazione:"),
-                  {{tr("Proposta dalla corrente"), QString()}, {QStringLiteral("1"), QStringLiteral("1")},
-                   {QStringLiteral("2a"), QStringLiteral("2a")}, {QStringLiteral("2b"), QStringLiteral("2b")},
-                   {QStringLiteral("3a"), QStringLiteral("3a")}, {QStringLiteral("3b"), QStringLiteral("3b")},
-                   {QStringLiteral("4a"), QStringLiteral("4a")}, {QStringLiteral("4b"), QStringLiteral("4b")}},
-                  form, [&form](const QVariant& v) { form = v.toString(); });
-    dialog.choice(tr("Installazione:"),
-                  {{tr("Automatica"), 0}, {tr("A parete"), 1}, {tr("A pavimento"), 2}, {tr("Cassetta"), 3}}, mounting,
-                  [&mounting](const QVariant& v) { mounting = v.toInt(); });
+    const int formField = dialog.choice(
+        tr("Forma di segregazione:"),
+        {{tr("Proposta dalla corrente"), QString()}, {QStringLiteral("1"), QStringLiteral("1")},
+         {QStringLiteral("2a"), QStringLiteral("2a")}, {QStringLiteral("2b"), QStringLiteral("2b")},
+         {QStringLiteral("3a"), QStringLiteral("3a")}, {QStringLiteral("3b"), QStringLiteral("3b")},
+         {QStringLiteral("4a"), QStringLiteral("4a")}, {QStringLiteral("4b"), QStringLiteral("4b")}},
+        form, [&form](const QVariant& v) { form = v.toString(); });
+    const int mountingField = dialog.choice(
+        tr("Installazione:"),
+        {{tr("Automatica"), 0}, {tr("A parete"), 1}, {tr("A pavimento"), 2}, {tr("Cassetta"), 3}}, mounting,
+        [&mounting](const QVariant& v) { mounting = v.toInt(); });
     dialog.integer(tr("Spazio di riserva:"), 0, 100, reserve, QStringLiteral(" %"));
     dialog.check(tr("Morsettiera nelle file in basso"), terminals);
-    dialog.choice(tr("Risalita cavi (a pavimento):"),
-                  {{tr("Automatica (un vano cavi ogni due colonne quando basta)"), 0}, {tr("Nessuna"), 1},
-                   {tr("Un vano cavi per ogni colonna"), 2}, {tr("Una sola colonna cavi"), 3}},
-                  risers, [&risers](const QVariant& v) { risers = v.toInt(); });
-    dialog.choice(tr("Larghezza vano cavi:"),
-                  {{tr("Calcolata dai cavi"), 0}, {tr("300 mm"), 300}, {tr("400 mm"), 400}}, riserWidth,
-                  [&riserWidth](const QVariant& v) { riserWidth = v.toInt(); });
-    dialog.check(tr("Colonna sbarre verticali con la portata (forme 2a e oltre)"), busbars);
-    dialog.path(tr("Catalogo carpenterie (CSV, facoltativo):"), r.catalog, FormDialog::OpenFile,
-                tr("vuoto = tipi generici"), tr("CSV (*.csv)"));
-    dialog.path(tr("Catalogo apparecchi con i blocchi (CSV):"), r.devices, FormDialog::OpenFile,
-                tr("vuoto = ingombri tipici"), tr("CSV (*.csv)"));
-    dialog.choice(tr("Marca dei blocchi:"), brands, r.family, [&r](const QVariant& v) { r.family = v.toString(); });
+    // Chiuse, ma già aperte se l'ultima volta qualcuna è stata cambiata.
+    const int advanced = dialog.expander(tr("Opzioni avanzate: cavi e sbarre"), risers != 0 || riserWidth != 0 || !busbars);
+    dialog.showWhen(dialog.choice(tr("Risalita cavi (a pavimento):"),
+                                  {{tr("Automatica (un vano cavi ogni due colonne quando basta)"), 0}, {tr("Nessuna"), 1},
+                                   {tr("Un vano cavi per ogni colonna"), 2}, {tr("Una sola colonna cavi"), 3}},
+                                  risers, [&risers](const QVariant& v) { risers = v.toInt(); }),
+                    advanced);
+    dialog.showWhen(dialog.choice(tr("Larghezza vano cavi:"),
+                                  {{tr("Calcolata dai cavi"), 0}, {tr("300 mm"), 300}, {tr("400 mm"), 400}}, riserWidth,
+                                  [&riserWidth](const QVariant& v) { riserWidth = v.toInt(); }),
+                    advanced);
+    dialog.showWhen(dialog.check(tr("Colonna sbarre verticali con la portata (forme 2a e oltre)"), busbars), advanced);
+
+    dialog.page(tr("Cataloghi"));
+    dialog.group(tr("Cataloghi (facoltativi)"));
+    const int catalogField = dialog.path(tr("Carpenterie (CSV):"), r.catalog, FormDialog::OpenFile,
+                                         tr("vuoto = tipi generici"), tr("CSV (*.csv)"));
+    const int devicesField = dialog.path(tr("Apparecchi con i blocchi (CSV):"), r.devices, FormDialog::OpenFile,
+                                         tr("vuoto = ingombri tipici"), tr("CSV (*.csv)"));
+    const int familyField = dialog.choice(tr("Marca dei blocchi:"), brands, r.family,
+                                          [&r](const QVariant& v) { r.family = v.toString(); });
+    dialog.group(tr("Colonne dei file CSV"));
+    dialog.note(tr("Carpenterie: codice; tipo; larghezza; altezza; profondita; ip; moduli_per_fila; riferimento; fonte; "
+                   "blocco; nome_blocco."));
+    dialog.note(tr("Apparecchi: codice; tipo; poli; in_min; in_max; moduli; larghezza; altezza; blocco; nome_blocco; "
+                   "riferimento; fonte."));
+    dialog.note(tr("I blocchi sono file DWG o DXF in mm, accanto al CSV."));
+
+    dialog.page(tr("Riepilogo"));
     dialog.group(tr("Risultato"));
     dialog.check(tr("Disegno in un nuovo disegno (altrimenti in quello aperto)"), newDrawing);
     dialog.check(tr("File IFC per il BIM"), ifc);
     dialog.check(tr("Distinta CSV"), csv);
-    dialog.note(tr("Gli apparecchi si riconoscono dall'esecuzione, dai poli e dalla corrente scritti nello schema; gli "
-                   "ingombri sono valori tipici e la carpenteria va confermata sul catalogo prima dell'ordine. Il "
-                   "catalogo delle carpenterie ha le colonne codice;tipo;larghezza;altezza;profondita;ip;moduli_per_fila;"
-                   "riferimento;fonte;blocco;nome_blocco, quello degli apparecchi codice;tipo;poli;in_min;in_max;moduli;"
-                   "larghezza;altezza;blocco;nome_blocco;riferimento;fonte (blocchi DWG o DXF in mm, accanto al CSV)."));
-    dialog.setSize(700, 800);
+    dialog.note(tr("IFC e distinta si salvano accanto allo schema e sostituiscono i file con lo stesso nome."));
+    dialog.group(tr("Da verificare"));
+    dialog.note(tr("Il risultato è una proposta: devono verificarlo il progettista e chi costruisce il quadro. Dove mancano "
+                   "i cataloghi gli ingombri sono valori tipici, e la carpenteria va confermata sul catalogo prima "
+                   "dell'ordine."));
+
+    const auto fileName = [](const QString& path, const QString& none) {
+        return path.isEmpty() ? none : QFileInfo(path).fileName();
+    };
+    dialog.setSteps(
+        [&] {
+            QStringList output{newDrawing ? tr("Nuovo disegno") : tr("Disegno aperto")};
+            if (ifc)
+                output << QStringLiteral("IFC");
+            if (csv)
+                output << QStringLiteral("CSV");
+            return FormDialog::Summary{
+                {tr("Schema"), fileName(r.pdf, tr("Da scegliere"))},
+                {tr("Quadri"), r.boards.isEmpty() ? tr("Tutti") : r.boards},
+                {tr("Ambiente"), dialog.fieldText(environmentField)},
+                {tr("Grado IP"), ip > 0 ? QStringLiteral("IP%1").arg(ip, 2, 10, QLatin1Char('0')) : tr("Dall'ambiente")},
+                {tr("Forma di segregazione"), dialog.fieldText(formField)},
+                {tr("Installazione"), dialog.fieldText(mountingField)},
+                {tr("Spazio di riserva"), QStringLiteral("%1 %").arg(reserve)},
+                {tr("Morsettiera"), terminals ? tr("Nelle file in basso") : tr("No")},
+                {tr("Cavi e sbarre"), risers == 0 && riserWidth == 0 && busbars ? tr("Scelte normali") : tr("Scelte modificate")},
+                {tr("Carpenterie"), fileName(r.catalog, tr("Tipi generici"))},
+                {tr("Apparecchi"), fileName(r.devices, tr("Ingombri tipici"))},
+                {tr("Marca dei blocchi"), dialog.fieldText(familyField)},
+                {tr("Risultato"), output.join(QStringLiteral(", "))}};
+        },
+        [&](int page) {
+            QMap<int, QString> wrong;
+            const auto needFile = [&wrong](int field, const QString& path) {
+                if (!path.isEmpty() && !QFileInfo(path).isFile())
+                    wrong.insert(field, tr("Il file non c'è: controlla il percorso."));
+            };
+            if (page == 0) {
+                if (r.pdf.isEmpty())
+                    wrong.insert(pdfField, tr("Scegli lo schema in PDF."));
+                needFile(pdfField, r.pdf);
+            } else if (page == 2) {
+                needFile(catalogField, r.catalog);
+                needFile(devicesField, r.devices);
+            }
+            return wrong;
+        });
+    dialog.setButtonText(FormDialog::Ok, tr("Crea i fronti"));
+    dialog.setSize(1040, 600);
     if (dialog.exec() != QDialog::Accepted)
         return;
-    if (r.pdf.isEmpty()) {
-        print(tr("Fronte quadro: scegliere lo schema in PDF."));
-        return;
-    }
     s.setValue(QStringLiteral("FronteQuadro/pdf"), r.pdf);
     s.setValue(QStringLiteral("FronteQuadro/catalog"), r.catalog);
     s.setValue(QStringLiteral("FronteQuadro/environment"), environment);

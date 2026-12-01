@@ -29,17 +29,25 @@ FormDialog::FormDialog(const QString& title, int buttons, QWidget* parent) : QDi
     resize(520, 400);
 }
 
+// Il QML legge il modello (this): va eliminato prima, non dal distruttore di QWidget.
+FormDialog::~FormDialog()
+{
+    delete view_;
+}
+
 namespace {
 QString& grabPath()
 {
     static QString path;
     return path;
 }
+int grabForward = 0;
 } // namespace
 
-void FormDialog::grabNext(const QString& path)
+void FormDialog::grabNext(const QString& path, int forward)
 {
     grabPath() = path;
+    grabForward = forward;
 }
 
 void FormDialog::showEvent(QShowEvent* event)
@@ -47,9 +55,13 @@ void FormDialog::showEvent(QShowEvent* event)
     if (!grabPath().isEmpty()) {
         const QString path = grabPath();
         grabPath().clear();
-        QTimer::singleShot(400, this, [this, path] {
-            grab().save(path);
-            reject();
+        QTimer::singleShot(400, this, [this, path, forward = grabForward] {
+            for (int i = 0; i < forward; ++i)
+                goToPage(currentPage_ + 1);
+            QTimer::singleShot(forward > 0 ? 400 : 0, this, [this, path] {
+                grab().save(path);
+                reject();
+            });
         });
     }
     if (!loaded_) {
@@ -267,6 +279,64 @@ int FormDialog::aci(int value, bool byLayer, std::function<void(int)> set)
                [set](const QVariant& v) { set(v.toInt()); });
 }
 
+int FormDialog::expander(const QString& label, bool open)
+{
+    return add({{QStringLiteral("kind"), QStringLiteral("expander")},
+                {QStringLiteral("label"), label},
+                {QStringLiteral("value"), open}},
+               {});
+}
+
+void FormDialog::showWhen(int field, int expanderField)
+{
+    fields_[static_cast<std::size_t>(field)].shownBy = expanderField;
+}
+
+void FormDialog::setSteps(std::function<Summary()> summary, std::function<QMap<int, QString>(int)> check)
+{
+    summary_ = std::move(summary);
+    check_ = std::move(check);
+}
+
+QString FormDialog::fieldText(int field) const
+{
+    return fields_[static_cast<std::size_t>(field)].data.value(QStringLiteral("value")).toString();
+}
+
+QVariantList FormDialog::summary() const
+{
+    QVariantList out;
+    if (summary_)
+        for (const auto& [label, value] : summary_())
+            out << QVariantMap{{QStringLiteral("label"), label}, {QStringLiteral("value"), value}};
+    return out;
+}
+
+bool FormDialog::checkPagesBefore(int end)
+{
+    QVariantMap found;
+    int page = 0;
+    for (; check_ && page < end && found.isEmpty(); ++page) {
+        const QMap<int, QString> wrong = check_(page);
+        for (auto it = wrong.begin(); it != wrong.end(); ++it)
+            found.insert(QString::number(it.key()), it.value());
+    }
+    if (errors_ != found) {
+        errors_ = found;
+        emit errorsChanged();
+    }
+    if (found.isEmpty())
+        return true;
+    setCurrentPage(page - 1);
+    return false;
+}
+
+void FormDialog::goToPage(int index)
+{
+    if (index <= currentPage_ || checkPagesBefore(std::min(index, static_cast<int>(pageTitles_.size()))))
+        setCurrentPage(index);
+}
+
 void FormDialog::enableWhen(int field, int checkField)
 {
     fields_[static_cast<std::size_t>(field)].enabledBy = checkField;
@@ -334,6 +404,7 @@ void FormDialog::setCurrentPage(int index)
     index = std::clamp(index, 0, std::max(0, static_cast<int>(pageTitles_.size()) - 1));
     if (index != currentPage_) {
         currentPage_ = index;
+        reachedPage_ = std::max(reachedPage_, index);
         emit currentPageChanged();
     }
 }
@@ -367,10 +438,32 @@ QVariantMap FormDialog::enabledFields() const
     return out;
 }
 
+QVariantMap FormDialog::hiddenFields() const
+{
+    QVariantMap out;
+    for (std::size_t i = 0; i < fields_.size(); ++i)
+        if (fields_[i].shownBy >= 0
+            && !fields_[static_cast<std::size_t>(fields_[i].shownBy)].data.value(QStringLiteral("value")).toBool())
+            out.insert(QString::number(i), true);
+    return out;
+}
+
 void FormDialog::edit(int field, const QVariant& value)
 {
     if (field < 0 || field >= static_cast<int>(fields_.size()))
         return;
+    const QString before = fieldText(field);
+    applyEdit(field, value);
+    // I campi di testo si riscrivono uguali quando si torna sulla scheda: l'errore resta finché il valore non cambia.
+    if (!steps() || fieldText(field) == before)
+        return;
+    if (errors_.remove(QString::number(field)) > 0)
+        emit errorsChanged();
+    emit summaryChanged();
+}
+
+void FormDialog::applyEdit(int field, const QVariant& value)
+{
     Field& f = fields_[static_cast<std::size_t>(field)];
     const QString kind = f.data.value(QStringLiteral("kind")).toString();
     if (kind == QLatin1String("choice")) {
@@ -395,7 +488,7 @@ void FormDialog::edit(int field, const QVariant& value)
     f.data.insert(QStringLiteral("value"), value);
     if (f.set)
         f.set(value);
-    if (kind == QLatin1String("check"))
+    if (kind == QLatin1String("check") || kind == QLatin1String("expander"))
         emit enabledChanged();
     if (kind == QLatin1String("aci"))
         changed(field);
@@ -475,6 +568,8 @@ void FormDialog::popupChoice(int field, int globalX, int globalY, int width)
 
 void FormDialog::button(int which)
 {
+    if (which == Ok && steps() && !checkPagesBefore(static_cast<int>(pageTitles_.size())))
+        return;
     if ((which == Ok || which == Apply) && onApply)
         onApply();
     if (which == Ok || which == Close)

@@ -119,13 +119,15 @@ Gli apparecchi si riconoscono da quanto è scritto nello schema, mai dal nome de
 
 Gli ingombri sono **valori tipici** (modulo DIN da 18 mm, file da 150 mm, scatolati e aperti per taglia di corrente): servono a dimensionare il quadro e vanno confermati sul catalogo prima dell'ordine. I quadri piccoli vanno a parete o in cassetta, quelli con scatolati grandi, aperti o molte file a pavimento in colonne affiancate: gli aperti oltre 1600 A (gli arrivi) hanno una colonna ciascuno, gli altri si impilano nella stessa colonna finché c'è altezza.
 
-Nella finestra si scelgono:
-- **Quadri**: tutti, o le sigle separate da virgola;
+La finestra procede in quattro passi: **Schema**, **Quadro**, **Cataloghi** e **Riepilogo**. *Avanti* controlla il passo e, se manca qualcosa, lo scrive accanto al campo; *Indietro* e i nomi dei passi a sinistra riportano a quelli già fatti. A destra ci sono sempre i **dati scelti**. Nel *Riepilogo* si decide se usare un disegno nuovo o quello aperto e se salvare IFC e distinta, poi **Crea i fronti**. Il risultato è una **proposta**: devono verificarlo il progettista e chi costruisce il quadro.
+
+Nei primi tre passi si scelgono:
+- lo **schema** in PDF e i **quadri**: tutti, o le sigle separate da virgola;
 - **Ambiente**, che propone il grado IP (locale tecnico IP31, ambiente ordinario IP43, esterno IP55, lavaggi o polveri IP65), oppure il **grado IP** scritto a mano;
 - **Forma di segregazione** (CEI EN 61439-2): proposta dalla corrente d'arrivo (1 fino a 250 A, 2b fino a 1600 A, 3b oltre) o scelta;
 - **Installazione**: automatica, a parete, a pavimento, cassetta;
 - **Spazio di riserva** (25% di partenza) e **morsettiera** nelle file in basso;
-- **Risalita cavi** e **sbarre verticali** nei quadri a pavimento (vedi sotto);
+- in *Opzioni avanzate: cavi e sbarre*, **risalita cavi**, **larghezza del vano cavi** e **sbarre verticali** nei quadri a pavimento (vedi sotto);
 - il **catalogo delle carpenterie** e il **catalogo degli apparecchi** con i blocchi dei costruttori.
 
 ### Salite: sbarre verticali e risalita dei cavi

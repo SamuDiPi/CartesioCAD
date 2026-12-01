@@ -1767,6 +1767,18 @@ Double-click: list of the circuits</translation>
         <translation>Colour:</translation>
     </message>
     <message>
+        <source>Dati scelti</source>
+        <translation>Chosen data</translation>
+    </message>
+    <message>
+        <source>Indietro</source>
+        <translation>Back</translation>
+    </message>
+    <message>
+        <source>Avanti: %1</source>
+        <translation>Next: %1</translation>
+    </message>
+    <message>
         <source>Aggiungi...</source>
         <translation>Add...</translation>
     </message>
@@ -5067,6 +5079,10 @@ comparison</translation>
         <translation>-ROOTGPUPNG: %1</translation>
     </message>
     <message>
+        <source>-MOUSEGPUPNG: solo con la finestra unica QML.</source>
+        <translation>-MOUSEGPUPNG: only with the single QML window.</translation>
+    </message>
+    <message>
         <source>-OTRACK: %1</source>
         <translation>-OTRACK: %1</translation>
     </message>
@@ -7085,6 +7101,10 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>Diagram</translation>
     </message>
     <message>
+        <source>Schema unifilare</source>
+        <translation>Single-line diagram</translation>
+    </message>
+    <message>
         <source>Schema unifilare (PDF):</source>
         <translation>Single-line diagram (PDF):</translation>
     </message>
@@ -7101,8 +7121,16 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>empty = all; or names separated by commas</translation>
     </message>
     <message>
+        <source>Gli apparecchi si riconoscono dall&apos;esecuzione, dai poli e dalla corrente scritti nello schema.</source>
+        <translation>Devices are recognized from the construction type, poles and current written in the diagram.</translation>
+    </message>
+    <message>
         <source>Quadro</source>
         <translation>Switchboard</translation>
+    </message>
+    <message>
+        <source>Caratteristiche del quadro</source>
+        <translation>Switchboard features</translation>
     </message>
     <message>
         <source>Ambiente:</source>
@@ -7139,6 +7167,118 @@ Insert: the layers keep their name and merge with those of the drawing with the 
     <message>
         <source>Installazione:</source>
         <translation>Installation:</translation>
+    </message>
+    <message>
+        <source>IFC e distinta si salvano accanto allo schema e sostituiscono i file con lo stesso nome.</source>
+        <translation>The IFC file and the bill of materials are saved next to the diagram and replace files with the same name.</translation>
+    </message>
+    <message>
+        <source>Da verificare</source>
+        <translation>To be verified</translation>
+    </message>
+    <message>
+        <source>Il risultato è una proposta: devono verificarlo il progettista e chi costruisce il quadro. Dove mancano i cataloghi gli ingombri sono valori tipici, e la carpenteria va confermata sul catalogo prima dell&apos;ordine.</source>
+        <translation>The result is a proposal: the designer and the panel builder must verify it. Where no catalog is given, dimensions are typical values, and the enclosure must be confirmed in the catalog before ordering.</translation>
+    </message>
+    <message>
+        <source>Nuovo disegno</source>
+        <translation>New drawing</translation>
+    </message>
+    <message>
+        <source>Disegno aperto</source>
+        <translation>Open drawing</translation>
+    </message>
+    <message>
+        <source>Da scegliere</source>
+        <translation>To be chosen</translation>
+    </message>
+    <message>
+        <source>Quadri</source>
+        <translation>Switchboards</translation>
+    </message>
+    <message>
+        <source>Tutti</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <source>Ambiente</source>
+        <translation>Environment</translation>
+    </message>
+    <message>
+        <source>Grado IP</source>
+        <translation>IP rating</translation>
+    </message>
+    <message>
+        <source>Dall&apos;ambiente</source>
+        <translation>From the environment</translation>
+    </message>
+    <message>
+        <source>Forma di segregazione</source>
+        <translation>Form of separation</translation>
+    </message>
+    <message>
+        <source>Installazione</source>
+        <translation>Installation</translation>
+    </message>
+    <message>
+        <source>Spazio di riserva</source>
+        <translation>Spare space</translation>
+    </message>
+    <message>
+        <source>Morsettiera</source>
+        <translation>Terminal blocks</translation>
+    </message>
+    <message>
+        <source>Nelle file in basso</source>
+        <translation>In the bottom rows</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Cavi e sbarre</source>
+        <translation>Cables and busbars</translation>
+    </message>
+    <message>
+        <source>Scelte normali</source>
+        <translation>Default choices</translation>
+    </message>
+    <message>
+        <source>Scelte modificate</source>
+        <translation>Modified choices</translation>
+    </message>
+    <message>
+        <source>Carpenterie</source>
+        <translation>Enclosures</translation>
+    </message>
+    <message>
+        <source>Tipi generici</source>
+        <translation>Generic types</translation>
+    </message>
+    <message>
+        <source>Apparecchi</source>
+        <translation>Devices</translation>
+    </message>
+    <message>
+        <source>Ingombri tipici</source>
+        <translation>Typical dimensions</translation>
+    </message>
+    <message>
+        <source>Marca dei blocchi</source>
+        <translation>Block brand</translation>
+    </message>
+    <message>
+        <source>Il file non c&apos;è: controlla il percorso.</source>
+        <translation>File not found: check the path.</translation>
+    </message>
+    <message>
+        <source>Scegli lo schema in PDF.</source>
+        <translation>Choose the PDF diagram.</translation>
+    </message>
+    <message>
+        <source>Crea i fronti</source>
+        <translation>Create fronts</translation>
     </message>
     <message>
         <source>Cartella della libreria non trovata: %1.</source>
@@ -7287,6 +7427,10 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>Terminal block in the bottom rows</translation>
     </message>
     <message>
+        <source>Opzioni avanzate: cavi e sbarre</source>
+        <translation>Advanced options: cables and busbars</translation>
+    </message>
+    <message>
         <source>Risalita cavi (a pavimento):</source>
         <translation>Cable risers (floor-standing):</translation>
     </message>
@@ -7311,16 +7455,24 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>400 mm</translation>
     </message>
     <message>
+        <source>Cataloghi</source>
+        <translation>Catalogs</translation>
+    </message>
+    <message>
+        <source>Cataloghi (facoltativi)</source>
+        <translation>Catalogs (optional)</translation>
+    </message>
+    <message>
+        <source>Carpenterie (CSV):</source>
+        <translation>Enclosures (CSV):</translation>
+    </message>
+    <message>
+        <source>Apparecchi con i blocchi (CSV):</source>
+        <translation>Devices with blocks (CSV):</translation>
+    </message>
+    <message>
         <source>Marca dei blocchi:</source>
         <translation>Block brand:</translation>
-    </message>
-    <message>
-        <source>Gli apparecchi si riconoscono dall&apos;esecuzione, dai poli e dalla corrente scritti nello schema; gli ingombri sono valori tipici e la carpenteria va confermata sul catalogo prima dell&apos;ordine. Il catalogo delle carpenterie ha le colonne codice;tipo;larghezza;altezza;profondita;ip;moduli_per_fila;riferimento;fonte;blocco;nome_blocco, quello degli apparecchi codice;tipo;poli;in_min;in_max;moduli;larghezza;altezza;blocco;nome_blocco;riferimento;fonte (blocchi DWG o DXF in mm, accanto al CSV).</source>
-        <translation>Devices are recognized from the type, poles and current written in the diagram; dimensions are typical values and the enclosure must be confirmed in the catalog before ordering. The enclosure catalog has the columns codice;tipo;larghezza;altezza;profondita;ip;moduli_per_fila;riferimento;fonte;blocco;nome_blocco, the device catalog codice;tipo;poli;in_min;in_max;moduli;larghezza;altezza;blocco;nome_blocco;riferimento;fonte (DWG or DXF blocks in mm, next to the CSV).</translation>
-    </message>
-    <message>
-        <source>Catalogo carpenterie (CSV, facoltativo):</source>
-        <translation>Enclosure catalog (CSV, optional):</translation>
     </message>
     <message>
         <source>Automatica (un vano cavi ogni due colonne quando basta)</source>
@@ -7347,12 +7499,28 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>CSV (*.csv)</translation>
     </message>
     <message>
-        <source>Catalogo apparecchi con i blocchi (CSV):</source>
-        <translation>Device catalog with blocks (CSV):</translation>
-    </message>
-    <message>
         <source>vuoto = ingombri tipici</source>
         <translation>empty = typical dimensions</translation>
+    </message>
+    <message>
+        <source>Colonne dei file CSV</source>
+        <translation>CSV file columns</translation>
+    </message>
+    <message>
+        <source>Carpenterie: codice; tipo; larghezza; altezza; profondita; ip; moduli_per_fila; riferimento; fonte; blocco; nome_blocco.</source>
+        <translation>Enclosures: codice; tipo; larghezza; altezza; profondita; ip; moduli_per_fila; riferimento; fonte; blocco; nome_blocco.</translation>
+    </message>
+    <message>
+        <source>Apparecchi: codice; tipo; poli; in_min; in_max; moduli; larghezza; altezza; blocco; nome_blocco; riferimento; fonte.</source>
+        <translation>Devices: codice; tipo; poli; in_min; in_max; moduli; larghezza; altezza; blocco; nome_blocco; riferimento; fonte.</translation>
+    </message>
+    <message>
+        <source>I blocchi sono file DWG o DXF in mm, accanto al CSV.</source>
+        <translation>Blocks are DWG or DXF files in mm, next to the CSV file.</translation>
+    </message>
+    <message>
+        <source>Riepilogo</source>
+        <translation>Summary</translation>
     </message>
     <message>
         <source>Disegno in un nuovo disegno (altrimenti in quello aperto)</source>
@@ -7365,10 +7533,6 @@ Insert: the layers keep their name and merge with those of the drawing with the 
     <message>
         <source>Distinta CSV</source>
         <translation>CSV bill of materials</translation>
-    </message>
-    <message>
-        <source>Fronte quadro: scegliere lo schema in PDF.</source>
-        <translation>Switchboard front: choose the PDF diagram.</translation>
     </message>
     <message>
         <source> - fronti quadri</source>
