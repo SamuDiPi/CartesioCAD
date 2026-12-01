@@ -274,6 +274,13 @@ La chiave privata non va mai nel repository (`.gitignore` esclude `*.pem`): senz
    cmake --build build
    ctest --test-dir build --output-on-failure
    ```
+4. Dopo una modifica al disegno o un aggiornamento di Qt, esegui anche le prove grafiche, con CartesioCAD chiuso (servono
+   [uv](https://docs.astral.sh/uv/) e Direct3D 11; non usano lo schermo). Controllano lo sdoppiamento degli oggetti, i testi
+   e i retini su disegni generati al momento:
+   ```sh
+   uv run tests/grafica/prova_grafica.py
+   uv run tests/grafica/prova_testi_retini.py
+   ```
 
 Dopo ogni compilazione le DLL di Qt e LibreDWG vengono copiate accanto a `build/CartesioCAD.exe`,
 che si avvia con un doppio clic. Per una cartella da copiare su un altro PC:
@@ -350,7 +357,8 @@ src/
 Fatto (dalle prime versioni a oggi): disegno e modifica 2D completi, testi, quote, direttrici, tabelle, stili di testo e di quota, blocchi con attributi, layout e stampa, tipi e spessori di linea, riferimenti esterni e immagini, DWG/DXF, conversione in serie e da riga di comando, dati in CSV, confronto di revisioni, Impianto e CanaloCAD, fronte quadro con IFC, Assistente IA, aggiornamenti firmati, italiano e inglese, pacchetto Flatpak per Linux.
 
 Prossimi passi:
-- [ ] Qt 6.12.1 e OpenSSL 4.1.1 (correzioni di sicurezza) appena disponibili in MSYS2
+- [x] Qt 6.12.1 (correzioni di sicurezza) su Windows
+- [ ] OpenSSL 4.1.1 (correzioni di sicurezza) appena disponibile in MSYS2
 - [ ] Traduzione inglese completa (richieste dei comandi, manuale, CanaloCAD)
 - [ ] Salvataggio DWG più veloce e senza perdite (nuova versione stabile di LibreDWG)
 - [ ] Importazione SVG come blocco

@@ -35,9 +35,24 @@ set(CMAKE_GET_RUNTIME_DEPENDENCIES_PLATFORM "windows+pe")
 set(CMAKE_GET_RUNTIME_DEPENDENCIES_TOOL "objdump")
 set(CMAKE_GET_RUNTIME_DEPENDENCIES_COMMAND "${OBJDUMP}")
 
+# Le dipendenze si cercano prima accanto al file che le usa: da una cartella dove le DLL sono già state copiate si
+# riprenderebbero quelle vecchie (Qt di due versioni insieme, OpenSSL non più usata). Quindi si parte da copie in
+# una cartella vuota, e le DLL arrivano sempre da SEARCH_DIRS.
+string(RANDOM LENGTH 12 suffix)
+set(clean "${dest}/.deploy-${suffix}")
+file(MAKE_DIRECTORY "${clean}")
+get_filename_component(exe_name "${EXE}" NAME)
+set(modules "")
+foreach(module "${dest}/platforms/${plugin_name}" ${tls_module})
+    file(COPY "${module}" DESTINATION "${clean}")
+    get_filename_component(name "${module}" NAME)
+    list(APPEND modules "${clean}/${name}")
+endforeach()
+file(COPY "${EXE}" DESTINATION "${clean}")
+
 file(GET_RUNTIME_DEPENDENCIES
-    EXECUTABLES "${EXE}"
-    MODULES "${dest}/platforms/${plugin_name}" ${tls_module}
+    EXECUTABLES "${clean}/${exe_name}"
+    MODULES ${modules}
     RESOLVED_DEPENDENCIES_VAR deps
     UNRESOLVED_DEPENDENCIES_VAR unresolved
     CONFLICTING_DEPENDENCIES_PREFIX conflict
@@ -46,21 +61,38 @@ file(GET_RUNTIME_DEPENDENCIES
     POST_EXCLUDE_REGEXES "[/\\\\][Ww][Ii][Nn][Dd][Oo][Ww][Ss][/\\\\]"
 )
 
-# Dalla seconda compilazione le DLL si trovano sia accanto all'exe sia nella cartella di Qt:
-# si prende sempre l'originale (così un aggiornamento di Qt viene ricopiato).
+file(REMOVE_RECURSE "${clean}")
+
+# La stessa DLL in più cartelle: si prende la prima trovata.
 foreach(name IN LISTS conflict_FILENAMES)
-    foreach(candidate IN LISTS conflict_${name})
-        get_filename_component(candidate_dir "${candidate}" DIRECTORY)
-        if(NOT candidate_dir STREQUAL dest)
-            list(APPEND deps "${candidate}")
-            break()
-        endif()
-    endforeach()
+    list(GET conflict_${name} 0 first)
+    list(APPEND deps "${first}")
 endforeach()
+if(NOT deps)
+    message(FATAL_ERROR "DeployWindows: nessuna DLL trovata")
+endif()
 
 list(LENGTH deps count)
 foreach(dll IN LISTS deps)
     file(COPY "${dll}" DESTINATION "${dest}")
+endforeach()
+
+# DLL di una compilazione precedente che non servono più. WebView2Loader.dll è caricata a richiesta: non compare fra
+# le dipendenze e la copia CMakeLists.txt.
+set(wanted "WebView2Loader.dll")
+foreach(dll IN LISTS deps)
+    get_filename_component(name "${dll}" NAME)
+    list(APPEND wanted "${name}")
+endforeach()
+list(TRANSFORM wanted TOLOWER)
+file(GLOB present "${dest}/*.dll")
+foreach(dll IN LISTS present)
+    get_filename_component(name "${dll}" NAME)
+    string(TOLOWER "${name}" lower)
+    if(NOT lower IN_LIST wanted)
+        file(REMOVE "${dll}")
+        message(STATUS "DeployWindows: tolta ${name}, non serve più")
+    endif()
 endforeach()
 
 message(STATUS "DeployWindows: ${count} DLL copiate in ${dest}")

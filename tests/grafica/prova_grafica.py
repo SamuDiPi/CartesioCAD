@@ -9,7 +9,8 @@
 Sdoppiamento: in un disegno generato qui c'è una linea rossa isolata accanto a molti segmenti verdi (il ridisegno
 lento attiva lo spostamento rapido della vista). Dopo la rotellina il mouse va sulla linea, subito o a vista ferma, con
 lo schermo al 100, 125, 150 e 200%. In ogni riga dell'immagine il rosso deve formare una sola banda: due bande sono
-il disegno e l'evidenziazione in due posti diversi. I documenti recenti dell'utente sono rimessi com'erano.
+il disegno e l'evidenziazione in due posti diversi. Le impostazioni di CartesioCAD (documenti recenti,
+finestra, pannelli) sono rimesse com'erano; con il programma aperto le prove non partono.
 """
 import os
 import pathlib
@@ -31,23 +32,43 @@ CASES = (("ferma, senza zoom", 0, 0), ("ferma, dopo la rotellina", 3, 600), ("in
 KEY = r"Software\CartesioCAD\CartesioCAD"
 
 
-def read_recent():
+def read_settings(path=KEY):
+    """Tutte le impostazioni di CartesioCAD (valori e sottochiavi). None se non ce ne sono."""
     try:
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, KEY) as k:
-            return winreg.QueryValueEx(k, "recentFiles")
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, path) as k:
+            keys, values, _ = winreg.QueryInfoKey(k)
+            return ({n: (data, kind) for n, data, kind in (winreg.EnumValue(k, i) for i in range(values))},
+                    {n: read_settings(rf"{path}\{n}") for n in [winreg.EnumKey(k, i) for i in range(keys)]})
     except FileNotFoundError:
         return None
 
 
-def restore_recent(saved):
-    with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, KEY, 0, winreg.KEY_SET_VALUE) as k:
-        if saved is not None:
-            winreg.SetValueEx(k, "recentFiles", 0, saved[1], saved[0])
-        else:
-            try:
-                winreg.DeleteValue(k, "recentFiles")
-            except FileNotFoundError:
-                pass
+def restore_settings(saved, path=KEY):
+    """Rimette le impostazioni com'erano e toglie quelle aggiunte dalle prove."""
+    now = read_settings(path)
+    values, keys = saved or ({}, {})
+    for name in (now or ({}, {}))[1]:
+        if name not in keys:
+            restore_settings(None, rf"{path}\{name}")
+    if saved is None:
+        if now is not None:
+            winreg.DeleteKey(winreg.HKEY_CURRENT_USER, path)
+        return
+    with winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER, path, 0, winreg.KEY_SET_VALUE) as k:
+        for name in (now or ({}, {}))[0]:
+            if name not in values:
+                winreg.DeleteValue(k, name)
+        for name, (data, kind) in values.items():
+            winreg.SetValueEx(k, name, 0, kind, data)
+    for name, tree in keys.items():
+        restore_settings(tree, rf"{path}\{name}")
+
+
+def stop_if_running():
+    """Con il programma aperto il ripristino annullerebbe le modifiche fatte intanto dall'utente."""
+    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq CartesioCAD.exe", "/NH"], capture_output=True, check=True).stdout
+    if b"cartesiocad.exe" in out.lower():
+        raise SystemExit("CartesioCAD è aperto: chiudilo e rilancia le prove.")
 
 
 def write_drawing(path):
@@ -98,7 +119,8 @@ def main():
     env["QT_PLUGIN_PATH"] = str(plugins)
     env["PATH"] = f"{msys / 'bin'};" + env["PATH"]
     failures = 0
-    saved = read_recent()
+    stop_if_running()
+    saved = read_settings()
     folder = pathlib.Path(tempfile.mkdtemp(prefix="cartesio-grafica-"))
     try:
         drawing = folder / "prova.dxf"
@@ -141,7 +163,7 @@ def main():
                 print(f"{'ERRORE' if problems else 'ok':6} {int(scale * 100)}% {name}: "
                       + ("; ".join(problems) if problems else f"banda di {width:.0f} pixel, spostamenti rapidi {m.group(2)}"), flush=True)
     finally:
-        restore_recent(saved)
+        restore_settings(saved)
     print(f"Immagini e registri: {folder}")
     print("Prove grafiche superate." if not failures else f"Prove grafiche con errori: {failures}")
     return 1 if failures else 0
