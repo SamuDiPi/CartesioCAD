@@ -21,7 +21,7 @@ void MainWindow::setupCompareTab(Ribbon* ribbon)
 {
     // Revisioni: Confronta disegni.
     RibbonPanel* collaborate = ribbon->addPanel(tr("Strumenti"), tr("Revisioni"));
-    QAction* compareAct = makeAction(tr("Confronta\ndisegni"), glyphIcon(QStringLiteral("A|B"), true), {},
+    QAction* compareAct = makeAction(tr("Confronta\ndisegni"), icon(Icon::CompareIcon), {},
                                      tr("Confronta il disegno con un'altra revisione (DWG o DXF): differenze colorate"));
     connect(compareAct, &QAction::triggered, this, [this] { startCompare(); });
     collaborate->addLargeButton(compareAct);
@@ -30,8 +30,8 @@ void MainWindow::setupCompareTab(Ribbon* ribbon)
     const QString tab = tr("Confronto");
     RibbonPanel* nav = ribbon->addPanel(tab, tr("Modifiche"));
     nav->setPriority(9);
-    QAction* prev = makeAction(tr("Precedente"), glyphIcon(QStringLiteral("◀")), {}, tr("Zona di modifica precedente"));
-    QAction* next = makeAction(tr("Successiva"), glyphIcon(QStringLiteral("▶")), {}, tr("Zona di modifica successiva"));
+    QAction* prev = makeAction(tr("Precedente"), icon(Icon::PreviousIcon), {}, tr("Zona di modifica precedente"));
+    QAction* next = makeAction(tr("Successiva"), icon(Icon::NextIcon), {}, tr("Zona di modifica successiva"));
     connect(prev, &QAction::triggered, this, [this] { compareStep(-1); });
     connect(next, &QAction::triggered, this, [this] { compareStep(1); });
     nav->addLargeButton(prev);
@@ -53,7 +53,7 @@ void MainWindow::setupCompareTab(Ribbon* ribbon)
     show->addSmallColumn({compareHereAct_, compareThereAct_});
     RibbonPanel* close = ribbon->addPanel(tab, tr("Chiudi"));
     close->setPriority(10);
-    QAction* closeAct = makeAction(tr("Chiudi\nconfronto"), glyphIcon(QStringLiteral("✕"), true), {}, tr("Torna al disegno normale"));
+    QAction* closeAct = makeAction(tr("Chiudi\nconfronto"), icon(Icon::Close), {}, tr("Torna al disegno normale"));
     connect(closeAct, &QAction::triggered, this, [this] { closeCompare(); });
     close->addLargeButton(closeAct);
     ribbon->setContextual(tab);

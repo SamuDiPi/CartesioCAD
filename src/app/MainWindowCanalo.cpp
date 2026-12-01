@@ -58,21 +58,21 @@ namespace cartesio {
 
 void MainWindow::setupCanalo(Ribbon* ribbon)
 {
-    auto* open = makeAction(tr("Apri\nCanaloCAD"), icon(Icon::Open), {},
+    auto* open = makeAction(tr("Apri\nCanaloCAD"), icon(Icon::CanaloIcon), {},
                             tr("Apre CanaloCAD (progettazione canaline) in una scheda accanto ai disegni (su Windows; altrimenti nel "
                                "browser)\nComando: CANALOCAD"));
-    auto* send = makeAction(tr("Invia sezione"), icon(Icon::SaveAs), {},
+    auto* send = makeAction(tr("Invia sezione"), icon(Icon::SendIcon), {},
                             tr("Salva gli oggetti selezionati in un DXF da importare in CanaloCAD\nComando: CANALOINVIA"));
-    auto* insert = makeAction(tr("Inserisci tavola"), icon(Icon::BlockInsert), {},
+    auto* insert = makeAction(tr("Inserisci tavola"), icon(Icon::InsertSheetIcon), {},
                               tr("Inserisce una tavola esportata da CanaloCAD (DXF)\nComando: CANALOINS"));
-    auto* latest = makeAction(tr("Ultima tavola"), icon(Icon::BlockInsert), {},
+    auto* latest = makeAction(tr("Ultima tavola"), icon(Icon::LastSheetIcon), {},
                               tr("Inserisce l'ultima tavola esportata da CanaloCAD nella cartella di scambio\n"
                                  "Comando: CANALOULTIMA"));
     connect(open, &QAction::triggered, this, &MainWindow::canaloOpen);
     connect(send, &QAction::triggered, this, [this] { canaloSend(); });
     connect(insert, &QAction::triggered, this, [this] { canaloInsert(); });
     connect(latest, &QAction::triggered, this, &MainWindow::canaloInsertLatest);
-    auto* trays = makeAction(tr("Canalina"), glyphIcon(QStringLiteral("Ø"), true), {},
+    auto* trays = makeAction(tr("Canalina"), icon(Icon::TrayIcon), {},
                              tr("Finestra Canalina: database dei cavi, cavi e riepilogo dei calcoli di CanaloCAD della canalina "
                                 "selezionata; sezione e tavola di CanaloCAD nel disegno\nComando: CANALINA"));
     connect(trays, &QAction::triggered, this, [this] {
@@ -82,7 +82,7 @@ void MainWindow::setupCanalo(Ribbon* ribbon)
             canalo_->showWindow();
         canalo_->refresh();
     });
-    auto* check = makeAction(tr("Verifica\nsezione"), glyphIcon(QStringLiteral("✓"), true), {},
+    auto* check = makeAction(tr("Verifica\nsezione"), icon(Icon::TrayCheckIcon), {},
                              tr("La sezione selezionata nella finestra Canalina: misure e cavi letti dal disegno (cerchi = cavi, "
                                 "linee = canalina, testi = sigle) e calcoli di CanaloCAD\nComando: CANALOVERIFICA"));
     connect(check, &QAction::triggered, this, [this] { canaloCheck(true); });
@@ -93,7 +93,7 @@ void MainWindow::setupCanalo(Ribbon* ribbon)
     panel->addLargeButton(open);
     panel->addSmallColumn({send, insert, latest});
 
-    auto* circuits = makeAction(tr("Circuiti"), icon(Icon::ListIcon), {},
+    auto* circuits = makeAction(tr("Circuiti"), icon(Icon::CircuitsIcon), {},
                                 tr("Schema unifilare in PDF: verifica e assegnazione delle sigle dei circuiti\n"
                                    "Comando: CIRCUITI"));
     connect(circuits, &QAction::triggered, this, [this] {
@@ -103,25 +103,25 @@ void MainWindow::setupCanalo(Ribbon* ribbon)
     electric->addLargeButton(circuits);
 
     // Impianto: database di progetto (circuiti, tratte, cavi) e verifiche di tubi, canali e passerelle.
-    auto* plantAct = makeAction(tr("Impianto"), icon(Icon::ListIcon), {},
+    auto* plantAct = makeAction(tr("Impianto"), icon(Icon::PlantIcon), {},
                                 tr("File di progetto dell'impianto condiviso dai disegni: circuiti (dallo schema in PDF o a mano), "
                                    "tratte di tubi, canali e passerelle, cavi propri\nComando: IMPIANTO"));
     connect(plantAct, &QAction::triggered, this, [this] { showPanel(MainView::Plant, !panelShown(MainView::Plant)); });
-    auto* runAct = makeAction(tr("Nuova tratta"), glyphIcon(QStringLiteral("\u2550")), {},
+    auto* runAct = makeAction(tr("Nuova tratta"), icon(Icon::RouteIcon), {},
                               tr("Le linee o polilinee selezionate diventano una tratta (tubo, canale o passerella) con i suoi "
                                  "circuiti\nComando: TRATTA"));
     connect(runAct, &QAction::triggered, this, [this] { plantNewRun(); });
-    auto* checkPlantAct = makeAction(tr("Verifica impianto"), glyphIcon(QStringLiteral("\u2713"), true), {},
+    auto* checkPlantAct = makeAction(tr("Verifica impianto"), icon(Icon::CheckIcon), {},
                                      tr("Verifica tutte le tratte: riempimento, segregazione, staffaggio\nComando: VERIFICAIMPIANTO"));
     connect(checkPlantAct, &QAction::triggered, this, [this] { plantCheck(); });
     drawingActions_ << runAct << checkPlantAct;
     electric->addSmallColumn({plantAct, runAct, checkPlantAct});
-    auto* frontAct = makeAction(tr("Fronte quadro"), glyphIcon(QStringLiteral("▦")), {},
+    auto* frontAct = makeAction(tr("Fronte quadro"), icon(Icon::SwitchboardIcon), {},
                                 tr("Dallo schema unifilare in PDF il fronte dei quadri con ingombri, carpenteria, grado IP e "
                                    "forma, più la distinta CSV e il file IFC per il BIM\nComando: FRONTEQUADRO"));
     connect(frontAct, &QAction::triggered, this, [this] { showSwitchboardFront(); });
     electric->addLargeButton(frontAct);
-    auto* libraryAct = makeAction(tr("Importa libreria"), glyphIcon(QStringLiteral("⭳")), {},
+    auto* libraryAct = makeAction(tr("Importa libreria"), icon(Icon::ImportIcon), {},
                                   tr("Dalla libreria di blocchi del costruttore installata su questo PC i blocchi per il "
                                      "fronte quadro, in mm e senza marchi, nella tua cartella, con i cataloghi aggiornati\n"
                                      "Comando: IMPORTALIBRERIA"));

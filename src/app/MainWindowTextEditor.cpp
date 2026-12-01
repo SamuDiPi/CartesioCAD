@@ -293,7 +293,7 @@ void MainWindow::setupTextEditorTab(Ribbon* ribbon)
     // ---------------------------------------------------------------- Strumenti, Opzioni, Chiudi
     RibbonPanel* tools = ribbon->addPanel(tab, tr("Strumenti"));
     tools->setPriority(3);
-    tools->addLargeButton(act(tr("Trova e\nsostituisci"), glyphIcon(QStringLiteral("a→b"), false, false), tr("Trova e sostituisce nel testo"),
+    tools->addLargeButton(act(tr("Trova e\nsostituisci"), icon(Icon::FindText), tr("Trova e sostituisce nel testo"),
                               [this](RichTextControls& e) {
                                   QString find, replace;
                                   bool matchCase = false;
@@ -316,7 +316,7 @@ void MainWindow::setupTextEditorTab(Ribbon* ribbon)
     options->addSmallColumn({textRulerAct_});
     RibbonPanel* closePanel = ribbon->addPanel(tab, tr("Chiudi"));
     closePanel->setPriority(10);   // sempre visibile
-    closePanel->addLargeButton(act(tr("Chiudi editor\ndi testo"), glyphIcon(QStringLiteral("✓"), true, false), tr("Conferma il testo e chiude l'editor"),
+    closePanel->addLargeButton(act(tr("Chiudi editor\ndi testo"), icon(Icon::CheckIcon), tr("Conferma il testo e chiude l'editor"),
                                    [](RichTextControls& e) { e.close(true); }));
 
     ribbon->setContextual(tab);

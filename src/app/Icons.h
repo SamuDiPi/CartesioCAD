@@ -4,7 +4,8 @@
 
 namespace cartesio {
 
-// Icone dell'interfaccia, disegnate via codice (vettoriali, nitide a ogni dimensione).
+// Icone dell'interfaccia, disegnate via codice (vettoriali, nitide a ogni dimensione): quelle dei comandi sono
+// percorsi in IconPaths.inc; quelle di stato dei layer hanno colori propri e si disegnano in Icons.cpp.
 enum class Icon {
     AppLogo, AppMark,   // AppMark: lo stesso segno, scuro, sopra il corallo
     New, Open, Save, SaveAs, Undo, Redo, Close,
@@ -20,6 +21,11 @@ enum class Icon {
     ZoomExtents, ZoomIn, ZoomOut, Pan,
     Properties, CommandLine, History,
     Grid, Snap, Ortho, Polar, Osnap, OTrack, DynInput, Lineweight,
+    LeaderAdd, LeaderRemove, LeaderAlign, LeaderCollect, FindText, CenterMark, CenterLine, ScaleList,
+    ScaleAdd, ScaleEdit, LibraryIcon, ReferenceIcon, LayerIsolate, OptionsIcon, AuditIcon, SimilarIcon,
+    DuplicateIcon, RecoverIcon, CompareIcon, PreviousIcon, NextIcon, AssistantIcon, CircuitsIcon, PlantIcon,
+    RouteIcon, CheckIcon, SwitchboardIcon, ImportIcon, TrayIcon, TrayCheckIcon, CanaloIcon, SendIcon,
+    InsertSheetIcon, LastSheetIcon, AxesIcon, TilesIcon, JoinTilesIcon,
 };
 
 QIcon icon(Icon id);

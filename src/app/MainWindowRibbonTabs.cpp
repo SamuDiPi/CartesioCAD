@@ -43,7 +43,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     blockDef->addLargeButton(cmd(tr("Gestisci\nattributi"), icon(Icon::AttributeDef), "BATTMAN"));
     blockDef->addLargeButton(cmd(tr("Editor\nblocchi"), icon(Icon::BlockCreate), "BEDIT"));
     RibbonPanel* refPanel = ribbon->addPanel(tr("Inserimenti"), tr("File collegati"));
-    QAction* attach = cmd(tr("Allega"), icon(Icon::BlockInsert), "XATTACH");
+    QAction* attach = cmd(tr("Allega"), icon(Icon::ReferenceIcon), "XATTACH");
     refPanel->addLargeButton(withMenu(attach, {cmd(tr("Riferimento DWG/DXF (XATTACH)..."), icon(Icon::BlockInsert), "XATTACH"),
                                                cmd(tr("Immagine raster (IMAGEATTACH)..."), icon(Icon::BlockInsert), "IMAGEATTACH")}));
     refPanel->addLargeButton(cmd(tr("Ritaglia"), icon(Icon::Trim), "XCLIP"));
@@ -59,7 +59,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
         });
     QAction* frameAct = makeAction(tr("Variante cornice"), icon(Icon::WipeoutIcon), {}, tr("Cornici delle coperture (WIPEOUTFRAME)"));
     frameAct->setMenu(frameMenu);
-    refPanel->addSmallColumn({cmd(tr("Riferimenti esterni"), icon(Icon::BlockInsert), "XREF"), frameAct,
+    refPanel->addSmallColumn({cmd(tr("Riferimenti esterni"), icon(Icon::ReferenceIcon), "XREF"), frameAct,
                               cmd(tr("Inserisci da file"), icon(Icon::Open), "INSERTFILE")});
 
     // ================================================================ Annota
@@ -70,7 +70,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     annoTextHeightCombo_ = new ComboModel(170, this);
     annoTextHeightCombo_->setToolTip(tr("Altezza del testo (TEXTSIZE)"));
     textPanel->addComboColumn({annoTextStyleCombo_, annoTextHeightCombo_},
-                              {{cmd(tr("Trova testo"), glyphIcon(QStringLiteral("a→b")), "FIND"),
+                              {{cmd(tr("Trova testo"), icon(Icon::FindText), "FIND"),
                                 cmd(tr("Stili di testo"), icon(Icon::TextSingle), "STYLE")}});
     connect(annoTextStyleCombo_, &ComboModel::activated, this, [this](int index) {
         if (DrawingWidget* d = current(); d && !updatingCombos_) {
@@ -122,18 +122,18 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
                               qdimAct_, withMenu(cont, {dimContinueAct_, dimBaselineAct_})});
 
     RibbonPanel* centers = ribbon->addPanel(tr("Testi e quote"), tr("Assi"));
-    centers->addLargeButton(cmd(tr("Centro"), glyphIcon(QStringLiteral("⊕")), "CENTERMARK"));
-    centers->addLargeButton(cmd(tr("Linea d'asse"), glyphIcon(QStringLiteral("—·—")), "CENTERLINE"));
+    centers->addLargeButton(cmd(tr("Centro"), icon(Icon::CenterMark), "CENTERMARK"));
+    centers->addLargeButton(cmd(tr("Linea d'asse"), icon(Icon::CenterLine), "CENTERLINE"));
 
     RibbonPanel* leaders = ribbon->addPanel(tr("Testi e quote"), tr("Direttrici"));
     leaders->addLargeButton(leaderAct_);
     annoLeaderStyleCombo_ = new ComboModel(170, this);
     annoLeaderStyleCombo_->setToolTip(tr("Stile di direttrice corrente"));
     leaders->addComboColumn({annoLeaderStyleCombo_}, {{cmd(tr("Stili direttrici"), icon(Icon::Leader), "MLEADERSTYLE")}});
-    leaders->addSmallColumn({cmd(tr("Aggiungi direttrice"), glyphIcon(QStringLiteral("+↗")), "MLEADERADD"),
-                             cmd(tr("Rimuovi direttrice"), glyphIcon(QStringLiteral("−↗")), "MLEADERREMOVE")});
-    leaders->addSmallColumn({cmd(tr("Allinea"), glyphIcon(QStringLiteral("≡")), "MLEADERALIGN"),
-                             cmd(tr("Raccogli"), glyphIcon(QStringLiteral("⋀")), "MLEADERCOLLECT")});
+    leaders->addSmallColumn({cmd(tr("Aggiungi direttrice"), icon(Icon::LeaderAdd), "MLEADERADD"),
+                             cmd(tr("Rimuovi direttrice"), icon(Icon::LeaderRemove), "MLEADERREMOVE")});
+    leaders->addSmallColumn({cmd(tr("Allinea"), icon(Icon::LeaderAlign), "MLEADERALIGN"),
+                             cmd(tr("Raccogli"), icon(Icon::LeaderCollect), "MLEADERCOLLECT")});
     connect(annoLeaderStyleCombo_, &ComboModel::activated, this, [this](int index) {
         DrawingWidget* d = current();
         if (!d || updatingCombos_)
@@ -151,7 +151,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     revision->addLargeButton(cmd(tr("Nuvola di\nrevisione"), icon(Icon::Revcloud), "REVCLOUD"));
 
     RibbonPanel* scales = ribbon->addPanel(tr("Testi e quote"), tr("Scale"));
-    QAction* addCurrent = makeAction(tr("Aggiungi\nscala corrente"), glyphIcon(QStringLiteral("1:n+")), {},
+    QAction* addCurrent = makeAction(tr("Aggiungi\nscala corrente"), icon(Icon::ScaleAdd), {},
                                      tr("Aggiunge la scala di annotazione corrente agli oggetti annotativi selezionati"));
     connect(addCurrent, &QAction::triggered, this, [this] {
         DrawingWidget* d = current();
@@ -166,8 +166,8 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
         d->notifyChanged();
     });
     scales->addLargeButton(addCurrent);
-    scales->addSmallColumn({cmd(tr("Elenco scale"), glyphIcon(QStringLiteral("1:n")), "SCALELISTEDIT"),
-                            cmd(tr("Aggiungi/Elimina scale"), glyphIcon(QStringLiteral("±")), "OBJECTSCALE")});
+    scales->addSmallColumn({cmd(tr("Elenco scale"), icon(Icon::ScaleList), "SCALELISTEDIT"),
+                            cmd(tr("Aggiungi/Elimina scale"), icon(Icon::ScaleEdit), "OBJECTSCALE")});
 
     // ================================================================ Vista
     RibbonPanel* viewTools = ribbon->addPanel(tr("Schermo"), tr("Elementi"));
@@ -186,7 +186,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
         });
         return a;
     };
-    viewTools->addLargeButton(optionToggle(tr("Icona\ndegli assi"), glyphIcon(QStringLiteral("XY")), tr("Icona degli assi nell'angolo (UCSICON)"),
+    viewTools->addLargeButton(optionToggle(tr("Icona\ndegli assi"), icon(Icon::AxesIcon), tr("Icona degli assi nell'angolo (UCSICON)"),
                                            &AppOptions::showUcsIcon));
     viewTools->addLargeButton(optionToggle(tr("Pulsanti di\nnavigazione"), icon(Icon::Pan),
                                            tr("Pulsanti di navigazione sul disegno: pan e zoom"), &AppOptions::showNavigationBar));
@@ -228,12 +228,12 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
             if (DrawingWidget* d = current())
                 d->setTiles(static_cast<DrawingWidget::Tiles>(i));
         });
-    QAction* tilesAct = makeAction(tr("Configurazione\nfinestre"), glyphIcon(QStringLiteral("\u229E")), {},
+    QAction* tilesAct = makeAction(tr("Configurazione\nfinestre"), icon(Icon::TilesIcon), {},
                                    tr("Divide lo spazio modello in più viste (VPORTS): un clic su una vista la rende attiva"));
     connect(tilesAct, &QAction::triggered, this, [this] { chooseTiles(); });
     tilesAct->setMenu(tilesMenu);
     tilesPanel->addLargeButton(tilesAct);
-    QAction* joinTiles = makeAction(tr("Unisci"), glyphIcon(QStringLiteral("\u25A1")), {}, tr("Torna a una vista sola"));
+    QAction* joinTiles = makeAction(tr("Unisci"), icon(Icon::JoinTilesIcon), {}, tr("Torna a una vista sola"));
     connect(joinTiles, &QAction::triggered, this, [this] {
         if (DrawingWidget* d = current())
             d->setTiles(DrawingWidget::Tiles::One);
@@ -266,19 +266,19 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
 
     // ================================================================ Gestisci
     RibbonPanel* custom = ribbon->addPanel(tr("Strumenti"), tr("Personalizzazione"));
-    QAction* optionsAct = makeAction(tr("Opzioni"), icon(Icon::Properties), {}, tr("Opzioni del programma"));
+    QAction* optionsAct = makeAction(tr("Opzioni"), icon(Icon::OptionsIcon), {}, tr("Opzioni del programma"));
     connect(optionsAct, &QAction::triggered, this, [this] { showOptions(); });
     custom->addLargeButton(optionsAct);
     custom->addLargeButton(scriptAct_);
     RibbonPanel* assistant = ribbon->addPanel(tr("Strumenti"), tr("Assistente"));
-    QAction* claudeAct = makeAction(tr("Assistente IA"), glyphIcon(QStringLiteral("IA"), true), {},
+    QAction* claudeAct = makeAction(tr("Assistente IA"), icon(Icon::AssistantIcon), {},
                                     tr("Assistente IA: connettore per Claude Desktop, l'app di Anthropic, che legge il disegno e propone modifiche"));
     connect(claudeAct, &QAction::triggered, this, [this] { showClaudeDialog(); });
     assistant->addLargeButton(claudeAct);
     RibbonPanel* cleanup = ribbon->addPanel(tr("Strumenti"), tr("Pulizia"));
-    cleanup->addSmallColumn({cmd(tr("Elimina"), icon(Icon::Erase), "PURGE"), cmd(tr("Elimina duplicati"), icon(Icon::Erase), "OVERKILL"),
-                             cmd(tr("Verifica"), glyphIcon(QStringLiteral("✓"), true), "AUDIT")});
-    cleanup->addSmallColumn({cmd(tr("Recupera"), icon(Icon::Open), "RECOVER"), cmd(tr("Seleziona simili"), icon(Icon::MatchProp), "SELECTSIMILAR")});
+    cleanup->addSmallColumn({cmd(tr("Elimina"), icon(Icon::Erase), "PURGE"), cmd(tr("Elimina duplicati"), icon(Icon::DuplicateIcon), "OVERKILL"),
+                             cmd(tr("Verifica"), icon(Icon::AuditIcon), "AUDIT")});
+    cleanup->addSmallColumn({cmd(tr("Recupera"), icon(Icon::RecoverIcon), "RECOVER"), cmd(tr("Seleziona simili"), icon(Icon::SimilarIcon), "SELECTSIMILAR")});
 
     // ================================================================ Output
     RibbonPanel* plotPanel = ribbon->addPanel(tr("Stampa e PDF"), tr("Stampa"));

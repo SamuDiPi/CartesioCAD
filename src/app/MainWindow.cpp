@@ -347,7 +347,7 @@ void MainWindow::createActions()
     qdimAct_ = makeCommand(tr("Quotatura rapida"), icon(Icon::DimLinear), QStringLiteral("QDIM"));
     blockAct_ = makeCommand(tr("Crea"), icon(Icon::BlockCreate), QStringLiteral("BLOCK"));
     insertAct_ = makeCommand(tr("Inserisci"), icon(Icon::BlockInsert), QStringLiteral("INSERT"));
-    libraryAct_ = makeCommand(tr("Libreria\nsimboli"), icon(Icon::BlockInsert), QStringLiteral("BLOCKSPALETTE"));
+    libraryAct_ = makeCommand(tr("Libreria\nsimboli"), icon(Icon::LibraryIcon), QStringLiteral("BLOCKSPALETTE"));
     explodeAct_ = makeCommand(tr("Esplodi"), icon(Icon::Explode), QStringLiteral("EXPLODE"));
     attdefAct_ = makeCommand(tr("Definisci\nattributi"), icon(Icon::AttributeDef), QStringLiteral("ATTDEF"));
     rotateAct_ = makeCommand(tr("Ruota"), icon(Icon::Rotate), QStringLiteral("ROTATE"));
@@ -576,7 +576,7 @@ QWidget* MainWindow::buildTopArea()
     layerCombo_->setToolTip(tr("Layer corrente, o layer degli oggetti selezionati.\n"
                                "Nell'elenco: clic sulle icone per accendere/spegnere, congelare, bloccare, colore."));
     QAction* layOff = makeCommand(tr("Spegni (layer dell'oggetto)"), icon(Icon::BulbOff), QStringLiteral("LAYOFF"));
-    QAction* layIso = makeCommand(tr("Isola"), icon(Icon::LayerProperties), QStringLiteral("LAYISO"));
+    QAction* layIso = makeCommand(tr("Isola"), icon(Icon::LayerIsolate), QStringLiteral("LAYISO"));
     QAction* layFrz = makeCommand(tr("Congela (layer dell'oggetto)"), icon(Icon::Snowflake), QStringLiteral("LAYFRZ"));
     QAction* layLck = makeCommand(tr("Blocca (layer dell'oggetto)"), icon(Icon::LockClosed), QStringLiteral("LAYLCK"));
     QAction* layUniso = makeCommand(tr("Annulla isolamento"), icon(Icon::LayerAllOn), QStringLiteral("LAYUNISO"));

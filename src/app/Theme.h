@@ -19,6 +19,8 @@ inline const QColor kAccent{255, 122, 92};
 inline const QColor kOnAccent{29, 15, 11};   // testo e segni sopra il corallo
 // Nel disegno restano azzurri il menu delle maniglie, la finestra attiva e i campi: si distinguono dai comandi.
 inline const QColor kDrawingAccent{59, 142, 234};
+inline const QColor kIconCommand{255, 138, 110};
+inline const QColor kIconNeutral{201, 208, 216};
 inline const QColor kIconStroke{214, 220, 230};
 inline const QColor kIconYellow{245, 197, 66};
 inline const QColor kIconBlue{88, 166, 255};
