@@ -11,7 +11,7 @@ Rectangle {
 
     // Pannello laterale con titolo e chiusura (al posto dei dock della finestra a widget).
     component Panel: Rectangle {
-        id: panel
+        id: sidePanel   // non "panel": i file caricati qui sotto vedono questo nome, e Circuiti chiama così il suo modello
         property string title
         property url source
         signal closeRequested()
@@ -25,7 +25,7 @@ Rectangle {
             Text {
                 x: 8
                 anchors.verticalCenter: parent.verticalCenter
-                text: panel.title
+                text: sidePanel.title
                 color: Theme.text
                 font.pixelSize: 12
                 font.bold: true
@@ -37,7 +37,7 @@ Rectangle {
                 width: 20; height: 20; radius: 2
                 color: closeArea.containsMouse ? Theme.hover : "transparent"
                 Text { anchors.centerIn: parent; text: "✕"; color: Theme.muted2; font.pixelSize: 11 }
-                MouseArea { id: closeArea; anchors.fill: parent; hoverEnabled: true; onClicked: panel.closeRequested() }
+                MouseArea { id: closeArea; anchors.fill: parent; hoverEnabled: true; onClicked: sidePanel.closeRequested() }
             }
         }
         Loader {
@@ -46,7 +46,7 @@ Rectangle {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.margins: 1
-            source: panel.visible ? panel.source : ""
+            source: sidePanel.visible ? sidePanel.source : ""
         }
     }
 
