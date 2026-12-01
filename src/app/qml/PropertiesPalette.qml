@@ -135,7 +135,7 @@ Rectangle {
                 height: 24
                 anchors.verticalCenter: parent.verticalCenter
                 radius: 2
-                color: row.kind === "readonly" ? "#343b47" : Theme.field
+                color: row.kind === "readonly" ? Theme.raised : Theme.field
                 border.color: input.activeFocus ? Theme.accent : (editorArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder)
 
                 // Testo o numero modificabile: si conferma con Invio o uscendo dal campo.

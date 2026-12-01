@@ -29,7 +29,7 @@ Item {
         height: Math.min(cmd.matches.length, 10) * 21 + 4
         anchors.bottom: bar.top
         anchors.bottomMargin: 2
-        color: "#2f3540"
+        color: Theme.raised
         border.color: Theme.fieldBorder
         Column {
             x: 2; y: 2
@@ -133,7 +133,7 @@ Item {
             Text {
                 visible: input.text.length === 0
                 text: cmd.input.placeholder
-                color: "#7d8796"
+                color: Theme.muted
                 font: input.font
             }
             Keys.onPressed: (event) => {

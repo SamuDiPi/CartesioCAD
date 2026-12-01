@@ -126,8 +126,8 @@ Rectangle {
                     width: 96; height: 96
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: 4
-                    color: "#1b2027"
-                    border.color: "#3e4757"
+                    color: Theme.bar
+                    border.color: Theme.separator
                     Image {
                         anchors.fill: parent; anchors.margins: 1
                         source: cell.modelData.image
@@ -203,7 +203,7 @@ Rectangle {
             y: grid.visibleArea.yPosition * grid.height
             width: 5; radius: 2
             height: Math.max(30, grid.visibleArea.heightRatio * grid.height)
-            color: "#7a8494"
+            color: Theme.hoverBorder
         }
     }
 }

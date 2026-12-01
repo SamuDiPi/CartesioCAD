@@ -240,7 +240,7 @@ void PlotDialog::buildUi()
     // --- Vista QML
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
-    view_ = makeQuickWidget(this, QColor(0x3b, 0x44, 0x53));
+    view_ = makeQuickWidget(this, QColor(0x23, 0x27, 0x2c));
     view_->setResizeMode(QQuickWidget::SizeRootObjectToView);
     QQmlContext* context = view_->rootContext();
     context->setContextProperty(QStringLiteral("plot"), this);

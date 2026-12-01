@@ -76,7 +76,7 @@ Rectangle {
             font.pixelSize: 12
             onTextEdited: f.edited(text)
             onEditingFinished: f.finished()
-            Text { visible: input.text.length === 0; text: f.placeholder; color: "#7d8796"; font: input.font }
+            Text { visible: input.text.length === 0; text: f.placeholder; color: Theme.muted; font: input.font }
         }
     }
 

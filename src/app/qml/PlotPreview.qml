@@ -4,7 +4,7 @@ import CartesioCAD
 
 Rectangle {
     id: root
-    color: "#2a2f37"
+    color: Theme.raised
     focus: true
     Keys.onEscapePressed: preview.close()
 

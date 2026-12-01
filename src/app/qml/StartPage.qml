@@ -7,8 +7,8 @@ Rectangle {
     id: root
     color: Theme.window
 
-    readonly property color cardLight: "#d6d9de"
-    readonly property color cardText: "#20252d"
+    readonly property color cardLight: Theme.raised
+    readonly property color cardText: Theme.text
     readonly property color blue: Theme.accent
     readonly property color blueHover: Theme.accentHover
 
@@ -154,8 +154,8 @@ Rectangle {
             Rectangle {
                 id: tile
                 width: createPage.leftW; height: Math.round(createPage.leftW * 0.84)
-                color: "#f2f3f5"
-                border.color: tileArea.containsMouse ? root.blue : "#aab1bb"
+                color: Theme.raised
+                border.color: tileArea.containsMouse ? root.blue : Theme.fieldBorder
                 border.width: tileArea.containsMouse ? 2 : 1
 
                 // Illustrazione: edifici e pianta, disegnati qui.
@@ -169,10 +169,10 @@ Rectangle {
                         const c = getContext("2d");
                         c.reset();
                         const g = c.createLinearGradient(0, 0, 0, height);
-                        g.addColorStop(0, "#fbfbfc"); g.addColorStop(1, "#c9ced6");
+                        g.addColorStop(0, Theme.raised); g.addColorStop(1, Theme.bar);
                         c.fillStyle = g; c.fillRect(0, 0, width, height);
                         // Pianta in alto a destra.
-                        c.strokeStyle = "#9aa2ad"; c.lineWidth = 1;
+                        c.strokeStyle = Theme.hoverBorder; c.lineWidth = 1;
                         const px = width * .52, py = 16, pw = width * .44, ph = height * .42;
                         c.strokeRect(px, py, pw, ph);
                         c.strokeRect(px + 3, py + 3, pw - 6, ph - 6);
@@ -191,12 +191,12 @@ Rectangle {
                             function face(pts, fill) {
                                 c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
                                 for (let i = 1; i < pts.length; ++i) c.lineTo(pts[i][0], pts[i][1]);
-                                c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = "#5e6672"; c.stroke();
+                                c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = Theme.bar; c.stroke();
                             }
-                            face([[A[0], A[1] - hgt], [B[0], B[1] - hgt], [C[0], C[1] - hgt], [D[0], D[1] - hgt]], "#f4f5f7");
-                            face([[D[0], D[1] - hgt], [C[0], C[1] - hgt], C, D], "#e3e6ea");
-                            face([[C[0], C[1] - hgt], [B[0], B[1] - hgt], B, C], "#cfd4da");
-                            c.strokeStyle = "#7d8592";
+                            face([[A[0], A[1] - hgt], [B[0], B[1] - hgt], [C[0], C[1] - hgt], [D[0], D[1] - hgt]], "#c9d0d8");
+                            face([[D[0], D[1] - hgt], [C[0], C[1] - hgt], C, D], "#8f99a4");
+                            face([[C[0], C[1] - hgt], [B[0], B[1] - hgt], B, C], "#68727d");
+                            c.strokeStyle = Theme.hover;
                             for (let r = 1; r < rows; ++r) {
                                 const t = hgt * r / rows;
                                 c.beginPath(); c.moveTo(D[0], D[1] - t); c.lineTo(C[0], C[1] - t); c.lineTo(B[0], B[1] - t); c.stroke();
@@ -212,7 +212,7 @@ Rectangle {
                             }
                         }
                         // Basamento
-                        c.fillStyle = "#dfe3e8"; c.strokeStyle = "#8a929e";
+                        c.fillStyle = Theme.hover; c.strokeStyle = Theme.hoverBorder;
                         c.beginPath(); c.moveTo(14, height * .78); c.lineTo(width * .3, height * .62); c.lineTo(width * .52, height * .74);
                         c.lineTo(width * .24, height * .92); c.closePath(); c.fill(); c.stroke();
                         const k = width / 328;   // misure pensate per il riquadro largo 330
@@ -225,9 +225,9 @@ Rectangle {
                     anchors.right: parent.right; anchors.rightMargin: 14
                     anchors.bottom: templateBar.top; anchors.bottomMargin: 12
                     text: qsTr("Inizia disegno")
-                    color: tileArea.containsMouse ? "#5f6b7a" : "#8b939e"
+                    color: tileArea.containsMouse ? Theme.accentText : Theme.text
                     font.pixelSize: Math.round(31 * tile.width / 330); font.bold: true
-                    style: Text.Raised; styleColor: "white"
+                    style: Text.Raised; styleColor: Theme.bar
                 }
                 MouseArea {
                     id: tileArea
@@ -243,14 +243,14 @@ Rectangle {
                     anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
                     anchors.margins: 1
                     height: 39
-                    color: tplArea.containsMouse ? "#e4e8ee" : "#eceef1"
-                    Rectangle { anchors.top: parent.top; width: parent.width; height: 1; color: "#b9bfc8" }
-                    VecIcon { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 22; height: 22; kind: "template"; stroke: "#5c6470" }
+                    color: tplArea.containsMouse ? Theme.hover : Theme.window
+                    Rectangle { anchors.top: parent.top; width: parent.width; height: 1; color: Theme.separator }
+                    VecIcon { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 22; height: 22; kind: "template"; stroke: Theme.muted3 }
                     Text {
                         x: 36; width: parent.width - 70; anchors.verticalCenter: parent.verticalCenter
-                        text: start.templateName; color: "#4a525e"; font.pixelSize: 14; elide: Text.ElideRight
+                        text: start.templateName; color: Theme.text; font.pixelSize: 14; elide: Text.ElideRight
                     }
-                    Text { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter; text: "▼"; color: "#4a525e"; font.pixelSize: 12 }
+                    Text { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter; text: "▼"; color: Theme.text; font.pixelSize: 12 }
                     MouseArea {
                         id: tplArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                         onClicked: { const p = templateBar.mapToGlobal(0, templateBar.height); start.popupTemplates(p.x, p.y, templateBar.width) }
@@ -314,7 +314,7 @@ Rectangle {
                         width: row.mode === 0 ? 176 : 68
                         height: row.mode === 0 ? 112 : 44
                         color: "#11151a"
-                        border.color: rowArea.containsMouse ? root.blue : "#545e6c"
+                        border.color: rowArea.containsMouse ? root.blue : Theme.separator
                         gradient: row.thumb === "" ? emptyThumb : null
                         Gradient { id: emptyThumb; GradientStop { position: 0; color: "#2a2f37" } GradientStop { position: 1; color: "#0c0e11" } }
                         Image {
@@ -420,7 +420,7 @@ Rectangle {
                     y: list.visibleArea.yPosition * list.height
                     width: 5; radius: 2
                     height: Math.max(30, list.visibleArea.heightRatio * list.height)
-                    color: "#7a8494"
+                    color: Theme.hoverBorder
                 }
             }
 
@@ -437,7 +437,7 @@ Rectangle {
                         required property var modelData
                         required property int index
                         width: 28; height: 26; radius: 2
-                        color: start.viewMode === index ? "#55617a" : vArea.containsMouse ? Theme.hover : "transparent"
+                        color: start.viewMode === index ? Theme.checked : vArea.containsMouse ? Theme.hover : "transparent"
                         VecIcon { anchors.centerIn: parent; width: 18; height: 18; kind: modelData.kind; stroke: start.viewMode === index ? "white" : Theme.muted2 }
                         MouseArea {
                             id: vArea; anchors.fill: parent; hoverEnabled: true
@@ -461,7 +461,7 @@ Rectangle {
                 width: parent.width
                 height: connectCol.height + 36
                 color: root.cardLight
-                border.color: "#aab1bb"
+                border.color: Theme.separator
                 Column {
                     id: connectCol
                     x: 18; y: 18; width: parent.width - 36
@@ -474,7 +474,7 @@ Rectangle {
                     Text {
                         width: parent.width; wrapMode: Text.WordWrap
                         text: qsTr("Un disegno che si vede male o un comando che manca? Scrivilo su GitHub, con il file se puoi.")
-                        color: "#3c4450"; font.pixelSize: 13
+                        color: Theme.muted3; font.pixelSize: 13
                     }
                     Item { width: 1; height: 4 }
                     BlueButton { label: qsTr("Segnala..."); onClicked: start.openLink("https://github.com/SamuDiPi/CartesioCAD/issues") }
@@ -487,7 +487,7 @@ Rectangle {
                     Text {
                         width: parent.width; wrapMode: Text.WordWrap
                         text: qsTr("CartesioCAD %1 è software libero (GPL-3): codice, novità e versioni nuove.").arg(start.version)
-                        color: "#3c4450"; font.pixelSize: 13
+                        color: Theme.muted3; font.pixelSize: 13
                     }
                     Item { width: 1; height: 4 }
                     BlueButton { label: qsTr("Vai al progetto"); onClicked: start.openLink("https://github.com/SamuDiPi/CartesioCAD") }
@@ -570,8 +570,8 @@ Rectangle {
                                         delegate: Rectangle {
                                             required property string modelData
                                             width: cmdText.width + 16; height: 24; radius: 2
-                                            color: cmdArea.containsMouse ? root.blue : "#3e4757"
-                                            Text { id: cmdText; anchors.centerIn: parent; text: parent.modelData; color: "white"; font.pixelSize: 12; font.family: "Consolas" }
+                                            color: cmdArea.containsMouse ? root.blue : Theme.hover
+                                            Text { id: cmdText; anchors.centerIn: parent; text: parent.modelData; color: cmdArea.containsMouse ? Theme.accentInk : "white"; font.pixelSize: 12; font.family: "Consolas" }
                                             MouseArea { id: cmdArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.runCommand(parent.modelData) }
                                         }
                                     }
@@ -604,8 +604,8 @@ Rectangle {
         id: bottomBar
         anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
         height: 64
-        color: "#2b3039"
-        Rectangle { width: parent.width; height: 1; color: "#1c2028" }
+        color: Theme.bar
+        Rectangle { width: parent.width; height: 1; color: Theme.border2 }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             height: parent.height
@@ -620,8 +620,8 @@ Rectangle {
                         anchors.fill: parent
                         visible: parent.active
                         gradient: Gradient {
-                            GradientStop { position: 0; color: "#3a414d" }
-                            GradientStop { position: 1; color: "#2b3039" }
+                            GradientStop { position: 0; color: Theme.hover }
+                            GradientStop { position: 1; color: Theme.bar }
                         }
                     }
                     // Tacca che indica la scheda attiva.

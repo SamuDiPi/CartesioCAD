@@ -1383,10 +1383,10 @@ private:
         bar_ = new QFrame(view_->overlayHost());
         bar_->setObjectName(QStringLiteral("TextEditorBar"));
         bar_->setStyleSheet(QStringLiteral(
-            "QFrame#TextEditorBar { background: rgba(38, 44, 54, 245); border: 1px solid #5a6476; border-radius: 3px; }"
+            "QFrame#TextEditorBar { background: rgba(35, 39, 44, 245); border: 1px solid #68727d; border-radius: 3px; }"
             "QToolButton { color: #e6e9ee; padding: 2px 7px; border: 1px solid transparent; border-radius: 2px; }"
-            "QToolButton:hover { border-color: #5a6476; }"
-            "QToolButton:checked { background: #3d8bfd; }"));
+            "QToolButton:hover { border-color: #68727d; }"
+            "QToolButton:checked { background: #5a3a32; }"));
         auto* layout = new QHBoxLayout(bar_);
         layout->setContentsMargins(5, 3, 5, 3);
         layout->setSpacing(4);

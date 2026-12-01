@@ -503,7 +503,7 @@ void MainWindow::showSwitchboardFront()
             return wrong;
         });
     dialog.setButtonText(FormDialog::Ok, tr("Crea i fronti"));
-    dialog.setSize(1040, 600);
+    dialog.setSize(1040, 640);
     if (dialog.exec() != QDialog::Accepted)
         return;
     s.setValue(QStringLiteral("FronteQuadro/pdf"), r.pdf);

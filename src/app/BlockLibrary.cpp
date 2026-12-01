@@ -217,7 +217,7 @@ private:
 QImage renderBlockPreview(const Document& doc, const BlockDef& def, int size)
 {
     QImage image(size, size, QImage::Format_ARGB32_Premultiplied);
-    image.fill(QColor(0x1b, 0x20, 0x27));
+    image.fill(QColor(0x17, 0x19, 0x1c));
     QPainter p(&image);
     p.setRenderHint(QPainter::Antialiasing, true);
     p.setRenderHint(QPainter::TextAntialiasing, true);

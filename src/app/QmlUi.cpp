@@ -261,7 +261,7 @@ protected:
         else
             onChoose_();
     }
-    void enterEvent(QEnterEvent*) override { setStyleSheet(QStringLiteral("background: #2f5d94;")); }
+    void enterEvent(QEnterEvent*) override { setStyleSheet(QStringLiteral("background: #5a3a32;")); }
     void leaveEvent(QEvent*) override { setStyleSheet(QString()); }
 
 private:

@@ -84,7 +84,7 @@ StartPage::StartPage(QWidget* parent) : QQuickWidget(parent)
     pool_->setMaxThreadCount(2);   // i file possono stare in cartelle di rete: pochi alla volta
     viewMode_ = std::clamp(startValue(QStringLiteral("viewMode"), 0).toInt(), 0, 2);
     setupQuickEngine(this);
-    setClearColor(QColor(0x3b, 0x44, 0x53));
+    setClearColor(QColor(0x23, 0x27, 0x2c));
     setResizeMode(QQuickWidget::SizeRootObjectToView);
     rootContext()->setContextProperty(QStringLiteral("start"), this);
     if (!qmlRootUi())   // nella scena unica il componente lo carica MainView.qml

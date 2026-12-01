@@ -49,7 +49,7 @@ Rectangle {
         width: checkLabel.implicitWidth + 26
         height: 28
         color: "transparent"
-        Rectangle { x: 2; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16; radius: 2; color: c.checked ? Theme.accent : "#20252d"; border.color: Theme.border
+        Rectangle { x: 2; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16; radius: 2; color: c.checked ? Theme.accent : Theme.field; border.color: Theme.border
             Text { anchors.centerIn: parent; visible: c.checked; text: "✓"; color: Theme.accentInk; font.pixelSize: 12 } }
         Text { id: checkLabel; x: 24; anchors.verticalCenter: parent.verticalCenter; text: c.text; color: Theme.text; font.pixelSize: 13 }
         MouseArea {
@@ -154,7 +154,7 @@ Rectangle {
         signal finished(string text)
         width: inputWidth
         height: 28
-        color: "#20252d"
+        color: Theme.field
         border.color: input.activeFocus ? Theme.accent : Theme.border
         radius: 3
         TextInput {
@@ -169,7 +169,7 @@ Rectangle {
             font.pixelSize: 13
             onTextEdited: f.edited(text)
             onEditingFinished: f.finished(text)
-            Text { visible: input.text.length === 0; text: f.placeholder; color: "#7d8796"; font: input.font }
+            Text { visible: input.text.length === 0; text: f.placeholder; color: Theme.muted; font: input.font }
         }
     }
 

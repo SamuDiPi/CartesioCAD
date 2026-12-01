@@ -205,7 +205,7 @@ Rectangle {
                         x: 6
                         spacing: 6
                         anchors.verticalCenter: parent.verticalCenter
-                        Rectangle { width: 14; height: 14; color: rowItem.modelData.color; border.color: "#141820"; anchors.verticalCenter: parent.verticalCenter }
+                        Rectangle { width: 14; height: 14; color: rowItem.modelData.color; border.color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
                         Text { text: rowItem.modelData.colorName; color: Theme.text; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
                     }
                     MouseArea { anchors.fill: parent; onClicked: { layers.select(rowItem.index); layers.pickColor(rowItem.index) } }

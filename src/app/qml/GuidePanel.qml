@@ -72,8 +72,8 @@ Rectangle {
                         width: tourList.width
                         height: card.height + 16
                         radius: 3
-                        color: cardArea.containsMouse ? "#323a48" : Theme.row
-                        border.color: "#3d4656"
+                        color: cardArea.containsMouse ? Theme.hover : Theme.row
+                        border.color: Theme.separator
                         MouseArea { id: cardArea; anchors.fill: parent; hoverEnabled: true; onClicked: guide.startTour(index) }
                         Column {
                             id: card
@@ -194,7 +194,7 @@ Rectangle {
                     font.pixelSize: 13
                     text: guide.query
                     onTextEdited: guide.search(text)
-                    Text { visible: input.text.length === 0; text: qsTr("Cerca: comando (TRIM, TR), argomento (tratteggio, stampa...)"); color: "#7d8796"; font: input.font }
+                    Text { visible: input.text.length === 0; text: qsTr("Cerca: comando (TRIM, TR), argomento (tratteggio, stampa...)"); color: Theme.muted; font: input.font }
                 }
             }
             ListView {
