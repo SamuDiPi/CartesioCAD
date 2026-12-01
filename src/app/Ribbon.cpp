@@ -103,7 +103,7 @@ Ribbon::Ribbon(QWidget* parent) : QQuickWidget(parent)
     rootContext()->setContextProperty(QStringLiteral("ribbon"), this);
     if (!qmlRootUi())   // nella scena unica il componente lo carica MainView.qml
         setSource(QUrl(QStringLiteral("qrc:/qml/Ribbon.qml")));
-    setFixedHeight(166);
+    setFixedHeight(kHeight);
 }
 
 void Ribbon::arrange(const QStringList& tabs, const QList<QPair<QString, QStringList>>& panels)

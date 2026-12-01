@@ -7,15 +7,18 @@ class QApplication;
 
 namespace cartesio::theme {
 
-// Palette del tema scuro.
+// Palette del tema Grafite (la stessa di qml/Theme.qml).
 inline const QColor kDrawingBackground{33, 40, 48};
-inline const QColor kWindow{59, 68, 83};
-inline const QColor kPanel{50, 58, 71};
-inline const QColor kPanelDark{40, 46, 57};
-inline const QColor kBorder{28, 32, 40};
-inline const QColor kText{230, 233, 238};
-inline const QColor kTextMuted{154, 163, 176};
-inline const QColor kAccent{59, 142, 234};
+inline const QColor kWindow{35, 39, 44};
+inline const QColor kPanel{42, 47, 53};
+inline const QColor kPanelDark{27, 30, 34};
+inline const QColor kBorder{16, 18, 20};
+inline const QColor kText{241, 243, 245};
+inline const QColor kTextMuted{174, 183, 193};
+inline const QColor kAccent{255, 122, 92};
+inline const QColor kOnAccent{29, 15, 11};   // testo e segni sopra il corallo
+// Nel disegno restano azzurri il menu delle maniglie, la finestra attiva e i campi: si distinguono dai comandi.
+inline const QColor kDrawingAccent{59, 142, 234};
 inline const QColor kIconStroke{214, 220, 230};
 inline const QColor kIconYellow{245, 197, 66};
 inline const QColor kIconBlue{88, 166, 255};

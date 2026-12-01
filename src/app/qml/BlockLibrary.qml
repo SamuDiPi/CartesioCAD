@@ -28,7 +28,7 @@ Rectangle {
         width: label.implicitWidth + 18
         height: 24
         radius: 2
-        color: sbArea.pressed ? Theme.checked : (sbArea.containsMouse ? "#56637a" : Theme.hover)
+        color: sbArea.pressed ? Theme.checked : (sbArea.containsMouse ? Theme.buttonHover : Theme.hover)
         border.color: Theme.hoverBorder
         Text { id: label; anchors.centerIn: parent; text: sb.text; color: Theme.text; font.pixelSize: 12 }
         MouseArea {
@@ -58,7 +58,7 @@ Rectangle {
                 id: search
                 x: 8; width: parent.width - 16
                 anchors.verticalCenter: parent.verticalCenter
-                color: Theme.text; selectionColor: Theme.accent; selectByMouse: true; clip: true
+                color: Theme.text; selectionColor: Theme.selection; selectByMouse: true; clip: true
                 font.pixelSize: 12
                 text: library.filter
                 onTextEdited: library.filter = text

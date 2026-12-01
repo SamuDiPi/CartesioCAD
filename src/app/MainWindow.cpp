@@ -505,7 +505,7 @@ QWidget* MainWindow::buildTopArea()
     appMenu->addSeparator();
     appMenu->addAction(closeAct_);
     appMenu->addAction(exitAct_);
-    auto* appAct = new QAction(icon(Icon::AppLogo), tr("CartesioCAD"), this);
+    auto* appAct = new QAction(icon(Icon::AppMark), tr("CartesioCAD"), this);
     appAct->setMenu(appMenu);
     ribbon->setQuickAccess(appAct, {newAct_, openAct_, saveAct_, saveAsAct_, undoAct_, redoAct_});
 

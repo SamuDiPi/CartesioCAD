@@ -15,7 +15,7 @@ Rectangle {
         width: label.implicitWidth + 24
         height: 26
         radius: 2
-        color: area.pressed ? Theme.checked : (area.containsMouse ? "#56637a" : Theme.hover)
+        color: area.pressed ? Theme.checked : (area.containsMouse ? Theme.buttonHover : Theme.hover)
         border.color: Theme.hoverBorder
         Text { id: label; anchors.centerIn: parent; text: b.text; color: Theme.text; font.pixelSize: 12 }
         MouseArea {
@@ -70,7 +70,7 @@ Rectangle {
             width: parent.width - 12
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.text
-            selectionColor: Theme.accent
+            selectionColor: Theme.selection
             selectByMouse: true
             clip: true
             font.pixelSize: 12
@@ -103,7 +103,7 @@ Rectangle {
             z: 2
             width: Math.max(t.width, t.tableWidth)
             height: 24
-            color: "#333a46"
+            color: Theme.raised
             Row {
                 height: parent.height
                 Repeater {
@@ -113,7 +113,7 @@ Rectangle {
                         width: modelData[1]
                         height: parent.height
                         Text { x: 6; width: parent.width - 8; anchors.verticalCenter: parent.verticalCenter; text: modelData[0]; color: Theme.muted3; font.pixelSize: 11; elide: Text.ElideRight }
-                        Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: "#262b34" }
+                        Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border2 }
                     }
                 }
             }
@@ -124,7 +124,7 @@ Rectangle {
             required property int index
             width: Math.max(t.width, t.tableWidth)
             height: 24
-            color: index === t.selected ? Theme.checked : (index % 2 ? "#2f3640" : "#2a303a")
+            color: index === t.selected ? Theme.checked : (index % 2 ? Theme.rowAlt : Theme.row)
             Row {
                 height: parent.height
                 Repeater {
@@ -159,7 +159,7 @@ Rectangle {
                                 width: parent.width - 8
                                 anchors.verticalCenter: parent.verticalCenter
                                 color: "#ffffff"
-                                selectionColor: Theme.accent
+                                selectionColor: Theme.selection
                                 font.pixelSize: 12
                                 clip: true
                                 onEditingFinished: { if (visible) { visible = false; t.cellEdited(rowItem.index, text) } }
@@ -227,7 +227,7 @@ Rectangle {
                     required property int index
                     width: tabLabel.implicitWidth + 24
                     height: 26
-                    color: index === panel.currentTab ? "#2a303a" : (tabArea.containsMouse ? "#353c48" : "transparent")
+                    color: index === panel.currentTab ? Theme.row : (tabArea.containsMouse ? Theme.tabHover : "transparent")
                     Rectangle { visible: index === panel.currentTab; width: parent.width; height: 2; color: Theme.accent }
                     Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === panel.currentTab ? "#ffffff" : Theme.muted3; font.pixelSize: 12 }
                     MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: panel.setTab(index) }
@@ -265,7 +265,7 @@ Rectangle {
                     Rectangle {
                         width: parent.width
                         height: 26
-                        color: "#333a46"
+                        color: Theme.raised
                         Text {
                             x: 8
                             anchors.verticalCenter: parent.verticalCenter
@@ -283,7 +283,7 @@ Rectangle {
                             required property int index
                             width: group.width
                             height: 22
-                            color: index % 2 ? "#2f3640" : "#2a303a"
+                            color: index % 2 ? Theme.rowAlt : Theme.row
                             Text { x: 24; width: parent.width * 0.5 - 24; anchors.verticalCenter: parent.verticalCenter; text: modelData.text; color: Theme.text; font.pixelSize: 12; elide: Text.ElideRight }
                             Text { x: parent.width * 0.5; width: parent.width * 0.5 - 6; anchors.verticalCenter: parent.verticalCenter; text: modelData.detail; color: Theme.muted2; font.pixelSize: 12; elide: Text.ElideRight }
                             MouseArea { anchors.fill: parent; onDoubleClicked: panel.openCheckItem(group.index, index) }
@@ -317,7 +317,7 @@ Rectangle {
                 width: parent.width
                 height: layersGrid.height + 26
                 color: "transparent"
-                border.color: "#4a5567"
+                border.color: Theme.fieldBorder
                 radius: 2
                 Text { x: 8; y: 4; text: qsTr("Layer"); color: Theme.muted2; font.pixelSize: 11 }
                 Column {

@@ -97,7 +97,7 @@ Rectangle {
         id: sectionRow
         Rectangle {
             height: 26
-            color: "#333a46"
+            color: Theme.raised
             Text {
                 x: 8
                 anchors.verticalCenter: parent.verticalCenter
@@ -146,7 +146,7 @@ Rectangle {
                     width: parent.width - 12
                     anchors.verticalCenter: parent.verticalCenter
                     color: Theme.text
-                    selectionColor: Theme.accent
+                    selectionColor: Theme.selection
                     selectByMouse: true
                     clip: true
                     font.pixelSize: 12

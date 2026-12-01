@@ -16,10 +16,10 @@ Rectangle {
         height: 26
         radius: 2
         opacity: enabled ? 1.0 : 0.4
-        color: b.primary ? (area.pressed ? "#1f6fc0" : (area.containsMouse ? "#3a8ee6" : Theme.accent))
-                         : (area.pressed ? Theme.checked : (area.containsMouse ? "#56637a" : Theme.hover))
+        color: b.primary ? (area.pressed ? Theme.accentDown : (area.containsMouse ? Theme.accentHover : Theme.accent))
+                         : (area.pressed ? Theme.checked : (area.containsMouse ? Theme.buttonHover : Theme.hover))
         border.color: b.primary ? Theme.accent : Theme.hoverBorder
-        Text { id: label; anchors.centerIn: parent; text: b.text; color: "#ffffff"; font.pixelSize: 12 }
+        Text { id: label; anchors.centerIn: parent; text: b.text; color: b.primary ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: if (b.enabled) b.clicked() }
     }
 
@@ -35,7 +35,7 @@ Rectangle {
                 required property int index
                 width: tabLabel.implicitWidth + 26
                 height: 28
-                color: index === guide.page ? "#2a303a" : (tabArea.containsMouse ? "#353c48" : "transparent")
+                color: index === guide.page ? Theme.row : (tabArea.containsMouse ? Theme.tabHover : "transparent")
                 Rectangle { visible: index === guide.page; width: parent.width; height: 2; color: Theme.accent }
                 Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === guide.page ? "#ffffff" : Theme.muted3; font.pixelSize: 12; font.bold: index === guide.page }
                 MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: guide.page = index }
@@ -72,7 +72,7 @@ Rectangle {
                         width: tourList.width
                         height: card.height + 16
                         radius: 3
-                        color: cardArea.containsMouse ? "#323a48" : "#2a303a"
+                        color: cardArea.containsMouse ? "#323a48" : Theme.row
                         border.color: "#3d4656"
                         MouseArea { id: cardArea; anchors.fill: parent; hoverEnabled: true; onClicked: guide.startTour(index) }
                         Column {
@@ -104,7 +104,7 @@ Rectangle {
                 spacing: 4
                 Text { text: guide.finished ? qsTr("Percorso completato") : qsTr("Passo %1 di %2").arg(guide.step + 1).arg(guide.stepCount); color: Theme.muted3; font.pixelSize: 11 }
                 Rectangle {
-                    width: parent.width; height: 6; radius: 3; color: "#2a303a"
+                    width: parent.width; height: 6; radius: 3; color: Theme.row
                     Rectangle {
                         width: parent.width * (guide.finished ? 1 : (guide.step + (guide.stepDone ? 1 : 0)) / Math.max(1, guide.stepCount))
                         height: parent.height; radius: 3; color: guide.finished ? "#5cc58a" : Theme.accent
@@ -116,7 +116,7 @@ Rectangle {
                 width: parent.width
                 height: stepColumn.height + 24
                 radius: 4
-                color: guide.stepDone ? "#20382c" : "#2a303a"
+                color: guide.stepDone ? "#20382c" : Theme.row
                 border.color: guide.stepDone ? "#5cc58a" : Theme.accent
                 border.width: 1.5
                 Column {
@@ -188,7 +188,7 @@ Rectangle {
                     width: parent.width - 16
                     anchors.verticalCenter: parent.verticalCenter
                     color: Theme.text
-                    selectionColor: Theme.accent
+                    selectionColor: Theme.selection
                     selectByMouse: true
                     clip: true
                     font.pixelSize: 13
@@ -217,7 +217,7 @@ Rectangle {
                     required property int index
                     width: ListView.view.width
                     height: 24
-                    color: rowArea.containsMouse ? "#353c48" : "transparent"
+                    color: rowArea.containsMouse ? Theme.tabHover : "transparent"
                     Text {
                         x: 12
                         width: parent.width - 16

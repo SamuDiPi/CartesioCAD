@@ -29,11 +29,11 @@ Rectangle {
         implicitWidth: Math.max(84, caption.implicitWidth + 24)
         implicitHeight: 26
         radius: 3
-        color: !enabled ? Theme.field : primary ? (fbArea.pressed ? Theme.checked : fbArea.containsMouse ? "#4c9bf0" : Theme.accent)
+        color: !enabled ? Theme.field : primary ? (fbArea.pressed ? Theme.accentDown : fbArea.containsMouse ? Theme.accentHover : Theme.accent)
                         : (fbArea.pressed ? Theme.checked : fbArea.containsMouse ? Theme.hover : Theme.field)
         border.color: primary ? Theme.accent : fbArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
         opacity: enabled ? 1 : 0.5
-        Text { id: caption; anchors.centerIn: parent; text: fb.label; color: Theme.text; font.pixelSize: 12 }
+        Text { id: caption; anchors.centerIn: parent; text: fb.label; color: fb.primary && fb.enabled ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
         MouseArea { id: fbArea; anchors.fill: parent; hoverEnabled: true; onClicked: fb.clicked() }
     }
 
@@ -58,7 +58,7 @@ Rectangle {
             width: parent.width - 12
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.text
-            selectionColor: Theme.accent
+            selectionColor: Theme.selection
             selectByMouse: true
             clip: true
             font.pixelSize: 12
@@ -131,7 +131,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     color: cr.on ? Theme.accent : Theme.field
                     border.color: cr.on ? Theme.accent : checkArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
-                    Text { anchors.centerIn: parent; text: "✓"; visible: cr.on; color: "white"; font.pixelSize: 11; font.bold: true }
+                    Text { anchors.centerIn: parent; text: "✓"; visible: cr.on; color: Theme.accentInk; font.pixelSize: 11; font.bold: true }
                 }
                 Text {
                     width: cr.width - 30 - (cr.f.indent || 0) * 22
@@ -349,7 +349,7 @@ Rectangle {
                         readOnly: !!ta.f.readOnly
                         wrapMode: TextEdit.Wrap
                         color: ta.f.readOnly ? Theme.muted3 : Theme.text
-                        selectionColor: Theme.accent
+                        selectionColor: Theme.selection
                         selectByMouse: true
                         font.pixelSize: ta.f.readOnly ? 11 : 12
                         onCursorRectangleChanged: flick.ensureVisible(cursorRectangle)

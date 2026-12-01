@@ -18,8 +18,8 @@ Rectangle {
                 readonly property bool current: index === tabs.currentIndex
                 width: label.implicitWidth + (modelData.closable ? 46 : 28)
                 height: parent.height
-                color: current ? Theme.drawing : (area.containsMouse ? "#3d4553" : "#333a46")
-                border.color: "#262b34"
+                color: current ? Theme.drawing : (area.containsMouse ? Theme.hover : Theme.raised)
+                border.color: Theme.border2
                 Rectangle { visible: tab.current; width: parent.width; height: 2; color: Theme.accent }
                 Text {
                     id: label
@@ -67,7 +67,7 @@ Rectangle {
         Rectangle {
             width: 30
             height: parent.height
-            color: plusArea.containsMouse ? "#3d4553" : "transparent"
+            color: plusArea.containsMouse ? Theme.hover : "transparent"
             Text {
                 anchors.centerIn: parent
                 text: "+"

@@ -19,7 +19,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             color: cb.model.checked && !cb.model.radio ? Theme.accent : Theme.field
             border.color: cb.model.checked ? Theme.accent : area.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
-            Text { anchors.centerIn: parent; visible: cb.model.checked && !cb.model.radio; text: "✓"; color: "white"; font.pixelSize: 11; font.bold: true }
+            Text { anchors.centerIn: parent; visible: cb.model.checked && !cb.model.radio; text: "✓"; color: Theme.accentInk; font.pixelSize: 11; font.bold: true }
             Rectangle { anchors.centerIn: parent; visible: cb.model.checked && cb.model.radio; width: 7; height: 7; radius: 4; color: Theme.accent }
         }
         Text { text: cb.model.text; color: Theme.text; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }

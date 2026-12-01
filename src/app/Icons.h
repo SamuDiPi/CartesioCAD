@@ -6,7 +6,7 @@ namespace cartesio {
 
 // Icone dell'interfaccia, disegnate via codice (vettoriali, nitide a ogni dimensione).
 enum class Icon {
-    AppLogo,
+    AppLogo, AppMark,   // AppMark: lo stesso segno, scuro, sopra il corallo
     New, Open, Save, SaveAs, Undo, Redo, Close,
     Line, Circle, Arc, Polyline, Rectangle, Ellipse, PointIcon, Hatch,
     TextSingle, TextMulti, DimLinear, DimAligned, DimRadius, DimDiameter,

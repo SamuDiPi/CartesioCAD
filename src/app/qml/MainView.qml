@@ -79,7 +79,7 @@ Rectangle {
     Loader {
         id: ribbonView
         width: parent.width
-        height: 166
+        height: 140   // come Ribbon::kHeight
         source: "qrc:/qml/Ribbon.qml"
     }
 

@@ -107,10 +107,12 @@ void lock(QPainter& p, bool closed)
 void draw(QPainter& p, Icon id)
 {
     switch (id) {
-    case Icon::AppLogo: {
-        p.setPen(stroke(Qt::white, 3.2));
+    case Icon::AppLogo:
+    case Icon::AppMark: {
+        const QColor mark = id == Icon::AppMark ? kOnAccent : QColor(Qt::white);
+        p.setPen(stroke(mark, 3.2));
         p.drawArc(QRectF(7, 7, 18, 18), 45 * 16, 270 * 16);
-        p.setPen(stroke(Qt::white, 1.4));
+        p.setPen(stroke(mark, 1.4));
         p.drawLine(QPointF(16, 3), QPointF(16, 29));
         p.drawLine(QPointF(3, 16), QPointF(29, 16));
         break;

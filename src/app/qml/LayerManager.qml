@@ -75,7 +75,7 @@ Rectangle {
             z: 2
             width: Math.max(table.width, root.tableWidth)
             height: 26
-            color: "#333a46"
+            color: Theme.raised
             Row {
                 height: parent.height
                 Repeater {
@@ -98,7 +98,7 @@ Rectangle {
                             font.pixelSize: 11
                             elide: Text.ElideRight
                         }
-                        Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: "#262b34" }
+                        Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border2 }
                     }
                 }
             }
@@ -120,7 +120,7 @@ Rectangle {
             required property int index
             width: Math.max(table.width, root.tableWidth)
             height: 26
-            color: index === layers.selectedRow ? Theme.checked : (index % 2 ? "#2f3640" : "#2a303a")
+            color: index === layers.selectedRow ? Theme.checked : (index % 2 ? Theme.rowAlt : Theme.row)
 
             function startEdit() { nameEdit.visible = true; nameEdit.text = modelData.name; nameEdit.selectAll(); nameEdit.forceActiveFocus() }
 
@@ -165,7 +165,7 @@ Rectangle {
                             width: parent.width - 8
                             anchors.verticalCenter: parent.verticalCenter
                             color: "#ffffff"
-                            selectionColor: Theme.accent
+                            selectionColor: Theme.selection
                             font.pixelSize: 12
                             clip: true
                             onEditingFinished: { if (visible) { visible = false; layers.rename(rowItem.index, text) } }

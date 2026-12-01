@@ -108,7 +108,7 @@ Item {
             anchors.leftMargin: 6
             anchors.verticalCenter: parent.verticalCenter
             text: cmd.prompt
-            color: "#9fd0ff"
+            color: Theme.accentText
             font.family: "Consolas"
             font.pixelSize: 13
             elide: Text.ElideMiddle
@@ -123,7 +123,7 @@ Item {
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             color: "#ffffff"
-            selectionColor: Theme.accent
+            selectionColor: Theme.selection
             selectByMouse: true
             focus: true
             clip: true

@@ -69,6 +69,8 @@ class Ribbon : public QQuickWidget {
     Q_PROPERTY(QString highlight READ highlight NOTIFY highlightChanged)
 
 public:
+    static constexpr int kHeight = 140;   // anche in MainView.qml
+
     explicit Ribbon(QWidget* parent = nullptr);
 
     // Crea il pannello nella scheda indicata (la scheda viene creata se non esiste).

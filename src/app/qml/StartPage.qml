@@ -9,8 +9,8 @@ Rectangle {
 
     readonly property color cardLight: "#d6d9de"
     readonly property color cardText: "#20252d"
-    readonly property color blue: "#0a6ed1"
-    readonly property color blueHover: "#2485e6"
+    readonly property color blue: Theme.accent
+    readonly property color blueHover: Theme.accentHover
 
     // ---------------------------------------------------------------- icone disegnate (niente immagini esterne)
     component VecIcon: Canvas {
@@ -101,10 +101,10 @@ Rectangle {
         id: bb
         property string label
         signal clicked()
-        width: parent ? parent.width : 260; height: 34; radius: 2
+        width: parent ? parent.width : 260; height: 34; radius: 7
         color: bbArea.pressed ? Qt.darker(root.blue, 1.15) : bbArea.containsMouse ? root.blueHover : root.blue
-        border.color: "#0b4f96"
-        Text { anchors.centerIn: parent; text: bb.label; color: "white"; font.pixelSize: 14; font.bold: true }
+        border.color: Theme.accentDown
+        Text { anchors.centerIn: parent; text: bb.label; color: Theme.accentInk; font.pixelSize: 14; font.bold: true }
         MouseArea { id: bbArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bb.clicked() }
     }
 
@@ -584,9 +584,9 @@ Rectangle {
                 Row {
                     spacing: 16
                     Rectangle {
-                        width: 220; height: 34; radius: 2
+                        width: 220; height: 34; radius: 7
                         color: helpArea.containsMouse ? root.blueHover : root.blue
-                        Text { anchors.centerIn: parent; text: qsTr("Guida dei comandi (AIUTO)"); color: "white"; font.pixelSize: 14; font.bold: true }
+                        Text { anchors.centerIn: parent; text: qsTr("Guida dei comandi (AIUTO)"); color: Theme.accentInk; font.pixelSize: 14; font.bold: true }
                         MouseArea { id: helpArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.runCommand("AIUTO") }
                     }
                     Text {

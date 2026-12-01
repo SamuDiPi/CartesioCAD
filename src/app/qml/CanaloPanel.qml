@@ -19,10 +19,10 @@ Rectangle {
         height: 28
         radius: 3
         opacity: enabled ? 1.0 : 0.45
-        color: primary ? (area.pressed && b.enabled ? "#2f6fc0" : (area.containsMouse && b.enabled ? "#4a8be0" : Theme.accent))
-                       : (area.pressed && b.enabled ? Theme.checked : (area.containsMouse && b.enabled ? "#56637a" : Theme.hover))
+        color: primary ? (area.pressed && b.enabled ? Theme.accentDown : (area.containsMouse && b.enabled ? Theme.accentHover : Theme.accent))
+                       : (area.pressed && b.enabled ? Theme.checked : (area.containsMouse && b.enabled ? Theme.buttonHover : Theme.hover))
         border.color: primary ? Theme.accent : Theme.hoverBorder
-        Text { id: label; anchors.centerIn: parent; text: b.text; color: "#ffffff"; font.pixelSize: 13 }
+        Text { id: label; anchors.centerIn: parent; text: b.text; color: b.primary ? Theme.accentInk : Theme.text; font.pixelSize: 13 }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -50,7 +50,7 @@ Rectangle {
         height: 28
         color: "transparent"
         Rectangle { x: 2; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16; radius: 2; color: c.checked ? Theme.accent : "#20252d"; border.color: Theme.border
-            Text { anchors.centerIn: parent; visible: c.checked; text: "✓"; color: "#ffffff"; font.pixelSize: 12 } }
+            Text { anchors.centerIn: parent; visible: c.checked; text: "✓"; color: Theme.accentInk; font.pixelSize: 12 } }
         Text { id: checkLabel; x: 24; anchors.verticalCenter: parent.verticalCenter; text: c.text; color: Theme.text; font.pixelSize: 13 }
         MouseArea {
             anchors.fill: parent
@@ -83,7 +83,7 @@ Rectangle {
             z: 2
             width: t.width
             height: 26
-            color: "#333a46"
+            color: Theme.raised
             Row {
                 height: parent.height
                 Repeater {
@@ -93,7 +93,7 @@ Rectangle {
                         width: t.colWidth(index)
                         height: parent.height
                         Text { x: 8; width: parent.width - 10; anchors.verticalCenter: parent.verticalCenter; text: t.columns[index][0]; color: Theme.muted3; font.pixelSize: 12; elide: Text.ElideRight }
-                        Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: "#262b34" }
+                        Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border2 }
                     }
                 }
             }
@@ -104,7 +104,7 @@ Rectangle {
             required property int index
             width: t.width
             height: 26
-            color: index === t.selected ? Theme.checked : (index % 2 ? "#2f3640" : "#2a303a")
+            color: index === t.selected ? Theme.checked : (index % 2 ? Theme.rowAlt : Theme.row)
             Row {
                 height: parent.height
                 Repeater {
@@ -163,7 +163,7 @@ Rectangle {
             width: parent.width - 16
             anchors.verticalCenter: parent.verticalCenter
             color: Theme.text
-            selectionColor: Theme.accent
+            selectionColor: Theme.selection
             selectByMouse: true
             clip: true
             font.pixelSize: 13
@@ -179,7 +179,7 @@ Rectangle {
         id: header
         width: parent.width
         height: headerColumn.height + 12
-        color: "#262b34"
+        color: Theme.border2
         Column {
             id: headerColumn
             x: 12; y: 8
@@ -246,7 +246,7 @@ Rectangle {
                         required property int index
                         width: tabLabel.implicitWidth + 32
                         height: 30
-                        color: index === root.tab ? Theme.window : (tabArea.containsMouse ? "#353c48" : "transparent")
+                        color: index === root.tab ? Theme.window : (tabArea.containsMouse ? Theme.tabHover : "transparent")
                         Rectangle { visible: index === root.tab; width: parent.width; height: 2; color: Theme.accent }
                         Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === root.tab ? "#ffffff" : Theme.muted3; font.pixelSize: 13; font.bold: index === root.tab }
                         MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: root.tab = index }
@@ -287,9 +287,9 @@ Rectangle {
                             width: chipLabel.implicitWidth + 20
                             height: 26
                             radius: 13
-                            color: modelData.key === canalo.category ? Theme.accent : (chipArea.containsMouse ? "#353c48" : "#2a303a")
+                            color: modelData.key === canalo.category ? Theme.accent : (chipArea.containsMouse ? Theme.tabHover : Theme.row)
                             border.color: Theme.border
-                            Text { id: chipLabel; anchors.centerIn: parent; text: modelData.label; color: "#ffffff"; font.pixelSize: 12 }
+                            Text { id: chipLabel; anchors.centerIn: parent; text: modelData.label; color: modelData.key === canalo.category ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
                             MouseArea { id: chipArea; anchors.fill: parent; hoverEnabled: true; onClicked: canalo.setCategory(modelData.key) }
                         }
                     }
@@ -382,7 +382,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         width: parent.width
         height: canalo.hasTray ? 34 : 0
-        color: canalo.quickLevel === 2 ? "#4a2a2e" : "#262b34"
+        color: canalo.quickLevel === 2 ? "#4a2a2e" : Theme.border2
         Text {
             x: 12
             anchors.verticalCenter: parent.verticalCenter

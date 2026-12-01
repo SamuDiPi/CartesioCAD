@@ -530,7 +530,7 @@ void CadView::drawGripMenu(QPainter& p) const
         const QRectF r = gripMenuItemRect(i);
         if (i == gripMenuHover_) {
             p.setPen(Qt::NoPen);
-            p.setBrush(theme::kAccent);
+            p.setBrush(theme::kDrawingAccent);
             p.drawRect(r.adjusted(1, 1, -1, -1));
         }
         p.setPen(QColor(230, 233, 238));
@@ -884,7 +884,7 @@ void CadView::drawOverlays(QPainter& p)
         QPolygonF outline;
         for (Vec2 v : vp->outline())
             outline << paperTransform().map(QPointF(v.x, v.y));
-        p.setPen(QPen(theme::kAccent, 3.0));
+        p.setPen(QPen(theme::kDrawingAccent, 3.0));
         p.setBrush(Qt::NoBrush);
         p.drawPolygon(outline);
     }
@@ -2194,7 +2194,7 @@ void CadView::drawDynamicInput(QPainter& p) const
     }
     for (int i = 0; i < fields.size(); ++i) {
         const QRectF box(x, y, std::max(70.0, fm.horizontalAdvance(fields[i]) + 14), rowH);
-        p.setPen(QPen(i == active ? theme::kAccent : QColor(90, 100, 118), 1.0));
+        p.setPen(QPen(i == active ? theme::kDrawingAccent : QColor(90, 100, 118), 1.0));
         p.setBrush(QColor(30, 34, 42, 240));
         p.drawRect(box);
         p.setPen(QColor(240, 242, 246));

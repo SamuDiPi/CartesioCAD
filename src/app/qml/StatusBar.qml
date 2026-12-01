@@ -23,8 +23,8 @@ Rectangle {
         y: 3
         width: 24
         height: parent.height - 3
-        color: listArea.containsMouse ? "#3d4553" : "#333a46"
-        border.color: "#262b34"
+        color: listArea.containsMouse ? Theme.hover : Theme.raised
+        border.color: Theme.border2
         Text { anchors.centerIn: parent; text: "\u2261"; color: Theme.muted3; font.pixelSize: 15 }
         Tip {
             id: listArea
@@ -62,8 +62,8 @@ Rectangle {
                 readonly property bool current: index === sbar.layoutTabs.currentIndex
                 width: label.implicitWidth + 24
                 height: parent.height
-                color: current ? Theme.drawing : (area.containsMouse ? "#3d4553" : "#333a46")
-                border.color: current ? Theme.accent : "#262b34"
+                color: current ? Theme.drawing : (area.containsMouse ? Theme.hover : Theme.raised)
+                border.color: current ? Theme.accent : Theme.border2
                 Text {
                     id: label
                     anchors.centerIn: parent
@@ -90,7 +90,7 @@ Rectangle {
         Rectangle {
             width: 26
             height: parent.height
-            color: plus.containsMouse ? "#3d4553" : "transparent"
+            color: plus.containsMouse ? Theme.hover : "transparent"
             Text { anchors.centerIn: parent; text: "+"; color: Theme.muted3; font.pixelSize: 16 }
             Tip {
                 id: plus
@@ -113,7 +113,7 @@ Rectangle {
         width: Math.max(220, Math.min(460, rightGroup.x - 20))
         height: 22
         radius: 3
-        color: "#262c35"
+        color: Theme.raised
         border.color: Theme.accent
         clip: true
         // Barra indeterminata: un tratto che scorre.
@@ -124,7 +124,7 @@ Rectangle {
             height: 6
             radius: 3
             anchors.verticalCenter: parent.verticalCenter
-            color: "#3a4352"
+            color: Theme.hover
             clip: true
             Rectangle {
                 width: 36
@@ -156,7 +156,7 @@ Rectangle {
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             text: qsTr("Annulla")
-            color: cancelArea.containsMouse ? "#ffffff" : "#9fd0ff"
+            color: cancelArea.containsMouse ? "#ffffff" : Theme.accentText
             font.pixelSize: 12
             font.underline: cancelArea.containsMouse
             MouseArea { id: cancelArea; anchors.fill: parent; hoverEnabled: true; onClicked: sbar.cancelLoading() }
@@ -185,10 +185,10 @@ Rectangle {
         Rectangle {
             width: spaceLabel.implicitWidth + 22
             height: 22
-            color: spaceArea.containsMouse && sbar.spaceEnabled ? "#2c3644" : Theme.drawing
+            color: spaceArea.containsMouse && sbar.spaceEnabled ? Theme.tabHover : Theme.drawing
             border.color: Theme.accent
             opacity: sbar.spaceEnabled ? 1 : 0.6
-            Text { id: spaceLabel; anchors.centerIn: parent; text: sbar.spaceText; color: "#e6e6e6"; font.pixelSize: 12 }
+            Text { id: spaceLabel; anchors.centerIn: parent; text: sbar.spaceText; color: Theme.text; font.pixelSize: 12 }
             Tip {
                 id: spaceArea
                 anchors.fill: parent
@@ -201,7 +201,7 @@ Rectangle {
             width: scaleLabel.implicitWidth + 16
             height: 22
             radius: 2
-            color: scaleArea.containsMouse ? "#3d4553" : "transparent"
+            color: scaleArea.containsMouse ? Theme.hover : "transparent"
             opacity: sbar.viewportScaleEnabled ? 1 : 0.5
             Text { id: scaleLabel; anchors.centerIn: parent; text: sbar.viewportScale; color: Theme.text; font.pixelSize: 12 }
             Tip {
@@ -220,7 +220,7 @@ Rectangle {
             visible: sbar.viewportVisible
             width: 26; height: 24
             radius: 2
-            color: lockArea.containsMouse ? "#3d4553" : "transparent"
+            color: lockArea.containsMouse ? Theme.hover : "transparent"
             Image { anchors.centerIn: parent; source: sbar.lockIcon; sourceSize: Qt.size(18, 18) }
             Tip { id: lockArea; anchors.fill: parent; tip: sbar.lockTip; onClicked: sbar.clickLock() }
         }
@@ -230,7 +230,7 @@ Rectangle {
             width: annoLabel.implicitWidth + 16
             height: 22
             radius: 2
-            color: annoArea.containsMouse ? "#3d4553" : "transparent"
+            color: annoArea.containsMouse ? Theme.hover : "transparent"
             Text { id: annoLabel; anchors.centerIn: parent; text: sbar.annoScale + " ▾"; color: Theme.text; font.pixelSize: 12 }
             Tip {
                 id: annoArea
@@ -252,7 +252,7 @@ Rectangle {
                 width: modelData.hasMenu ? 38 : 28
                 height: 24
                 radius: 2
-                color: modelData.checked ? Theme.checked : (toggleArea.containsMouse ? "#3d4553" : "transparent")
+                color: modelData.checked ? Theme.checked : (toggleArea.containsMouse ? Theme.hover : "transparent")
                 border.color: modelData.checked ? Theme.accent : "transparent"
                 Image {
                     x: 5

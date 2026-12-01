@@ -8,12 +8,60 @@ Rectangle {
     property int currentTab: 0
     onCurrentTabChanged: scheduleFit()
 
-    // Pannelli che non ci stanno: si chiudono prima quelli con priorità più bassa, a parità quelli più a destra.
+    readonly property int rowHeight: 32
+
+    FontMetrics { id: labelMetrics; font.pixelSize: 12 }
+
+    // Larghezza di un pulsante con il nome o con la sola icona.
+    function buttonWidth(action, named) {
+        if (!action)
+            return 0
+        const arrow = action.hasMenu ? 12 : 0
+        return named ? Math.ceil(labelMetrics.advanceWidth(action.shortText)) + 36 + arrow : 30 + arrow
+    }
+    // Larghezza di una griglia di due righe riempita per colonne.
+    function gridWidth(actions, named) {
+        let total = 0
+        for (let i = 0; i < actions.length; i += 2)
+            total += Math.max(buttonWidth(actions[i], named), buttonWidth(actions[i + 1], named)) + (i > 0 ? 2 : 0)
+        return total
+    }
+
+    // Se i pannelli non ci stanno, i meno importanti (a parità quelli più a destra) si chiudono in un pulsante con il
+    // nome e il menu dei comandi, e altri mostrano solo le icone. Due pannelli chiusi vicini stanno uno sopra l'altro,
+    // sulle due righe. Fra le combinazioni che ci stanno si prende quella che toglie meno ai più importanti.
     function scheduleFit() { fitTimer.restart() }
     Timer {
         id: fitTimer
         interval: 0
         onTriggered: root.fitPanels()
+    }
+    // Posizione di ogni pannello con questi livelli; restituisce la larghezza di tutta la barra.
+    function place(items, widths, levels, apply) {
+        let x = 0
+        for (let i = 0; i < items.length; ++i) {
+            if (levels[i] < 2) {
+                if (apply) {
+                    items[i].x = x
+                    items[i].lower = false
+                }
+                x += widths[i][levels[i]]
+                continue
+            }
+            const pair = i + 1 < items.length && levels[i + 1] === 2
+            if (apply) {
+                items[i].x = x
+                items[i].lower = false
+                if (pair) {
+                    items[i + 1].x = x
+                    items[i + 1].lower = true
+                }
+            }
+            x += pair ? Math.max(widths[i][2], widths[i + 1][2]) : widths[i][2]
+            if (pair)
+                ++i
+        }
+        return x
     }
     function fitPanels() {
         const items = []
@@ -22,32 +70,44 @@ Rectangle {
             if (it)
                 items.push(it)
         }
-        let total = 0
-        for (const it of items)
-            total += it.fullWidth
-        const available = panels.width - 4
-        const order = items.map((it, i) => ({ it: it, i: i, p: it.model ? it.model.priority : 0 }))
-        order.sort((a, b) => a.p !== b.p ? a.p - b.p : b.i - a.i)
-        const close = new Set()
-        for (const o of order) {
-            if (total <= available)
-                break
-            close.add(o.it)
-            total -= o.it.fullWidth - o.it.collapsedWidth
-        }
-        // Secondo giro: si riaprono i pannelli chiusi più importanti che ci stanno nello spazio rimasto.
-        for (let k = order.length - 1; k >= 0; --k) {
-            const o = order[k]
-            if (!close.has(o.it))
-                continue
-            const extra = o.it.fullWidth - o.it.collapsedWidth
-            if (total + extra <= available) {
-                close.delete(o.it)
-                total += extra
+        const widths = items.map((it) => [it.fullWidth, it.compactWidth, it.collapsedWidth])
+        const levels = items.map(() => 0)
+        const available = panels.width
+        const fits = () => place(items, widths, levels, false) <= available
+        // Al quadrato: meglio chiudere più gruppi secondari che togliere i nomi a uno principale.
+        const weight = (i) => Math.pow((items[i].model ? items[i].model.priority : 0) + 1, 2)
+        const order = items.map((it, i) => i)
+        order.sort((a, b) => weight(a) - weight(b) || b - a)
+        // I primi `closed` (i meno importanti) chiusi, i `compact` dopo con le sole icone. Chiudere toglie più del
+        // doppio che nascondere i nomi.
+        let best = null
+        for (let closed = 0; closed <= order.length; ++closed) {
+            for (let compact = 0; closed + compact <= order.length; ++compact) {
+                let loss = 0
+                for (let k = 0; k < order.length; ++k) {
+                    levels[order[k]] = k < closed ? 2 : k < closed + compact ? 1 : 0
+                    loss += [0, 1, 2.2][levels[order[k]]] * weight(order[k])
+                }
+                if ((best === null || loss < best.loss) && fits())
+                    best = { loss: loss, levels: levels.slice() }
             }
         }
-        for (const it of items)
-            it.collapsed = close.has(it)
+        for (let i = 0; i < levels.length; ++i)
+            levels[i] = best ? best.levels[i] : 2
+        // Lo spazio rimasto va ai pannelli più importanti: si riaprono quanto possibile.
+        for (let k = order.length - 1; k >= 0; --k) {
+            const i = order[k]
+            for (let level = 0; level < levels[i]; ++level) {
+                const before = levels[i]
+                levels[i] = level
+                if (fits())
+                    break
+                levels[i] = before
+            }
+        }
+        for (let i = 0; i < items.length; ++i)
+            items[i].level = levels[i]
+        panelRow.width = place(items, widths, levels, true)
     }
     // Schede contestuali (Editor di testo): la barra le seleziona quando compaiono.
     Connections {
@@ -76,14 +136,14 @@ Rectangle {
         onPressed: { tipTimer.stop(); ui.hideToolTip() }
     }
 
-    // Sfondo dei pulsanti: evidenziato al passaggio, blu se premuto o spuntato.
+    // Sfondo dei pulsanti: evidenziato al passaggio, color corallo scuro se premuto o spuntato.
     component ButtonFrame: Rectangle {
         property bool hovered: false
         property bool down: false
         property bool checked: false
-        radius: 2
+        radius: 6
         color: down || checked ? Theme.checked : (hovered ? Theme.hover : "transparent")
-        border.color: down || checked ? Theme.accent : (hovered ? Theme.hoverBorder : "transparent")
+        border.color: down || checked ? Theme.accent : "transparent"
     }
 
     // Cornice arancione dei percorsi guidati sul pulsante da usare.
@@ -104,114 +164,79 @@ Rectangle {
         }
     }
 
-    // Pulsante grande: icona 32 px e testo sotto; con un menu, la parte bassa apre le varianti.
-    component LargeButton: Item {
-        id: big
+    // Pulsante: icona 20 px, nome facoltativo, freccia del menu.
+    component ToolButton: Item {
+        id: tool
         property var action
-        width: Math.max(54, label.implicitWidth + 10)
-        height: 84
-        opacity: action && action.enabled ? 1 : 0.4
-        ButtonFrame {
-            anchors.fill: parent
-            hovered: iconArea.containsMouse || menuArea.containsMouse
-            down: iconArea.pressed
-            checked: big.action && big.action.checked
-        }
-        GuideFrame { action: big.action; z: 5 }
-        Image {
-            id: iconImage
-            source: big.action ? big.action.icon : ""
-            sourceSize: Qt.size(32, 32)
-            width: 32; height: 32
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: 6
-        }
-        Text {
-            id: label
-            text: big.action ? big.action.text + (big.action.hasMenu ? " ▾" : "") : ""
-            color: Theme.text
-            font.pixelSize: 11
-            horizontalAlignment: Text.AlignHCenter
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: 42
-            lineHeight: 0.95
-        }
-        TipArea {
-            id: iconArea
-            anchors.fill: parent
-            anchors.bottomMargin: big.action && big.action.hasMenu ? parent.height - 40 : 0
-            tip: big.action ? big.action.tooltip : ""
-            onClicked: if (big.action) big.action.trigger()
-        }
-        TipArea {
-            id: menuArea
-            visible: big.action && big.action.hasMenu
-            anchors.fill: parent
-            anchors.topMargin: 40
-            tip: big.action ? big.action.tooltip : ""
-            onClicked: {
-                const p = big.mapToGlobal(0, big.height)
-                big.action.popup(p.x, p.y)
-            }
-        }
-    }
-
-    // Pulsante piccolo: icona 16 px, testo facoltativo, freccia del menu.
-    component SmallButton: Item {
-        id: small
-        property var action
-        property bool showText: true
-        width: row.implicitWidth + 8
-        height: 26
-        visible: action && action.visible
-        opacity: action && action.enabled ? 1 : 0.4
+        property bool named: true
+        width: root.buttonWidth(action, named)
+        height: root.rowHeight
+        opacity: action && action.enabled ? 1 : 0.45
         ButtonFrame {
             anchors.fill: parent
             hovered: area.containsMouse
             down: area.pressed
-            checked: small.action && small.action.checked
+            checked: tool.action && tool.action.checked
         }
-        GuideFrame { action: small.action; z: 5 }
-        Row {
-            id: row
-            x: 4
-            spacing: 5
+        GuideFrame { action: tool.action; z: 5 }
+        Image {
+            id: toolIcon
+            x: Math.min(5, (tool.width - width) / 2)
             anchors.verticalCenter: parent.verticalCenter
-            Image {
-                source: small.action ? small.action.icon : ""
-                sourceSize: Qt.size(16, 16)
-                width: 16; height: 16
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                visible: small.showText
-                text: small.action ? small.action.shortText : ""
-                color: Theme.text
-                font.pixelSize: 11
-                anchors.verticalCenter: parent.verticalCenter
-            }
-            Text {
-                visible: small.action && small.action.hasMenu
-                text: "▾"
-                color: Theme.muted
-                font.pixelSize: 10
-                anchors.verticalCenter: parent.verticalCenter
-            }
+            source: tool.action ? tool.action.icon : ""
+            sourceSize: Qt.size(20, 20)
+            width: 20; height: 20
+        }
+        Text {
+            visible: tool.named
+            x: 30
+            anchors.verticalCenter: parent.verticalCenter
+            text: tool.action ? tool.action.shortText : ""
+            color: Theme.text
+            font.pixelSize: 12
+        }
+        Text {
+            visible: tool.action && tool.action.hasMenu
+            anchors.right: parent.right
+            anchors.rightMargin: 4
+            anchors.verticalCenter: parent.verticalCenter
+            text: "▾"
+            color: Theme.muted
+            font.pixelSize: 11
         }
         TipArea {
             id: area
             anchors.fill: parent
-            tip: small.action ? small.action.tooltip : ""
+            tip: tool.action ? tool.action.tooltip : ""
             onClicked: (mouse) => {
-                if (!small.action)
+                if (!tool.action)
                     return
                 // Con un menu: la freccia lo apre, il resto esegue il comando.
-                if (small.action.hasMenu && mouse.x > small.width - 14) {
-                    const p = small.mapToGlobal(0, small.height)
-                    small.action.popup(p.x, p.y)
+                if (tool.action.hasMenu && mouse.x > tool.width - 18) {
+                    const p = tool.mapToGlobal(0, tool.height)
+                    tool.action.popup(p.x, p.y)
                 } else {
-                    small.action.trigger()
+                    tool.action.trigger()
                 }
+            }
+        }
+    }
+
+    // Pulsanti su due righe, riempite per colonne.
+    component ToolGrid: Grid {
+        id: toolGrid
+        property var actions: []
+        property bool named: true
+        rows: 2
+        flow: Grid.TopToBottom
+        columnSpacing: 2
+        rowSpacing: 2
+        Repeater {
+            model: toolGrid.actions
+            delegate: ToolButton {
+                required property var modelData
+                action: modelData
+                named: toolGrid.named
             }
         }
     }
@@ -221,11 +246,13 @@ Rectangle {
         id: combo
         property var model
         width: model ? model.width : 160
-        height: 24
+        height: root.rowHeight
         opacity: model && model.enabled ? 1 : 0.45
         Rectangle {
             anchors.fill: parent
-            radius: 2
+            anchors.topMargin: 2
+            anchors.bottomMargin: 2
+            radius: 6
             color: Theme.field
             border.color: comboArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
         }
@@ -246,7 +273,7 @@ Rectangle {
             Text {
                 text: combo.model ? combo.model.currentText : ""
                 color: Theme.text
-                font.pixelSize: 11
+                font.pixelSize: 12
                 elide: Text.ElideRight
                 anchors.verticalCenter: parent.verticalCenter
             }
@@ -269,24 +296,77 @@ Rectangle {
         }
     }
 
-    // Un pannello: colonne di pulsanti e titolo in basso.
-    component Panel: Rectangle {
+    // Un pannello: due righe di comandi e il titolo in basso.
+    component Panel: Item {
         id: panel
         property var model
-        // Chiuso quando non c'è posto: un pulsante con il nome che apre un menu con i comandi del pannello.
-        property bool collapsed: false
-        readonly property int fullWidth: content.implicitWidth + 12
-        readonly property int collapsedWidth: Math.max(64, collapsedLabel.implicitWidth + 16)
-        width: collapsed ? collapsedWidth : fullWidth
-        height: parent ? parent.height : 104
-        color: Theme.window
+        property int level: 0   // 0 con i nomi, 1 solo icone, 2 chiuso: un pulsante che apre il menu con i comandi
+        property bool lower: false   // chiuso, nella riga in basso
+        // Gruppi di comandi, nell'ordine: con il nome, solo icone, elenchi a discesa. Le colonne vicine dello stesso
+        // tipo si uniscono, così riempiono tutte e due le righe. I comandi nascosti non contano.
+        readonly property var groups: {
+            const out = []
+            const add = (kind, actions) => {
+                const shown = actions.filter((a) => a && a.visible)
+                if (shown.length === 0)
+                    return
+                const last = out[out.length - 1]
+                if (last && last.kind === kind)
+                    last.actions = last.actions.concat(shown)
+                else
+                    out.push({ kind: kind, actions: shown, combos: [] })
+            }
+            for (const c of (panel.model ? panel.model.columns : [])) {
+                if (c.kind === "large") {
+                    add("named", [c.action])
+                } else if (c.kind === "small") {
+                    add(c.showText ? "named" : "icons", Array.from(c.actions))
+                } else {
+                    const below = []
+                    for (const line of c.rows)
+                        for (const a of line)
+                            below.push(a)
+                    const combos = Array.from(c.combos)
+                    // Un solo elenco: i suoi comandi stanno sotto, in una riga; altrimenti accanto, su due righe.
+                    out.push({ kind: "combos", combos: combos, actions: combos.length === 1 ? below : [] })
+                    if (combos.length > 1)
+                        add("icons", below)
+                }
+            }
+            return out
+        }
+        function groupWidth(g, named) {
+            if (g.kind !== "combos")
+                return root.gridWidth(g.actions, named && g.kind === "named")
+            let combos = 0
+            for (let i = 0; i < g.combos.length; i += 2)
+                combos += Math.max(g.combos[i].width, g.combos[i + 1] ? g.combos[i + 1].width : 0) + (i > 0 ? 4 : 0)
+            let below = 0
+            for (const a of g.actions)
+                below += a.visible ? root.buttonWidth(a, false) - 6 : 0
+            return Math.max(combos, below)
+        }
+        function contentWidth(named) {
+            let total = 0
+            for (let i = 0; i < panel.groups.length; ++i)
+                total += panel.groupWidth(panel.groups[i], named) + (i > 0 ? content.spacing : 0)
+            return total
+        }
+        readonly property int collapsedWidth: Math.ceil(collapsedLabel.implicitWidth) + 46
+        readonly property int fullWidth: Math.max(contentWidth(true), Math.ceil(titleText.implicitWidth)) + 17
+        readonly property int compactWidth: Math.max(contentWidth(false), Math.ceil(titleText.implicitWidth)) + 17
+        width: level === 2 ? collapsedWidth : level === 1 ? compactWidth : fullWidth
+        onCollapsedWidthChanged: root.scheduleFit()
+        height: parent ? parent.height : 98
         onFullWidthChanged: root.scheduleFit()
+        onCompactWidthChanged: root.scheduleFit()
         Item {
             id: collapsedButton
-            visible: panel.collapsed
-            x: 3; y: 3
-            width: parent.width - 6
-            height: 84
+            visible: panel.level === 2
+            x: 6
+            y: panel.lower ? 6 + root.rowHeight + 2 : 6
+            width: collapsedLabel.implicitWidth + 38
+            height: root.rowHeight
             ButtonFrame {
                 anchors.fill: parent
                 hovered: collapsedArea.containsMouse
@@ -294,18 +374,18 @@ Rectangle {
             }
             Image {
                 source: panel.model ? panel.model.icon : ""
-                sourceSize: Qt.size(32, 32)
-                width: 32; height: 32
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: 6
+                sourceSize: Qt.size(20, 20)
+                width: 20; height: 20
+                x: 5
+                anchors.verticalCenter: parent.verticalCenter
             }
             Text {
                 id: collapsedLabel
                 text: (panel.model ? panel.model.title : "") + " \u25BE"
                 color: Theme.text
-                font.pixelSize: 11
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: 44
+                font.pixelSize: 12
+                x: 30
+                anchors.verticalCenter: parent.verticalCenter
             }
             TipArea {
                 id: collapsedArea
@@ -319,61 +399,50 @@ Rectangle {
         }
         Row {
             id: content
-            visible: !panel.collapsed
-            x: 6
-            y: 3
-            spacing: 3
-            height: 86
+            visible: panel.level < 2
+            x: 8
+            y: 6
+            spacing: 6
             Repeater {
-                model: panel.model ? panel.model.columns : []
+                model: panel.groups
                 delegate: Loader {
+                    id: groupLoader
                     required property var modelData
-                    anchors.verticalCenter: parent.verticalCenter
-                    sourceComponent: modelData.kind === "large" ? largeColumn
-                                   : modelData.kind === "small" ? smallColumn : comboColumn
+                    sourceComponent: modelData.kind === "combos" ? comboGroup : toolGroup
                     Component {
-                        id: largeColumn
-                        LargeButton { action: modelData.action }
-                    }
-                    Component {
-                        id: smallColumn
-                        Column {
-                            id: smallCol
-                            spacing: 2
-                            property bool withText: modelData.showText
-                            Repeater {
-                                model: modelData.actions
-                                delegate: SmallButton {
-                                    required property var modelData
-                                    action: modelData
-                                    showText: smallCol.withText
-                                }
-                            }
+                        id: toolGroup
+                        ToolGrid {
+                            actions: groupLoader.modelData.actions
+                            named: groupLoader.modelData.kind === "named" && panel.level === 0
                         }
                     }
                     Component {
-                        id: comboColumn
+                        id: comboGroup
                         Column {
-                            spacing: 3
-                            Repeater {
-                                model: modelData.combos
-                                delegate: Combo {
-                                    required property var modelData
-                                    model: modelData
+                            spacing: 2
+                            Grid {
+                                rows: 2
+                                flow: Grid.TopToBottom
+                                columnSpacing: 4
+                                rowSpacing: 2
+                                Repeater {
+                                    model: groupLoader.modelData.combos
+                                    delegate: Combo {
+                                        required property var modelData
+                                        model: modelData
+                                    }
                                 }
                             }
-                            Repeater {
-                                model: modelData.rows
-                                delegate: Row {
-                                    required property var modelData
-                                    spacing: 1
-                                    Repeater {
-                                        model: modelData
-                                        delegate: SmallButton {
-                                            required property var modelData
-                                            action: modelData
-                                            showText: false
-                                        }
+                            Row {
+                                visible: groupLoader.modelData.actions.length > 0
+                                Repeater {
+                                    model: groupLoader.modelData.actions
+                                    delegate: ToolButton {
+                                        required property var modelData
+                                        visible: modelData && modelData.visible
+                                        action: modelData
+                                        named: false
+                                        width: root.buttonWidth(modelData, false) - 6
                                     }
                                 }
                             }
@@ -382,42 +451,42 @@ Rectangle {
                 }
             }
         }
-        Rectangle {
-            anchors.left: parent.left
-            anchors.right: parent.right
+        Text {
+            id: titleText
+            visible: panel.level < 2
+            x: 14
             anchors.bottom: parent.bottom
-            height: 17
-            color: Theme.panelTitle
-            Text {
-                anchors.centerIn: parent
-                text: panel.model ? panel.model.title : ""
-                color: Theme.muted2
-                font.pixelSize: 10
-            }
+            anchors.bottomMargin: 4
+            text: panel.model ? panel.model.title : ""
+            color: Theme.muted
+            font.pixelSize: 11
         }
         Rectangle {
+            visible: panel.level < 2
             anchors.right: parent.right
+            y: 10
             width: 1
-            height: parent.height
+            height: parent.height - 20
             color: Theme.separator
         }
     }
 
-    // ---------------------------------------------------------------- barra di accesso rapido
+    // ---------------------------------------------------------------- testata: logo, accesso rapido, schede, guida
 
     Rectangle {
-        id: quickBar
+        id: header
         width: parent.width
-        height: 34
+        height: 41
         color: Theme.bar
         Row {
-            x: 4
+            id: quickRow
+            x: 8
             spacing: 2
             anchors.verticalCenter: parent.verticalCenter
             Rectangle {
-                width: 34; height: 28
-                radius: 3
-                color: appArea.containsMouse ? "#c94a3d" : "#b03a2e"
+                width: 32; height: 32
+                radius: 7
+                color: appArea.containsMouse ? Theme.accentHover : Theme.accent
                 Image {
                     anchors.centerIn: parent
                     source: ribbon.appAction ? ribbon.appAction.icon : ""
@@ -433,49 +502,116 @@ Rectangle {
                     }
                 }
             }
-            Item { width: 6; height: 1 }
+            Item { width: 4; height: 1 }
             Repeater {
                 model: ribbon.quickActions
-                delegate: SmallButton {
+                delegate: ToolButton {
                     required property var modelData
+                    visible: modelData && modelData.visible
                     action: modelData
-                    showText: false
+                    named: false
+                }
+            }
+        }
+        // Le schede scorrono con la rotella se la finestra è stretta.
+        Flickable {
+            id: tabFlick
+            anchors.left: quickRow.right
+            anchors.leftMargin: 10
+            height: parent.height
+            width: Math.min(tabRow.width, helpButton.x - x - 10)
+            contentWidth: tabRow.width
+            contentHeight: height
+            clip: true
+            flickableDirection: Flickable.HorizontalFlick
+            boundsBehavior: Flickable.StopAtBounds
+            WheelHandler {
+                orientation: Qt.Vertical
+                property: "contentX"
+                rotationScale: -3
+            }
+            // La scheda scelta resta visibile.
+            function showTab(item) {
+                if (item.x < contentX)
+                    contentX = item.x
+                else if (item.x + item.width > contentX + width)
+                    contentX = item.x + item.width - width
+            }
+            Row {
+                id: tabRow
+                height: tabFlick.height
+                Repeater {
+                    model: ribbon.tabs
+                    delegate: Rectangle {
+                        id: tabItem
+                        required property var modelData
+                        required property int index
+                        readonly property bool current: index === root.currentTab
+                        width: tabText.implicitWidth + 26
+                        height: parent.height
+                        color: tabArea.containsMouse && !current ? Theme.tabHover : "transparent"
+                        onCurrentChanged: if (current) tabFlick.showTab(tabItem)
+                        // Scheda contestuale: sfondo corallo scuro, come la scheda di un editor aperto.
+                        Rectangle {
+                            visible: tabItem.modelData.contextual === true
+                            anchors.fill: parent
+                            anchors.margins: 5
+                            radius: 6
+                            color: Theme.checked
+                        }
+                        Rectangle {
+                            visible: tabItem.current
+                            anchors.bottom: parent.bottom
+                            width: parent.width; height: 2
+                            color: Theme.accent
+                        }
+                        Text {
+                            id: tabText
+                            anchors.centerIn: parent
+                            text: tabItem.modelData.title
+                            color: tabItem.current || tabItem.modelData.contextual === true ? "#ffffff" : Theme.muted2
+                            font.pixelSize: 13
+                        }
+                        MouseArea {
+                            id: tabArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            onClicked: { root.currentTab = tabItem.index; ribbon.tabClicked(tabItem.index) }
+                        }
+                    }
                 }
             }
         }
         Text {
-            anchors.centerIn: parent
+            anchors.left: tabFlick.right
+            anchors.leftMargin: 16
+            anchors.right: helpButton.left
+            anchors.rightMargin: 16
+            anchors.verticalCenter: parent.verticalCenter
+            visible: width > 90
             text: ribbon.title
-            color: Theme.muted3
+            color: Theme.muted
             font.pixelSize: 12
+            horizontalAlignment: Text.AlignRight
+            elide: Text.ElideMiddle
         }
-        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Theme.border }
-    }
-
-    // ---------------------------------------------------------------- schede
-
-    Rectangle {
-        id: tabBar
-        y: quickBar.height
-        width: parent.width
-        height: 28
-        color: Theme.bar
         // Guida (F1): sempre lì, si apre solo se la si chiede.
         Rectangle {
+            id: helpButton
             anchors.right: parent.right
-            anchors.rightMargin: 6
+            anchors.rightMargin: 10
             anchors.verticalCenter: parent.verticalCenter
-            width: helpRow.implicitWidth + 14
-            height: 22
-            radius: 11
-            color: helpArea.containsMouse ? Theme.tabHover : "transparent"
-            border.color: helpArea.containsMouse ? Theme.accent : "#4a5567"
+            width: helpRow.implicitWidth + 20
+            height: 28
+            radius: 7
+            color: helpArea.containsMouse ? Theme.hover : "transparent"
+            border.color: helpArea.containsMouse ? Theme.hoverBorder2 : Theme.hoverBorder
             Row {
                 id: helpRow
                 anchors.centerIn: parent
-                spacing: 5
+                spacing: 6
                 Text { text: "?"; color: Theme.accent; font.pixelSize: 13; font.bold: true }
-                Text { text: qsTr("Guida"); color: Theme.muted3; font.pixelSize: 11; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: qsTr("Guida"); color: Theme.muted3; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
             }
             MouseArea {
                 id: helpArea
@@ -486,54 +622,13 @@ Rectangle {
                 onClicked: { ui.hideToolTip(); ribbon.requestHelp() }
             }
         }
-        Row {
-            x: 4
-            height: parent.height
-            Repeater {
-                model: ribbon.tabs
-                delegate: Rectangle {
-                    required property var modelData
-                    required property int index
-                    width: tabText.implicitWidth + 28
-                    height: parent.height
-                    color: index === root.currentTab ? Theme.window : (tabArea.containsMouse ? Theme.tabHover : "transparent")
-                    Rectangle {
-                        visible: index === root.currentTab
-                        width: parent.width; height: 2
-                        color: Theme.accent
-                    }
-                    // Scheda contestuale: sfondo azzurro come la scheda di un editor aperto.
-                    Rectangle {
-                        visible: modelData.contextual === true
-                        anchors.fill: parent
-                        anchors.topMargin: 3
-                        color: Theme.accent
-                        opacity: index === root.currentTab ? 0.85 : 0.55
-                        radius: 1
-                    }
-                    Text {
-                        id: tabText
-                        anchors.centerIn: parent
-                        text: modelData.title
-                        color: index === root.currentTab || modelData.contextual === true ? "#ffffff" : Theme.muted3
-                        font.pixelSize: 12
-                    }
-                    MouseArea {
-                        id: tabArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        onClicked: { root.currentTab = index; ribbon.tabClicked(index) }
-                    }
-                }
-            }
-        }
     }
 
     // ---------------------------------------------------------------- pannelli
 
     Flickable {
         id: panels
-        y: tabBar.y + tabBar.height
+        y: header.height
         width: parent.width
         height: parent.height - y - 1
         contentWidth: panelRow.width
@@ -541,7 +636,7 @@ Rectangle {
         clip: true
         flickableDirection: Flickable.HorizontalFlick
         boundsBehavior: Flickable.StopAtBounds
-        Row {
+        Item {
             id: panelRow
             height: panels.height
             Repeater {

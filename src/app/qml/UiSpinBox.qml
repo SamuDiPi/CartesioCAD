@@ -20,7 +20,7 @@ Rectangle {
         text: spin.model.display
         readOnly: !spin.model.enabled
         color: Theme.text
-        selectionColor: Theme.accent
+        selectionColor: Theme.selection
         selectByMouse: true
         clip: true
         font.pixelSize: 12
