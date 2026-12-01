@@ -31,6 +31,16 @@ if [ ! -x "$PACMAN" ]; then
     exit 1
 fi
 
+# La licenza di LibreDWG arriva in libredwg/ e poi si sposta in licenze/: su una cartella già pronta l'unica copia è
+# quella in licenze/, che qui sotto si cancella. Prima si rimette al suo posto; se manca ci si ferma senza toccare niente.
+if [ -d "$DEST/libredwg" ] && [ ! -f "$DEST/libredwg/COPYING" ]; then
+    if [ ! -f "$DEST/licenze/libredwg/COPYING" ]; then
+        echo "collect-licenses: manca la licenza di LibreDWG (COPYING): ripetere cmake --install" >&2
+        exit 1
+    fi
+    mv "$DEST/licenze/libredwg/COPYING" "$DEST/libredwg/COPYING"
+fi
+
 rm -rf "$DEST/licenze"
 mkdir -p "$DEST/licenze/testi"
 cp "$ROOT/LICENSE" "$DEST/LICENSE.txt"
@@ -144,12 +154,11 @@ spdx_texts() {   # copia i testi standard delle licenze SPDX citate
         echo "             ancora corretta nelle versioni di LibreDWG, e layer non stampabili conservati nei DWG"
         echo "             salvati); compilati con scripts/build-libredwg.sh"
         cp -n "$TEXTS/GPL-3.0-only.txt" "$DEST/licenze/testi/" || true
-        if [ -f "$DEST/libredwg/COPYING" ]; then
-            mkdir -p "$DEST/licenze/libredwg"
-            mv "$DEST/libredwg/COPYING" "$DEST/licenze/libredwg/COPYING"
-        fi
-        if [ -n "$SOURCES" ]; then
-            cp -n "$ROOT"/patches/libredwg/*.patch "$SOURCES/" 2>/dev/null || true
+        mkdir -p "$DEST/licenze/libredwg"
+        mv "$DEST/libredwg/COPYING" "$DEST/licenze/libredwg/COPYING"
+        if [ -n "$SOURCES" ]; then   # le modifiche e lo script di compilazione fanno parte dei sorgenti corrispondenti
+            mkdir -p "$SOURCES/libredwg-correzioni"
+            cp "$ROOT"/patches/libredwg/*.patch "$ROOT/scripts/build-libredwg.sh" "$SOURCES/libredwg-correzioni/"
         fi
         if [ -n "$SOURCES" ]; then
             [ -f "$SOURCES/libredwg-0.15.tar.xz" ] || curl -fsSL -o "$SOURCES/libredwg-0.15.tar.xz" "https://github.com/LibreDWG/libredwg/releases/download/0.15/libredwg-0.15.tar.xz"
