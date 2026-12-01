@@ -22,11 +22,11 @@ FormDialog::FormDialog(const QString& title, int buttons, QWidget* parent) : QDi
     setWindowTitle(title);
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
-    view_ = makeQuickWidget(this, QColor(0x23, 0x27, 0x2c));
+    view_ = makeQuickWidget(this, theme::kWindow);
     view_->setResizeMode(QQuickWidget::SizeRootObjectToView);
     view_->rootContext()->setContextProperty(QStringLiteral("form"), this);
     layout->addWidget(view_);
-    resize(520, 400);
+    resize(theme::scaledSize(520, 400, this));
 }
 
 // Il QML legge il modello (this): va eliminato prima, non dal distruttore di QWidget.
@@ -73,7 +73,7 @@ void FormDialog::showEvent(QShowEvent* event)
 
 void FormDialog::setSize(int width, int height)
 {
-    resize(width, height);
+    resize(theme::scaledSize(width, height, this));
 }
 
 void FormDialog::page(const QString& title)

@@ -47,7 +47,7 @@ Rectangle {
         Keys.onReturnPressed: clicked()
         Keys.onEnterPressed: clicked()
         FocusFrame { shown: fb.activeFocus }
-        Text { id: caption; anchors.centerIn: parent; text: fb.label; color: fb.primary && fb.enabled ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
+        Text { id: caption; anchors.centerIn: parent; text: fb.label; color: fb.primary && fb.enabled ? Theme.accentInk : Theme.text; font.pixelSize: Theme.px(12) }
         MouseArea { id: fbArea; anchors.fill: parent; hoverEnabled: true; onClicked: fb.clicked() }
     }
 
@@ -89,13 +89,13 @@ Rectangle {
             selectionColor: Theme.selection
             selectByMouse: true
             clip: true
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             onEditingFinished: le.committed(text)
             Text {
                 visible: !input.text.length && !input.activeFocus
                 text: le.placeholder
                 color: Theme.muted
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 font.italic: true
                 elide: Text.ElideRight
                 width: parent.width
@@ -112,7 +112,7 @@ Rectangle {
         width: size; height: size
         color: aci.palette[index]
         border.width: swatchArea.containsMouse || aci.value === index ? 2 : 1
-        border.color: aci.value === index ? "white" : swatchArea.containsMouse ? Theme.text : Theme.border
+        border.color: aci.value === index ? Theme.strong : swatchArea.containsMouse ? Theme.text : Theme.border
         MouseArea {
             id: swatchArea
             anchors.fill: parent
@@ -135,11 +135,11 @@ Rectangle {
                 y: 12
                 text: f.label
                 color: Theme.text
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 font.bold: true
             }
             Rectangle { x: groupTitle.width; y: 20; width: parent.width - x; height: 1; color: Theme.separator }
-            Text { id: groupTitle; visible: false; text: f.label + "  "; font.pixelSize: 12; font.bold: true }
+            Text { id: groupTitle; visible: false; text: f.label + "  "; font.pixelSize: Theme.px(12); font.bold: true }
         }
     }
 
@@ -164,13 +164,13 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     color: cr.on ? Theme.accent : Theme.field
                     border.color: cr.on ? Theme.accent : checkArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
-                    Text { anchors.centerIn: parent; text: "✓"; visible: cr.on; color: Theme.accentInk; font.pixelSize: 11; font.bold: true }
+                    Text { anchors.centerIn: parent; text: "✓"; visible: cr.on; color: Theme.accentInk; font.pixelSize: Theme.px(11); font.bold: true }
                 }
                 Text {
                     width: cr.width - 30 - cr.indent
                     text: cr.f.label
                     color: Theme.text
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.px(12)
                     wrapMode: Text.WordWrap
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -195,7 +195,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: lab.f.label || ""
             color: Theme.muted3
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             elide: Text.ElideRight
         }
         Item {
@@ -277,7 +277,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: sr.value + (sr.f.suffix || "")
                 color: Theme.text
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
         }
     }
@@ -291,7 +291,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 active: colorArea.containsMouse
                 Rectangle { x: 5; width: 16; height: 14; anchors.verticalCenter: parent.verticalCenter; color: colr.f.value; border.color: Theme.border }
-                Text { x: 28; anchors.verticalCenter: parent.verticalCenter; text: String(colr.f.value).toUpperCase(); color: Theme.text; font.pixelSize: 12 }
+                Text { x: 28; anchors.verticalCenter: parent.verticalCenter; text: String(colr.f.value).toUpperCase(); color: Theme.text; font.pixelSize: Theme.px(12) }
                 MouseArea { id: colorArea; anchors.fill: parent; hoverEnabled: true; onClicked: form.pickColor(colr.f.id) }
             }
         }
@@ -317,7 +317,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: ch.f.value
                     color: Theme.text
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.px(12)
                     elide: Text.ElideRight
                 }
                 Text { anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; text: "▾"; color: Theme.muted }
@@ -359,7 +359,7 @@ Rectangle {
                 width: parent.width
                 text: ta.f.label || ""
                 color: Theme.muted3
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 wrapMode: Text.WordWrap
             }
             Field {
@@ -390,7 +390,7 @@ Rectangle {
                         color: ta.f.readOnly ? Theme.muted3 : Theme.text
                         selectionColor: Theme.selection
                         selectByMouse: true
-                        font.pixelSize: ta.f.readOnly ? 11 : 12
+                        font.pixelSize: Theme.px(ta.f.readOnly ? 11 : 12)
                         onCursorRectangleChanged: flick.ensureVisible(cursorRectangle)
                         onTextChanged: {
                             if (!readOnly)
@@ -404,7 +404,7 @@ Rectangle {
                             width: parent.width
                             text: ta.f.placeholder || ""
                             color: Theme.muted
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.px(12)
                             font.italic: true
                             wrapMode: Text.WordWrap
                         }
@@ -427,7 +427,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: pr.f.label || ""
                 color: Theme.muted3
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 elide: Text.ElideRight
             }
             LineEdit {
@@ -467,7 +467,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: (er.on ? "\u25BE  " : "\u25B8  ") + er.f.label
                 color: expanderArea.containsMouse ? Theme.text : Theme.accentText
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
             MouseArea {
                 id: expanderArea
@@ -490,7 +490,7 @@ Rectangle {
                 width: parent.width
                 text: nt.f.label
                 color: Theme.muted
-                font.pixelSize: 11
+                font.pixelSize: Theme.px(11)
                 wrapMode: Text.WordWrap
                 textFormat: Text.StyledText
                 linkColor: Theme.accent
@@ -526,7 +526,7 @@ Rectangle {
                     width: listView.width
                     height: 22
                     color: index === listView.currentIndex ? Theme.checked : itemArea.containsMouse ? Theme.tabHover : "transparent"
-                    Text { x: 8; anchors.verticalCenter: parent.verticalCenter; text: parent.modelData; color: Theme.text; font.pixelSize: 12 }
+                    Text { x: 8; anchors.verticalCenter: parent.verticalCenter; text: parent.modelData; color: Theme.text; font.pixelSize: Theme.px(12) }
                     MouseArea {
                         id: itemArea
                         anchors.fill: parent
@@ -582,7 +582,7 @@ Rectangle {
                         elide: Text.ElideRight
                         text: parent.modelData
                         color: Theme.text
-                        font.pixelSize: 11
+                        font.pixelSize: Theme.px(11)
                     }
                     MouseArea {
                         id: tileArea
@@ -626,7 +626,7 @@ Rectangle {
             property var f
             spacing: 8
             function pick(i) { form.edit(ac.f.id, i) }
-            Text { text: qsTr("Indice colore (ACI):"); color: Theme.muted3; font.pixelSize: 12 }
+            Text { text: qsTr("Indice colore (ACI):"); color: Theme.muted3; font.pixelSize: Theme.px(12) }
             Grid {
                 columns: 24
                 spacing: 1
@@ -645,7 +645,7 @@ Rectangle {
                 FlatButton { visible: ac.f.byLayer; label: qsTr("DaLayer"); onClicked: ac.pick(ac.f.byLayerValue) }
                 FlatButton { visible: ac.f.byLayer; label: qsTr("DaBlocco"); onClicked: ac.pick(ac.f.byBlockValue) }
                 Item { width: 20; height: 1 }
-                Text { text: qsTr("Colore:"); color: Theme.muted3; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: qsTr("Colore:"); color: Theme.muted3; font.pixelSize: Theme.px(12); anchors.verticalCenter: parent.verticalCenter }
                 Rectangle {
                     width: 40; height: 22
                     anchors.verticalCenter: parent.verticalCenter
@@ -657,7 +657,7 @@ Rectangle {
                     text: ac.f.value === ac.f.byLayerValue ? qsTr("DaLayer") : ac.f.value === ac.f.byBlockValue ? qsTr("DaBlocco")
                                                                                                                : ac.f.names[ac.f.value]
                     color: Theme.text
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.px(12)
                 }
             }
         }
@@ -683,7 +683,7 @@ Rectangle {
                 color: index === form.currentPage ? Theme.bar : tabArea.containsMouse ? Theme.tabHover : "transparent"
                 border.color: index === form.currentPage ? Theme.fieldBorder : "transparent"
                 Rectangle { visible: index === form.currentPage; anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.accent }
-                Text { id: tabText; anchors.centerIn: parent; text: modelData.title; color: index === form.currentPage ? Theme.text : Theme.muted2; font.pixelSize: 12 }
+                Text { id: tabText; anchors.centerIn: parent; text: modelData.title; color: index === form.currentPage ? Theme.text : Theme.muted2; font.pixelSize: Theme.px(12) }
                 activeFocusOnTab: true
                 Keys.onSpacePressed: form.currentPage = index
                 FocusFrame { shown: parent.activeFocus }
@@ -722,7 +722,7 @@ Rectangle {
                         anchors.centerIn: parent
                         text: step.done ? "✓" : step.index + 1
                         color: step.current ? Theme.accentInk : step.done ? Theme.accentText : Theme.muted
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.px(12)
                         font.bold: step.current
                     }
                 }
@@ -732,7 +732,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: step.modelData.title
                     color: step.current ? Theme.text : Theme.muted2
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                     font.bold: step.current
                     elide: Text.ElideRight
                 }
@@ -766,20 +766,20 @@ Rectangle {
                 id: summaryColumn
                 width: parent.width
                 spacing: 8
-                Text { text: qsTr("Dati scelti"); color: Theme.text; font.pixelSize: 12; font.bold: true }
+                Text { text: qsTr("Dati scelti"); color: Theme.text; font.pixelSize: Theme.px(12); font.bold: true }
                 Repeater {
                     model: form.summary
                     Column {
                         id: chosen
                         required property var modelData
                         width: summaryColumn.width
-                        Text { text: chosen.modelData.label; color: Theme.muted; font.pixelSize: 11 }
+                        Text { text: chosen.modelData.label; color: Theme.muted; font.pixelSize: Theme.px(11) }
                         Text {
                             width: parent.width
                             text: chosen.modelData.value
                             textFormat: Text.PlainText
                             color: Theme.text
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.px(12)
                             wrapMode: Text.Wrap
                             maximumLineCount: 2
                             elide: Text.ElideRight
@@ -866,7 +866,7 @@ Rectangle {
                             text: rowItem.error
                             textFormat: Text.PlainText
                             color: Theme.error
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.px(11)
                             wrapMode: Text.Wrap
                         }
                     }

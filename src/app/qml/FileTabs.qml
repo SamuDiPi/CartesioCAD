@@ -26,8 +26,8 @@ Rectangle {
                     x: 14
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.text
-                    color: tab.current ? "#ffffff" : Theme.muted3
-                    font.pixelSize: 12
+                    color: tab.current ? Theme.strong : Theme.muted3
+                    font.pixelSize: Theme.px(12)
                 }
                 MouseArea {
                     id: area
@@ -52,8 +52,8 @@ Rectangle {
                     Text {
                         anchors.centerIn: parent
                         text: "×"
-                        color: closeArea.containsMouse || tab.current ? "#ffffff" : Theme.muted
-                        font.pixelSize: 14
+                        color: closeArea.containsMouse ? "white" : tab.current ? Theme.strong : Theme.muted
+                        font.pixelSize: Theme.px(14)
                     }
                     MouseArea {
                         id: closeArea
@@ -72,7 +72,7 @@ Rectangle {
                 anchors.centerIn: parent
                 text: "+"
                 color: Theme.muted3
-                font.pixelSize: 18
+                font.pixelSize: Theme.px(18)
             }
             MouseArea {
                 id: plusArea

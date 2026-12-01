@@ -23,13 +23,13 @@ Rectangle {
         selectionColor: Theme.selection
         selectByMouse: true
         clip: true
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         onTextEdited: le.model.edit(text)
         Text {
             visible: !input.text.length && !input.activeFocus
             text: le.model.placeholder
             color: Theme.muted
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             font.italic: true
         }
     }

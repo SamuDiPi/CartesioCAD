@@ -1,4 +1,6 @@
 #include "app/TextEditInPlace.h"
+
+#include "app/Theme.h"
 #include "app/SpellCheck.h"
 
 #include "app/CadView.h"
@@ -1382,11 +1384,11 @@ private:
     {
         bar_ = new QFrame(view_->overlayHost());
         bar_->setObjectName(QStringLiteral("TextEditorBar"));
-        bar_->setStyleSheet(QStringLiteral(
-            "QFrame#TextEditorBar { background: rgba(35, 39, 44, 245); border: 1px solid #68727d; border-radius: 3px; }"
-            "QToolButton { color: #e6e9ee; padding: 2px 7px; border: 1px solid transparent; border-radius: 2px; }"
-            "QToolButton:hover { border-color: #68727d; }"
-            "QToolButton:checked { background: #5a3a32; }"));
+        bar_->setStyleSheet(theme::styled(QStringLiteral(
+            "QFrame#TextEditorBar { background: @window; border: 1px solid @fieldBorder; border-radius: 3px; }"
+            "QToolButton { color: @text; padding: 2px 7px; border: 1px solid transparent; border-radius: 2px; }"
+            "QToolButton:hover { border-color: @fieldBorder; }"
+            "QToolButton:checked { background: @checked; }")));
         auto* layout = new QHBoxLayout(bar_);
         layout->setContentsMargins(5, 3, 5, 3);
         layout->setSpacing(4);

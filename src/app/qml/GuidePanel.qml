@@ -19,7 +19,7 @@ Rectangle {
         color: b.primary ? (area.pressed ? Theme.accentDown : (area.containsMouse ? Theme.accentHover : Theme.accent))
                          : (area.pressed ? Theme.checked : (area.containsMouse ? Theme.buttonHover : Theme.hover))
         border.color: b.primary ? Theme.accent : Theme.hoverBorder
-        Text { id: label; anchors.centerIn: parent; text: b.text; color: b.primary ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
+        Text { id: label; anchors.centerIn: parent; text: b.text; color: b.primary ? Theme.accentInk : Theme.text; font.pixelSize: Theme.px(12) }
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: if (b.enabled) b.clicked() }
     }
 
@@ -37,7 +37,7 @@ Rectangle {
                 height: 28
                 color: index === guide.page ? Theme.row : (tabArea.containsMouse ? Theme.tabHover : "transparent")
                 Rectangle { visible: index === guide.page; width: parent.width; height: 2; color: Theme.accent }
-                Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === guide.page ? "#ffffff" : Theme.muted3; font.pixelSize: 12; font.bold: index === guide.page }
+                Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === guide.page ? Theme.strong : Theme.muted3; font.pixelSize: Theme.px(12); font.bold: index === guide.page }
                 MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: guide.page = index }
             }
         }
@@ -62,7 +62,7 @@ Rectangle {
                 Text {
                     width: parent.width
                     text: qsTr("Scegli un percorso: CartesioCAD ti propone un passo alla volta, evidenzia in arancione il pulsante da usare e si accorge da solo quando hai fatto. Puoi uscire quando vuoi.")
-                    color: Theme.muted2; font.pixelSize: 12; wrapMode: Text.WordWrap
+                    color: Theme.muted2; font.pixelSize: Theme.px(12); wrapMode: Text.WordWrap
                 }
                 Repeater {
                     model: guide.tours
@@ -80,11 +80,11 @@ Rectangle {
                             x: 10; y: 8
                             width: parent.width - 20
                             spacing: 4
-                            Text { text: modelData.title; color: "#ffffff"; font.pixelSize: 13; font.bold: true }
-                            Text { width: parent.width; text: modelData.description; color: Theme.muted3; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                            Text { text: modelData.title; color: Theme.strong; font.pixelSize: Theme.px(13); font.bold: true }
+                            Text { width: parent.width; text: modelData.description; color: Theme.muted3; font.pixelSize: Theme.px(12); wrapMode: Text.WordWrap }
                             Row {
                                 spacing: 10
-                                Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("%1 passi, circa %2 minuti").arg(modelData.steps).arg(modelData.minutes); color: Theme.muted2; font.pixelSize: 11 }
+                                Text { anchors.verticalCenter: parent.verticalCenter; text: qsTr("%1 passi, circa %2 minuti").arg(modelData.steps).arg(modelData.minutes); color: Theme.muted2; font.pixelSize: Theme.px(11) }
                                 Button { text: qsTr("Inizia ›"); primary: true; onClicked: guide.startTour(index) }
                             }
                         }
@@ -98,16 +98,16 @@ Rectangle {
             anchors.fill: parent
             visible: guide.tour >= 0
             spacing: 10
-            Text { width: parent.width; text: guide.tourTitle; color: "#ffffff"; font.pixelSize: 14; font.bold: true; wrapMode: Text.WordWrap }
+            Text { width: parent.width; text: guide.tourTitle; color: Theme.strong; font.pixelSize: Theme.px(14); font.bold: true; wrapMode: Text.WordWrap }
             Column {
                 width: parent.width
                 spacing: 4
-                Text { text: guide.finished ? qsTr("Percorso completato") : qsTr("Passo %1 di %2").arg(guide.step + 1).arg(guide.stepCount); color: Theme.muted3; font.pixelSize: 11 }
+                Text { text: guide.finished ? qsTr("Percorso completato") : qsTr("Passo %1 di %2").arg(guide.step + 1).arg(guide.stepCount); color: Theme.muted3; font.pixelSize: Theme.px(11) }
                 Rectangle {
                     width: parent.width; height: 6; radius: 3; color: Theme.row
                     Rectangle {
                         width: parent.width * (guide.finished ? 1 : (guide.step + (guide.stepDone ? 1 : 0)) / Math.max(1, guide.stepCount))
-                        height: parent.height; radius: 3; color: guide.finished ? "#5cc58a" : Theme.accent
+                        height: parent.height; radius: 3; color: guide.finished ? Theme.ok : Theme.accent
                         Behavior on width { NumberAnimation { duration: 250 } }
                     }
                 }
@@ -116,8 +116,8 @@ Rectangle {
                 width: parent.width
                 height: stepColumn.height + 24
                 radius: 4
-                color: guide.stepDone ? "#20382c" : Theme.row
-                border.color: guide.stepDone ? "#5cc58a" : Theme.accent
+                color: guide.stepDone ? Theme.okBack : Theme.row
+                border.color: guide.stepDone ? Theme.ok : Theme.accent
                 border.width: 1.5
                 Column {
                     id: stepColumn
@@ -128,7 +128,7 @@ Rectangle {
                         width: parent.width
                         text: guide.finished ? qsTr("Fatto tutto. Puoi rifare il percorso o sceglierne un altro; il manuale (scheda accanto) spiega ogni comando nei dettagli.")
                                              : guide.stepText
-                        color: Theme.text; font.pixelSize: 13; wrapMode: Text.WordWrap; lineHeight: 1.2
+                        color: Theme.text; font.pixelSize: Theme.px(13); wrapMode: Text.WordWrap; lineHeight: 1.2
                     }
                     Row {
                         spacing: 8
@@ -136,7 +136,7 @@ Rectangle {
                         Rectangle {
                             width: 10; height: 10; radius: 5
                             anchors.verticalCenter: parent.verticalCenter
-                            color: guide.stepDone ? "#5cc58a" : "#e3913a"
+                            color: guide.stepDone ? Theme.ok : Theme.warn
                             SequentialAnimation on opacity {
                                 running: !guide.stepDone && guide.tour >= 0
                                 loops: Animation.Infinite
@@ -147,8 +147,8 @@ Rectangle {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: guide.stepDone ? qsTr("Fatto!") : (guide.stepManual ? qsTr("Quando hai finito, premi Avanti.") : qsTr("In attesa: fai il passo nel disegno..."))
-                            color: guide.stepDone ? "#5cc58a" : Theme.muted2
-                            font.pixelSize: 12; font.bold: guide.stepDone
+                            color: guide.stepDone ? Theme.ok : Theme.muted2
+                            font.pixelSize: Theme.px(12); font.bold: guide.stepDone
                         }
                     }
                 }
@@ -191,7 +191,7 @@ Rectangle {
                     selectionColor: Theme.selection
                     selectByMouse: true
                     clip: true
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                     text: guide.query
                     onTextEdited: guide.search(text)
                     Text { visible: input.text.length === 0; text: qsTr("Cerca: comando (TRIM, TR), argomento (tratteggio, stampa...)"); color: Theme.muted; font: input.font }
@@ -210,7 +210,7 @@ Rectangle {
                     width: sectionList.width
                     height: 26
                     color: "transparent"
-                    Text { x: 2; anchors.bottom: parent.bottom; anchors.bottomMargin: 3; text: section; color: Theme.accent; font.pixelSize: 12; font.bold: true }
+                    Text { x: 2; anchors.bottom: parent.bottom; anchors.bottomMargin: 3; text: section; color: Theme.accent; font.pixelSize: Theme.px(12); font.bold: true }
                 }
                 delegate: Rectangle {
                     required property var modelData
@@ -224,7 +224,7 @@ Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         text: guide.query === "" ? modelData.title : modelData.title + "   <font color=\"#7d8796\">" + modelData.chapter + "</font>"
                         textFormat: Text.StyledText
-                        color: Theme.text; font.pixelSize: 12; elide: Text.ElideRight
+                        color: Theme.text; font.pixelSize: Theme.px(12); elide: Text.ElideRight
                     }
                     MouseArea { id: rowArea; anchors.fill: parent; hoverEnabled: true; onClicked: guide.openSection(index) }
                 }
@@ -232,7 +232,7 @@ Rectangle {
                     visible: sectionList.count === 0
                     width: parent.width
                     text: qsTr("Niente trovato per \"%1\".").arg(guide.query)
-                    color: Theme.muted2; font.pixelSize: 12; wrapMode: Text.WordWrap
+                    color: Theme.muted2; font.pixelSize: Theme.px(12); wrapMode: Text.WordWrap
                 }
             }
         }
@@ -246,7 +246,7 @@ Rectangle {
                 id: pageBar
                 spacing: 8
                 Button { text: guide.query === "" ? qsTr("‹ Indice") : qsTr("‹ Risultati"); onClicked: guide.closeSection() }
-                Text { anchors.verticalCenter: parent.verticalCenter; text: guide.pageTitle; color: Theme.muted3; font.pixelSize: 12 }
+                Text { anchors.verticalCenter: parent.verticalCenter; text: guide.pageTitle; color: Theme.muted3; font.pixelSize: Theme.px(12) }
             }
             Flickable {
                 id: pageFlick
@@ -262,7 +262,7 @@ Rectangle {
                     textFormat: Text.MarkdownText
                     color: Theme.text
                     linkColor: Theme.accent
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                     wrapMode: Text.WordWrap
                     lineHeight: 1.15
                     onTextChanged: pageFlick.contentY = 0

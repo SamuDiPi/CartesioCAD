@@ -697,9 +697,9 @@ void PlantPanel::fill()
     }
     summary_ = tr("%1 circuiti, %2 tratte").arg(project_.circuits.size()).arg(project_.runs.size());
     if (bad > 0)
-        summary_ += tr(", <font color=\"#ef5a5a\">%1 non verificate</font>").arg(bad);
+        summary_ += tr(", <font color=\"%2\">%1 non verificate</font>").arg(bad).arg(theme::palette().value(QStringLiteral("bad")).toString());
     if (warn > 0)
-        summary_ += tr(", <font color=\"#e3913a\">%1 da controllare</font>").arg(warn);
+        summary_ += tr(", <font color=\"%2\">%1 da controllare</font>").arg(warn).arg(theme::palette().value(QStringLiteral("warn")).toString());
     emit tableChanged();
 }
 

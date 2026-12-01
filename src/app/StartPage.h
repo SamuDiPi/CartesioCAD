@@ -17,9 +17,9 @@ QString defaultTemplatesFolder();
 QString templatesFolder();
 QStringList templateFiles();
 
-// Scheda "Inizia" in QML (qml/StartPage.qml): a sinistra "Inizia disegno"
-// con l'elenco dei modelli e i comandi di apertura, al centro i documenti recenti (miniature, bloccati,
-// raggruppati per data, tre modi di vista), a destra i collegamenti; in basso le schede CREA e APPRENDI.
+// Scheda "Inizia" in QML (qml/StartPage.qml): a sinistra le azioni (disegno nuovo con il modello scelto, apertura,
+// collegamenti), poi i documenti recenti (filtro, preferiti in cima, gruppi per data, tre modi di vista) oppure i
+// comandi principali da provare.
 class StartPage : public QQuickWidget {
     Q_OBJECT
     Q_PROPERTY(QVariantList recent READ recent NOTIFY recentChanged)

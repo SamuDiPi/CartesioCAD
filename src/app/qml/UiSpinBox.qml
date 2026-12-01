@@ -23,7 +23,7 @@ Rectangle {
         selectionColor: Theme.selection
         selectByMouse: true
         clip: true
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         onEditingFinished: { spin.model.commit(text); text = Qt.binding(() => spin.model.display) }
     }
     WheelHandler { onWheel: function(event) { spin.model.step(event.angleDelta.y > 0 ? 1 : -1) } }

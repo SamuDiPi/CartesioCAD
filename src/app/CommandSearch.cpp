@@ -94,7 +94,7 @@ CommandSearch::CommandSearch(std::vector<CommandEntry> commands, QWidget* parent
     view_->setResizeMode(QQuickWidget::SizeRootObjectToView);
     view_->rootContext()->setContextProperty(QStringLiteral("finder"), this);
     layout->addWidget(view_);
-    resize(560, 440);
+    resize(theme::scaledSize(560, 440, this));
 }
 
 // Il QML legge il modello (this): va eliminato prima.

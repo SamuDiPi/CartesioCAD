@@ -18,7 +18,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         text: combo.model.currentText
         color: Theme.text
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         elide: Text.ElideRight
     }
     Text { anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; text: "▾"; color: Theme.muted }

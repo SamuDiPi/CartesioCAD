@@ -15,7 +15,7 @@ Rectangle {
         radius: 2
         color: area.containsMouse ? Theme.hover : Theme.field
         border.color: Theme.fieldBorder
-        Text { anchors.centerIn: parent; text: b.label; color: Theme.text; font.pixelSize: 13 }
+        Text { anchors.centerIn: parent; text: b.label; color: Theme.text; font.pixelSize: Theme.px(13) }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -46,7 +46,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: props.summary.length > props.summaryIndex ? props.summary[props.summaryIndex] : ""
                 color: Theme.text
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 elide: Text.ElideRight
             }
             Text { anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; text: "▾"; color: Theme.muted }
@@ -102,8 +102,8 @@ Rectangle {
                 x: 8
                 anchors.verticalCenter: parent.verticalCenter
                 text: (row.collapsed ? "▸  " : "▾  ") + row.label
-                color: "#ffffff"
-                font.pixelSize: 12
+                color: Theme.strong
+                font.pixelSize: Theme.px(12)
                 font.bold: true
             }
             MouseArea { anchors.fill: parent; onClicked: props.toggleSection(row.label) }
@@ -125,7 +125,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: row.label
                 color: Theme.muted2
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 elide: Text.ElideRight
             }
             Rectangle {
@@ -149,7 +149,7 @@ Rectangle {
                     selectionColor: Theme.selection
                     selectByMouse: true
                     clip: true
-                    font.pixelSize: 12
+                    font.pixelSize: Theme.px(12)
                     onEditingFinished: if (text !== row.value) props.commit(rowIndex, text)
                     Keys.onEscapePressed: { text = row.value; focus = false }
                 }
@@ -169,7 +169,7 @@ Rectangle {
                     Text {
                         text: row.kind === "counter" ? "◂  " + row.value + "  ▸" : row.value
                         color: row.kind === "readonly" ? Theme.muted2 : Theme.text
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.px(12)
                         elide: Text.ElideRight
                         anchors.verticalCenter: parent.verticalCenter
                     }

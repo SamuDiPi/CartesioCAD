@@ -2,6 +2,7 @@
 
 #include "app/AppOptions.h"
 #include "app/CanvasItem.h"
+#include "app/Theme.h"
 
 #include <QCoreApplication>
 #include <QHBoxLayout>
@@ -261,7 +262,7 @@ protected:
         else
             onChoose_();
     }
-    void enterEvent(QEnterEvent*) override { setStyleSheet(QStringLiteral("background: #5a3a32;")); }
+    void enterEvent(QEnterEvent*) override { setStyleSheet(theme::styled(QStringLiteral("background: @checked;"))); }
     void leaveEvent(QEvent*) override { setStyleSheet(QString()); }
 
 private:
@@ -423,6 +424,7 @@ void setupQuickEngine(QQuickWidget* widget)
     Q_UNUSED(canvas);
     widget->engine()->addImageProvider(QStringLiteral("cad"), new IconProvider);
     widget->engine()->addImportPath(QCoreApplication::applicationDirPath() + QStringLiteral("/qml"));
+    widget->rootContext()->setContextProperty(QStringLiteral("themeData"), theme::palette());
     widget->rootContext()->setContextProperty(QStringLiteral("ui"), new UiHelper(widget));
     widget->setResizeMode(QQuickWidget::SizeRootObjectToView);
 }

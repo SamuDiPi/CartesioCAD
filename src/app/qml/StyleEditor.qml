@@ -13,7 +13,7 @@ Rectangle {
         height: 24
         verticalAlignment: Text.AlignVCenter
         color: Theme.muted3
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         elide: Text.ElideRight
     }
 
@@ -50,7 +50,7 @@ Rectangle {
                 height: 22
                 color: styles.selected[index] ? Theme.checked : rowArea.containsMouse ? Theme.tabHover : "transparent"
                 Rectangle { x: 8; width: 14; height: 14; anchors.verticalCenter: parent.verticalCenter; color: parent.modelData.color; border.color: Theme.border }
-                Text { x: 30; anchors.verticalCenter: parent.verticalCenter; text: parent.modelData.text; color: Theme.text; font.pixelSize: 12 }
+                Text { x: 30; anchors.verticalCenter: parent.verticalCenter; text: parent.modelData.text; color: Theme.text; font.pixelSize: Theme.px(12) }
                 MouseArea {
                     id: rowArea
                     anchors.fill: parent
@@ -64,7 +64,7 @@ Rectangle {
             anchors.topMargin: 2
             text: qsTr("Ctrl/Maiusc: più colori")
             color: Theme.muted
-            font.pixelSize: 10
+            font.pixelSize: Theme.px(10)
             visible: false
         }
     }

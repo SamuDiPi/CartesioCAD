@@ -25,7 +25,7 @@ Rectangle {
         height: parent.height - 3
         color: listArea.containsMouse ? Theme.hover : Theme.raised
         border.color: Theme.border2
-        Text { anchors.centerIn: parent; text: "\u2261"; color: Theme.muted3; font.pixelSize: 15 }
+        Text { anchors.centerIn: parent; text: "\u2261"; color: Theme.muted3; font.pixelSize: Theme.px(15) }
         Tip {
             id: listArea
             anchors.fill: parent
@@ -68,8 +68,8 @@ Rectangle {
                     id: label
                     anchors.centerIn: parent
                     text: tab.modelData.text
-                    color: tab.current ? "#ffffff" : Theme.muted3
-                    font.pixelSize: 12
+                    color: tab.current ? Theme.strong : Theme.muted3
+                    font.pixelSize: Theme.px(12)
                 }
                 MouseArea {
                     id: area
@@ -91,7 +91,7 @@ Rectangle {
             width: 26
             height: parent.height
             color: plus.containsMouse ? Theme.hover : "transparent"
-            Text { anchors.centerIn: parent; text: "+"; color: Theme.muted3; font.pixelSize: 16 }
+            Text { anchors.centerIn: parent; text: "+"; color: Theme.muted3; font.pixelSize: Theme.px(16) }
             Tip {
                 id: plus
                 anchors.fill: parent
@@ -147,7 +147,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: sbar.loadingText
             color: Theme.text
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             elide: Text.ElideMiddle
         }
         Text {
@@ -156,8 +156,8 @@ Rectangle {
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             text: qsTr("Annulla")
-            color: cancelArea.containsMouse ? "#ffffff" : Theme.accentText
-            font.pixelSize: 12
+            color: cancelArea.containsMouse ? Theme.strong : Theme.accentText
+            font.pixelSize: Theme.px(12)
             font.underline: cancelArea.containsMouse
             MouseArea { id: cancelArea; anchors.fill: parent; hoverEnabled: true; onClicked: sbar.cancelLoading() }
         }
@@ -176,7 +176,7 @@ Rectangle {
             text: sbar.coordinates
             color: Theme.muted3
             font.family: "Consolas"
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             horizontalAlignment: Text.AlignRight
             rightPadding: 12
             elide: Text.ElideLeft
@@ -188,7 +188,7 @@ Rectangle {
             color: spaceArea.containsMouse && sbar.spaceEnabled ? Theme.tabHover : Theme.drawing
             border.color: Theme.accent
             opacity: sbar.spaceEnabled ? 1 : 0.6
-            Text { id: spaceLabel; anchors.centerIn: parent; text: sbar.spaceText; color: Theme.text; font.pixelSize: 12 }
+            Text { id: spaceLabel; anchors.centerIn: parent; text: sbar.spaceText; color: Theme.text; font.pixelSize: Theme.px(12) }
             Tip {
                 id: spaceArea
                 anchors.fill: parent
@@ -203,7 +203,7 @@ Rectangle {
             radius: 2
             color: scaleArea.containsMouse ? Theme.hover : "transparent"
             opacity: sbar.viewportScaleEnabled ? 1 : 0.5
-            Text { id: scaleLabel; anchors.centerIn: parent; text: sbar.viewportScale; color: Theme.text; font.pixelSize: 12 }
+            Text { id: scaleLabel; anchors.centerIn: parent; text: sbar.viewportScale; color: Theme.text; font.pixelSize: Theme.px(12) }
             Tip {
                 id: scaleArea
                 anchors.fill: parent
@@ -231,7 +231,7 @@ Rectangle {
             height: 22
             radius: 2
             color: annoArea.containsMouse ? Theme.hover : "transparent"
-            Text { id: annoLabel; anchors.centerIn: parent; text: sbar.annoScale + " ▾"; color: Theme.text; font.pixelSize: 12 }
+            Text { id: annoLabel; anchors.centerIn: parent; text: sbar.annoScale + " ▾"; color: Theme.text; font.pixelSize: Theme.px(12) }
             Tip {
                 id: annoArea
                 anchors.fill: parent
@@ -267,7 +267,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "▾"
                     color: Theme.muted
-                    font.pixelSize: 10
+                    font.pixelSize: Theme.px(10)
                 }
                 Tip {
                     id: toggleArea

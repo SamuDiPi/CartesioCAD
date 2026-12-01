@@ -22,7 +22,7 @@ Rectangle {
         color: primary ? (area.pressed && b.enabled ? Theme.accentDown : (area.containsMouse && b.enabled ? Theme.accentHover : Theme.accent))
                        : (area.pressed && b.enabled ? Theme.checked : (area.containsMouse && b.enabled ? Theme.buttonHover : Theme.hover))
         border.color: primary ? Theme.accent : Theme.hoverBorder
-        Text { id: label; anchors.centerIn: parent; text: b.text; color: b.primary ? Theme.accentInk : Theme.text; font.pixelSize: 13 }
+        Text { id: label; anchors.centerIn: parent; text: b.text; color: b.primary ? Theme.accentInk : Theme.text; font.pixelSize: Theme.px(13) }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -35,7 +35,7 @@ Rectangle {
 
     component Caption: Text {
         color: Theme.muted3
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         font.bold: true
         font.capitalization: Font.AllUppercase
     }
@@ -50,8 +50,8 @@ Rectangle {
         height: 28
         color: "transparent"
         Rectangle { x: 2; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16; radius: 2; color: c.checked ? Theme.accent : Theme.field; border.color: Theme.border
-            Text { anchors.centerIn: parent; visible: c.checked; text: "✓"; color: Theme.accentInk; font.pixelSize: 12 } }
-        Text { id: checkLabel; x: 24; anchors.verticalCenter: parent.verticalCenter; text: c.text; color: Theme.text; font.pixelSize: 13 }
+            Text { anchors.centerIn: parent; visible: c.checked; text: "✓"; color: Theme.accentInk; font.pixelSize: Theme.px(12) } }
+        Text { id: checkLabel; x: 24; anchors.verticalCenter: parent.verticalCenter; text: c.text; color: Theme.text; font.pixelSize: Theme.px(13) }
         MouseArea {
             anchors.fill: parent
             hoverEnabled: true
@@ -92,7 +92,7 @@ Rectangle {
                         required property int index
                         width: t.colWidth(index)
                         height: parent.height
-                        Text { x: 8; width: parent.width - 10; anchors.verticalCenter: parent.verticalCenter; text: t.columns[index][0]; color: Theme.muted3; font.pixelSize: 12; elide: Text.ElideRight }
+                        Text { x: 8; width: parent.width - 10; anchors.verticalCenter: parent.verticalCenter; text: t.columns[index][0]; color: Theme.muted3; font.pixelSize: Theme.px(12); elide: Text.ElideRight }
                         Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border2 }
                     }
                 }
@@ -119,8 +119,8 @@ Rectangle {
                             width: parent.width - 10
                             anchors.verticalCenter: parent.verticalCenter
                             text: rowItem.modelData.cells[cell.index]
-                            color: rowItem.modelData.level === 2 ? "#ef7a7a" : rowItem.modelData.level === 3 ? "#7ab8ef" : Theme.text
-                            font.pixelSize: 13
+                            color: rowItem.modelData.level === 2 ? Theme.bad : rowItem.modelData.level === 3 ? Theme.info : Theme.text
+                            font.pixelSize: Theme.px(13)
                             elide: Text.ElideRight
                         }
                     }
@@ -137,7 +137,7 @@ Rectangle {
             visible: t.count === 0
             text: t.emptyText
             color: Theme.muted2
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             width: parent.width - 40
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
@@ -166,7 +166,7 @@ Rectangle {
             selectionColor: Theme.selection
             selectByMouse: true
             clip: true
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             onTextEdited: f.edited(text)
             onEditingFinished: f.finished(text)
             Text { visible: input.text.length === 0; text: f.placeholder; color: Theme.muted; font: input.font }
@@ -192,8 +192,8 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - headerButtons.width - 12
                     text: canalo.hasTray ? canalo.trayTitle : qsTr("Nessuna canalina")
-                    color: canalo.hasTray ? "#ffffff" : Theme.muted2
-                    font.pixelSize: 16
+                    color: canalo.hasTray ? Theme.strong : Theme.muted2
+                    font.pixelSize: Theme.px(16)
                     font.bold: true
                     elide: Text.ElideRight
                 }
@@ -213,7 +213,7 @@ Rectangle {
                 visible: text.length > 0
                 text: canalo.statusText
                 color: Theme.muted2
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 wrapMode: Text.WordWrap
             }
             // Importazione in attesa: si clicca nel disegno la polilinea della canalina.
@@ -222,15 +222,15 @@ Rectangle {
                 width: parent.width
                 height: visible ? 36 : 0
                 radius: 3
-                color: "#5a4a1e"
-                border.color: "#e3b341"
+                color: Theme.warnBack
+                border.color: Theme.warnBorder
                 Text {
                     x: 10
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - cancelPick.width - 30
                     text: canalo.pendingText
-                    color: "#ffe9a8"
-                    font.pixelSize: 13
+                    color: Theme.warnText
+                    font.pixelSize: Theme.px(13)
                     font.bold: true
                     elide: Text.ElideRight
                 }
@@ -248,7 +248,7 @@ Rectangle {
                         height: 30
                         color: index === root.tab ? Theme.window : (tabArea.containsMouse ? Theme.tabHover : "transparent")
                         Rectangle { visible: index === root.tab; width: parent.width; height: 2; color: Theme.accent }
-                        Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === root.tab ? "#ffffff" : Theme.muted3; font.pixelSize: 13; font.bold: index === root.tab }
+                        Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === root.tab ? Theme.strong : Theme.muted3; font.pixelSize: Theme.px(13); font.bold: index === root.tab }
                         MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: root.tab = index }
                     }
                 }
@@ -289,7 +289,7 @@ Rectangle {
                             radius: 13
                             color: modelData.key === canalo.category ? Theme.accent : (chipArea.containsMouse ? Theme.tabHover : Theme.row)
                             border.color: Theme.border
-                            Text { id: chipLabel; anchors.centerIn: parent; text: modelData.label; color: modelData.key === canalo.category ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
+                            Text { id: chipLabel; anchors.centerIn: parent; text: modelData.label; color: modelData.key === canalo.category ? Theme.accentInk : Theme.text; font.pixelSize: Theme.px(12) }
                             MouseArea { id: chipArea; anchors.fill: parent; hoverEnabled: true; onClicked: canalo.setCategory(modelData.key) }
                         }
                     }
@@ -314,7 +314,7 @@ Rectangle {
                 anchors.bottom: parent.bottom
                 width: parent.width
                 spacing: 6
-                Text { height: 28; verticalAlignment: Text.AlignVCenter; text: qsTr("Quantità"); color: Theme.text; font.pixelSize: 13 }
+                Text { height: 28; verticalAlignment: Text.AlignVCenter; text: qsTr("Quantità"); color: Theme.text; font.pixelSize: Theme.px(13) }
                 Field { id: qty; inputWidth: 46; text: "1" }
                 Check { id: trefoil; text: qsTr("Terna a trifoglio"); tip: qsTr("Per gli unipolari: tre conduttori L1, L2, L3 a trifoglio") }
                 Button { text: qsTr("Aggiungi  →"); primary: true; enabled: canalo.dbSelected >= 0; tip: qsTr("Nella canalina (anche con un doppio clic sulla riga); senza canalina ne nasce una"); onClicked: canalo.addFromDb(canalo.dbSelected, parseInt(qty.text) || 1, trefoil.checked) }
@@ -367,9 +367,9 @@ Rectangle {
                         tip: qsTr("La larghezza più stretta (non meno dell'altezza) che lascia la riserva e tiene i cavi nell'altezza, come Dimensiona di CanaloCAD; senza, la misura è quella disegnata o scritta in Dati canalina")
                         onToggled: (on) => canalo.setAutoSize(on)
                     }
-                    Text { height: 28; verticalAlignment: Text.AlignVCenter; text: qsTr("riserva"); color: Theme.text; font.pixelSize: 13 }
+                    Text { height: 28; verticalAlignment: Text.AlignVCenter; text: qsTr("riserva"); color: Theme.text; font.pixelSize: Theme.px(13) }
                     Field { inputWidth: 46; text: Math.round(canalo.reserve); onFinished: (t) => canalo.setReserve(parseFloat(t) || 30) }
-                    Text { height: 28; verticalAlignment: Text.AlignVCenter; text: "%"; color: Theme.text; font.pixelSize: 13 }
+                    Text { height: 28; verticalAlignment: Text.AlignVCenter; text: "%"; color: Theme.text; font.pixelSize: Theme.px(13) }
                 }
             }
         }
@@ -382,14 +382,14 @@ Rectangle {
         anchors.bottom: parent.bottom
         width: parent.width
         height: canalo.hasTray ? 34 : 0
-        color: canalo.quickLevel === 2 ? "#4a2a2e" : Theme.border2
+        color: canalo.quickLevel === 2 ? Theme.badBack : Theme.border2
         Text {
             x: 12
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - 150
             text: canalo.quickSummary
-            color: canalo.quickLevel === 2 ? "#ff9a9a" : Theme.text
-            font.pixelSize: 13
+            color: canalo.quickLevel === 2 ? Theme.bad : Theme.text
+            font.pixelSize: Theme.px(13)
             elide: Text.ElideRight
         }
         Text {
@@ -398,7 +398,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: qsTr("Riepilogo  ›")
             color: Theme.accent
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             MouseArea { anchors.fill: parent; onClicked: root.tab = 1 }
         }
     }
@@ -430,7 +430,7 @@ Rectangle {
                     visible: !canalo.hasTray
                     text: qsTr("Nessuna canalina: scegline una o creala dalla scheda Cavi.")
                     color: Theme.muted2
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                 }
                 Repeater {
                     model: canalo.summary
@@ -438,14 +438,14 @@ Rectangle {
                         required property var modelData
                         width: summaryColumn.width
                         height: Math.max(24, valueText.implicitHeight + 6)
-                        Rectangle { anchors.fill: parent; color: modelData.level === 2 ? "#3a2528" : "transparent"; radius: 2 }
+                        Rectangle { anchors.fill: parent; color: modelData.level === 2 ? Theme.badBack : "transparent"; radius: 2 }
                         Text {
                             x: 6
                             width: 190
                             y: 4
                             text: modelData.label
                             color: modelData.level < 0 ? Theme.muted2 : Theme.muted3
-                            font.pixelSize: modelData.level < 0 ? 12 : 13
+                            font.pixelSize: Theme.px(modelData.level < 0 ? 12 : 13)
                             elide: Text.ElideRight
                         }
                         Text {
@@ -454,8 +454,8 @@ Rectangle {
                             y: 4
                             width: parent.width - 206
                             text: modelData.value
-                            color: modelData.level === 2 ? "#ff8080" : modelData.level === 1 ? "#5cc58a" : modelData.level < 0 ? Theme.muted2 : Theme.text
-                            font.pixelSize: modelData.level < 0 ? 12 : 13
+                            color: modelData.level === 2 ? Theme.bad : modelData.level === 1 ? Theme.ok : modelData.level < 0 ? Theme.muted2 : Theme.text
+                            font.pixelSize: Theme.px(modelData.level < 0 ? 12 : 13)
                             font.bold: modelData.level === 2
                             wrapMode: Text.WordWrap
                         }

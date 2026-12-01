@@ -16,7 +16,7 @@ Rectangle {
         width: (root.width - 16) / 3
         color: library.tab === index ? Theme.drawing : tabArea.containsMouse ? Theme.tabHover : "transparent"
         Rectangle { visible: library.tab === tb.index; anchors.bottom: parent.bottom; width: parent.width; height: 2; color: Theme.accent }
-        Text { anchors.centerIn: parent; text: tb.text; color: library.tab === tb.index ? "white" : Theme.muted2; font.pixelSize: 12; font.bold: library.tab === tb.index }
+        Text { anchors.centerIn: parent; text: tb.text; color: library.tab === tb.index ? Theme.strong : Theme.muted2; font.pixelSize: Theme.px(12); font.bold: library.tab === tb.index }
         MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: library.tab = tb.index }
     }
 
@@ -30,7 +30,7 @@ Rectangle {
         radius: 2
         color: sbArea.pressed ? Theme.checked : (sbArea.containsMouse ? Theme.buttonHover : Theme.hover)
         border.color: Theme.hoverBorder
-        Text { id: label; anchors.centerIn: parent; text: sb.text; color: Theme.text; font.pixelSize: 12 }
+        Text { id: label; anchors.centerIn: parent; text: sb.text; color: Theme.text; font.pixelSize: Theme.px(12) }
         MouseArea {
             id: sbArea; anchors.fill: parent; hoverEnabled: true
             onEntered: if (sb.tip) { const p = mapToGlobal(0, height + 2); ui.showToolTip(p.x, p.y, sb.tip) }
@@ -59,13 +59,13 @@ Rectangle {
                 x: 8; width: parent.width - 16
                 anchors.verticalCenter: parent.verticalCenter
                 color: Theme.text; selectionColor: Theme.selection; selectByMouse: true; clip: true
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 text: library.filter
                 onTextEdited: library.filter = text
                 Text {
                     visible: !search.text.length && !search.activeFocus
                     text: qsTr("Cerca per nome...")
-                    color: Theme.muted; font.pixelSize: 12; font.italic: true
+                    color: Theme.muted; font.pixelSize: Theme.px(12); font.italic: true
                 }
             }
         }
@@ -77,7 +77,7 @@ Rectangle {
             Text {
                 width: parent.width
                 text: library.sourceText
-                color: Theme.muted2; font.pixelSize: 11
+                color: Theme.muted2; font.pixelSize: Theme.px(11)
                 elide: Text.ElideMiddle
             }
             Row {
@@ -90,7 +90,7 @@ Rectangle {
             visible: library.statusText !== ""
             width: parent.width
             text: library.statusText
-            color: Theme.muted2; font.pixelSize: 12
+            color: Theme.muted2; font.pixelSize: Theme.px(12)
             wrapMode: Text.WordWrap
         }
     }
@@ -139,7 +139,7 @@ Rectangle {
                         visible: cell.modelData.image === ""
                         anchors.centerIn: parent
                         text: cell.modelData.kind === "file" ? qsTr("DWG") : "?"
-                        color: Theme.muted; font.pixelSize: 14; font.bold: true
+                        color: Theme.muted; font.pixelSize: Theme.px(14); font.bold: true
                     }
                 }
                 Text {
@@ -148,7 +148,7 @@ Rectangle {
                     width: parent.width - 6
                     horizontalAlignment: Text.AlignHCenter
                     text: cell.modelData.name
-                    color: Theme.text; font.pixelSize: 11
+                    color: Theme.text; font.pixelSize: Theme.px(11)
                     wrapMode: Text.WrapAnywhere
                     maximumLineCount: 2
                     elide: Text.ElideRight

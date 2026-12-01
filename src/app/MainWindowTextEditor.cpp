@@ -31,7 +31,7 @@ QIcon alignIcon(int align)
     QPixmap pm(32, 32);
     pm.fill(Qt::transparent);
     QPainter p(&pm);
-    p.setPen(QPen(QColor(222, 226, 232), 2.0));
+    p.setPen(QPen(theme::kIconStroke, 2.0));
     const int lengths[] = {22, 16, 22, 12};
     for (int i = 0; i < 4; ++i) {
         const int len = align >= 3 ? 22 : lengths[i];

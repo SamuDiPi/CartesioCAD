@@ -16,7 +16,7 @@ Rectangle {
     opacity: active ? 1 : 0.45
     color: primary ? (pbArea.containsMouse ? Theme.accentHover : Theme.accent) : (pbArea.pressed ? Theme.checked : pbArea.containsMouse ? Theme.hover : Theme.field)
     border.color: primary ? Theme.accent : pbArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
-    Text { id: caption; anchors.centerIn: parent; text: pb.label; color: pb.primary ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
+    Text { id: caption; anchors.centerIn: parent; text: pb.label; color: pb.primary ? Theme.accentInk : Theme.text; font.pixelSize: Theme.px(12) }
     MouseArea {
         id: pbArea
         anchors.fill: parent

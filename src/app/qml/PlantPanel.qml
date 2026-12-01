@@ -19,7 +19,7 @@ Rectangle {
         opacity: enabled ? 1.0 : 0.45
         color: area.pressed && b.enabled ? Theme.checked : (area.containsMouse && b.enabled ? Theme.buttonHover : Theme.hover)
         border.color: Theme.hoverBorder
-        Text { id: label; anchors.centerIn: parent; text: b.text; color: Theme.text; font.pixelSize: 12 }
+        Text { id: label; anchors.centerIn: parent; text: b.text; color: Theme.text; font.pixelSize: Theme.px(12) }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -62,7 +62,7 @@ Rectangle {
                         required property var modelData
                         width: modelData[1]
                         height: parent.height
-                        Text { x: 6; width: parent.width - 8; anchors.verticalCenter: parent.verticalCenter; text: modelData[0]; color: Theme.muted3; font.pixelSize: 11; elide: Text.ElideRight }
+                        Text { x: 6; width: parent.width - 8; anchors.verticalCenter: parent.verticalCenter; text: modelData[0]; color: Theme.muted3; font.pixelSize: Theme.px(11); elide: Text.ElideRight }
                         Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border2 }
                     }
                 }
@@ -90,10 +90,10 @@ Rectangle {
                             width: parent.width - 8
                             anchors.verticalCenter: parent.verticalCenter
                             text: rowItem.modelData.cells[cell.index]
-                            color: cell.levelCell && rowItem.modelData.level === 2 ? "#ef5a5a"
-                                 : cell.levelCell && rowItem.modelData.level === 1 ? "#e3913a"
-                                 : cell.levelCell && t.levelColumn >= 0 ? "#5cc58a" : Theme.text
-                            font.pixelSize: 12
+                            color: cell.levelCell && rowItem.modelData.level === 2 ? Theme.bad
+                                 : cell.levelCell && rowItem.modelData.level === 1 ? Theme.warn
+                                 : cell.levelCell && t.levelColumn >= 0 ? Theme.ok : Theme.text
+                            font.pixelSize: Theme.px(12)
                             font.bold: cell.levelCell && rowItem.modelData.level > 0
                             elide: Text.ElideRight
                         }
@@ -135,7 +135,7 @@ Rectangle {
             text: "<b>" + plant.projectName + "</b> &nbsp; " + plant.summary
             textFormat: Text.StyledText
             color: Theme.text
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             elide: Text.ElideRight
             MouseArea {
                 anchors.fill: parent
@@ -148,7 +148,7 @@ Rectangle {
             width: parent.width
             text: plant.statusText
             color: Theme.muted2
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             wrapMode: Text.WordWrap
         }
 
@@ -164,7 +164,7 @@ Rectangle {
                     height: 26
                     color: index === plant.currentTab ? Theme.row : (tabArea.containsMouse ? Theme.tabHover : "transparent")
                     Rectangle { visible: index === plant.currentTab; width: parent.width; height: 2; color: Theme.accent }
-                    Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === plant.currentTab ? "#ffffff" : Theme.muted3; font.pixelSize: 12 }
+                    Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === plant.currentTab ? Theme.strong : Theme.muted3; font.pixelSize: Theme.px(12) }
                     MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: plant.setTab(index) }
                 }
             }
@@ -183,8 +183,8 @@ Rectangle {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 wrapMode: Text.WordWrap
-                color: "#f0b040"
-                font.pixelSize: 11
+                color: Theme.warn
+                font.pixelSize: Theme.px(11)
                 text: qsTr("Portate e cadute di tensione sono indicative: le tabelle di CartesioCAD non sono ancora state confrontate con il testo della norma (CEI 64-8:2024 Cap. 52 = IEC 60364-5-52:2009; CEI-UNEL 35024/1). Verificarle prima di usarle in un progetto.")
             }
             Table {

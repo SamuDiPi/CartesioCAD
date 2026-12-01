@@ -1,5 +1,5 @@
-// Scheda "Inizia" (modello: StartPage), con la disposizione della pagina iniziale:
-// CREA = Inizia disegno e modelli | Documenti recenti | Connetti; APPRENDI = comandi principali da provare.
+// Scheda "Inizia" (modello: StartPage): a sinistra le azioni (disegno nuovo, modelli, apertura, progetto), nel resto
+// della pagina i documenti (con filtro, preferiti e tre modi di vista) oppure i comandi principali da provare.
 import QtQuick
 import CartesioCAD
 
@@ -7,8 +7,6 @@ Rectangle {
     id: root
     color: Theme.window
 
-    readonly property color cardLight: Theme.raised
-    readonly property color cardText: Theme.text
     readonly property color blue: Theme.accent
     readonly property color blueHover: Theme.accentHover
 
@@ -45,15 +43,18 @@ Rectangle {
                 c.beginPath(); c.moveTo(w * .26, h * .3); c.lineTo(w * .66, h * .3); c.moveTo(w * .26, h * .44); c.lineTo(w * .66, h * .44);
                 c.moveTo(w * .26, h * .58); c.lineTo(w * .52, h * .58); c.stroke();
                 c.beginPath(); c.rect(w * .46, h * .66, w * .3, h * .22); c.globalAlpha = .5; c.fill(); c.globalAlpha = 1; c.stroke();
-            } else if (kind === "pin" || kind === "pinOn") {
-                c.save(); c.translate(w / 2, h / 2); c.rotate(kind === "pin" ? Math.PI / 2 : Math.PI / 4);
-                c.beginPath(); c.rect(-w * .12, -h * .36, w * .24, h * .34);
-                if (kind === "pinOn") c.fill(); c.stroke();
-                c.beginPath(); c.moveTo(-w * .26, -h * .02); c.lineTo(w * .26, -h * .02); c.stroke();
-                c.beginPath(); c.moveTo(0, -h * .02); c.lineTo(0, h * .38); c.stroke();
-                c.restore();
+            } else if (kind === "star" || kind === "starOn") {
+                c.beginPath();
+                for (let k = 0; k < 10; ++k) {
+                    const t = -Math.PI / 2 + k * Math.PI / 5, q = (k % 2 ? .19 : .44) * w;
+                    if (k === 0) c.moveTo(w / 2 + q * Math.cos(t), h / 2 + q * Math.sin(t));
+                    else c.lineTo(w / 2 + q * Math.cos(t), h / 2 + q * Math.sin(t));
+                }
+                c.closePath();
+                if (kind === "starOn") c.fill();
+                c.stroke();
             } else if (kind === "viewLarge") {
-                c.beginPath(); c.rect(w * .2, h * .12, w * .6, h * .34); c.rect(w * .2, h * .54, w * .6, h * .34); c.fill();
+                for (let k = 0; k < 4; ++k) { c.beginPath(); c.rect(w * (k % 2 ? .54 : .12), h * (k > 1 ? .54 : .12), w * .34, h * .34); c.fill(); }
             } else if (kind === "viewSmall") {
                 for (let k = 0; k < 3; ++k) {
                     c.beginPath(); c.rect(w * .14, h * (.12 + k * .28), w * .24, h * .2); c.fill();
@@ -81,12 +82,12 @@ Rectangle {
         property string icon
         property string tip
         signal clicked()
-        width: 300; height: 38
-        VecIcon { id: lrIcon; x: 8; anchors.verticalCenter: parent.verticalCenter; kind: lr.icon; stroke: lrArea.containsMouse ? "white" : Theme.muted3 }
+        width: parent ? parent.width : 280; height: 36
+        VecIcon { id: lrIcon; x: 8; anchors.verticalCenter: parent.verticalCenter; kind: lr.icon; stroke: lrArea.containsMouse ? Theme.strong : Theme.muted3 }
         Text {
             x: 50; anchors.verticalCenter: parent.verticalCenter
-            text: lr.label; font.pixelSize: 15
-            color: lrArea.containsMouse ? "white" : Theme.text
+            text: lr.label; font.pixelSize: Theme.px(15)
+            color: lrArea.containsMouse ? Theme.strong : Theme.text
             font.underline: lrArea.containsMouse
         }
         MouseArea {
@@ -104,341 +105,357 @@ Rectangle {
         width: parent ? parent.width : 260; height: 34; radius: 7
         color: bbArea.pressed ? Qt.darker(root.blue, 1.15) : bbArea.containsMouse ? root.blueHover : root.blue
         border.color: Theme.accentDown
-        Text { anchors.centerIn: parent; text: bb.label; color: Theme.accentInk; font.pixelSize: 14; font.bold: true }
+        Text { anchors.centerIn: parent; text: bb.label; color: Theme.accentInk; font.pixelSize: Theme.px(14); font.bold: true }
         MouseArea { id: bbArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bb.clicked() }
     }
 
-    // ---------------------------------------------------------------- CREA
-    Item {
-        id: createPage
-        anchors.left: parent.left; anchors.right: parent.right
-        anchors.top: parent.top; anchors.bottom: bottomBar.top
-        visible: start.page === 0
+    // Documento recente: scheda con l'anteprima, riga con l'anteprima o riga semplice (start.viewMode).
+    component DocumentCard: Rectangle {
+        id: row
+        property var doc: ({})
+        readonly property int mode: start.viewMode
+        readonly property string thumb: start.thumbs[doc.path] || ""
+        height: mode === 0 ? Math.round(width * 0.6) + 60 : mode === 1 ? 56 : 30
+        radius: 6
+        color: rowArea.containsMouse ? Theme.hover : mode === 0 ? Theme.raised : "transparent"
+        border.color: mode !== 0 ? "transparent" : rowArea.containsMouse ? root.blue : Theme.separator
+        opacity: doc.exists ? 1 : 0.55
 
-        // Finestra larga: margini per la freccia APPRENDI e tre colonne. Più stretta: margini piccoli, senza
-        // Connetti; molto stretta: solo la colonna Inizia (i recenti restano nel menu dell'applicazione).
-        readonly property bool wide: width >= 1250
-        readonly property real margin: wide ? 170 : 28
-        readonly property real leftW: Math.min(330, Math.max(240, width * 0.3))
-        readonly property bool showMid: width >= 2 * margin + leftW + 24 + 260
-        readonly property bool showRight: width >= 2 * margin + leftW + 360 + 310 + 2 * 24
-        readonly property real rightW: showRight ? 310 : 0
-        readonly property real midW: !showMid ? 0 : showRight ? Math.min(520, Math.max(360, width * 0.3))
-                                                    : Math.min(560, width - 2 * margin - leftW - 40)
-        readonly property int gaps: showRight ? 2 : showMid ? 1 : 0
-        readonly property real gap: gaps === 0 ? 0 : Math.max(24, Math.min(170, (width - leftW - midW - rightW - 2 * margin) / gaps))
-        readonly property real x0: Math.max(margin, (width - leftW - midW - rightW - gaps * gap) / 2)
-        readonly property real topY: Math.max(30, Math.min(110, height * 0.1))
-
-        // Freccia per APPRENDI sul bordo sinistro.
-        Item {
-            visible: createPage.wide
-            x: 22; width: 110; height: 30
-            anchors.verticalCenter: parent.verticalCenter
-            Row {
-                spacing: 12; anchors.verticalCenter: parent.verticalCenter
-                Text { text: "◀"; color: learnArea.containsMouse ? "white" : Theme.muted2; font.pixelSize: 13 }
-                Text { text: qsTr("APPRENDI"); color: learnArea.containsMouse ? "white" : Theme.muted2; font.pixelSize: 13; font.bold: true }
+        // Anteprima (scura come il disegno, in tutti i temi).
+        Rectangle {
+            id: thumbBox
+            visible: row.mode !== 2
+            x: row.mode === 0 ? 1 : 4
+            y: row.mode === 0 ? 1 : 5
+            width: row.mode === 0 ? row.width - 2 : 74
+            height: row.mode === 0 ? Math.round(row.width * 0.6) : 46
+            radius: row.mode === 0 ? 5 : 3
+            color: "#212830"
+            Image {
+                anchors.fill: parent; anchors.margins: 2
+                source: row.thumb
+                fillMode: Image.PreserveAspectFit
+                asynchronous: true
+                smooth: true; mipmap: true
             }
-            MouseArea { id: learnArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.page = 1 }
+            Text {
+                visible: row.thumb === "" && row.mode === 0
+                anchors.centerIn: parent
+                text: qsTr("Nessuna anteprima")
+                color: "#aeb7c1"; font.pixelSize: Theme.px(11)
+            }
+        }
+        // Tipo di file.
+        Rectangle {
+            x: row.mode === 0 ? 8 : row.mode === 1 ? 88 : 6
+            y: row.mode === 0 ? thumbBox.height + 10 : (row.height - height) / 2
+            width: kindText.implicitWidth + 10; height: 16; radius: 3
+            color: row.doc.kind === "DWG" ? "#a8342a" : row.doc.kind === "DWT" ? "#7a5a12" : "#2f5d94"
+            Text { id: kindText; anchors.centerIn: parent; text: row.doc.kind; color: "white"; font.pixelSize: Theme.px(9); font.bold: true }
+        }
+        Column {
+            x: row.mode === 0 ? 8 + kindText.implicitWidth + 18 : row.mode === 1 ? 96 + kindText.implicitWidth + 10 : 24 + kindText.implicitWidth
+            y: row.mode === 0 ? thumbBox.height + 8 : (row.height - height) / 2
+            width: row.width - x - (row.mode === 2 ? 190 : 34)
+            spacing: 2
+            Text {
+                width: parent.width
+                text: row.doc.name
+                textFormat: Text.PlainText
+                color: Theme.strong; font.pixelSize: Theme.px(13); font.bold: row.mode !== 2
+                elide: Text.ElideMiddle
+            }
+            Text {
+                visible: row.mode !== 2
+                width: parent.width
+                text: !row.doc.exists ? qsTr("File non trovato") : row.mode === 0 ? row.doc.shortWhen : row.doc.when
+                color: Theme.muted3; font.pixelSize: Theme.px(11)
+                elide: Text.ElideRight
+            }
+        }
+        Text {
+            visible: row.mode === 2
+            anchors.right: parent.right; anchors.rightMargin: 36; anchors.verticalCenter: parent.verticalCenter
+            text: row.doc.exists ? row.doc.shortWhen : qsTr("File non trovato")
+            color: Theme.muted; font.pixelSize: Theme.px(11)
         }
 
-        // --- Colonna Inizia
-        Column {
-            id: leftCol
-            x: createPage.x0; y: createPage.topY
-            width: createPage.leftW
-            spacing: 12
-            Text { text: qsTr("Inizia"); color: Theme.text; font.pixelSize: 21; font.bold: true }
+        MouseArea {
+            id: rowArea
+            anchors.fill: parent
+            hoverEnabled: true
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            cursorShape: Qt.PointingHandCursor
+            onEntered: { const p = mapToGlobal(mouseX + 12, mouseY + 18); ui.showToolTip(p.x, p.y, row.doc.folder + "\\" + row.doc.file) }
+            onExited: ui.hideToolTip()
+            onClicked: (mouse) => {
+                ui.hideToolTip();
+                if (mouse.button === Qt.RightButton) {
+                    const p = mapToGlobal(mouse.x, mouse.y);
+                    start.popupRecentMenu(row.doc.path, p.x, p.y);
+                } else {
+                    start.requestRecent(row.doc.path);
+                }
+            }
+        }
+        // Stella: i preferiti restano in cima.
+        Item {
+            visible: row.doc.pinned || rowArea.containsMouse || starArea.containsMouse
+            x: row.width - 30
+            y: row.mode === 0 ? thumbBox.height + 12 : (row.height - 24) / 2
+            width: 24; height: 24
+            VecIcon {
+                anchors.centerIn: parent; width: 18; height: 18
+                kind: row.doc.pinned ? "starOn" : "star"
+                stroke: row.doc.pinned || starArea.containsMouse ? Theme.accentText : Theme.muted
+            }
+            MouseArea {
+                id: starArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                onEntered: { const p = mapToGlobal(0, height + 2); ui.showToolTip(p.x, p.y, row.doc.pinned ? qsTr("Togli dai preferiti") : qsTr("Aggiungi ai preferiti: resta in cima")) }
+                onExited: ui.hideToolTip()
+                onClicked: { ui.hideToolTip(); start.togglePin(row.doc.path) }
+            }
+        }
+    }
 
-            Rectangle {
-                id: tile
-                width: createPage.leftW; height: Math.round(createPage.leftW * 0.84)
-                color: Theme.raised
-                border.color: tileArea.containsMouse ? root.blue : Theme.fieldBorder
-                border.width: tileArea.containsMouse ? 2 : 1
+    // ---------------------------------------------------------------- colonna delle azioni
 
-                // Illustrazione: edifici e pianta, disegnati qui.
+    // Finestra stretta: la colonna resta, i documenti occupano quello che rimane.
+    readonly property bool showContent: width >= side.width + 340
+    readonly property real gutter: width >= 1200 ? 48 : 24
+
+    Rectangle {
+        id: side
+        width: Math.min(320, Math.max(250, root.width * 0.26))
+        height: parent.height
+        color: Theme.bar
+        Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.separator }
+        Flickable {
+            anchors.fill: parent
+            anchors.margins: 22
+            contentHeight: sideColumn.height
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
+            Column {
+                id: sideColumn
+                width: parent.width
+                spacing: 10
+
+                // Pianta quotata, disegnata qui.
                 Canvas {
                     id: art
+                    width: parent.width
+                    height: Math.round(width * 0.62)
                     onWidthChanged: requestPaint()
                     onHeightChanged: requestPaint()
-                    anchors.fill: parent; anchors.margins: 1
-                    anchors.bottomMargin: 41
                     onPaint: {
                         const c = getContext("2d");
                         c.reset();
-                        const g = c.createLinearGradient(0, 0, 0, height);
-                        g.addColorStop(0, Theme.raised); g.addColorStop(1, Theme.bar);
-                        c.fillStyle = g; c.fillRect(0, 0, width, height);
-                        // Pianta in alto a destra.
-                        c.strokeStyle = Theme.hoverBorder; c.lineWidth = 1;
-                        const px = width * .52, py = 16, pw = width * .44, ph = height * .42;
-                        c.strokeRect(px, py, pw, ph);
-                        c.strokeRect(px + 3, py + 3, pw - 6, ph - 6);
-                        c.beginPath();
-                        c.moveTo(px + pw * .38, py); c.lineTo(px + pw * .38, py + ph * .62);
-                        c.moveTo(px, py + ph * .62); c.lineTo(px + pw * .7, py + ph * .62);
-                        c.moveTo(px + pw * .7, py + ph * .3); c.lineTo(px + pw, py + ph * .3);
-                        c.moveTo(px + pw * .7, py + ph * .3); c.lineTo(px + pw * .7, py + ph);
-                        c.moveTo(px + pw * .2, py + ph * .62); c.lineTo(px + pw * .2, py + ph);
-                        c.stroke();
-                        c.beginPath(); c.arc(px + pw * .38, py + ph * .62, pw * .12, -Math.PI / 2, 0); c.stroke();
-                        // Edifici in assonometria.
-                        function box(x, y, w, d, hgt, rows, cols) {
-                            const cx = Math.cos(Math.PI / 6), sy = 0.5;
-                            const A = [x, y], B = [x + w * cx, y + w * sy], C = [x + w * cx - d * cx, y + w * sy + d * sy], D = [x - d * cx, y + d * sy];
-                            function face(pts, fill) {
-                                c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
-                                for (let i = 1; i < pts.length; ++i) c.lineTo(pts[i][0], pts[i][1]);
-                                c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = Theme.bar; c.stroke();
-                            }
-                            face([[A[0], A[1] - hgt], [B[0], B[1] - hgt], [C[0], C[1] - hgt], [D[0], D[1] - hgt]], "#c9d0d8");
-                            face([[D[0], D[1] - hgt], [C[0], C[1] - hgt], C, D], "#8f99a4");
-                            face([[C[0], C[1] - hgt], [B[0], B[1] - hgt], B, C], "#68727d");
-                            c.strokeStyle = Theme.hover;
-                            for (let r = 1; r < rows; ++r) {
-                                const t = hgt * r / rows;
-                                c.beginPath(); c.moveTo(D[0], D[1] - t); c.lineTo(C[0], C[1] - t); c.lineTo(B[0], B[1] - t); c.stroke();
-                            }
-                            for (let k = 1; k < cols; ++k) {
-                                const f = k / cols;
-                                c.beginPath();
-                                c.moveTo(D[0] + (C[0] - D[0]) * f, D[1] + (C[1] - D[1]) * f - hgt);
-                                c.lineTo(D[0] + (C[0] - D[0]) * f, D[1] + (C[1] - D[1]) * f);
-                                c.moveTo(C[0] + (B[0] - C[0]) * f, C[1] + (B[1] - C[1]) * f - hgt);
-                                c.lineTo(C[0] + (B[0] - C[0]) * f, C[1] + (B[1] - C[1]) * f);
-                                c.stroke();
-                            }
+                        const w = width, h = height, x0 = w * .13, y0 = h * .08, pw = w * .83, ph = h * .7;
+                        const line = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+                        c.lineJoin = "round"; c.lineCap = "round";
+                        // Griglia di punti.
+                        c.fillStyle = Theme.hoverBorder;
+                        c.globalAlpha = .35;
+                        for (let gx = 6; gx < w; gx += 16)
+                            for (let gy = 6; gy < h; gy += 16)
+                                c.fillRect(gx, gy, 1, 1);
+                        c.globalAlpha = 1;
+                        // Muri, tramezzi e porta.
+                        c.strokeStyle = Theme.text; c.lineWidth = 2.6;
+                        c.strokeRect(x0, y0, pw, ph);
+                        c.lineWidth = 1.6;
+                        const mx = x0 + pw * .56, my = y0 + ph * .52;
+                        line(mx, y0, mx, y0 + ph * .28);
+                        line(mx, my, mx, y0 + ph);
+                        line(mx, my, x0 + pw, my);
+                        c.strokeStyle = Theme.hoverBorder2; c.lineWidth = 1;
+                        line(mx, my, mx - ph * .24, my);
+                        c.beginPath(); c.arc(mx, my, ph * .24, Math.PI, Math.PI * 1.5); c.stroke();
+                        // Impianto: quadro, linea e punti luce nel colore principale.
+                        c.strokeStyle = Theme.accent; c.fillStyle = Theme.accent; c.lineWidth = 1.6;
+                        const lx = x0 + pw * .28, ly = y0 + ph * .42, rx = x0 + pw * .78;
+                        c.strokeRect(x0 + 5, y0 + ph - 21, 10, 16);
+                        c.beginPath(); c.moveTo(x0 + 10, y0 + ph - 21); c.lineTo(x0 + 10, ly); c.lineTo(lx - 7, ly); c.stroke();
+                        c.beginPath(); c.moveTo(lx + 7, ly); c.lineTo(rx, ly); c.lineTo(rx, y0 + ph * .28 + 7); c.stroke();
+                        c.beginPath(); c.moveTo(rx, ly); c.lineTo(rx, y0 + ph * .76 - 7); c.stroke();
+                        for (const q of [[lx, ly], [rx, y0 + ph * .28], [rx, y0 + ph * .76]]) {
+                            c.beginPath(); c.arc(q[0], q[1], 7, 0, Math.PI * 2); c.stroke();
+                            line(q[0] - 5, q[1] - 5, q[0] + 5, q[1] + 5);
+                            line(q[0] - 5, q[1] + 5, q[0] + 5, q[1] - 5);
                         }
-                        // Basamento
-                        c.fillStyle = Theme.hover; c.strokeStyle = Theme.hoverBorder;
-                        c.beginPath(); c.moveTo(14, height * .78); c.lineTo(width * .3, height * .62); c.lineTo(width * .52, height * .74);
-                        c.lineTo(width * .24, height * .92); c.closePath(); c.fill(); c.stroke();
-                        const k = width / 328;   // misure pensate per il riquadro largo 330
-                        box(width * .12, height * .5, 34 * k, 30 * k, 64 * k, 6, 3);
-                        box(width * .26, height * .34, 30 * k, 26 * k, 104 * k, 10, 3);
-                        box(width * .38, height * .52, 26 * k, 22 * k, 52 * k, 5, 2);
+                        // Quote con le stanghette.
+                        c.strokeStyle = Theme.muted; c.fillStyle = Theme.muted; c.lineWidth = 1;
+                        const dy = y0 + ph + h * .11, dx = x0 - w * .07;
+                        line(x0, dy, x0 + pw, dy);
+                        line(dx, y0, dx, y0 + ph);
+                        for (const qx of [x0, mx, x0 + pw]) { line(qx, dy - 6, qx, dy + 6); line(qx - 4, dy + 4, qx + 4, dy - 4); }
+                        for (const qy of [y0, y0 + ph]) { line(dx - 6, qy, dx + 6, qy); line(dx - 4, qy + 4, dx + 4, qy - 4); }
+                        c.font = "10px 'Segoe UI'"; c.textAlign = "center";
+                        c.fillText("5,60", (x0 + mx) / 2, dy - 4);
+                        c.fillText("4,40", (mx + x0 + pw) / 2, dy - 4);
+                        c.save(); c.translate(dx - 4, y0 + ph / 2); c.rotate(-Math.PI / 2); c.fillText("6,00", 0, 0); c.restore();
                     }
                 }
-                Text {
-                    anchors.right: parent.right; anchors.rightMargin: 14
-                    anchors.bottom: templateBar.top; anchors.bottomMargin: 12
-                    text: qsTr("Inizia disegno")
-                    color: tileArea.containsMouse ? Theme.accentText : Theme.text
-                    font.pixelSize: Math.round(31 * tile.width / 330); font.bold: true
-                    style: Text.Raised; styleColor: Theme.bar
-                }
-                MouseArea {
-                    id: tileArea
-                    anchors.fill: parent; anchors.bottomMargin: 40
-                    hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                    onEntered: { const p = mapToGlobal(0, height); ui.showToolTip(p.x, p.y, qsTr("Disegno nuovo dal modello scelto qui sotto")) }
-                    onExited: ui.hideToolTip()
-                    onClicked: { ui.hideToolTip(); start.requestNew() }
-                }
+
+                BlueButton { height: 40; label: qsTr("Nuovo disegno"); onClicked: start.requestNew() }
                 // Modello del disegno nuovo.
                 Rectangle {
                     id: templateBar
-                    anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                    anchors.margins: 1
-                    height: 39
-                    color: tplArea.containsMouse ? Theme.hover : Theme.window
-                    Rectangle { anchors.top: parent.top; width: parent.width; height: 1; color: Theme.separator }
-                    VecIcon { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 22; height: 22; kind: "template"; stroke: Theme.muted3 }
+                    width: parent.width
+                    height: 36
+                    radius: 6
+                    color: tplArea.containsMouse ? Theme.hover : Theme.field
+                    border.color: tplArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
+                    VecIcon { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 20; height: 20; kind: "template"; stroke: Theme.muted3 }
                     Text {
-                        x: 36; width: parent.width - 70; anchors.verticalCenter: parent.verticalCenter
-                        text: start.templateName; color: Theme.text; font.pixelSize: 14; elide: Text.ElideRight
+                        x: 36; width: parent.width - 64; anchors.verticalCenter: parent.verticalCenter
+                        text: start.templateName; color: Theme.text; font.pixelSize: Theme.px(13); elide: Text.ElideRight
                     }
-                    Text { anchors.right: parent.right; anchors.rightMargin: 12; anchors.verticalCenter: parent.verticalCenter; text: "▼"; color: Theme.text; font.pixelSize: 12 }
+                    Text { anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter; text: "▾"; color: Theme.muted; font.pixelSize: Theme.px(12) }
                     MouseArea {
                         id: tplArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                        onClicked: { const p = templateBar.mapToGlobal(0, templateBar.height); start.popupTemplates(p.x, p.y, templateBar.width) }
+                        onEntered: { const p = mapToGlobal(0, height + 4); ui.showToolTip(p.x, p.y, qsTr("Modello da cui parte il disegno nuovo")) }
+                        onExited: ui.hideToolTip()
+                        onClicked: { ui.hideToolTip(); const p = templateBar.mapToGlobal(0, templateBar.height); start.popupTemplates(p.x, p.y, templateBar.width) }
                     }
                 }
+                Item { width: 1; height: 2 }
+                Column {
+                    width: parent.width
+                    LinkRow { label: qsTr("Apri file..."); icon: "folder"; tip: qsTr("Apre un disegno DWG, DXF o un modello DWT"); onClicked: start.requestOpen() }
+                    LinkRow { label: qsTr("Apri più file..."); icon: "files"; tip: qsTr("Sceglie più disegni insieme: ognuno in una scheda"); onClicked: start.requestOpenMany() }
+                    LinkRow { label: qsTr("Cartella dei modelli..."); icon: "template"; tip: qsTr("I modelli (.dwt, .dwg, .dxf) messi qui compaiono nell'elenco Modelli"); onClicked: start.openTemplatesFolder() }
+                }
+                Rectangle { width: parent.width; height: 1; color: Theme.separator }
+                Column {
+                    width: parent.width
+                    LinkRow { label: qsTr("Segnala un problema"); icon: "bug"; tip: qsTr("Apre le segnalazioni su GitHub: sono pubbliche, non allegare disegni riservati"); onClicked: start.openLink("https://github.com/SamuDiPi/CartesioCAD/issues") }
+                    LinkRow { label: qsTr("Progetto open source"); icon: "code"; tip: qsTr("Codice, novità e versioni nuove su GitHub"); onClicked: start.openLink("https://github.com/SamuDiPi/CartesioCAD") }
+                }
+                Text {
+                    x: 8
+                    width: parent.width - 8
+                    text: qsTr("CartesioCAD %1, software libero (GPL-3)").arg(start.version)
+                    color: Theme.muted; font.pixelSize: Theme.px(11); elide: Text.ElideRight
+                }
             }
+        }
+    }
 
-            Item { width: 1; height: 6 }
-            LinkRow { label: qsTr("Apri file..."); icon: "folder"; tip: qsTr("Apre un disegno DWG, DXF o un modello DWT"); onClicked: start.requestOpen() }
-            LinkRow { label: qsTr("Apri più file..."); icon: "files"; tip: qsTr("Sceglie più disegni insieme: ognuno in una scheda"); onClicked: start.requestOpenMany() }
-            LinkRow { label: qsTr("Cartella dei modelli..."); icon: "template"; tip: qsTr("I modelli (.dwt, .dwg, .dxf) messi qui compaiono nell'elenco Modelli"); onClicked: start.openTemplatesFolder() }
+    // ---------------------------------------------------------------- contenuto: documenti o comandi da provare
+
+    Item {
+        id: content
+        visible: root.showContent
+        x: side.width + root.gutter
+        y: 26
+        width: parent.width - x - root.gutter
+        height: parent.height - y - 14
+
+        // Scelta fra documenti e comandi.
+        Row {
+            id: tabsRow
+            spacing: 6
+            Repeater {
+                model: [qsTr("Documenti"), qsTr("Primi passi")]
+                delegate: Rectangle {
+                    id: pageTab
+                    required property string modelData
+                    required property int index
+                    readonly property bool active: start.page === index
+                    width: pageText.implicitWidth + 28
+                    height: 34
+                    radius: 7
+                    color: active ? Theme.checked : pageArea.containsMouse ? Theme.hover : "transparent"
+                    Text {
+                        id: pageText
+                        anchors.centerIn: parent
+                        text: pageTab.modelData
+                        color: pageTab.active || pageArea.containsMouse ? Theme.strong : Theme.muted2
+                        font.pixelSize: Theme.px(15); font.bold: pageTab.active
+                    }
+                    MouseArea { id: pageArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.page = pageTab.index }
+                }
+            }
         }
 
-        // --- Colonna Documenti recenti
+        // ------------------------------------------------------------ documenti
         Item {
-            id: midCol
-            visible: createPage.showMid
-            x: leftCol.x + leftCol.width + createPage.gap; y: createPage.topY
-            width: createPage.midW
-            height: createPage.height - y - 24
+            id: docs
+            visible: start.page === 0
+            anchors.top: tabsRow.bottom; anchors.topMargin: 16
+            anchors.bottom: parent.bottom
+            width: parent.width
+            property string filter: ""
 
-            Text { id: recentTitle; text: qsTr("Documenti recenti"); color: Theme.text; font.pixelSize: 21; font.bold: true }
-            Text {
-                anchors.top: recentTitle.bottom; anchors.topMargin: 18
-                visible: start.recent.length === 0
-                width: parent.width; wrapMode: Text.WordWrap
-                text: qsTr("Nessun documento recente: i disegni aperti compariranno qui, con la loro anteprima.")
-                color: Theme.muted2; font.pixelSize: 14
+            // Gruppi nell'ordine dei documenti, con i soli documenti che corrispondono al filtro (nome o cartella).
+            readonly property var groups: {
+                const words = docs.filter.toLowerCase().split(" ").filter((w) => w.length > 0)
+                const out = []
+                for (const item of start.recent) {
+                    const text = (item.file + " " + item.folder).toLowerCase()
+                    if (!words.every((w) => text.indexOf(w) >= 0))
+                        continue
+                    if (out.length === 0 || out[out.length - 1].name !== item.group)
+                        out.push({ name: item.group, items: [] })
+                    out[out.length - 1].items.push(item)
+                }
+                return out
             }
 
-            ListView {
-                id: list
-                anchors.top: recentTitle.bottom; anchors.topMargin: 12
-                anchors.bottom: viewBar.top; anchors.bottomMargin: 6
-                width: parent.width
-                clip: true
-                spacing: start.viewMode === 0 ? 10 : start.viewMode === 1 ? 4 : 0
-                boundsBehavior: Flickable.StopAtBounds
-                model: start.recent
-                section.property: "group"
-                section.delegate: Item {
-                    required property string section
-                    width: list.width; height: 30
-                    Text { anchors.bottom: parent.bottom; anchors.bottomMargin: 6; text: parent.section; color: Theme.muted2; font.pixelSize: 12; font.bold: true }
-                }
-                delegate: Rectangle {
-                    id: row
-                    required property var modelData
-                    readonly property int mode: start.viewMode
-                    readonly property string thumb: start.thumbs[modelData.path] || ""
-                    width: list.width - 12
-                    height: mode === 0 ? 116 : mode === 1 ? 52 : 28
-                    color: rowArea.containsMouse ? Theme.tabHover : "transparent"
-                    opacity: modelData.exists ? 1 : 0.5
-
-                    // Miniatura (o il riquadro scuro se il file non ne ha).
-                    Rectangle {
-                        id: thumbBox
-                        visible: row.mode !== 2
-                        x: 0; y: row.mode === 0 ? 2 : 4
-                        width: row.mode === 0 ? 176 : 68
-                        height: row.mode === 0 ? 112 : 44
-                        color: "#11151a"
-                        border.color: rowArea.containsMouse ? root.blue : Theme.separator
-                        gradient: row.thumb === "" ? emptyThumb : null
-                        Gradient { id: emptyThumb; GradientStop { position: 0; color: "#2a2f37" } GradientStop { position: 1; color: "#0c0e11" } }
-                        Image {
-                            anchors.fill: parent; anchors.margins: 1
-                            source: row.thumb
-                            fillMode: Image.PreserveAspectFit
-                            asynchronous: true
-                            smooth: true; mipmap: true
-                        }
-                        // Tipo di file in basso a sinistra.
-                        Rectangle {
-                            visible: row.mode === 0
-                            x: 4; anchors.bottom: parent.bottom; anchors.bottomMargin: 4
-                            width: 26; height: 14; radius: 2
-                            color: row.modelData.kind === "DWG" ? "#a8342a" : row.modelData.kind === "DWT" ? "#7a5a12" : "#2f5d94"
-                            Text { anchors.centerIn: parent; text: row.modelData.kind; color: "white"; font.pixelSize: 8; font.bold: true }
-                        }
-                    }
-                    // Etichetta del tipo nella vista a elenco.
-                    Rectangle {
-                        visible: row.mode === 2
-                        x: 4; anchors.verticalCenter: parent.verticalCenter
-                        width: 28; height: 16; radius: 2
-                        color: row.modelData.kind === "DWG" ? "#a8342a" : row.modelData.kind === "DWT" ? "#7a5a12" : "#2f5d94"
-                        Text { anchors.centerIn: parent; text: row.modelData.kind; color: "white"; font.pixelSize: 9; font.bold: true }
-                    }
-
-                    Column {
-                        x: row.mode === 0 ? 190 : row.mode === 1 ? 80 : 42
-                        width: row.width - x - 30
-                        anchors.top: row.mode === 0 ? parent.top : undefined
-                        anchors.topMargin: 2
-                        anchors.verticalCenter: row.mode === 0 ? undefined : parent.verticalCenter
-                        spacing: 2
-                        Text {
-                            width: parent.width
-                            text: row.modelData.name
-                            color: "white"; font.pixelSize: row.mode === 2 ? 13 : 15; font.bold: row.mode !== 2
-                            wrapMode: row.mode === 0 ? Text.WrapAnywhere : Text.NoWrap
-                            maximumLineCount: row.mode === 0 ? 3 : 1
-                            elide: Text.ElideRight
-                        }
-                        Text {
-                            visible: row.mode !== 2
-                            width: parent.width
-                            text: row.modelData.exists ? row.modelData.when : qsTr("File non trovato: %1").arg(row.modelData.folder)
-                            color: Theme.muted3; font.pixelSize: 12
-                            wrapMode: row.mode === 0 ? Text.WordWrap : Text.NoWrap
-                            elide: Text.ElideRight
-                            maximumLineCount: 2
-                        }
-                    }
+            Rectangle {
+                id: filterBox
+                visible: start.recent.length > 0
+                width: Math.min(340, parent.width - viewBar.width - 12)
+                height: 32
+                radius: 6
+                color: Theme.field
+                border.color: filterInput.activeFocus ? Theme.accent : Theme.fieldBorder
+                TextInput {
+                    id: filterInput
+                    x: 10
+                    width: parent.width - 40
+                    anchors.verticalCenter: parent.verticalCenter
+                    activeFocusOnTab: true
+                    color: Theme.text
+                    selectionColor: Theme.selection
+                    selectByMouse: true
+                    clip: true
+                    font.pixelSize: Theme.px(13)
+                    onTextChanged: docs.filter = text
+                    Keys.onEscapePressed: text = ""
                     Text {
-                        visible: row.mode === 2
-                        anchors.right: parent.right; anchors.rightMargin: 30; anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.shortWhen; color: Theme.muted; font.pixelSize: 11
-                    }
-
-                    MouseArea {
-                        id: rowArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        acceptedButtons: Qt.LeftButton | Qt.RightButton
-                        cursorShape: Qt.PointingHandCursor
-                        onEntered: { const p = mapToGlobal(mouseX + 12, mouseY + 18); ui.showToolTip(p.x, p.y, row.modelData.folder + "\\" + row.modelData.file) }
-                        onExited: ui.hideToolTip()
-                        onClicked: (mouse) => {
-                            ui.hideToolTip();
-                            if (mouse.button === Qt.RightButton) {
-                                const p = mapToGlobal(mouse.x, mouse.y);
-                                start.popupRecentMenu(row.modelData.path, p.x, p.y);
-                            } else {
-                                start.requestRecent(row.modelData.path);
-                            }
-                        }
-                    }
-                    // Puntina: blocca il file in cima all'elenco.
-                    Item {
-                        id: pin
-                        visible: row.modelData.pinned || rowArea.containsMouse || pinArea.containsMouse
-                        x: row.mode === 0 ? thumbBox.width - 24 : row.width - 26
-                        y: row.mode === 0 ? 4 : (row.height - 22) / 2
-                        width: 22; height: 22
-                        Rectangle { anchors.fill: parent; radius: 3; color: pinArea.containsMouse ? "#80000000" : "transparent" }
-                        VecIcon {
-                            anchors.centerIn: parent; width: 18; height: 18
-                            kind: row.modelData.pinned ? "pinOn" : "pin"
-                            stroke: row.modelData.pinned ? "#ffd166" : "white"
-                        }
-                        MouseArea {
-                            id: pinArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                            onEntered: { const p = mapToGlobal(0, height + 2); ui.showToolTip(p.x, p.y, row.modelData.pinned ? qsTr("Sblocca") : qsTr("Blocca in cima all'elenco")) }
-                            onExited: ui.hideToolTip()
-                            onClicked: { ui.hideToolTip(); start.togglePin(row.modelData.path) }
-                        }
+                        visible: filterInput.text.length === 0
+                        text: qsTr("Filtra per nome o cartella")
+                        color: Theme.muted
+                        font: filterInput.font
                     }
                 }
-
-                // Barra di scorrimento sottile.
-                Rectangle {
-                    visible: list.contentHeight > list.height
-                    anchors.right: parent.right
-                    y: list.visibleArea.yPosition * list.height
-                    width: 5; radius: 2
-                    height: Math.max(30, list.visibleArea.heightRatio * list.height)
-                    color: Theme.hoverBorder
+                Text {
+                    visible: filterInput.text.length > 0
+                    anchors.right: parent.right; anchors.rightMargin: 10
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "✕"; color: Theme.muted; font.pixelSize: Theme.px(11)
+                    MouseArea { anchors.fill: parent; anchors.margins: -6; cursorShape: Qt.PointingHandCursor; onClicked: filterInput.text = "" }
                 }
             }
 
-            // Modo di vista dell'elenco.
+            // Modo di vista.
             Row {
                 id: viewBar
-                anchors.bottom: parent.bottom
-                anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 8
+                anchors.right: parent.right
+                anchors.verticalCenter: filterBox.verticalCenter
+                spacing: 4
                 visible: start.recent.length > 0
                 Repeater {
-                    model: [{ kind: "viewLarge", tip: qsTr("Immagini grandi") }, { kind: "viewSmall", tip: qsTr("Immagini piccole") }, { kind: "viewList", tip: qsTr("Elenco") }]
+                    model: [{ kind: "viewLarge", tip: qsTr("Schede con l'anteprima") }, { kind: "viewSmall", tip: qsTr("Righe con l'anteprima") }, { kind: "viewList", tip: qsTr("Elenco") }]
                     delegate: Rectangle {
                         required property var modelData
                         required property int index
-                        width: 28; height: 26; radius: 2
+                        width: 30; height: 28; radius: 5
                         color: start.viewMode === index ? Theme.checked : vArea.containsMouse ? Theme.hover : "transparent"
-                        VecIcon { anchors.centerIn: parent; width: 18; height: 18; kind: modelData.kind; stroke: start.viewMode === index ? "white" : Theme.muted2 }
+                        VecIcon { anchors.centerIn: parent; width: 18; height: 18; kind: modelData.kind; stroke: start.viewMode === index ? Theme.strong : Theme.muted2 }
                         MouseArea {
                             id: vArea; anchors.fill: parent; hoverEnabled: true
                             onEntered: { const p = mapToGlobal(0, height + 2); ui.showToolTip(p.x, p.y, modelData.tip) }
@@ -448,79 +465,73 @@ Rectangle {
                     }
                 }
             }
-        }
 
-        // --- Colonna Connetti
-        Column {
-            visible: createPage.showRight
-            x: midCol.x + midCol.width + createPage.gap; y: createPage.topY
-            width: createPage.rightW
-            spacing: 12
-            Text { text: qsTr("Connetti"); color: Theme.text; font.pixelSize: 21; font.bold: true }
-            Rectangle {
+            Text {
+                visible: docs.groups.length === 0
+                y: start.recent.length === 0 ? 8 : filterBox.height + 24
+                width: parent.width; wrapMode: Text.WordWrap
+                text: start.recent.length === 0 ? qsTr("Nessun documento recente: i disegni aperti compariranno qui, con la loro anteprima.")
+                                                : qsTr("Nessun documento corrisponde al filtro.")
+                color: Theme.muted2; font.pixelSize: Theme.px(14)
+            }
+
+            Flickable {
+                id: list
+                anchors.top: filterBox.bottom; anchors.topMargin: 10
+                anchors.bottom: parent.bottom
                 width: parent.width
-                height: connectCol.height + 36
-                color: root.cardLight
-                border.color: Theme.separator
+                contentHeight: groupColumn.height + 10
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
                 Column {
-                    id: connectCol
-                    x: 18; y: 18; width: parent.width - 36
-                    spacing: 6
-                    Row {
-                        spacing: 8
-                        VecIcon { width: 20; height: 20; kind: "bug"; stroke: root.cardText }
-                        Text { text: qsTr("Segnala un problema"); color: root.cardText; font.pixelSize: 15; font.bold: true }
+                    id: groupColumn
+                    width: list.width - 14
+                    spacing: 8
+                    Repeater {
+                        model: docs.groups
+                        delegate: Column {
+                            id: group
+                            required property var modelData
+                            width: groupColumn.width
+                            spacing: 6
+                            Text { topPadding: 8; text: group.modelData.name; color: Theme.muted2; font.pixelSize: Theme.px(12); font.bold: true }
+                            Flow {
+                                id: flow
+                                width: parent.width
+                                spacing: start.viewMode === 0 ? 14 : 2
+                                readonly property int perRow: Math.max(1, Math.floor((width + 14) / 214))
+                                readonly property real cardWidth: start.viewMode === 0 ? Math.floor((width - (perRow - 1) * 14) / perRow) : width
+                                Repeater {
+                                    model: group.modelData.items
+                                    delegate: DocumentCard {
+                                        required property var modelData
+                                        doc: modelData
+                                        width: Math.min(flow.cardWidth, start.viewMode === 0 ? 280 : flow.width)
+                                    }
+                                }
+                            }
+                        }
                     }
-                    Text {
-                        width: parent.width; wrapMode: Text.WordWrap
-                        text: qsTr("Un disegno che si vede male o un comando che manca? Scrivilo su GitHub, con il file se puoi.")
-                        color: Theme.muted3; font.pixelSize: 13
-                    }
-                    Item { width: 1; height: 4 }
-                    BlueButton { label: qsTr("Segnala..."); onClicked: start.openLink("https://github.com/SamuDiPi/CartesioCAD/issues") }
-                    Item { width: 1; height: 18 }
-                    Row {
-                        spacing: 8
-                        VecIcon { width: 20; height: 20; kind: "code"; stroke: root.cardText }
-                        Text { text: qsTr("Progetto open source"); color: root.cardText; font.pixelSize: 15; font.bold: true }
-                    }
-                    Text {
-                        width: parent.width; wrapMode: Text.WordWrap
-                        text: qsTr("CartesioCAD %1 è software libero (GPL-3): codice, novità e versioni nuove.").arg(start.version)
-                        color: Theme.muted3; font.pixelSize: 13
-                    }
-                    Item { width: 1; height: 4 }
-                    BlueButton { label: qsTr("Vai al progetto"); onClicked: start.openLink("https://github.com/SamuDiPi/CartesioCAD") }
                 }
             }
-        }
-    }
-
-    // ---------------------------------------------------------------- APPRENDI
-    Item {
-        id: learnPage
-        anchors.left: parent.left; anchors.right: parent.right
-        anchors.top: parent.top; anchors.bottom: bottomBar.top
-        visible: start.page === 1
-
-        Item {
-            visible: createPage.wide
-            anchors.right: parent.right; anchors.rightMargin: 22
-            width: 90; height: 30
-            anchors.verticalCenter: parent.verticalCenter
-            Row {
-                spacing: 12; anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right
-                Text { text: qsTr("CREA"); color: createArea.containsMouse ? "white" : Theme.muted2; font.pixelSize: 13; font.bold: true }
-                Text { text: "▶"; color: createArea.containsMouse ? "white" : Theme.muted2; font.pixelSize: 13 }
+            // Barra di scorrimento sottile.
+            Rectangle {
+                visible: list.contentHeight > list.height
+                anchors.right: parent.right
+                y: list.y + list.visibleArea.yPosition * list.height
+                width: 5; radius: 2
+                height: Math.max(30, list.visibleArea.heightRatio * list.height)
+                color: Theme.hoverBorder
             }
-            MouseArea { id: createArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.page = 0 }
         }
 
+        // ------------------------------------------------------------ primi passi
         Flickable {
             id: learnFlick
-            anchors.fill: parent
-            anchors.leftMargin: createPage.wide ? 140 : 28; anchors.rightMargin: createPage.wide ? 140 : 28
-            anchors.topMargin: createPage.topY
+            visible: start.page === 1
+            anchors.top: tabsRow.bottom; anchors.topMargin: 16
+            anchors.bottom: parent.bottom
+            width: parent.width
             contentHeight: learnCol.height + 30
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -528,13 +539,12 @@ Rectangle {
                 id: learnCol
                 width: learnFlick.width
                 spacing: 14
-                Text { text: qsTr("Apprendi"); color: Theme.text; font.pixelSize: 21; font.bold: true }
                 Text {
                     width: parent.width; wrapMode: Text.WordWrap
                     text: qsTr("I comandi si scrivono nella riga di comando, con i nomi inglesi (LINE, TRIM...) "
                                + "o con quelli italiani dove ci sono. Clicca un comando per provarlo: se non c'è un disegno aperto ne "
                                + "parte uno nuovo.")
-                    color: Theme.muted3; font.pixelSize: 14
+                    color: Theme.muted3; font.pixelSize: Theme.px(14)
                 }
                 Flow {
                     width: parent.width
@@ -560,8 +570,8 @@ Rectangle {
                                 id: cardCol
                                 x: 16; y: 14; width: parent.width - 32
                                 spacing: 6
-                                Text { text: card.modelData.title; color: "white"; font.pixelSize: 16; font.bold: true }
-                                Text { width: parent.width; wrapMode: Text.WordWrap; text: card.modelData.text; color: Theme.muted3; font.pixelSize: 13 }
+                                Text { text: card.modelData.title; color: Theme.strong; font.pixelSize: Theme.px(16); font.bold: true }
+                                Text { width: parent.width; wrapMode: Text.WordWrap; text: card.modelData.text; color: Theme.muted3; font.pixelSize: Theme.px(13) }
                                 Item { width: 1; height: 4 }
                                 Flow {
                                     width: parent.width; spacing: 6
@@ -571,7 +581,7 @@ Rectangle {
                                             required property string modelData
                                             width: cmdText.width + 16; height: 24; radius: 2
                                             color: cmdArea.containsMouse ? root.blue : Theme.hover
-                                            Text { id: cmdText; anchors.centerIn: parent; text: parent.modelData; color: cmdArea.containsMouse ? Theme.accentInk : "white"; font.pixelSize: 12; font.family: "Consolas" }
+                                            Text { id: cmdText; anchors.centerIn: parent; text: parent.modelData; color: cmdArea.containsMouse ? Theme.accentInk : Theme.strong; font.pixelSize: Theme.px(12); font.family: "Consolas" }
                                             MouseArea { id: cmdArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.runCommand(parent.modelData) }
                                         }
                                     }
@@ -584,60 +594,16 @@ Rectangle {
                 Row {
                     spacing: 16
                     Rectangle {
-                        width: 220; height: 34; radius: 7
+                        width: helpLabel.implicitWidth + 28; height: 34; radius: 7
                         color: helpArea.containsMouse ? root.blueHover : root.blue
-                        Text { anchors.centerIn: parent; text: qsTr("Guida dei comandi (AIUTO)"); color: Theme.accentInk; font.pixelSize: 14; font.bold: true }
+                        Text { id: helpLabel; anchors.centerIn: parent; text: qsTr("Guida dei comandi (AIUTO)"); color: Theme.accentInk; font.pixelSize: Theme.px(14); font.bold: true }
                         MouseArea { id: helpArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.runCommand("AIUTO") }
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Suggerimento: F2 apre la cronologia dei comandi, Esc annulla il comando in corso.")
-                        color: Theme.muted2; font.pixelSize: 13
+                        color: Theme.muted2; font.pixelSize: Theme.px(13)
                     }
-                }
-            }
-        }
-    }
-
-    // ---------------------------------------------------------------- schede in basso
-    Rectangle {
-        id: bottomBar
-        anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-        height: 64
-        color: Theme.bar
-        Rectangle { width: parent.width; height: 1; color: Theme.border2 }
-        Row {
-            anchors.horizontalCenter: parent.horizontalCenter
-            height: parent.height
-            Repeater {
-                model: [qsTr("APPRENDI"), qsTr("CREA")]
-                delegate: Item {
-                    required property string modelData
-                    required property int index
-                    readonly property bool active: (index === 0 && start.page === 1) || (index === 1 && start.page === 0)
-                    width: 290; height: parent.height
-                    Rectangle {
-                        anchors.fill: parent
-                        visible: parent.active
-                        gradient: Gradient {
-                            GradientStop { position: 0; color: Theme.hover }
-                            GradientStop { position: 1; color: Theme.bar }
-                        }
-                    }
-                    // Tacca che indica la scheda attiva.
-                    Canvas {
-                        visible: parent.active
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        y: -1; width: 18; height: 9
-                        onPaint: { const c = getContext("2d"); c.reset(); c.fillStyle = Theme.window; c.beginPath(); c.moveTo(0, 0); c.lineTo(18, 0); c.lineTo(9, 9); c.closePath(); c.fill() }
-                    }
-                    Text {
-                        anchors.centerIn: parent
-                        text: parent.modelData
-                        color: parent.active || tabArea.containsMouse ? "white" : Theme.muted2
-                        font.pixelSize: 20; font.bold: true
-                    }
-                    MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: start.page = index === 0 ? 1 : 0 }
                 }
             }
         }

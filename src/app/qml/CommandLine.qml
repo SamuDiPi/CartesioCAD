@@ -48,7 +48,7 @@ Item {
                         text: modelData
                         color: Theme.text
                         font.family: "Consolas"
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.px(12)
                     }
                     MouseArea {
                         id: itemArea
@@ -110,7 +110,7 @@ Item {
             text: cmd.prompt
             color: Theme.accentText
             font.family: "Consolas"
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             elide: Text.ElideMiddle
             width: Math.min(implicitWidth, bar.width * 0.6)
         }
@@ -122,13 +122,13 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
-            color: "#ffffff"
+            color: Theme.strong
             selectionColor: Theme.selection
             selectByMouse: true
             focus: true
             clip: true
             font.family: "Consolas"
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             onTextEdited: cmd.input.edited(text)
             Text {
                 visible: input.text.length === 0

@@ -17,7 +17,7 @@ Rectangle {
         radius: 2
         color: area.pressed ? Theme.checked : (area.containsMouse ? Theme.buttonHover : Theme.hover)
         border.color: Theme.hoverBorder
-        Text { id: label; anchors.centerIn: parent; text: b.text; color: Theme.text; font.pixelSize: 12 }
+        Text { id: label; anchors.centerIn: parent; text: b.text; color: Theme.text; font.pixelSize: Theme.px(12) }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -42,7 +42,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: c.model ? c.model.currentText : ""
             color: Theme.text
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             elide: Text.ElideRight
         }
         Text { anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; text: "▾"; color: Theme.muted }
@@ -73,7 +73,7 @@ Rectangle {
             selectionColor: Theme.selection
             selectByMouse: true
             clip: true
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             onTextEdited: f.edited(text)
             onEditingFinished: f.finished()
             Text { visible: input.text.length === 0; text: f.placeholder; color: Theme.muted; font: input.font }
@@ -112,7 +112,7 @@ Rectangle {
                         required property var modelData
                         width: modelData[1]
                         height: parent.height
-                        Text { x: 6; width: parent.width - 8; anchors.verticalCenter: parent.verticalCenter; text: modelData[0]; color: Theme.muted3; font.pixelSize: 11; elide: Text.ElideRight }
+                        Text { x: 6; width: parent.width - 8; anchors.verticalCenter: parent.verticalCenter; text: modelData[0]; color: Theme.muted3; font.pixelSize: Theme.px(11); elide: Text.ElideRight }
                         Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border2 }
                     }
                 }
@@ -140,9 +140,9 @@ Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !edit.visible
                             text: rowItem.modelData.cells[cell.index]
-                            color: rowItem.modelData.attention && (cell.index === 0 || cell.index === 5) ? "#dc6e1e"
-                                 : rowItem.modelData.dim ? "#8c919b" : Theme.text
-                            font.pixelSize: 12
+                            color: rowItem.modelData.attention && (cell.index === 0 || cell.index === 5) ? Theme.warn
+                                 : rowItem.modelData.dim ? Theme.disabled : Theme.text
+                            font.pixelSize: Theme.px(12)
                             font.bold: rowItem.modelData.attention === true && (cell.index === 0 || cell.index === 5)
                             elide: Text.ElideRight
                         }
@@ -158,9 +158,9 @@ Rectangle {
                                 x: 4
                                 width: parent.width - 8
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: "#ffffff"
+                                color: Theme.strong
                                 selectionColor: Theme.selection
-                                font.pixelSize: 12
+                                font.pixelSize: Theme.px(12)
                                 clip: true
                                 onEditingFinished: { if (visible) { visible = false; t.cellEdited(rowItem.index, text) } }
                                 Keys.onEscapePressed: visible = false
@@ -204,7 +204,7 @@ Rectangle {
             Button { text: qsTr("Importa schema PDF..."); tip: qsTr("Schema unifilare dei quadri in PDF: si leggono i circuiti"); onClicked: panel.chooseFile() }
             Button { text: qsTr("Verifica"); tip: qsTr("Confronta le sigle in pianta con lo schema"); onClicked: panel.verify() }
         }
-        Text { width: parent.width; text: panel.statusText; color: Theme.muted2; font.pixelSize: 12; wrapMode: Text.WordWrap }
+        Text { width: parent.width; text: panel.statusText; color: Theme.muted2; font.pixelSize: Theme.px(12); wrapMode: Text.WordWrap }
         Row {
             spacing: 6
             width: parent.width
@@ -229,7 +229,7 @@ Rectangle {
                     height: 26
                     color: index === panel.currentTab ? Theme.row : (tabArea.containsMouse ? Theme.tabHover : "transparent")
                     Rectangle { visible: index === panel.currentTab; width: parent.width; height: 2; color: Theme.accent }
-                    Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === panel.currentTab ? "#ffffff" : Theme.muted3; font.pixelSize: 12 }
+                    Text { id: tabLabel; anchors.centerIn: parent; text: modelData; color: index === panel.currentTab ? Theme.strong : Theme.muted3; font.pixelSize: Theme.px(12) }
                     MouseArea { id: tabArea; anchors.fill: parent; hoverEnabled: true; onClicked: panel.setTab(index) }
                 }
             }
@@ -270,8 +270,8 @@ Rectangle {
                             x: 8
                             anchors.verticalCenter: parent.verticalCenter
                             text: (group.modelData.expanded ? "▾  " : "▸  ") + group.modelData.title + "   (" + group.modelData.count + ")"
-                            color: "#ffffff"
-                            font.pixelSize: 12
+                            color: Theme.strong
+                            font.pixelSize: Theme.px(12)
                             font.bold: true
                         }
                         MouseArea { anchors.fill: parent; onClicked: panel.toggleGroup(group.index) }
@@ -284,8 +284,8 @@ Rectangle {
                             width: group.width
                             height: 22
                             color: index % 2 ? Theme.rowAlt : Theme.row
-                            Text { x: 24; width: parent.width * 0.5 - 24; anchors.verticalCenter: parent.verticalCenter; text: modelData.text; color: Theme.text; font.pixelSize: 12; elide: Text.ElideRight }
-                            Text { x: parent.width * 0.5; width: parent.width * 0.5 - 6; anchors.verticalCenter: parent.verticalCenter; text: modelData.detail; color: Theme.muted2; font.pixelSize: 12; elide: Text.ElideRight }
+                            Text { x: 24; width: parent.width * 0.5 - 24; anchors.verticalCenter: parent.verticalCenter; text: modelData.text; color: Theme.text; font.pixelSize: Theme.px(12); elide: Text.ElideRight }
+                            Text { x: parent.width * 0.5; width: parent.width * 0.5 - 6; anchors.verticalCenter: parent.verticalCenter; text: modelData.detail; color: Theme.muted2; font.pixelSize: Theme.px(12); elide: Text.ElideRight }
                             MouseArea { anchors.fill: parent; onDoubleClicked: panel.openCheckItem(group.index, index) }
                         }
                     }
@@ -319,7 +319,7 @@ Rectangle {
                 color: "transparent"
                 border.color: Theme.fieldBorder
                 radius: 2
-                Text { x: 8; y: 4; text: qsTr("Layer"); color: Theme.muted2; font.pixelSize: 11 }
+                Text { x: 8; y: 4; text: qsTr("Layer"); color: Theme.muted2; font.pixelSize: Theme.px(11) }
                 Column {
                     id: layersGrid
                     x: 8; y: 20
@@ -335,7 +335,7 @@ Rectangle {
                             required property var modelData
                             required property int index
                             spacing: 6
-                            Text { width: 60; anchors.verticalCenter: parent.verticalCenter; text: modelData[0]; color: Theme.muted2; font.pixelSize: 12 }
+                            Text { width: 60; anchors.verticalCenter: parent.verticalCenter; text: modelData[0]; color: Theme.muted2; font.pixelSize: Theme.px(12) }
                             Field {
                                 id: field
                                 width: layersGrid.width - 66

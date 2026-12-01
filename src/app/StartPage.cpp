@@ -1,5 +1,7 @@
 #include "app/StartPage.h"
 
+#include "app/Theme.h"
+
 #include "app/AppOptions.h"
 #include "app/QmlUi.h"
 #include "app/Thumbnails.h"
@@ -84,7 +86,7 @@ StartPage::StartPage(QWidget* parent) : QQuickWidget(parent)
     pool_->setMaxThreadCount(2);   // i file possono stare in cartelle di rete: pochi alla volta
     viewMode_ = std::clamp(startValue(QStringLiteral("viewMode"), 0).toInt(), 0, 2);
     setupQuickEngine(this);
-    setClearColor(QColor(0x23, 0x27, 0x2c));
+    setClearColor(theme::kWindow);
     setResizeMode(QQuickWidget::SizeRootObjectToView);
     rootContext()->setContextProperty(QStringLiteral("start"), this);
     if (!qmlRootUi())   // nella scena unica il componente lo carica MainView.qml
@@ -122,7 +124,7 @@ void StartPage::setRecentFiles(const QStringList& files, const QStringList& pinn
             {QStringLiteral("exists"), info.exists()},
             {QStringLiteral("kind"), kindOf(info)},
             {QStringLiteral("pinned"), isPinned},
-            {QStringLiteral("group"), isPinned ? tr("BLOCCATI") : groupOf(when.isValid() ? when.date() : info.lastModified().date())},
+            {QStringLiteral("group"), isPinned ? tr("PREFERITI") : groupOf(when.isValid() ? when.date() : info.lastModified().date())},
             {QStringLiteral("when"), whenText},
             {QStringLiteral("shortWhen"), when.isValid() ? italian.toString(when, QLocale::ShortFormat)
                                           : info.exists() ? italian.toString(info.lastModified(), QLocale::ShortFormat) : QString()},
@@ -260,7 +262,7 @@ void StartPage::popupRecentMenu(const QString& path, int x, int y)
     QAction* open = menu.addAction(tr("Apri"));
     open->setEnabled(QFileInfo::exists(path));
     connect(open, &QAction::triggered, this, [this, path] { emit recentRequested(path); });
-    connect(menu.addAction(pinned ? tr("Sblocca dall'elenco") : tr("Blocca nell'elenco")), &QAction::triggered, this,
+    connect(menu.addAction(pinned ? tr("Togli dai preferiti") : tr("Aggiungi ai preferiti")), &QAction::triggered, this,
             [this, path] { emit pinToggled(path); });
     QAction* folder = menu.addAction(tr("Apri la cartella del file"));
     folder->setEnabled(QFileInfo::exists(QFileInfo(path).path()));

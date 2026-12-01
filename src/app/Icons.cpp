@@ -29,10 +29,10 @@ QPen stroke(const QColor& c, double w = 2.0)
 void bulb(QPainter& p, bool on)
 {
     const QColor glass = on ? kIconYellow : QColor(120, 128, 140);
-    p.setPen(stroke(on ? QColor(255, 230, 140) : QColor(150, 158, 170), 1.5));
+    p.setPen(stroke(on ? kIconYellow : kIconGray, 1.5));
     p.setBrush(glass);
     p.drawEllipse(QPointF(16, 12), 8, 8);
-    p.setBrush(QColor(170, 176, 186));
+    p.setBrush(kIconGray);
     p.setPen(Qt::NoPen);
     p.drawRect(QRectF(12, 19, 8, 7));
     p.setPen(stroke(QColor(90, 96, 106), 1.0));
@@ -56,8 +56,8 @@ void lock(QPainter& p, bool closed)
         shackle.arcTo(QRectF(10, 1, 12, 12), 180, -180);
     }
     p.drawPath(shackle);
-    p.setPen(stroke(closed ? kIconYellow : QColor(170, 176, 186), 1.2));
-    p.setBrush(closed ? kIconYellow : QColor(170, 176, 186));
+    p.setPen(stroke(closed ? kIconYellow : kIconGray, 1.2));
+    p.setBrush(closed ? kIconYellow : kIconGray);
     p.drawRoundedRect(QRectF(7, 15, 18, 13), 2, 2);
     p.setBrush(Qt::NoBrush);
 }
@@ -226,7 +226,7 @@ void draw(QPainter& p, Icon id)
         }
         break;
     case Icon::Snowflake:
-        p.setPen(stroke(QColor(140, 200, 255), 2.0));
+        p.setPen(stroke(kIconBlue, 2.0));
         for (int i = 0; i < 3; ++i) {
             const double a = i * kPi / 3;
             const QPointF d(12 * std::cos(a), 12 * std::sin(a));
@@ -290,11 +290,11 @@ QIcon glyphIcon(const QString& text, bool bold, bool italic, int decoration)
     f.setBold(bold);
     f.setItalic(italic);
     p.setFont(f);
-    p.setPen(QColor(222, 226, 232));
+    p.setPen(kIconStroke);
     const QRect r(0, 0, 32, 32);
     p.drawText(r, Qt::AlignCenter, text);
     const QRectF box = p.boundingRect(r, Qt::AlignCenter, text);
-    p.setPen(QPen(QColor(222, 226, 232), 2.0));
+    p.setPen(QPen(kIconStroke, 2.0));
     if (decoration == 1)   // sottolineato
         p.drawLine(QPointF(box.left() + 2, box.bottom() - 3), QPointF(box.right() - 2, box.bottom() - 3));
     if (decoration == 2)   // sopralineato

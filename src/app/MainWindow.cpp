@@ -2778,7 +2778,7 @@ void MainWindow::updateQuickProperties()
         quickPropsWindow_->setObjectName(QStringLiteral("QuickProperties"));
         quickPropsWindow_->setAttribute(Qt::WA_ShowWithoutActivating);
         static_cast<QFrame*>(quickPropsWindow_)->setFrameShape(QFrame::Box);
-        quickPropsWindow_->setStyleSheet(QStringLiteral("QFrame#QuickProperties { border: 1px solid #68727d; }"));
+        quickPropsWindow_->setStyleSheet(theme::styled(QStringLiteral("QFrame#QuickProperties { border: 1px solid @fieldBorder; }")));
         auto* layout = new QVBoxLayout(quickPropsWindow_);
         layout->setContentsMargins(1, 1, 1, 1);
         quickProps_ = new PropertiesPalette(quickPropsWindow_, true);

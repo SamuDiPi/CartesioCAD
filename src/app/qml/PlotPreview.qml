@@ -40,7 +40,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: Math.round(root.zoom * 100) + " %"
             color: Theme.muted2
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
     }
     UiPushButton {

@@ -2113,8 +2113,9 @@ void CadView::drawNavigationBar(QPainter& p) const
 {
     const QRectF first = navButtonRect(0);
     const QRectF bar(first.left() - 2, first.top() - 3, first.width() + 4, 4 * 28 + 4);
-    p.setPen(QPen(QColor(80, 90, 105), 1.0));
-    p.setBrush(QColor(44, 51, 62, 220));
+    const auto themed = [](const char* name) { return QColor(theme::palette().value(QLatin1String(name)).toString()); };
+    p.setPen(QPen(themed("hoverBorder"), 1.0));
+    p.setBrush(themed("raised"));
     p.drawRoundedRect(bar, 4, 4);
     p.setBrush(Qt::NoBrush);
 
@@ -2123,7 +2124,7 @@ void CadView::drawNavigationBar(QPainter& p) const
         const QRectF r = navButtonRect(i);
         if ((mouseInside_ && r.contains(mouseScreen_)) || (i == 0 && panMode_)) {
             p.setPen(Qt::NoPen);
-            p.setBrush(QColor(74, 85, 103));
+            p.setBrush(themed("buttonHover"));
             p.drawRoundedRect(r, 3, 3);
             p.setBrush(Qt::NoBrush);
         }

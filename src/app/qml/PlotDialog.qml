@@ -19,7 +19,7 @@ Rectangle {
         color: Theme.bar
         border.color: Theme.separator
         radius: 3
-        Text { x: 10; y: 6; text: box.title; color: Theme.text; font.pixelSize: 12; font.bold: true }
+        Text { x: 10; y: 6; width: box.width - 20; elide: Text.ElideRight; text: box.title; color: Theme.text; font.pixelSize: Theme.px(12); font.bold: true }
         Item {
             id: inner
             x: 10; y: 26
@@ -30,7 +30,7 @@ Rectangle {
 
     component Caption: Text {
         color: Theme.muted3
-        font.pixelSize: 12
+        font.pixelSize: Theme.px(12)
         verticalAlignment: Text.AlignVCenter
         height: 24
     }
@@ -52,10 +52,10 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 color: cb.model.checked && !cb.model.radio ? Theme.accent : Theme.field
                 border.color: cb.model.checked ? Theme.accent : area.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
-                Text { anchors.centerIn: parent; visible: cb.model.checked && !cb.model.radio; text: "✓"; color: Theme.accentInk; font.pixelSize: 11; font.bold: true }
+                Text { anchors.centerIn: parent; visible: cb.model.checked && !cb.model.radio; text: "✓"; color: Theme.accentInk; font.pixelSize: Theme.px(11); font.bold: true }
                 Rectangle { anchors.centerIn: parent; visible: cb.model.checked && cb.model.radio; width: 7; height: 7; radius: 4; color: Theme.accent }
             }
-            Text { text: cb.model.text; color: Theme.text; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: cb.model.text; color: Theme.text; font.pixelSize: Theme.px(12); anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea {
             id: area
@@ -83,7 +83,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: combo.model.currentText
             color: Theme.text
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             elide: Text.ElideRight
         }
         Text { anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; text: "▾"; color: Theme.muted }
@@ -118,7 +118,7 @@ Rectangle {
             selectionColor: Theme.selection
             selectByMouse: true
             clip: true
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             onEditingFinished: { spin.model.commit(text); text = Qt.binding(() => spin.model.display) }
         }
         WheelHandler { onWheel: function(event) { spin.model.step(event.angleDelta.y > 0 ? 1 : -1) } }
@@ -138,7 +138,7 @@ Rectangle {
         opacity: active ? 1 : 0.45
         color: primary ? (pbArea.containsMouse ? Theme.accentHover : Theme.accent) : (pbArea.pressed ? Theme.checked : pbArea.containsMouse ? Theme.hover : Theme.field)
         border.color: primary ? Theme.accent : pbArea.containsMouse ? Theme.hoverBorder2 : Theme.fieldBorder
-        Text { id: caption; anchors.centerIn: parent; text: pb.label; color: pb.primary ? Theme.accentInk : Theme.text; font.pixelSize: 12 }
+        Text { id: caption; anchors.centerIn: parent; text: pb.label; color: pb.primary ? Theme.accentInk : Theme.text; font.pixelSize: Theme.px(12) }
         MouseArea {
             id: pbArea
             anchors.fill: parent
@@ -199,7 +199,7 @@ Rectangle {
                             textFormat: Text.StyledText
                             wrapMode: Text.WordWrap
                             color: Theme.muted2
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.px(11)
                         }
                         UiCheckBox { model: toFileCheck }
                     }
@@ -261,8 +261,8 @@ Rectangle {
                             horizontalAlignment: Text.AlignHCenter
                             text: sheetLabel.text
                             wrapMode: Text.WordWrap
-                            color: sheetLabel.error ? "#e05050" : Theme.muted2
-                            font.pixelSize: 11
+                            color: sheetLabel.error ? Theme.bad : Theme.muted2
+                            font.pixelSize: Theme.px(11)
                         }
                     }
                 }
@@ -281,7 +281,7 @@ Rectangle {
                     visible: !plot.pageSetupMode
                     width: 150
                     title: qsTr("Numero di copie")
-                    UiSpinBox { model: copiesSpin; width: 120 }
+                    UiSpinBox { model: copiesSpin; width: Theme.px(120) }
                 }
             }
 
@@ -363,9 +363,9 @@ Rectangle {
                 title: qsTr("Opzioni finestra ombreggiata")
                 Column {
                     spacing: 6
-                    Row { spacing: 8; Caption { text: qsTr("Stampa ombreggiata:"); width: 120 } UiComboBox { model: shadeCombo; width: rightColumn.width - 150 } }
-                    Row { spacing: 8; Caption { text: qsTr("Qualità:"); width: 120 } UiComboBox { model: qualityCombo; width: rightColumn.width - 150 } }
-                    Row { spacing: 8; Caption { text: qsTr("DPI:"); width: 120 } UiSpinBox { model: dpiSpin } }
+                    Row { spacing: 8; Caption { text: qsTr("Stampa ombreggiata:"); width: Theme.px(120) } UiComboBox { model: shadeCombo; width: rightColumn.width - Theme.px(120) - 30 } }
+                    Row { spacing: 8; Caption { text: qsTr("Qualità:"); width: Theme.px(120) } UiComboBox { model: qualityCombo; width: rightColumn.width - Theme.px(120) - 30 } }
+                    Row { spacing: 8; Caption { text: qsTr("DPI:"); width: Theme.px(120) } UiSpinBox { model: dpiSpin } }
                 }
             }
             Box {

@@ -12,7 +12,7 @@ Rectangle {
 
     readonly property int rowHeight: 32
 
-    FontMetrics { id: labelMetrics; font.pixelSize: 12 }
+    FontMetrics { id: labelMetrics; font.pixelSize: Theme.px(12) }
 
     // Larghezza di un pulsante con il nome o con la sola icona.
     function buttonWidth(action, named) {
@@ -157,7 +157,7 @@ Rectangle {
         anchors.margins: -2
         radius: 3
         color: "transparent"
-        border.color: "#ff9a1f"
+        border.color: Theme.guide
         border.width: 2.5
         visible: ribbon.highlight !== "" && action && action.shortText === ribbon.highlight
         SequentialAnimation on opacity {
@@ -197,7 +197,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: tool.action ? tool.action.shortText : ""
             color: Theme.text
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         Text {
             visible: tool.action && tool.action.hasMenu
@@ -206,7 +206,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: "▾"
             color: Theme.muted
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
         }
         TipArea {
             id: area
@@ -284,7 +284,7 @@ Rectangle {
             Text {
                 text: combo.model ? combo.model.currentText : ""
                 color: Theme.text
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 elide: Text.ElideRight
                 anchors.verticalCenter: parent.verticalCenter
             }
@@ -395,7 +395,7 @@ Rectangle {
                 id: collapsedLabel
                 text: (panel.model ? panel.model.title : "") + " \u25BE"
                 color: Theme.text
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 x: 30
                 anchors.verticalCenter: parent.verticalCenter
             }
@@ -470,7 +470,7 @@ Rectangle {
             y: 24
             text: panel.model ? panel.model.hint : ""
             color: Theme.muted
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
         }
         Text {
             id: titleText
@@ -480,7 +480,7 @@ Rectangle {
             anchors.bottomMargin: 4
             text: panel.model ? panel.model.title : ""
             color: Theme.muted
-            font.pixelSize: 11
+            font.pixelSize: Theme.px(11)
         }
         Rectangle {
             visible: panel.level < 2
@@ -590,8 +590,8 @@ Rectangle {
                             id: tabText
                             anchors.centerIn: parent
                             text: tabItem.modelData.title
-                            color: tabItem.current || tabItem.modelData.contextual === true ? "#ffffff" : Theme.muted2
-                            font.pixelSize: 13
+                            color: tabItem.current || tabItem.modelData.contextual === true ? Theme.strong : Theme.muted2
+                            font.pixelSize: Theme.px(13)
                         }
                         MouseArea {
                             id: tabArea
@@ -612,7 +612,7 @@ Rectangle {
             visible: width > 90
             text: ribbon.title
             color: Theme.muted
-            font.pixelSize: 12
+            font.pixelSize: Theme.px(12)
             horizontalAlignment: Text.AlignRight
             elide: Text.ElideMiddle
         }
@@ -641,7 +641,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: qsTr("Cerca un comando")
                 color: Theme.muted
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
             TipArea {
                 id: searchArea
@@ -659,7 +659,7 @@ Rectangle {
             width: 28; height: 28
             radius: 7
             color: closeArea.containsMouse ? Theme.hover : "transparent"
-            Text { anchors.centerIn: parent; text: ribbon.mode === 2 ? "▾" : "▴"; color: Theme.muted3; font.pixelSize: 13 }
+            Text { anchors.centerIn: parent; text: ribbon.mode === 2 ? "▾" : "▴"; color: Theme.muted3; font.pixelSize: Theme.px(13) }
             TipArea {
                 id: closeArea
                 anchors.fill: parent
@@ -682,8 +682,8 @@ Rectangle {
                 id: helpRow
                 anchors.centerIn: parent
                 spacing: 6
-                Text { text: "?"; color: Theme.accent; font.pixelSize: 13; font.bold: true }
-                Text { text: qsTr("Guida"); color: Theme.muted3; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: "?"; color: Theme.accent; font.pixelSize: Theme.px(13); font.bold: true }
+                Text { text: qsTr("Guida"); color: Theme.muted3; font.pixelSize: Theme.px(12); anchors.verticalCenter: parent.verticalCenter }
             }
             MouseArea {
                 id: helpArea

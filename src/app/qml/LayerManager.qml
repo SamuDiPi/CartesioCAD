@@ -95,7 +95,7 @@ Rectangle {
                             width: parent.width - 8
                             text: modelData[0]
                             color: Theme.muted3
-                            font.pixelSize: 11
+                            font.pixelSize: Theme.px(11)
                             elide: Text.ElideRight
                         }
                         Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Theme.border2 }
@@ -149,7 +149,7 @@ Rectangle {
                         visible: !nameEdit.visible
                         text: rowItem.modelData.name
                         color: Theme.text
-                        font.pixelSize: 12
+                        font.pixelSize: Theme.px(12)
                         elide: Text.ElideRight
                     }
                     Rectangle {
@@ -164,9 +164,9 @@ Rectangle {
                             x: 4
                             width: parent.width - 8
                             anchors.verticalCenter: parent.verticalCenter
-                            color: "#ffffff"
+                            color: Theme.strong
                             selectionColor: Theme.selection
-                            font.pixelSize: 12
+                            font.pixelSize: Theme.px(12)
                             clip: true
                             onEditingFinished: { if (visible) { visible = false; layers.rename(rowItem.index, text) } }
                             Keys.onEscapePressed: visible = false
@@ -206,14 +206,14 @@ Rectangle {
                         spacing: 6
                         anchors.verticalCenter: parent.verticalCenter
                         Rectangle { width: 14; height: 14; color: rowItem.modelData.color; border.color: Theme.border; anchors.verticalCenter: parent.verticalCenter }
-                        Text { text: rowItem.modelData.colorName; color: Theme.text; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: rowItem.modelData.colorName; color: Theme.text; font.pixelSize: Theme.px(12); anchors.verticalCenter: parent.verticalCenter }
                     }
                     MouseArea { anchors.fill: parent; onClicked: { layers.select(rowItem.index); layers.pickColor(rowItem.index) } }
                 }
                 Item {
                     id: linetypeCell
                     width: root.widths.linetype; height: parent.height
-                    Text { x: 6; width: parent.width - 8; anchors.verticalCenter: parent.verticalCenter; text: rowItem.modelData.linetype; color: Theme.text; font.pixelSize: 12; elide: Text.ElideRight }
+                    Text { x: 6; width: parent.width - 8; anchors.verticalCenter: parent.verticalCenter; text: rowItem.modelData.linetype; color: Theme.text; font.pixelSize: Theme.px(12); elide: Text.ElideRight }
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
@@ -226,7 +226,7 @@ Rectangle {
                 Item {
                     id: weightCell
                     width: root.widths.weight; height: parent.height
-                    Text { x: 6; anchors.verticalCenter: parent.verticalCenter; text: rowItem.modelData.lineweight; color: Theme.text; font.pixelSize: 12 }
+                    Text { x: 6; anchors.verticalCenter: parent.verticalCenter; text: rowItem.modelData.lineweight; color: Theme.text; font.pixelSize: Theme.px(12) }
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {

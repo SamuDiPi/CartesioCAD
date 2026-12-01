@@ -39,7 +39,7 @@ Rectangle {
             selectionColor: Theme.selection
             selectByMouse: true
             clip: true
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
             onTextEdited: { root.selected = 0; finder.search(text) }
             Keys.onDownPressed: root.move(1)
             Keys.onUpPressed: root.move(-1)
@@ -99,7 +99,7 @@ Rectangle {
                     text: line.modelData.name
                     textFormat: Text.PlainText
                     color: line.modelData.enabled ? Theme.text : Theme.muted
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                     elide: Text.ElideRight
                 }
                 Text {
@@ -108,7 +108,7 @@ Rectangle {
                                                  : line.modelData.where + "  ·  " + qsTr("non disponibile ora")
                     textFormat: Text.PlainText
                     color: Theme.muted
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                     elide: Text.ElideRight
                 }
             }
@@ -123,14 +123,14 @@ Rectangle {
                     text: line.modelData.command
                     color: Theme.muted
                     font.family: "Consolas"
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: text.length > 0
                     text: line.modelData.keys
                     color: Theme.accentText
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                 }
                 Item {
                     width: 24; height: 24
@@ -139,7 +139,7 @@ Rectangle {
                         anchors.centerIn: parent
                         text: line.modelData.favorite ? "★" : "☆"
                         color: line.modelData.favorite || starArea.containsMouse ? Theme.accentText : Theme.muted
-                        font.pixelSize: 16
+                        font.pixelSize: Theme.px(16)
                     }
                     MouseArea {
                         id: starArea
@@ -155,7 +155,7 @@ Rectangle {
             anchors.centerIn: parent
             text: qsTr("Nessun comando trovato")
             color: Theme.muted
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
         }
     }
 
@@ -167,7 +167,7 @@ Rectangle {
         width: parent.width - 28
         text: qsTr("Frecce e Invio per scegliere, Esc per chiudere, la stella per metterlo fra i preferiti")
         color: Theme.muted
-        font.pixelSize: 11
+        font.pixelSize: Theme.px(11)
         elide: Text.ElideRight
     }
 }

@@ -240,7 +240,7 @@ void PlotDialog::buildUi()
     // --- Vista QML
     auto* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
-    view_ = makeQuickWidget(this, QColor(0x23, 0x27, 0x2c));
+    view_ = makeQuickWidget(this, theme::kWindow);
     view_->setResizeMode(QQuickWidget::SizeRootObjectToView);
     QQmlContext* context = view_->rootContext();
     context->setContextProperty(QStringLiteral("plot"), this);
@@ -280,7 +280,7 @@ void PlotDialog::setExpanded(bool on, bool remember)
     emit expandedChanged();
     if (remember)
         store().setValue(QStringLiteral("Plot/expanded"), on);
-    resize(on ? 1000 : 660, 620);
+    resize(theme::scaledSize(on ? 1000 : 660, 620, this));
 }
 
 void PlotDialog::fillDevices()
@@ -576,7 +576,7 @@ void PlotDialog::updateUi()
     }
     const QString note = deviceInfo_->property("note").toString();
     if (!note.isEmpty())
-        info += QStringLiteral("<br><span style='color:#c03030'>%1</span>").arg(note.toHtmlEscaped());
+        info += QStringLiteral("<br><span style='color:%2'>%1</span>").arg(note.toHtmlEscaped(), theme::palette().value(QStringLiteral("bad")).toString());
     deviceInfo_->setText(info);
     toFileCheck_->setEnabled(!pdf && !none);
     if (pdf)

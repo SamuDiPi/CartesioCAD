@@ -27,7 +27,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: sidePanel.title
                 color: Theme.text
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
                 font.bold: true
             }
             Rectangle {
@@ -36,7 +36,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 20; height: 20; radius: 2
                 color: closeArea.containsMouse ? Theme.hover : "transparent"
-                Text { anchors.centerIn: parent; text: "✕"; color: Theme.muted2; font.pixelSize: 11 }
+                Text { anchors.centerIn: parent; text: "✕"; color: Theme.muted2; font.pixelSize: Theme.px(11) }
                 MouseArea { id: closeArea; anchors.fill: parent; hoverEnabled: true; onClicked: sidePanel.closeRequested() }
             }
         }
@@ -233,7 +233,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: qsTr("Apertura di CanaloCAD…")
                     color: Theme.muted2
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                 }
                 function report() {
                     const p = mapToItem(root, 0, 0)
