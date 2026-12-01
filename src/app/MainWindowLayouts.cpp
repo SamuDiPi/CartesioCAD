@@ -41,6 +41,7 @@
 #include <QElapsedTimer>
 #include <QMimeData>
 #include <QDropEvent>
+#include <QApplication>
 #include <QMouseEvent>
 #include <QMap>
 #include <QPlainTextEdit>
@@ -1086,6 +1087,53 @@ bool MainWindow::runScript(const QString& path)
                     ribbon_->tabClicked(0);
                 print(QStringLiteral("-BARRA: %1 %2").arg(ribbon_->expanded()).arg(ribbon_->floating()));
                 QCoreApplication::processEvents();
+                continue;
+            }
+            // -CLIC x y [2]: clic (2 = tasto destro) nella finestra unica; -TASTI id: scorciatoia di un comando;
+            // -EVIDENZIA testo: come un percorso guidato ("-" = nessuno).
+            if (word == QLatin1String("-CLIC") && mainView_) {
+                const double x = nextToken().toDouble();
+                const double y = nextToken().toDouble();
+                const qsizetype before = i;
+                const bool right = nextToken() == QLatin1String("2");
+                if (!right)
+                    i = before;
+                const QPointF at(x, y);
+                const QPointF global = mainView_->mapToGlobal(at);
+                const Qt::MouseButton button = right ? Qt::RightButton : Qt::LeftButton;
+                QMouseEvent move(QEvent::MouseMove, at, global, Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+                QMouseEvent press(QEvent::MouseButtonPress, at, global, button, button, Qt::NoModifier);
+                QMouseEvent release(QEvent::MouseButtonRelease, at, global, button, Qt::NoButton, Qt::NoModifier);
+                for (QMouseEvent* e : {&move, &press, &release})
+                    QCoreApplication::sendEvent(mainView_, e);
+                for (int k = 0; k < 5; ++k)
+                    QCoreApplication::processEvents();
+                print(QStringLiteral("-CLIC: barra %1 %2, scheda %3, menu %4")
+                          .arg(ribbon_->expanded()).arg(ribbon_->floating())
+                          .arg(ribbon_->currentTabTitle())
+                          .arg(QApplication::activePopupWidget() ? QStringLiteral("aperto") : QStringLiteral("no")));
+                if (auto* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget())) {
+                    QStringList items;
+                    for (const QAction* a : menu->actions())
+                        items << a->text();
+                    print(QStringLiteral("-CLIC menu: %1").arg(items.join(QStringLiteral(" | "))));
+                    if (right && !menu->actions().isEmpty())
+                        menu->actions().first()->trigger();
+                    menu->close();
+                }
+                continue;
+            }
+            if (word == QLatin1String("-TASTI")) {
+                const QString id = nextToken();
+                const QAction* a = actionsById_.value(id);
+                print(QStringLiteral("-TASTI %1: %2").arg(id, a ? a->shortcut().toString(QKeySequence::PortableText)
+                                                                : QStringLiteral("comando sconosciuto")));
+                continue;
+            }
+            if (word == QLatin1String("-EVIDENZIA")) {
+                const QString label = nextToken().replace(u'_', u' ');
+                ribbon_->setHighlight(label == QLatin1String("-") ? QString() : label);
+                print(QStringLiteral("-EVIDENZIA: barra %1 %2").arg(ribbon_->expanded()).arg(ribbon_->floating()));
                 continue;
             }
             // -PREFERENZE ESPORTA|IMPORTA file

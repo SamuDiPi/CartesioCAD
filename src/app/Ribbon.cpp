@@ -279,6 +279,7 @@ bool Ribbon::setHighlight(const QString& label)
     if (!tab.isEmpty())
         selectTab(tab);
     emit highlightChanged();
+    updateHeight();
     return !found.isEmpty() || label.isEmpty();
 }
 

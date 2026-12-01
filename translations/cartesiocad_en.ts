@@ -1572,6 +1572,29 @@ Double-click: list of the circuits</translation>
     </message>
 </context>
 <context>
+    <name>CommandSearch</name>
+    <message>
+        <source>Cerca un comando: taglia, quota, stampa...</source>
+        <translation>Search for a command: trim, dimension, plot...</translation>
+    </message>
+    <message>
+        <source>non disponibile ora</source>
+        <translation>not available now</translation>
+    </message>
+    <message>
+        <source>Nessun comando trovato</source>
+        <translation>No command found</translation>
+    </message>
+    <message>
+        <source>Frecce e Invio per scegliere, Esc per chiudere, la stella per metterlo fra i preferiti</source>
+        <translation>Arrows and Enter to choose, Esc to close, the star to add it to the favorites</translation>
+    </message>
+    <message>
+        <source>Cerca un comando</source>
+        <translation>Search for a command</translation>
+    </message>
+</context>
+<context>
     <name>DimStyleDialog</name>
     <message>
         <source>Gestione stili di quota</source>
@@ -2600,6 +2623,20 @@ Command: LAYON</translation>
         <translation>Show lineweights</translation>
     </message>
     <message>
+        <source>Cerca un comando</source>
+        <translation>Search for a command</translation>
+    </message>
+    <message>
+        <source>Personalizza</source>
+        <translation>Customize</translation>
+    </message>
+    <message>
+        <source>Preferiti, scorciatoie, alias, tema e spazi di lavoro
+Comando: PERSONALIZZA</source>
+        <translation>Favorites, shortcuts, aliases, theme and workspaces
+Command: PERSONALIZZA</translation>
+    </message>
+    <message>
         <source>Utilità disegno</source>
         <translation>Drawing utilities</translation>
     </message>
@@ -2856,6 +2893,18 @@ In the list: click the icons to turn on/off, freeze, lock, colour.</translation>
     <message>
         <source>Copia e incolla</source>
         <translation>Copy and paste</translation>
+    </message>
+    <message>
+        <source>Preferiti</source>
+        <translation>Favorites</translation>
+    </message>
+    <message>
+        <source>Comandi preferiti</source>
+        <translation>Favorite commands</translation>
+    </message>
+    <message>
+        <source>Tasto destro su un comando della barra per aggiungerlo qui</source>
+        <translation>Right-click a command in the ribbon to add it here</translation>
     </message>
     <message>
         <source>Testi e quote</source>
@@ -5011,8 +5060,324 @@ comparison</translation>
         <translation>Rename layout</translation>
     </message>
     <message>
+        <source>Menu dell&apos;applicazione</source>
+        <translation>Application menu</translation>
+    </message>
+    <message>
+        <source>Barra di stato</source>
+        <translation>Status bar</translation>
+    </message>
+    <message>
+        <source>Tastiera</source>
+        <translation>Keyboard</translation>
+    </message>
+    <message>
+        <source>I preferiti sono al massimo %1.</source>
+        <translation>You can have up to %1 favorites.</translation>
+    </message>
+    <message>
+        <source>Togli dai preferiti</source>
+        <translation>Remove from favorites</translation>
+    </message>
+    <message>
+        <source>Aggiungi ai preferiti</source>
+        <translation>Add to favorites</translation>
+    </message>
+    <message>
+        <source>Sposta prima</source>
+        <translation>Move earlier</translation>
+    </message>
+    <message>
+        <source>Sposta dopo</source>
+        <translation>Move later</translation>
+    </message>
+    <message>
+        <source>Togli dall&apos;accesso rapido</source>
+        <translation>Remove from quick access</translation>
+    </message>
+    <message>
+        <source>Aggiungi all&apos;accesso rapido</source>
+        <translation>Add to quick access</translation>
+    </message>
+    <message>
+        <source>Personalizza...</source>
+        <translation>Customize...</translation>
+    </message>
+    <message>
+        <source>Impianti</source>
+        <translation>Installations</translation>
+    </message>
+    <message>
+        <source>Spazio di lavoro: %1.</source>
+        <translation>Workspace: %1.</translation>
+    </message>
+    <message>
+        <source>Salva quello attuale...</source>
+        <translation>Save the current one...</translation>
+    </message>
+    <message>
+        <source>Salva lo spazio di lavoro</source>
+        <translation>Save the workspace</translation>
+    </message>
+    <message>
         <source>Nome:</source>
         <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Si salvano i pannelli aperti, la loro larghezza e la scheda della barra. Un nome già usato si sostituisce.</source>
+        <translation>The open panels, their width and the ribbon tab are saved. A name already in use is replaced.</translation>
+    </message>
+    <message>
+        <source>Gli spazi di lavoro sono al massimo 20.</source>
+        <translation>You can have up to 20 workspaces.</translation>
+    </message>
+    <message>
+        <source>Aspetto</source>
+        <translation>Appearance</translation>
+    </message>
+    <message>
+        <source>Tema</source>
+        <translation>Theme</translation>
+    </message>
+    <message>
+        <source>Tema:</source>
+        <translation>Theme:</translation>
+    </message>
+    <message>
+        <source>Scuro</source>
+        <translation>Dark</translation>
+    </message>
+    <message>
+        <source>Chiaro</source>
+        <translation>Light</translation>
+    </message>
+    <message>
+        <source>Come il sistema</source>
+        <translation>Same as the system</translation>
+    </message>
+    <message>
+        <source>Colore principale:</source>
+        <translation>Main color:</translation>
+    </message>
+    <message>
+        <source>Corallo</source>
+        <translation>Coral</translation>
+    </message>
+    <message>
+        <source>Petrolio</source>
+        <translation>Teal</translation>
+    </message>
+    <message>
+        <source>Blu</source>
+        <translation>Blue</translation>
+    </message>
+    <message>
+        <source>Verde</source>
+        <translation>Green</translation>
+    </message>
+    <message>
+        <source>Ambra</source>
+        <translation>Amber</translation>
+    </message>
+    <message>
+        <source>Dimensione del testo:</source>
+        <translation>Text size:</translation>
+    </message>
+    <message>
+        <source>Normale</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Grande</source>
+        <translation>Large</translation>
+    </message>
+    <message>
+        <source>Tema, colore e dimensione del testo valgono al prossimo avvio. Lo sfondo del disegno si sceglie a parte, in Opzioni &gt; Visualizza.</source>
+        <translation>Theme, color and text size apply at the next start. The drawing background is set separately, in Options &gt; Display.</translation>
+    </message>
+    <message>
+        <source>Barra dei comandi</source>
+        <translation>Ribbon</translation>
+    </message>
+    <message>
+        <source>Mostra:</source>
+        <translation>Show:</translation>
+    </message>
+    <message>
+        <source>Nomi e icone</source>
+        <translation>Names and icons</translation>
+    </message>
+    <message>
+        <source>Solo icone</source>
+        <translation>Icons only</translation>
+    </message>
+    <message>
+        <source>Chiusa: si apre cliccando una scheda</source>
+        <translation>Closed: opens when you click a tab</translation>
+    </message>
+    <message>
+        <source>Preferenze su un altro PC</source>
+        <translation>Preferences on another PC</translation>
+    </message>
+    <message>
+        <source>Esporta...</source>
+        <translation>Export...</translation>
+    </message>
+    <message>
+        <source>Esporta le preferenze</source>
+        <translation>Export preferences</translation>
+    </message>
+    <message>
+        <source>Preferenze (*.json)</source>
+        <translation>Preferences (*.json)</translation>
+    </message>
+    <message>
+        <source>Importa...</source>
+        <translation>Import...</translation>
+    </message>
+    <message>
+        <source>Importa le preferenze</source>
+        <translation>Import preferences</translation>
+    </message>
+    <message>
+        <source>Le preferenze di questa finestra saranno sostituite da quelle del file. Continuare?</source>
+        <translation>The preferences in this window will be replaced by those in the file. Continue?</translation>
+    </message>
+    <message>
+        <source>Il file contiene le scelte già salvate di questa finestra, compresi i nomi dei tuoi spazi di lavoro: se lo passi ad altri, non usare nomi di clienti. Non contiene percorsi, file recenti, stampanti o dati dei disegni. Prima di esportare le ultime modifiche, premi Applica.</source>
+        <translation>The file contains the choices already saved from this window, including the names of your workspaces: if you share it, do not use client names. It does not contain paths, recent files, printers or drawing data. To export your latest changes, press Apply first.</translation>
+    </message>
+    <message>
+        <source>Nascondere un pulsante non spegne la funzione: si usa ancora con la sua scorciatoia, se ce l&apos;ha, o dalla ricerca dei comandi (Ctrl+K).</source>
+        <translation>Hiding a button does not turn the feature off: you can still use it with its shortcut, if it has one, or from the command search (Ctrl+K).</translation>
+    </message>
+    <message>
+        <source>Elenco:</source>
+        <translation>List:</translation>
+    </message>
+    <message>
+        <source>Scheda Preferiti</source>
+        <translation>Favorites tab</translation>
+    </message>
+    <message>
+        <source>Accesso rapido (accanto al logo)</source>
+        <translation>Quick access (next to the logo)</translation>
+    </message>
+    <message>
+        <source>Cerca:</source>
+        <translation>Search:</translation>
+    </message>
+    <message>
+        <source>nome o comando</source>
+        <translation>name or command</translation>
+    </message>
+    <message>
+        <source>Aggiungi</source>
+        <translation>Add</translation>
+    </message>
+    <message>
+        <source>Togli</source>
+        <translation>Remove</translation>
+    </message>
+    <message>
+        <source>Predefiniti</source>
+        <translation>Defaults</translation>
+    </message>
+    <message>
+        <source>Scorciatoie</source>
+        <translation>Shortcuts</translation>
+    </message>
+    <message>
+        <source>Scorciatoia</source>
+        <translation>Shortcut</translation>
+    </message>
+    <message>
+        <source>Premi i tasti per: %1</source>
+        <translation>Press the keys for: %1</translation>
+    </message>
+    <message>
+        <source>Scegli Ctrl o Alt con un altro tasto, oppure un tasto funzione: gli altri tasti servono per scrivere (anche Ctrl+Alt, che è AltGr).</source>
+        <translation>Choose Ctrl or Alt with another key, or a function key: the other keys are needed for typing (including Ctrl+Alt, which is AltGr).</translation>
+    </message>
+    <message>
+        <source>%1 è già usata da &quot;%2&quot;. Assegnarla a &quot;%3&quot;?</source>
+        <translation>%1 is already used by &quot;%2&quot;. Assign it to &quot;%3&quot;?</translation>
+    </message>
+    <message>
+        <source>Cambia...</source>
+        <translation>Change...</translation>
+    </message>
+    <message>
+        <source>Predefinita</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <source>Tutte predefinite</source>
+        <translation>Reset all</translation>
+    </message>
+    <message>
+        <source>Doppio clic su un comando per cambiarne i tasti.</source>
+        <translation>Double-click a command to change its keys.</translation>
+    </message>
+    <message>
+        <source>Alias</source>
+        <translation>Aliases</translation>
+    </message>
+    <message>
+        <source>Abbreviazione:</source>
+        <translation>Abbreviation:</translation>
+    </message>
+    <message>
+        <source>per esempio LL</source>
+        <translation>for example LL</translation>
+    </message>
+    <message>
+        <source>per esempio LINE</source>
+        <translation>for example LINE</translation>
+    </message>
+    <message>
+        <source>Aggiungi o sostituisci</source>
+        <translation>Add or replace</translation>
+    </message>
+    <message>
+        <source>Usa solo lettere, cifre e _, con almeno una lettera (al massimo 20).</source>
+        <translation>Use only letters, digits and _, with at least one letter (20 characters at most).</translation>
+    </message>
+    <message>
+        <source>Il comando &quot;%1&quot; non esiste.</source>
+        <translation>The command &quot;%1&quot; does not exist.</translation>
+    </message>
+    <message>
+        <source>Attenzione: %1 era già un comando. Scritto da te, ora avvia %2.</source>
+        <translation>Warning: %1 was already a command. When you type it, it now starts %2.</translation>
+    </message>
+    <message>
+        <source>%1 avvia %2.</source>
+        <translation>%1 starts %2.</translation>
+    </message>
+    <message>
+        <source>Le abbreviazioni valgono quando scrivi un comando, non negli script: così gli script funzionano allo stesso modo su ogni PC.</source>
+        <translation>Abbreviations work when you type a command, not in scripts: this way scripts work the same on every PC.</translation>
+    </message>
+    <message>
+        <source>Pulsanti da mostrare</source>
+        <translation>Buttons to show</translation>
+    </message>
+    <message>
+        <source>Spazi di lavoro</source>
+        <translation>Workspaces</translation>
+    </message>
+    <message>
+        <source>Usa</source>
+        <translation>Use</translation>
+    </message>
+    <message>
+        <source>I primi tre sono di CartesioCAD e non si eliminano. Si scelgono anche da Schermo &gt; Interfaccia.</source>
+        <translation>The first three belong to CartesioCAD and cannot be deleted. You can also choose them from Display &gt; Interface.</translation>
+    </message>
+    <message>
+        <source>Tema, colore e dimensione del testo cambiano al prossimo avvio di CartesioCAD.</source>
+        <translation>Theme, color and text size will change the next time CartesioCAD starts.</translation>
     </message>
     <message>
         <source>Elimina layout</source>
@@ -5837,6 +6202,15 @@ windows</translation>
     <message>
         <source>Passa a un altro disegno aperto</source>
         <translation>Switch to another open drawing</translation>
+    </message>
+    <message>
+        <source>Spazi di
+lavoro</source>
+        <translation>Workspaces</translation>
+    </message>
+    <message>
+        <source>Pannelli e scheda adatti al lavoro da fare: disegno, impianti, stampa o i tuoi</source>
+        <translation>Panels and tab suited to the task: drawing, installations, plotting or your own</translation>
     </message>
     <message>
         <source>Schede
@@ -8467,12 +8841,12 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>%1 circuits, %2 runs</translation>
     </message>
     <message>
-        <source>, &lt;font color=&quot;#ef5a5a&quot;&gt;%1 non verificate&lt;/font&gt;</source>
-        <translation>, &lt;font color=&quot;#ef5a5a&quot;&gt;%1 not verified&lt;/font&gt;</translation>
+        <source>, &lt;font color=&quot;%2&quot;&gt;%1 non verificate&lt;/font&gt;</source>
+        <translation>, &lt;font color=&quot;%2&quot;&gt;%1 not verified&lt;/font&gt;</translation>
     </message>
     <message>
-        <source>, &lt;font color=&quot;#e3913a&quot;&gt;%1 da controllare&lt;/font&gt;</source>
-        <translation>, &lt;font color=&quot;#e3913a&quot;&gt;%1 to check&lt;/font&gt;</translation>
+        <source>, &lt;font color=&quot;%2&quot;&gt;%1 da controllare&lt;/font&gt;</source>
+        <translation>, &lt;font color=&quot;%2&quot;&gt;%1 to check&lt;/font&gt;</translation>
     </message>
     <message>
         <source>Nuovo circuito</source>
@@ -11531,6 +11905,18 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
         <translation>Application menu</translation>
     </message>
     <message>
+        <source>Cerca un comando</source>
+        <translation>Search for a command</translation>
+    </message>
+    <message>
+        <source>Tieni aperta la barra dei comandi</source>
+        <translation>Keep the ribbon open</translation>
+    </message>
+    <message>
+        <source>Chiudi la barra: i comandi si aprono cliccando una scheda</source>
+        <translation>Close the ribbon: the commands open when you click a tab</translation>
+    </message>
+    <message>
         <source>Guida</source>
         <translation>Guide</translation>
     </message>
@@ -11541,22 +11927,6 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
 </context>
 <context>
     <name>StartPage</name>
-    <message>
-        <source>APPRENDI</source>
-        <translation>LEARN</translation>
-    </message>
-    <message>
-        <source>Inizia</source>
-        <translation>Start</translation>
-    </message>
-    <message>
-        <source>Inizia disegno</source>
-        <translation>Start drawing</translation>
-    </message>
-    <message>
-        <source>Disegno nuovo dal modello scelto qui sotto</source>
-        <translation>New drawing from the template chosen below</translation>
-    </message>
     <message>
         <source>Apri file...</source>
         <translation>Open file...</translation>
@@ -11582,72 +11952,80 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
         <translation>The templates (.dwt, .dwg, .dxf) placed here appear in the Templates list</translation>
     </message>
     <message>
-        <source>Documenti recenti</source>
-        <translation>Recent documents</translation>
-    </message>
-    <message>
         <source>Nessun documento recente: i disegni aperti compariranno qui, con la loro anteprima.</source>
         <translation>No recent documents: the drawings you open will appear here, with their preview.</translation>
-    </message>
-    <message>
-        <source>File non trovato: %1</source>
-        <translation>File not found: %1</translation>
-    </message>
-    <message>
-        <source>Sblocca</source>
-        <translation>Unpin</translation>
-    </message>
-    <message>
-        <source>Blocca in cima all&apos;elenco</source>
-        <translation>Pin to the top of the list</translation>
-    </message>
-    <message>
-        <source>Immagini grandi</source>
-        <translation>Large images</translation>
-    </message>
-    <message>
-        <source>Immagini piccole</source>
-        <translation>Small images</translation>
     </message>
     <message>
         <source>Elenco</source>
         <translation>List</translation>
     </message>
     <message>
-        <source>Connetti</source>
-        <translation>Connect</translation>
-    </message>
-    <message>
         <source>Segnala un problema</source>
         <translation>Report a problem</translation>
-    </message>
-    <message>
-        <source>Un disegno che si vede male o un comando che manca? Scrivilo su GitHub, con il file se puoi.</source>
-        <translation>A drawing that looks wrong or a missing command? Write it on GitHub, with the file if you can.</translation>
-    </message>
-    <message>
-        <source>Segnala...</source>
-        <translation>Report...</translation>
     </message>
     <message>
         <source>Progetto open source</source>
         <translation>Open source project</translation>
     </message>
     <message>
-        <source>CartesioCAD %1 è software libero (GPL-3): codice, novità e versioni nuove.</source>
-        <translation>CartesioCAD %1 is free software (GPL-3): code, news and new versions.</translation>
+        <source>Nessuna anteprima</source>
+        <translation>No preview</translation>
     </message>
     <message>
-        <source>Vai al progetto</source>
-        <translation>Go to the project</translation>
+        <source>File non trovato</source>
+        <translation>File not found</translation>
     </message>
     <message>
-        <source>CREA</source>
-        <translation>CREATE</translation>
+        <source>Togli dai preferiti</source>
+        <translation>Remove from favorites</translation>
     </message>
     <message>
-        <source>Apprendi</source>
-        <translation>Learn</translation>
+        <source>Aggiungi ai preferiti: resta in cima</source>
+        <translation>Add to favorites: it stays at the top</translation>
+    </message>
+    <message>
+        <source>Nuovo disegno</source>
+        <translation>New drawing</translation>
+    </message>
+    <message>
+        <source>Modello da cui parte il disegno nuovo</source>
+        <translation>Template for the new drawing</translation>
+    </message>
+    <message>
+        <source>Apre le segnalazioni su GitHub: sono pubbliche, non allegare disegni riservati</source>
+        <translation>Opens the issues on GitHub: they are public, do not attach confidential drawings</translation>
+    </message>
+    <message>
+        <source>Codice, novità e versioni nuove su GitHub</source>
+        <translation>Code, news and new versions on GitHub</translation>
+    </message>
+    <message>
+        <source>CartesioCAD %1, software libero (GPL-3)</source>
+        <translation>CartesioCAD %1, free software (GPL-3)</translation>
+    </message>
+    <message>
+        <source>Documenti</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <source>Primi passi</source>
+        <translation>First steps</translation>
+    </message>
+    <message>
+        <source>Filtra per nome o cartella</source>
+        <translation>Filter by name or folder</translation>
+    </message>
+    <message>
+        <source>Schede con l&apos;anteprima</source>
+        <translation>Cards with preview</translation>
+    </message>
+    <message>
+        <source>Righe con l&apos;anteprima</source>
+        <translation>Rows with preview</translation>
+    </message>
+    <message>
+        <source>Nessun documento corrisponde al filtro.</source>
+        <translation>No document matches the filter.</translation>
     </message>
     <message>
         <source>I comandi si scrivono nella riga di comando, con i nomi inglesi (LINE, TRIM...) o con quelli italiani dove ci sono. Clicca un comando per provarlo: se non c&apos;è un disegno aperto ne parte uno nuovo.</source>
@@ -11718,8 +12096,8 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
         <translation>Modified %1</translation>
     </message>
     <message>
-        <source>BLOCCATI</source>
-        <translation>PINNED</translation>
+        <source>PREFERITI</source>
+        <translation>FAVORITES</translation>
     </message>
     <message>
         <source>Nessun modello</source>
@@ -11738,12 +12116,8 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
         <translation>Open</translation>
     </message>
     <message>
-        <source>Sblocca dall&apos;elenco</source>
-        <translation>Unpin from the list</translation>
-    </message>
-    <message>
-        <source>Blocca nell&apos;elenco</source>
-        <translation>Pin in the list</translation>
+        <source>Aggiungi ai preferiti</source>
+        <translation>Add to favorites</translation>
     </message>
     <message>
         <source>Apri la cartella del file</source>
@@ -12033,6 +12407,21 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
     <message>
         <source>Rinomina stile di testo</source>
         <translation>Rename text style</translation>
+    </message>
+</context>
+<context>
+    <name>UiCustom</name>
+    <message>
+        <source>Il file è troppo grande per essere un file di preferenze.</source>
+        <translation>The file is too large to be a preferences file.</translation>
+    </message>
+    <message>
+        <source>Non è un file di preferenze di CartesioCAD.</source>
+        <translation>This is not a CartesioCAD preferences file.</translation>
+    </message>
+    <message>
+        <source>Il file è di una versione di CartesioCAD più recente.</source>
+        <translation>The file comes from a newer version of CartesioCAD.</translation>
     </message>
 </context>
 <context>

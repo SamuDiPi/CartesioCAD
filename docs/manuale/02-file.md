@@ -8,7 +8,7 @@
 
 ## Nuovo (`NEW`, `NUOVO`)
 
-**Dove:** barra di accesso rapido; pulsante dell'applicazione > Nuovo; pagina Inizia > Inizia disegno. Ctrl+N.
+**Dove:** barra di accesso rapido; pulsante dell'applicazione > Nuovo; pagina Inizia > Nuovo disegno. Ctrl+N.
 
 Crea un disegno vuoto in una nuova scheda (dal modello predefinito, se indicato nelle Opzioni).
 

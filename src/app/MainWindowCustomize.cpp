@@ -413,8 +413,9 @@ void MainWindow::showCustomize(int page)
                             imported = true;
                             dialog.reject();   // si riapre con le preferenze importate
                         }}});
-    dialog.note(tr("Il file contiene solo le scelte già salvate di questa finestra: niente percorsi, file recenti, stampanti o "
-                   "dati dei disegni. Prima di esportare le ultime modifiche, premi Applica."));
+    dialog.note(tr("Il file contiene le scelte già salvate di questa finestra, compresi i nomi dei tuoi spazi di lavoro: se lo "
+                   "passi ad altri, non usare nomi di clienti. Non contiene percorsi, file recenti, stampanti o dati dei "
+                   "disegni. Prima di esportare le ultime modifiche, premi Applica."));
 
     // ---------------------------------------------------------------- preferiti e accesso rapido
     dialog.page(tr("Comandi"));
@@ -627,7 +628,8 @@ void MainWindow::showCustomize(int page)
                 c.hiddenToggles << id;
         });
     }
-    dialog.note(tr("Nascondere un pulsante non spegne la funzione: si comanda ancora con la sua scorciatoia."));
+    dialog.note(tr("Nascondere un pulsante non spegne la funzione: si usa ancora con la sua scorciatoia, se ce l'ha, o dalla "
+                   "ricerca dei comandi (Ctrl+K)."));
 
     // ---------------------------------------------------------------- spazi di lavoro
     dialog.page(tr("Spazi di lavoro"));

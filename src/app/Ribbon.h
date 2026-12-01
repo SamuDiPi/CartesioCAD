@@ -101,9 +101,9 @@ public:
 
     void setMode(int mode);
     int mode() const { return mode_; }
-    bool expanded() const { return mode_ != 2 || opened_ || contextualShown(); }
+    bool expanded() const { return mode_ != 2 || opened_ || keptOpen(); }
     // Aperta solo per il momento: sta sopra il disegno, senza spostarlo.
-    bool floating() const { return mode_ == 2 && opened_ && !contextualShown(); }
+    bool floating() const { return mode_ == 2 && opened_ && !keptOpen(); }
     Q_INVOKABLE void closeFloating();
     Q_INVOKABLE void toggleClosed() { emit modeRequested(mode_ == 2 ? 0 : 2); }
     Q_INVOKABLE void actionMenu(QObject* item, int globalX, int globalY);
@@ -158,6 +158,8 @@ signals:
 
 private:
     bool contextualShown() const;
+    // Aperta anche se l'utente la tiene chiusa: schede contestuali e pulsante indicato da un percorso guidato.
+    bool keptOpen() const { return contextualShown() || !highlight_.isEmpty(); }
     void updateHeight();
     struct Tab {
         QString title;

@@ -8,15 +8,17 @@ Scritto in C++20 con Qt 6.
 
 ## Interfaccia
 
-- **Barra multifunzione** con le schede Inizio, Inserisci, Layout, Output, Gestisci, Annota e Vista; barra di accesso rapido e menu dell'applicazione.
+- **Barra multifunzione** su due righe con le schede Disegno, Testi e quote, Inserimenti, Stampa e PDF, Impianto, Strumenti, Schermo e Preferiti (più quelle che servono solo in certi momenti, come Tavola); accesso rapido e menu dell'applicazione. Può mostrare nomi e icone, solo icone o restare chiusa.
+- **Ricerca dei comandi** (Ctrl+K) con il posto di ogni comando nella barra.
+- **Personalizzazione** (`PERSONALIZZA`): tema scuro, chiaro o come il sistema, cinque colori principali, testo grande, preferiti, accesso rapido, scorciatoie, alias, barra di stato e spazi di lavoro; le scelte si esportano e si importano in un file senza percorsi né dati dei disegni.
 - **Più disegni aperti** in schede. Si possono trascinare file DWG/DXF sulla finestra.
 - **Italiano e inglese**: Opzioni > Generale > Lingua (automatica = inglese se la lingua del sistema non è l'italiano; vale al prossimo avvio). Tradotte barra multifunzione, finestre, tavolozze e messaggi del programma (`translations/cartesiocad_en.ts`, aggiornato con `scripts/update-translations.sh`); restano in italiano le richieste dei comandi nella riga di comando, il manuale e la pagina di CanaloCAD. I nomi dei comandi sono quelli inglesi (LINE, TRIM...), con gli alias italiani dove ci sono.
 - **Annulla completo**: oltre agli oggetti si annullano le modifiche a layer (proprietà, layer nuovi, layer corrente), agli stili di testo, di quota e delle direttrici (nuovi, modificati, rinominati, eliminati, corrente), alla scala di annotazione e alle definizioni dei blocchi (`BSAVE`, gestione attributi, riferimenti esterni: Associa, Stacca, percorsi). Un comando che crea un layer e disegna sopra si annulla con un solo `U`. Non si annulla l'eliminazione dei layer (`PURGE`).
 - **Polilinee con spessore** (larghezza costante o diversa per ogni tratto, letta e scritta nei DXF/DWG): aree piene con gli spigoli raccordati; *Larghezza globale* e larghezze dei tratti nella tavolozza Proprietà.
 - **Pagina *Inizia***, mostrata all'avvio (si può spegnere in Opzioni > Apri e salva):
-  - *Inizia disegno* con l'elenco dei **modelli** (file .dwt, .dwg o .dxf della cartella indicata nelle Opzioni; il disegno nuovo parte da una copia senza nome);
-  - **documenti recenti** con miniatura (l'anteprima salvata nel DWG/DXF dal programma che l'ha scritto, o quella disegnata da CartesioCAD al salvataggio), raggruppati per data, con la puntina per bloccarli in cima, tre modi di vista e il menu del tasto destro (apri cartella, rimuovi dall'elenco);
-  - scheda *APPRENDI* con i comandi principali da provare.
+  - *Nuovo disegno* con l'elenco dei **modelli** (file .dwt, .dwg o .dxf della cartella indicata nelle Opzioni; il disegno nuovo parte da una copia senza nome);
+  - **documenti recenti** con miniatura (l'anteprima salvata nel DWG/DXF dal programma che l'ha scritto, o quella disegnata da CartesioCAD al salvataggio), raggruppati per data, con un filtro e la stella per tenere i preferiti in cima, tre modi di vista e il menu del tasto destro (apri cartella, rimuovi dall'elenco);
+  - scheda *Primi passi* con i comandi principali da provare.
 - **Riga di comando mobile** con cronologia (F2), autocompletamento dei comandi ed elenco dei comandi (`AIUTO`).
 - **Input dinamico** accanto al cursore (F12), **puntamento polare** (F10) con incrementi a scelta, **snap ad oggetto** (F3) con etichette: punto finale, medio, centro, quadrante, nodo, inserimento, intersezione, perpendicolare, tangente e vicino (menu accanto al pulsante, variabile `OSMODE` con i valori standard), **ortho** (F8), **griglia** (F7), **snap alla griglia** (F9).
 - **Pulsanti di navigazione** sul disegno (pan e zoom), icona degli assi, zoom con la rotellina, pan con la rotellina premuta.

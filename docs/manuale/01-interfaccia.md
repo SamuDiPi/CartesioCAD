@@ -2,9 +2,11 @@
 
 ## La finestra
 
-- **Barra multifunzione** in alto: le schede *Disegno, Testi e quote, Inserimenti, Stampa e PDF, Impianto, Strumenti, Schermo* (più *Tavola* quando si lavora in un layout) raccolgono i comandi per argomento. Alcune schede compaiono solo quando servono (*Editor di testo* mentre si scrive un testo, *Confronto* durante il confronto di due disegni). I comandi stanno su due righe, i principali con il loro nome. Se la finestra è stretta, i pannelli meno importanti mostrano solo le icone (il nome compare passandoci sopra) o si chiudono in un pulsante con il loro nome: cliccandolo si apre il menu con i comandi.
+- **Barra multifunzione** in alto: le schede *Disegno, Testi e quote, Inserimenti, Stampa e PDF, Impianto, Strumenti, Schermo* (più *Tavola* quando si lavora in un layout) raccolgono i comandi per argomento. Alcune schede compaiono solo quando servono (*Editor di testo* mentre si scrive un testo, *Confronto* durante il confronto di due disegni). I comandi stanno su due righe, i principali con il loro nome. Se la finestra è stretta, i pannelli meno importanti mostrano solo le icone (il nome compare passandoci sopra) o si chiudono in un pulsante con il loro nome: cliccandolo si apre il menu con i comandi. La freccetta accanto alla Guida **chiude la barra**: restano le schede, e cliccandone una i comandi si aprono sopra il disegno. Durante un percorso guidato la barra resta aperta.
+- **Cerca un comando** (Ctrl+K o `CERCACOMANDO`), a destra in alto: si scrive una parola, per esempio *taglia* o *quota*, e si sceglie con le frecce e Invio. Ogni risultato dice dove sta il comando nella barra; la stella lo aggiunge ai preferiti.
+- **Preferiti**: la scheda con i comandi scelti. Si aggiungono con il tasto destro su un pulsante della barra o dalla ricerca.
 - **Pulsante dell'applicazione** (il logo color corallo in alto a sinistra): Nuovo, Apri, Salva, Salva con nome, Utilità disegno (Controlla, Recupera, Archivia per l'invio), Documenti recenti, Opzioni, Guida, Informazioni, Chiudi, Esci.
-- **Barra di accesso rapido** accanto al logo: Nuovo, Apri, Salva, Salva con nome, Annulla, Ripristina.
+- **Barra di accesso rapido** accanto al logo: Nuovo, Apri, Salva, Salva con nome, Stampa, Annulla, Ripristina. I pulsanti si possono cambiare (vedi *Personalizzare*).
 - **Schede dei disegni**: un disegno aperto per scheda; la scheda *Inizia* è la pagina iniziale. Si possono trascinare file DWG, DXF o script sulla finestra per aprirli.
 - **Area di disegno** al centro, con i pulsanti di navigazione (Pan, Zoom estensioni, Zoom avanti, Zoom indietro) e l'icona degli assi.
 - **Riga di comando** sopra la barra di stato: qui si scrivono comandi, coordinate e opzioni e si leggono i messaggi.
@@ -14,10 +16,24 @@
 
 ## La pagina Inizia
 
-- **Inizia disegno** crea un disegno nuovo; sotto ci sono i **modelli** (file .dwt, .dwg o .dxf della cartella dei modelli indicata nelle Opzioni): il disegno nuovo parte da una copia senza nome.
-- **Documenti recenti** con l'anteprima, raggruppati per data. La puntina tiene un documento in cima; il tasto destro apre la cartella o lo toglie dall'elenco; in alto si sceglie la vista (miniature grandi, piccole, elenco).
-- La scheda **Apprendi** elenca i comandi principali da provare.
+- A sinistra, **Nuovo disegno** e il **modello** da cui parte (file .dwt, .dwg o .dxf della cartella dei modelli indicata nelle Opzioni): il disegno nuovo è una copia senza nome. Sotto ci sono i comandi per aprire i file e i collegamenti al progetto.
+- **Documenti**: i file recenti con l'anteprima, raggruppati per data. Si **filtrano** per nome o cartella e si vedono come schede, righe o elenco. La **stella** tiene un documento in cima, fra i preferiti; il tasto destro apre la cartella o lo toglie dall'elenco.
+- **Primi passi** elenca i comandi principali da provare.
 - La pagina si può non mostrare all'avvio (Opzioni > Apri e salva).
+
+## Personalizzare (`PERSONALIZZA`)
+
+**Dove:** Strumenti > Personalizzazione > *Personalizza*; pulsante dell'applicazione > Personalizza; tasto destro su un comando della barra.
+
+- **Aspetto**: tema scuro, chiaro o come il sistema, cinque colori principali e testo normale o grande (valgono al prossimo avvio). La barra può mostrare nomi e icone, solo icone o restare chiusa. Lo sfondo del disegno si sceglie a parte, in Opzioni > Visualizza.
+- **Comandi**: i pulsanti della scheda *Preferiti* e dell'accesso rapido, con il loro ordine.
+- **Scorciatoie**: doppio clic su un comando e si premono i tasti. Servono Ctrl o Alt con un altro tasto, oppure un tasto funzione; Ctrl+Alt non si può usare perché è AltGr. Se i tasti sono già usati, il programma chiede a quale comando assegnarli.
+- **Alias**: abbreviazioni per i comandi scritti, per esempio `LL` per `LINE`. Non valgono negli script né nelle risposte a un comando in corso.
+- **Barra di stato**: i pulsanti da mostrare. Nasconderne uno non spegne la funzione.
+- **Spazi di lavoro** (anche da Schermo > Interfaccia): aprono insieme i pannelli e la scheda adatti al lavoro. *Disegno*, *Impianti* e *Stampa* ci sono già; con *Salva quello attuale* se ne aggiungono altri.
+- **Esporta** e **Importa** (nella scheda *Aspetto*) portano queste scelte su un altro PC. Il file non contiene percorsi, file recenti, stampanti o dati dei disegni, ma contiene i **nomi dei tuoi spazi di lavoro**: se lo passi ad altri, non usare nomi di clienti. Le impostazioni della finestra *Opzioni* non sono comprese. Quando si importa, le voci non riconosciute o non valide si ignorano.
+
+Nelle finestre con i campi da compilare, **Tab** passa da un elemento all'altro e una cornice mostra quello scelto; **Spazio** preme i pulsanti e cambia le spunte, le **frecce** scorrono gli elenchi. Alcune finestre, come *Stampa*, si usano ancora soprattutto con il mouse.
 
 ## La riga di comando (`TEXTSCR`)
 
