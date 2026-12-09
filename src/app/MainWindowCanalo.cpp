@@ -132,6 +132,14 @@ void MainWindow::setupCanalo(Ribbon* ribbon)
     frontAct->setObjectName(QStringLiteral("plant.front"));
     connect(frontAct, &QAction::triggered, this, [this] { showSwitchboardFront(); });
     electric->addLargeButton(frontAct);
+    auto* scheduleAct = makeAction(tr("Cronoprogramma"), icon(Icon::ScheduleIcon), {},
+                                   tr("Cronoprogramma dei lavori per il progetto esecutivo, il PSC e la direzione lavori: "
+                                      "lavorazioni dalle quantità del disegno, durate dalle rese, diagramma di Gantt, CSV e PDF\n"
+                                      "Comando: CRONOPROGRAMMA"));
+    scheduleAct->setObjectName(QStringLiteral("plant.schedule"));
+    connect(scheduleAct, &QAction::triggered, this, [this] { showSchedule(); });
+    drawingActions_ << scheduleAct;
+    electric->addLargeButton(scheduleAct);
     auto* libraryAct = makeAction(tr("Importa libreria"), icon(Icon::ImportIcon), {},
                                   tr("Dalla libreria di blocchi del costruttore installata su questo PC i blocchi per il "
                                      "fronte quadro, in mm e senza marchi, nella tua cartella, con i cataloghi aggiornati\n"

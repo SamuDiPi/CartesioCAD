@@ -351,6 +351,41 @@ void testStoredInDrawing()
     CHECK(doc.schedule() == json);
 }
 
+void testDialogTexts()
+{
+    std::string err;
+    const auto links = parseLinks("A1, A2 SS+3; A3 ff -1\nM0 +2", &err);
+    CHECK(links && links->size() == 4);
+    if (links && links->size() == 4) {
+        CHECK((*links)[0].task == "A1" && (*links)[0].type == LinkType::FinishStart && (*links)[0].lag == 0);
+        CHECK((*links)[1].task == "A2" && (*links)[1].type == LinkType::StartStart && (*links)[1].lag == 3);
+        CHECK((*links)[2].task == "A3" && (*links)[2].type == LinkType::FinishFinish && (*links)[2].lag == -1);
+        CHECK((*links)[3].task == "M0" && (*links)[3].lag == 2);
+        CHECK(formatLinks(*links) == "A1, A2 SS+3, A3 FF-1, M0 +2");
+        const auto again = parseLinks(formatLinks(*links), nullptr);
+        CHECK(again && formatLinks(*again) == formatLinks(*links));
+    }
+    CHECK(parseLinks("", nullptr) && parseLinks("", nullptr)->empty());
+    CHECK(!parseLinks("A1 XX", &err) && !err.empty());
+    CHECK(!parseLinks("A1 3", nullptr));
+    CHECK(!parseLinks("A1 +400", nullptr));
+    CHECK(!parseLinks("+3", nullptr));
+
+    const auto items = parseItems("Tubo rigido 25; 120,5; m; 0,15; prezzario; 15.A01.003; rev. 2\n\nScatola; 8; cad\nQuadro; 1; cad; 6", &err);
+    CHECK(items && items->size() == 3);
+    if (items && items->size() == 3) {
+        CHECK((*items)[0].quantity == 120.5 && (*items)[0].hoursPerUnit == 0.15 && (*items)[0].source == Source::PriceList);
+        CHECK((*items)[0].reference == "15.A01.003; rev. 2");
+        CHECK((*items)[1].hoursPerUnit == 0.0 && (*items)[1].source == Source::None);
+        CHECK((*items)[2].hoursPerUnit == 6.0 && (*items)[2].source == Source::Manual);
+        const auto again = parseItems(formatItems(*items), &err);
+        CHECK(again && again->size() == 3 && formatItems(*again) == formatItems(*items));
+    }
+    CHECK(!parseItems("Tubo; tanti; m", &err) && err.find("riga 1") == 0);
+    CHECK(!parseItems("; 3; m", nullptr));
+    CHECK(!parseItems("Tubo; 3; m; 2; chissà", nullptr));
+}
+
 } // namespace
 
 int main()
@@ -364,6 +399,7 @@ int main()
     testPriceList();
     testOutputs();
     testStoredInDrawing();
+    testDialogTexts();
     if (failures == 0)
         std::printf("Cronoprogramma: tutte le prove superate\n");
     return failures == 0 ? 0 : 1;

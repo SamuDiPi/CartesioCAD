@@ -4,6 +4,7 @@
 #include "core/Entity.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -1061,6 +1062,148 @@ std::vector<const PriceItem*> searchPriceList(const PriceList& list, std::string
     return out;
 }
 
+// ------------------------------------------------------------------ testi della finestra
+
+std::string formatNumber(double v, int decimals) { return num(v, decimals); }
+
+std::string formatLinks(const std::vector<Link>& links)
+{
+    std::string out;
+    for (const Link& l : links) {
+        out += (out.empty() ? "" : ", ") + l.task;
+        if (l.type != LinkType::FinishStart)
+            out += std::string(" ") + linkTypeName(l.type);
+        if (l.lag != 0)
+            out += (l.type == LinkType::FinishStart ? " " : "") + std::string(l.lag > 0 ? "+" : "") + std::to_string(l.lag);
+    }
+    return out;
+}
+
+std::optional<std::vector<Link>> parseLinks(std::string_view text, std::string* error)
+{
+    std::vector<Link> out;
+    std::string part;
+    const auto fail = [error](const std::string& why) -> std::optional<std::vector<Link>> {
+        if (error)
+            *error = why;
+        return std::nullopt;
+    };
+    const std::string all = std::string(text) + ",";
+    for (const char c : all) {
+        if (c != ',' && c != ';' && c != '\n') {
+            part += c;
+            continue;
+        }
+        const std::string p = trim(part);
+        part.clear();
+        if (p.empty())
+            continue;
+        std::size_t i = 0;
+        Link l;
+        while (i < p.size() && (std::isalnum(static_cast<unsigned char>(p[i])) || p[i] == '_' || p[i] == '.'))
+            l.task += p[i++];
+        if (l.task.empty())
+            return fail("\"" + p + "\": manca il codice della lavorazione");
+        while (i < p.size() && p[i] == ' ')
+            ++i;
+        if (i + 1 < p.size() && std::isalpha(static_cast<unsigned char>(p[i]))) {
+            const auto type = linkTypeFromName(p.substr(i, 2));
+            if (!type)
+                return fail("\"" + p + "\": tipo FS, SS o FF");
+            l.type = *type;
+            i += 2;
+            while (i < p.size() && p[i] == ' ')
+                ++i;
+        }
+        if (i < p.size()) {
+            const std::string lag = trim(p.substr(i));
+            char* end = nullptr;
+            const long v = std::strtol(lag.c_str(), &end, 10);
+            if (lag.empty() || (lag[0] != '+' && lag[0] != '-') || *end != '\0' || v < -365 || v > 365)
+                return fail("\"" + p + "\": ritardo come +3 o -2 (giorni lavorativi, al massimo 365)");
+            l.lag = static_cast<int>(v);
+        }
+        out.push_back(l);
+    }
+    return out;
+}
+
+std::string formatItems(const std::vector<WorkItem>& items)
+{
+    std::string out;
+    for (const WorkItem& it : items) {
+        std::string line = it.description + "; " + num(it.quantity, 3) + "; " + it.unit;
+        if (it.hoursPerUnit > 0.0 || !it.reference.empty())
+            line += "; " + (it.hoursPerUnit > 0.0 ? num(it.hoursPerUnit, 4) : std::string()) + "; " + sourceName(it.source);
+        if (!it.reference.empty())
+            line += "; " + it.reference;
+        out += (out.empty() ? "" : "\n") + line;
+    }
+    return out;
+}
+
+std::optional<std::vector<WorkItem>> parseItems(std::string_view text, std::string* error)
+{
+    std::vector<WorkItem> out;
+    std::size_t lineNo = 0;
+    const auto fail = [error, &lineNo](const std::string& why) -> std::optional<std::vector<WorkItem>> {
+        if (error)
+            *error = "riga " + std::to_string(lineNo) + ": " + why;
+        return std::nullopt;
+    };
+    std::size_t start = 0;
+    while (start <= text.size()) {
+        std::size_t end = text.find('\n', start);
+        if (end == std::string_view::npos)
+            end = text.size();
+        const std::string line = trim(text.substr(start, end - start));
+        start = end + 1;
+        ++lineNo;
+        if (line.empty())
+            continue;
+        std::vector<std::string> f;
+        std::string cell;
+        for (const char c : line + ";") {
+            if (c == ';') {
+                f.push_back(trim(cell));
+                cell.clear();
+            } else {
+                cell += c;
+            }
+        }
+        WorkItem it;
+        it.description = f[0];
+        if (it.description.empty())
+            return fail("manca la descrizione");
+        const auto qty = f.size() > 1 ? parseNumber(f[1]) : std::nullopt;
+        if (!qty || *qty < 0.0 || *qty > 1e7)
+            return fail("quantità non valida (descrizione; quantità; unità; ore per unità; origine; riferimento)");
+        it.quantity = *qty;
+        it.unit = f.size() > 2 ? f[2] : std::string();
+        if (f.size() > 3 && !f[3].empty()) {
+            const auto h = parseNumber(f[3]);
+            if (!h || *h < 0.0 || *h > 1000.0)
+                return fail("ore per unità non valide (da 0 a 1000)");
+            it.hoursPerUnit = *h;
+        }
+        if (f.size() > 4 && !f[4].empty()) {
+            const auto src = sourceFromName(f[4]);
+            if (!src)
+                return fail("origine cantiere, prezzario, stima o manuale");
+            it.source = *src;
+        }
+        if (it.hoursPerUnit > 0.0 && it.source == Source::None)
+            it.source = Source::Manual;
+        for (std::size_t k = 5; k < f.size(); ++k)   // il riferimento può contenere ";"
+            it.reference += (k > 5 ? "; " : "") + f[k];
+        it.reference = trim(it.reference);
+        out.push_back(std::move(it));
+        if (out.size() > 200)
+            return fail("al massimo 200 voci");
+    }
+    return out;
+}
+
 // ------------------------------------------------------------------ CSV
 
 std::string scheduleCsv(const Plan& plan, const Result& result)
@@ -1090,10 +1233,7 @@ std::string scheduleCsv(const Plan& plan, const Result& result)
     for (std::size_t i = 0; i < plan.tasks.size() && i < result.tasks.size(); ++i) {
         const Task& t = plan.tasks[i];
         const TaskResult& r = result.tasks[i];
-        std::string links, items;
-        for (const Link& l : t.predecessors)
-            links += (links.empty() ? "" : " ") + l.task + (l.type == LinkType::FinishStart ? "" : std::string(linkTypeName(l.type)))
-                     + (l.lag > 0 ? "+" + std::to_string(l.lag) : l.lag < 0 ? std::to_string(l.lag) : "");
+        std::string links = formatLinks(t.predecessors), items;
         for (const WorkItem& it : t.items)
             items += (items.empty() ? "" : " | ") + it.description + " " + num(it.quantity, 1) + " " + it.unit + " x "
                      + num(it.hoursPerUnit, 3) + " h" + (it.source == Source::None ? "" : " (" + std::string(sourceName(it.source))
@@ -1332,10 +1472,7 @@ std::vector<std::unique_ptr<Entity>> drawGantt(Document& doc, const Plan& plan, 
         const TaskResult& r = result.tasks[i];
         const double yTop = bodyTop - i * rowH, yMid = yTop - rowH / 2.0;
         p.line(grid, {x0, yTop - rowH}, {x0 + totalW, yTop - rowH});
-        std::string links;
-        for (const Link& l : t.predecessors)
-            links += (links.empty() ? "" : " ") + l.task + (l.type == LinkType::FinishStart ? "" : std::string(linkTypeName(l.type)))
-                     + (l.lag > 0 ? "+" + std::to_string(l.lag) : l.lag < 0 ? std::to_string(l.lag) : "");
+        const std::string links = formatLinks(t.predecessors);
         const std::string cells[kCols] = {
             t.id,
             t.name,

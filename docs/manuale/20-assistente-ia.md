@@ -58,7 +58,7 @@ L'importazione di una libreria del costruttore resta un comando dell'utente (Imp
 
 ### Cronoprogramma dei lavori
 
-Per il progetto esecutivo, il piano di sicurezza e coordinamento (PSC) e la direzione lavori. Le date le calcola CartesioCAD, non Claude: Claude raccoglie i dati e propone il piano, il programma calcola durate, percorso critico e uomini-giorno sempre allo stesso modo.
+Per il progetto esecutivo, il piano di sicurezza e coordinamento (PSC) e la direzione lavori. Lo stesso cronoprogramma si fa anche senza Claude con il comando `CRONOPROGRAMMA` (*Impianto*); Claude lavora sullo stesso piano salvato nel disegno. Le date le calcola CartesioCAD, non Claude: Claude raccoglie i dati e propone il piano, il programma calcola durate, percorso critico e uomini-giorno sempre allo stesso modo.
 
 - **Dati del disegno** (`cronoprogramma_dati`): le lavorazioni proposte con le quantità contate dall'Impianto (metri di tubi, canali, passerelle e cavidotti con i loro accessori; metri di cavo per tipo e formazione), i blocchi più numerosi del disegno (punti luce, prese, apparecchi), il prezzario in uso e il cronoprogramma già salvato nel disegno.
 - **Rese** (`cronoprogramma_rese`): l'archivio personale delle ore di manodopera per unità. Le rese "cantiere" sono quelle osservate nei propri cantieri: quando la direzione lavori segna le date effettive di una lavorazione finita, CartesioCAD ricava quanto è durata davvero e aggiorna la media. Le rese "manuale" sono quelle scritte dall'utente. L'archivio è il file `rese-cronoprogramma.json` nella cartella dei dati di CartesioCAD e si aggiorna solo con una proposta confermata.

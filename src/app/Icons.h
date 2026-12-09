@@ -24,7 +24,7 @@ enum class Icon {
     LeaderAdd, LeaderRemove, LeaderAlign, LeaderCollect, FindText, CenterMark, CenterLine, ScaleList,
     ScaleAdd, ScaleEdit, LibraryIcon, ReferenceIcon, LayerIsolate, OptionsIcon, AuditIcon, SimilarIcon,
     DuplicateIcon, RecoverIcon, CompareIcon, PreviousIcon, NextIcon, AssistantIcon, CircuitsIcon, PlantIcon,
-    RouteIcon, CheckIcon, SwitchboardIcon, ImportIcon, TrayIcon, TrayCheckIcon, CanaloIcon, SendIcon,
+    RouteIcon, CheckIcon, SwitchboardIcon, ScheduleIcon, ImportIcon, TrayIcon, TrayCheckIcon, CanaloIcon, SendIcon,
     InsertSheetIcon, LastSheetIcon, AxesIcon, TilesIcon, JoinTilesIcon, SearchIcon, CustomizeIcon, WorkspaceIcon,
 };
 

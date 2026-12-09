@@ -219,6 +219,17 @@ PriceList parsePriceListCsv(std::string_view csv, double hourlyCost);
 // Voci che contengono tutte le parole (codice o descrizione, senza distinguere maiuscole e accenti).
 std::vector<const PriceItem*> searchPriceList(const PriceList& list, std::string_view words, std::size_t max);
 
+// ------------------------------------------------------------------ testi della finestra
+// Precedenze separate da virgole: "A1, A2 SS+3, A3 FF-1" (FS senza tipo; ritardo in giorni lavorativi).
+std::string formatLinks(const std::vector<Link>& links);
+std::optional<std::vector<Link>> parseLinks(std::string_view text, std::string* error);
+// Voci, una per riga: "descrizione; quantità; unità; ore per unità; origine; riferimento" (dalle ore in poi
+// facoltative; con le ore e senza origine vale "manuale"). Numeri con la virgola o il punto decimale.
+std::string formatItems(const std::vector<WorkItem>& items);
+std::optional<std::vector<WorkItem>> parseItems(std::string_view text, std::string* error);
+// Numero con la virgola decimale, al massimo `decimals` cifre, senza zeri inutili ("0,14").
+std::string formatNumber(double v, int decimals = 3);
+
 // ------------------------------------------------------------------ uscite
 // CSV per il foglio di calcolo in italiano (separatore ";", virgola decimale).
 std::string scheduleCsv(const Plan& plan, const Result& result);

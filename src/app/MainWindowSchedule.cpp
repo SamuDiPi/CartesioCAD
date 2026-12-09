@@ -38,6 +38,8 @@
 #include <cmath>
 #include <map>
 #include <memory>
+#include <optional>
+#include <tuple>
 
 namespace cartesio {
 
@@ -718,7 +720,101 @@ void ganttSheet(const BBox& box, PlotSettings& s)
     }
 }
 
+// Rese per l'archivio personale: osservate nelle lavorazioni finite e scritte a mano.
+struct RateUpdate {
+    QString description, unit, origin, task;
+    double hours;
+};
+
+std::vector<RateUpdate> rateUpdatesFor(const sc::Plan& plan)
+{
+    std::vector<RateUpdate> out;
+    for (const sc::ObservedRate& r : sc::observedRates(plan))
+        out.push_back({QString::fromStdString(r.description), QString::fromStdString(r.unit), QStringLiteral("cantiere"),
+                       QString::fromStdString(r.task), r.hoursPerUnit});
+    for (const sc::Task& t : plan.tasks)
+        for (const sc::WorkItem& it : t.items)
+            if (it.source == sc::Source::Manual && it.hoursPerUnit > 0.0)
+                out.push_back({QString::fromStdString(it.description), QString::fromStdString(it.unit), QStringLiteral("manuale"),
+                               QString::fromStdString(t.id), it.hoursPerUnit});
+    return out;
+}
+
 } // namespace
+
+QString MainWindow::applySchedule(const sc::Plan& plan, const sc::Result& result, bool newDrawing, DrawingWidget* source,
+                                  const QString& csv, const QString& pdf, bool updateRates, int* ratesSaved)
+{
+    const std::string stored = QJsonDocument(planToJson(plan)).toJson(QJsonDocument::Compact).toStdString();
+    QPointer<DrawingWidget> from = source;
+    DrawingWidget* target = newDrawing || !source ? createDrawing(tr("Cronoprogramma")) : source;
+    if (!target)
+        return tr("disegno non disponibile");
+    Document& doc = target->document();
+    if (newDrawing || doc.entities().empty())
+        doc.setInsUnits(4);   // millimetri
+    // Il diagramma di prima (layer CRONO-*) si sostituisce, nello stesso punto.
+    std::vector<EntityId> old;
+    BBox oldBox, ext;
+    for (const auto& e : doc.entities()) {
+        const int l = e->layer();
+        if (e->space() == 0 && l >= 0 && static_cast<std::size_t>(l) < doc.layers().size()
+            && doc.layers()[static_cast<std::size_t>(l)].name.rfind("CRONO-", 0) == 0) {
+            old.push_back(e->id());
+            oldBox.expand(e->bounds());
+        } else if (e->space() == 0) {
+            ext.expand(e->bounds());
+        }
+    }
+    const Vec2 origin = oldBox.isValid() ? Vec2{oldBox.min.x, oldBox.max.y}
+                        : ext.isValid()  ? Vec2{ext.max.x + std::max(100.0, ext.width() * 0.1), ext.max.y}
+                                         : Vec2{0.0, 0.0};
+    BBox box;
+    auto ents = sc::drawGantt(doc, plan, result, origin, &box);
+    doc.setSchedule(stored);
+    doc.commit(std::move(ents), old);
+    doc.checkpoint();
+    target->notifyChanged();
+    if (from && from.data() != target && from->document().schedule() != stored) {
+        from->document().setSchedule(stored);
+        from->document().checkpoint();
+        from->notifyChanged();
+    }
+    if (zoomExtentsAct_)
+        zoomExtentsAct_->trigger();
+    QStringList problems;
+    if (!csv.isEmpty()) {
+        QSaveFile f(csv);
+        const std::string text = sc::scheduleCsv(plan, result);
+        if (!f.open(QIODevice::WriteOnly) || f.write(text.data(), static_cast<qint64>(text.size())) < 0 || !f.commit())
+            problems << tr("impossibile scrivere %1").arg(QDir::toNativeSeparators(csv));
+    }
+    if (!pdf.isEmpty() && box.isValid()) {
+        PlotJob job = plotJobFor(*target, 0);
+        PlotSettings s = PlotSettings::forModel();
+        const double m = 5.0;
+        s.plotType = PlotType::Window;
+        s.windowMin = box.min - Vec2{m, m};
+        s.windowMax = box.max + Vec2{m, m};
+        ganttSheet(box, s);
+        job.settings = s;
+        job.space = 0;
+        QString why;
+        if (!plotJobsToPdf(*target, pdf, {job}, &why))
+            problems << tr("PDF non scritto: %1").arg(why);
+    }
+    const std::vector<RateUpdate> updates = updateRates ? rateUpdatesFor(plan) : std::vector<RateUpdate>{};
+    if (ratesSaved)
+        *ratesSaved = static_cast<int>(updates.size());
+    if (!updates.empty()) {
+        QJsonObject rates = loadRates();
+        for (const auto& u : updates)
+            addRate(rates, u.description, u.unit, u.hours, u.origin, u.task);
+        if (!saveRates(rates))
+            problems << tr("archivio delle rese non scritto");
+    }
+    return problems.join(QStringLiteral("; "));
+}
 
 bool MainWindow::handleScheduleTool(const QString& tool, const QJsonObject& args, DrawingWidget* d, ClaudeLink::Reply& reply)
 {
@@ -899,92 +995,13 @@ bool MainWindow::handleScheduleTool(const QString& tool, const QJsonObject& args
         if (args.value(QStringLiteral("pdf")).toBool(true))
             pdf = base + QStringLiteral(".pdf");
     }
-    // Rese per l'archivio personale: osservate nelle lavorazioni finite e scritte a mano.
-    struct RateUpdate {
-        QString description, unit, origin, task;
-        double hours;
-    };
-    std::vector<RateUpdate> rateUpdates;
-    if (updateRates) {
-        for (const sc::ObservedRate& r : sc::observedRates(plan))
-            rateUpdates.push_back({QString::fromStdString(r.description), QString::fromStdString(r.unit), QStringLiteral("cantiere"),
-                                   QString::fromStdString(r.task), r.hoursPerUnit});
-        for (const sc::Task& t : plan.tasks)
-            for (const sc::WorkItem& it : t.items)
-                if (it.source == sc::Source::Manual && it.hoursPerUnit > 0.0)
-                    rateUpdates.push_back({QString::fromStdString(it.description), QString::fromStdString(it.unit), QStringLiteral("manuale"),
-                                           QString::fromStdString(t.id), it.hoursPerUnit});
-    }
-    const std::string stored = QJsonDocument(planToJson(plan)).toJson(QJsonDocument::Compact).toStdString();
+    const std::vector<RateUpdate> rateUpdates = updateRates ? rateUpdatesFor(plan) : std::vector<RateUpdate>{};
     const QString description = args.value(QStringLiteral("descrizione")).toString().left(300);
     const QString title = description.isEmpty() ? tr("Cronoprogramma proposto dall'assistente IA") : description;
     QPointer<DrawingWidget> source = d;
 
-    const auto apply = [this, plan, result, stored, newDrawing, source, csv, pdf, rateUpdates]() -> QString {
-        DrawingWidget* target = newDrawing || !source ? createDrawing(tr("Cronoprogramma")) : source.data();
-        if (!target)
-            return tr("disegno non disponibile");
-        Document& doc = target->document();
-        if (newDrawing || doc.entities().empty())
-            doc.setInsUnits(4);   // millimetri
-        // Il diagramma di prima (layer CRONO-*) si sostituisce, nello stesso punto.
-        std::vector<EntityId> old;
-        BBox oldBox, ext;
-        for (const auto& e : doc.entities()) {
-            const int l = e->layer();
-            if (e->space() == 0 && l >= 0 && static_cast<std::size_t>(l) < doc.layers().size()
-                && doc.layers()[static_cast<std::size_t>(l)].name.rfind("CRONO-", 0) == 0) {
-                old.push_back(e->id());
-                oldBox.expand(e->bounds());
-            } else if (e->space() == 0) {
-                ext.expand(e->bounds());
-            }
-        }
-        const Vec2 origin = oldBox.isValid() ? Vec2{oldBox.min.x, oldBox.max.y}
-                            : ext.isValid()  ? Vec2{ext.max.x + std::max(100.0, ext.width() * 0.1), ext.max.y}
-                                             : Vec2{0.0, 0.0};
-        BBox box;
-        auto ents = sc::drawGantt(doc, plan, result, origin, &box);
-        doc.setSchedule(stored);
-        doc.commit(std::move(ents), old);
-        doc.checkpoint();
-        target->notifyChanged();
-        if (source && source.data() != target && source->document().schedule() != stored) {
-            source->document().setSchedule(stored);
-            source->document().checkpoint();
-            source->notifyChanged();
-        }
-        if (zoomExtentsAct_)
-            zoomExtentsAct_->trigger();
-        QStringList problems;
-        if (!csv.isEmpty()) {
-            QSaveFile f(csv);
-            const std::string text = sc::scheduleCsv(plan, result);
-            if (!f.open(QIODevice::WriteOnly) || f.write(text.data(), static_cast<qint64>(text.size())) < 0 || !f.commit())
-                problems << tr("impossibile scrivere %1").arg(QDir::toNativeSeparators(csv));
-        }
-        if (!pdf.isEmpty() && box.isValid()) {
-            PlotJob job = plotJobFor(*target, 0);
-            PlotSettings s = PlotSettings::forModel();
-            const double m = 5.0;
-            s.plotType = PlotType::Window;
-            s.windowMin = box.min - Vec2{m, m};
-            s.windowMax = box.max + Vec2{m, m};
-            ganttSheet(box, s);
-            job.settings = s;
-            job.space = 0;
-            QString why;
-            if (!plotJobsToPdf(*target, pdf, {job}, &why))
-                problems << tr("PDF non scritto: %1").arg(why);
-        }
-        if (!rateUpdates.empty()) {
-            QJsonObject rates = loadRates();
-            for (const auto& u : rateUpdates)
-                addRate(rates, u.description, u.unit, u.hours, u.origin, u.task);
-            if (!saveRates(rates))
-                problems << tr("archivio delle rese non scritto");
-        }
-        return problems.join(QStringLiteral("; "));
+    const auto apply = [this, plan, result, newDrawing, source, csv, pdf, updateRates]() -> QString {
+        return applySchedule(plan, result, newDrawing, source.data(), csv, pdf, updateRates);
     };
     const auto done = [result, csv, pdf, newDrawing, rateUpdates](const QString& problems) {
         QStringList files;
@@ -1077,6 +1094,861 @@ bool MainWindow::handleScheduleTool(const QString& tool, const QJsonObject& args
     dialog->activateWindow();
     QApplication::alert(this);
     return true;
+}
+
+// ------------------------------------------------------------------ finestra CRONOPROGRAMMA
+
+namespace {
+
+QString qs(const std::string& s) { return QString::fromStdString(s); }
+
+QString dateText(int d) { return d >= 0 ? qs(sc::formatDate(d)) : QString(); }
+
+// Data scritta dall'utente: vuota = -1; nullopt se non si legge.
+std::optional<int> readDate(const QString& text)
+{
+    const QString t = text.trimmed();
+    if (t.isEmpty())
+        return -1;
+    return sc::parseDate(t.toStdString());
+}
+
+// Lavorazioni da un elenco JSON (quello di tasksFromBom), lette come quelle del piano.
+std::vector<sc::Task> tasksFromJson(const QJsonArray& tasks)
+{
+    sc::Plan p;
+    QString error;
+    if (tasks.isEmpty() || !planFromJson(QJsonObject{{QStringLiteral("inizio"), QStringLiteral("2027-01-04")}, {QStringLiteral("lavorazioni"), tasks}}, p, &error))
+        return {};
+    return p.tasks;
+}
+
+sc::Task makeTask(const char* id, const QString& name, const QString& phase, sc::TaskKind kind, std::vector<std::string> after)
+{
+    sc::Task t;
+    t.id = id;
+    t.name = name.toStdString();
+    t.phase = phase.toStdString();
+    t.kind = kind;
+    for (std::string& a : after)
+        t.predecessors.push_back({std::move(a), sc::LinkType::FinishStart, 0});
+    return t;
+}
+
+// Piano di partenza: consegna, cantiere, lavorazioni dal disegno, quadri, prove e fine. Le durate che il disegno non dà
+// restano da indicare (il calcolo le segnala come non note).
+sc::Plan defaultPlan(const QString& drawingName, const std::vector<sc::Task>& fromDrawing)
+{
+    sc::Plan plan;
+    plan.title = QObject::tr("Cronoprogramma dei lavori - %1").arg(drawingName).toStdString();
+    plan.role = "progettista";
+    plan.start = plan.calendar.nextWorkingDay(today() + 1);
+    const QString site = QObject::tr("Cantiere"), boards = QObject::tr("Quadri"), end = QObject::tr("Chiusura");
+    plan.tasks.push_back(makeTask("M0", QObject::tr("Consegna dei lavori"), site, sc::TaskKind::Milestone, {}));
+    plan.tasks.push_back(makeTask("C1", QObject::tr("Allestimento del cantiere"), site, sc::TaskKind::Work, {"M0"}));
+    std::vector<std::string> beforeTests;
+    for (sc::Task t : fromDrawing) {
+        if (t.predecessors.empty())
+            t.predecessors.push_back({"C1", sc::LinkType::FinishStart, 0});
+        beforeTests.push_back(t.id);
+        plan.tasks.push_back(std::move(t));
+    }
+    plan.tasks.push_back(makeTask("Q1", QObject::tr("Fornitura dei quadri elettrici"), boards, sc::TaskKind::Delivery, {"M0"}));
+    plan.tasks.push_back(makeTask("Q2", QObject::tr("Posa e collegamento dei quadri"), boards, sc::TaskKind::Work, {"Q1", "C1"}));
+    beforeTests.push_back("Q2");
+    plan.tasks.push_back(makeTask("P1", QObject::tr("Prove, verifiche e documentazione finale"), end, sc::TaskKind::Work, beforeTests));
+    plan.tasks.push_back(makeTask("M1", QObject::tr("Fine dei lavori"), end, sc::TaskKind::Milestone, {"P1"}));
+    return plan;
+}
+
+QString kindLabel(sc::TaskKind k)
+{
+    return k == sc::TaskKind::Milestone ? QObject::tr("traguardo") : k == sc::TaskKind::Delivery ? QObject::tr("fornitura") : QObject::tr("lavoro");
+}
+
+// Riga dell'elenco delle lavorazioni.
+QString taskLine(const sc::Task& t, const sc::TaskResult* r)
+{
+    QStringList parts{qs(t.id) + QStringLiteral("   ") + qs(t.name)};
+    if (t.kind != sc::TaskKind::Work)
+        parts << kindLabel(t.kind);
+    if (!t.company.empty())
+        parts << qs(t.company);
+    if (!t.predecessors.empty())
+        parts << QObject::tr("dopo %1").arg(qs(sc::formatLinks(t.predecessors)));
+    if (r) {
+        if (t.kind == sc::TaskKind::Milestone)
+            parts << qs(sc::formatDate(r->start));
+        else if (t.kind == sc::TaskKind::Delivery)
+            parts << (r->finish == r->start ? QObject::tr("%1, 1 giorno naturale").arg(qs(sc::formatDate(r->start)))
+                                            : QObject::tr("%1 - %2, %3 giorni naturali")
+                                                  .arg(qs(sc::formatDate(r->start)), qs(sc::formatDate(r->finish)))
+                                                  .arg(r->finish - r->start + 1));
+        else
+            parts << QObject::tr("%1 - %2, %3 gg lav. (%4)")
+                         .arg(qs(sc::formatDate(r->start)), qs(sc::formatDate(r->finish)))
+                         .arg(r->workingDays)
+                         .arg(r->durationSource == sc::Source::None ? QObject::tr("durata non nota") : QString::fromLatin1(sc::sourceName(r->durationSource)));
+        if (r->critical)
+            parts << QObject::tr("critica");
+    }
+    if (t.progress > 0.0 || t.actualFinish >= 0)
+        parts << QObject::tr("fatto %1 %").arg(t.actualFinish >= 0 ? 100 : static_cast<int>(std::round(t.progress * 100.0)));
+    return parts.join(QStringLiteral("  ·  "));
+}
+
+// Completa le voci senza resa con quelle dell'archivio personale; restituisce quante.
+int fillFromRates(std::vector<sc::Task>& tasks, const QJsonObject& rates)
+{
+    int n = 0;
+    for (sc::Task& t : tasks)
+        for (sc::WorkItem& it : t.items) {
+            if (it.hoursPerUnit > 0.0)
+                continue;
+            const QJsonObject r = rates.value(rateKey(qs(it.description), qs(it.unit))).toObject();
+            const double h = r.value(QStringLiteral("ore_unita")).toDouble();
+            if (!(h > 0.0))
+                continue;
+            it.hoursPerUnit = h;
+            it.source = r.value(QStringLiteral("origine")).toString() == QLatin1String("cantiere") ? sc::Source::Site : sc::Source::Manual;
+            it.reference = QObject::tr("archivio personale (%1 campioni)").arg(r.value(QStringLiteral("campioni")).toInt()).toStdString();
+            ++n;
+        }
+    return n;
+}
+
+bool validTaskId(const QString& id)
+{
+    static const QRegularExpression re(QStringLiteral("^[A-Za-z0-9_.]{1,20}$"));
+    return re.match(id).hasMatch();
+}
+
+// Finestra di una lavorazione. Si riapre con gli stessi valori finché c'è un errore.
+bool editScheduleTask(QWidget* parent, sc::Task& task, const sc::Plan& plan, int index, const QString& pricePath, double cost)
+{
+    QString id = qs(task.id), name = qs(task.name), phase = qs(task.phase), area = qs(task.area), notes = qs(task.notes);
+    QVariant kind = static_cast<int>(task.kind), company = qs(task.company), fixedSource = QString::fromLatin1(sc::sourceName(task.fixedSource));
+    int workers = task.workers, crews = task.crews;
+    bool outdoor = task.outdoor;
+    double days = task.fixedDays, progress = std::round(task.progress * 1000.0) / 10.0;
+    QString items = qs(sc::formatItems(task.items)), links = qs(sc::formatLinks(task.predecessors));
+    QString notBefore = dateText(task.notBefore), actualStart = dateText(task.actualStart), actualFinish = dateText(task.actualFinish);
+    QString search, problem;
+    QList<QPair<QString, QVariant>> companies{{QObject::tr("(nessuna)"), QString()}};
+    for (const sc::Company& c : plan.companies)
+        companies.append({qs(c.name), qs(c.name)});
+    if (!task.company.empty() && std::none_of(plan.companies.begin(), plan.companies.end(), [&task](const sc::Company& c) { return c.name == task.company; }))
+        companies.append({qs(task.company), qs(task.company)});
+    for (;;) {
+        FormDialog d(index < 0 ? QObject::tr("Nuova lavorazione") : QObject::tr("Lavorazione %1").arg(qs(task.id)), FormDialog::Ok | FormDialog::Cancel, parent);
+        if (!problem.isEmpty()) {
+            d.group(QObject::tr("Da correggere"));
+            d.note(problem);
+        }
+        d.page(QObject::tr("Lavorazione"));
+        d.group(QObject::tr("Lavorazione"));
+        d.text(QObject::tr("Codice:"), id, QObject::tr("es. A5"));
+        d.text(QObject::tr("Descrizione:"), name);
+        d.choice(QObject::tr("Tipo:"),
+                 {{QObject::tr("Lavoro (durata dalle voci o dai giorni)"), static_cast<int>(sc::TaskKind::Work)},
+                  {QObject::tr("Fornitura (tempo di consegna in giorni naturali)"), static_cast<int>(sc::TaskKind::Delivery)},
+                  {QObject::tr("Traguardo (un giorno, nessuna durata)"), static_cast<int>(sc::TaskKind::Milestone)}},
+                 kind, [&kind](const QVariant& v) { kind = v; });
+        d.text(QObject::tr("Fase:"), phase, QObject::tr("es. Vie cavi"));
+        d.choice(QObject::tr("Impresa:"), companies, company, [&company](const QVariant& v) { company = v; });
+        d.text(QObject::tr("Area:"), area, QObject::tr("stessa area = sovrapposizione segnalata per il PSC"));
+        d.text(QObject::tr("Dopo:"), links, QObject::tr("es. A1, A2 SS+3, Q1 FF-1"));
+        d.note(QObject::tr("Precedenze separate da virgola: codice, poi FS (fine-inizio, normale), SS (inizio-inizio) o FF "
+                           "(fine-fine), poi il ritardo in giorni lavorativi (+3, -2)."));
+        d.text(QObject::tr("Non prima del:"), notBefore, QObject::tr("GG/MM/AAAA, facoltativa"));
+        d.group(QObject::tr("Squadra e durata"));
+        d.integer(QObject::tr("Operai per squadra:"), 1, 100, workers);
+        d.integer(QObject::tr("Squadre:"), 1, 50, crews);
+        d.check(QObject::tr("All'aperto (risente del maltempo)"), outdoor);
+        d.number(QObject::tr("Giorni (al posto delle voci):"), 0.0, 3650.0, 1, days);
+        d.choice(QObject::tr("Origine dei giorni:"),
+                 {{QObject::tr("cantiere (osservati)"), QStringLiteral("cantiere")}, {QObject::tr("prezzario"), QStringLiteral("prezzario")},
+                  {QObject::tr("manuale"), QStringLiteral("manuale")}, {QObject::tr("stima (da confermare)"), QStringLiteral("stima")}},
+                 fixedSource, [&fixedSource](const QVariant& v) { fixedSource = v; });
+
+        d.page(QObject::tr("Voci e rese"));
+        d.group(QObject::tr("Voci (una per riga)"));
+        const int itemsField = d.textArea(QObject::tr("Voci:"), items, [&items](const QString& v) { items = v; }, 9,
+                                          QObject::tr("descrizione; quantità; unità; ore per unità; origine; riferimento"));
+        d.note(QObject::tr("Durata = quantità × ore per unità ÷ (operai × ore al giorno × squadre). Origine: cantiere, prezzario, "
+                           "stima o manuale. Le voci senza ore per unità non contano: si completano dall'archivio personale, dal "
+                           "prezzario o a mano."));
+        d.group(QObject::tr("Cerca nel prezzario"));
+        d.text(QObject::tr("Parole:"), search, QObject::tr("es. tubo rigido 25"));
+        std::vector<sc::PriceItem> found;
+        const int foundNote = d.note(QString());
+        const int foundList = d.list({}, -1, [](int) {}, [&](int i) {
+            if (i < 0 || static_cast<std::size_t>(i) >= found.size())
+                return;
+            const sc::PriceItem& p = found[static_cast<std::size_t>(i)];
+            std::vector<sc::WorkItem> one(1);
+            one[0].description = p.description.substr(0, 200);
+            one[0].unit = p.unit;
+            one[0].hoursPerUnit = p.hoursPerUnit;
+            one[0].source = sc::Source::PriceList;
+            one[0].reference = p.code;
+            items += (items.trimmed().isEmpty() ? QString() : QStringLiteral("\n")) + qs(sc::formatItems(one));
+            d.setFieldValue(itemsField, items);
+            d.setFieldText(foundNote, QObject::tr("Aggiunta la voce %1 con quantità 0: scrivi la quantità.").arg(qs(p.code)));
+        });
+        d.buttonsRow({{QObject::tr("Cerca"), [&] {
+                           QString error;
+                           const sc::PriceList* list = loadPriceList(pricePath, cost, &error);
+                           found.clear();
+                           QStringList lines;
+                           if (list && !search.trimmed().isEmpty())
+                               for (const sc::PriceItem* p : sc::searchPriceList(*list, search.trimmed().toStdString(), 40)) {
+                                   found.push_back(*p);
+                                   lines << QObject::tr("%1  %2  [%3]  %4 h/%3")
+                                                .arg(qs(p->code), qs(p->description).left(120), qs(p->unit), QLocale().toString(p->hoursPerUnit, 'f', 3));
+                               }
+                           d.setItems(foundList, lines, -1);
+                           d.setFieldText(foundNote, !list ? error
+                                                           : lines.isEmpty() ? QObject::tr("Nessuna voce trovata.")
+                                                                             : QObject::tr("Doppio clic su una voce per aggiungerla."));
+                       }}});
+
+        d.page(QObject::tr("Avanzamento"));
+        d.group(QObject::tr("Avanzamento (direzione lavori)"));
+        d.text(QObject::tr("Inizio effettivo:"), actualStart, QObject::tr("GG/MM/AAAA"));
+        d.text(QObject::tr("Fine effettiva:"), actualFinish, QObject::tr("GG/MM/AAAA"));
+        d.number(QObject::tr("Avanzamento:"), 0.0, 100.0, 0, progress, QStringLiteral(" %"));
+        d.note(QObject::tr("Con la fine effettiva la lavorazione è finita: le sue ore diventano rese osservate in cantiere per "
+                           "l'archivio personale."));
+        d.group(QObject::tr("Note"));
+        d.textArea(QObject::tr("Note:"), notes, [&notes](const QString& v) { notes = v; }, 3);
+        d.setSize(820, 600);
+        if (d.exec() != QDialog::Accepted)
+            return false;
+
+        // Controlli.
+        QStringList wrong;
+        id = id.trimmed();
+        if (!validTaskId(id))
+            wrong << QObject::tr("Codice: da 1 a 20 lettere, cifre, punto o trattino basso (es. A5).");
+        for (std::size_t i = 0; i < plan.tasks.size(); ++i)
+            if (static_cast<int>(i) != index && qs(plan.tasks[i].id) == id)
+                wrong << QObject::tr("Il codice %1 c'è già.").arg(id);
+        if (name.trimmed().isEmpty())
+            wrong << QObject::tr("Scrivi la descrizione.");
+        std::string why;
+        const auto parsedItems = sc::parseItems(items.toStdString(), &why);
+        if (!parsedItems)
+            wrong << QObject::tr("Voci, %1.").arg(qs(why));
+        const auto parsedLinks = sc::parseLinks(links.toStdString(), &why);
+        if (!parsedLinks)
+            wrong << QObject::tr("Dopo: %1.").arg(qs(why));
+        else
+            for (const sc::Link& l : *parsedLinks)
+                if (qs(l.task) == id)
+                    wrong << QObject::tr("Dopo: la lavorazione non può venire dopo se stessa.");
+        const auto nb = readDate(notBefore), as = readDate(actualStart), af = readDate(actualFinish);
+        if (!nb)
+            wrong << QObject::tr("Non prima del: data GG/MM/AAAA.");
+        if (!as || !af)
+            wrong << QObject::tr("Avanzamento: date GG/MM/AAAA.");
+        else if (*as >= 0 && *af >= 0 && *af < *as)
+            wrong << QObject::tr("Avanzamento: la fine effettiva è prima dell'inizio.");
+        else if (*af >= 0 && *as < 0)
+            wrong << QObject::tr("Avanzamento: con la fine effettiva serve anche l'inizio effettivo.");
+        if (!wrong.isEmpty()) {
+            problem = wrong.join(QLatin1Char(' '));
+            continue;
+        }
+        task.id = id.toStdString();
+        task.name = name.trimmed().left(200).toStdString();
+        task.kind = static_cast<sc::TaskKind>(kind.toInt());
+        task.phase = phase.trimmed().left(80).toStdString();
+        task.company = company.toString().toStdString();
+        task.area = area.trimmed().left(80).toStdString();
+        task.notes = notes.trimmed().left(1000).toStdString();
+        task.workers = workers;
+        task.crews = crews;
+        task.outdoor = outdoor;
+        task.fixedDays = days;
+        task.fixedSource = sc::sourceFromName(fixedSource.toString().toStdString()).value_or(sc::Source::Manual);
+        task.items = *parsedItems;
+        task.predecessors = *parsedLinks;
+        task.notBefore = *nb;
+        task.actualStart = *as;
+        task.actualFinish = *af;
+        task.progress = *af >= 0 ? 1.0 : progress / 100.0;
+        return true;
+    }
+}
+
+} // namespace
+
+void MainWindow::showSchedule()
+{
+    DrawingWidget* d = current();
+    if (!d) {
+        print(tr("CRONOPROGRAMMA: apri prima un disegno."));
+        return;
+    }
+    QPointer<DrawingWidget> drawing = d;
+    const QString drawingName = d->filePath().isEmpty() ? d->displayName() : QFileInfo(d->filePath()).completeBaseName();
+    const auto drawingTasks = [this, drawing](QString* why) {
+        if (!plant_ || !plant_->hasProject() || drawing.data() != current()) {
+            *why = tr("Il disegno non ha un progetto dell'impianto aperto (tavolozza Impianto): le quantità delle vie cavi e dei cavi "
+                      "non si possono contare.");
+            return std::vector<sc::Task>{};
+        }
+        QString error;
+        QStringList notes;
+        const auto bom = plant_->bom(QString(), false, &error);
+        if (bom.empty()) {
+            *why = tr("Impianto: %1").arg(error);
+            return std::vector<sc::Task>{};
+        }
+        return tasksFromJson(tasksFromBom(bom, loadRates(), &notes));
+    };
+
+    sc::Plan plan;
+    QString loadNote;
+    bool saved = false;
+    if (!d->document().schedule().empty()) {
+        QString error;
+        saved = planFromJson(QJsonDocument::fromJson(QByteArray::fromStdString(d->document().schedule())).object(), plan, &error);
+        if (!saved)
+            loadNote = tr("Il cronoprogramma salvato nel disegno non si legge (%1): se ne prepara uno nuovo.").arg(error);
+    }
+    if (!saved) {
+        QString why;
+        std::vector<sc::Task> fromDrawing = drawingTasks(&why);
+        fillFromRates(fromDrawing, loadRates());
+        plan = defaultPlan(drawingName, fromDrawing);
+        loadNote += (loadNote.isEmpty() ? QString() : QStringLiteral(" "))
+                    + (fromDrawing.empty() ? why + QLatin1Char(' ') + tr("Le lavorazioni sono da completare a mano.")
+                                           : tr("Lavorazioni proposte dalle quantità del disegno: completa le rese e aggiungi quelle che il disegno non conta."));
+    }
+
+    // Campi della finestra.
+    QSettings s = scheduleSettings();
+    QString title = qs(plan.title), author = qs(plan.author), start = dateText(plan.start);
+    if (author.isEmpty())
+        author = s.value(QStringLiteral("Cronoprogramma/redattore")).toString();
+    QVariant role = plan.role.empty() ? QStringLiteral("progettista") : qs(plan.role);
+    QList<QPair<QString, QVariant>> roles{{tr("Progettista (progetto esecutivo)"), QStringLiteral("progettista")},
+                                         {tr("Coordinatore per la sicurezza (PSC)"), QStringLiteral("csp")},
+                                         {tr("Direzione lavori"), QStringLiteral("dl")},
+                                         {tr("Impresa"), QStringLiteral("impresa")}};
+    if (std::none_of(roles.begin(), roles.end(), [&role](const auto& r) { return r.second == role; }))
+        roles.append({role.toString(), role});
+    bool saturday = plan.calendar.saturday, sunday = plan.calendar.sunday, holidays = plan.calendar.nationalHolidays;
+    double hours = plan.calendar.hoursPerDay;
+    QString patron = plan.calendar.patronMonth > 0 ? QStringLiteral("%1/%2").arg(plan.calendar.patronDay, 2, 10, QLatin1Char('0'))
+                                                         .arg(plan.calendar.patronMonth, 2, 10, QLatin1Char('0'))
+                                                   : QString();
+    QStringList closureLines;
+    for (const sc::Closure& c : plan.calendar.closures)
+        closureLines << QStringLiteral("%1; %2; %3").arg(dateText(c.from), dateText(c.to), qs(c.reason));
+    QString closures = closureLines.join(QLatin1Char('\n'));
+    QStringList weatherValues;
+    bool anyWeather = false;
+    for (const double w : plan.calendar.weatherLoss) {
+        weatherValues << QLocale().toString(std::round(w * 1000.0) / 10.0);
+        anyWeather = anyWeather || w > 0.0;
+    }
+    QString weather = anyWeather ? weatherValues.join(QLatin1Char(' ')) : QString();
+    QStringList companyLines;
+    for (const sc::Company& c : plan.companies)
+        companyLines << QStringLiteral("%1; %2").arg(qs(c.name)).arg(c.crews);
+    QString companies = companyLines.join(QLatin1Char('\n'));
+    QString pricePath = QDir::toNativeSeparators(s.value(QStringLiteral("Cronoprogramma/prezzario")).toString());
+    double cost = s.value(QStringLiteral("Cronoprogramma/costoOrario"), 30.0).toDouble();
+    QString linksText, progressText, statusDate = dateText(plan.statusDate);
+    bool baseline = false;
+    bool newDrawing = s.value(QStringLiteral("Cronoprogramma/nuovoDisegno"), false).toBool();
+    bool csv = s.value(QStringLiteral("Cronoprogramma/csv"), true).toBool();
+    bool pdf = s.value(QStringLiteral("Cronoprogramma/pdf"), true).toBool();
+    bool rates = s.value(QStringLiteral("Cronoprogramma/rese"), true).toBool();
+    int selected = plan.tasks.empty() ? -1 : 0;
+    bool tasksChanged = true;   // i testi di precedenze e avanzamento vanno rifatti dal piano
+
+    const auto compute = [&plan] { return sc::computePlan(plan); };
+    const auto fillTexts = [&] {
+        QStringList l, p;
+        for (const sc::Task& t : plan.tasks) {
+            if (!t.predecessors.empty())
+                l << qs(t.id) + QStringLiteral(": ") + qs(sc::formatLinks(t.predecessors));
+            if (t.actualStart >= 0 || t.actualFinish >= 0 || t.progress > 0.0)
+                p << QStringLiteral("%1; %2; %3; %4").arg(qs(t.id), dateText(t.actualStart), dateText(t.actualFinish))
+                         .arg(t.actualFinish >= 0 ? 100 : static_cast<int>(std::round(t.progress * 100.0)));
+        }
+        linksText = l.join(QLatin1Char('\n'));
+        progressText = p.join(QLatin1Char('\n'));
+    };
+    fillTexts();
+
+    FormDialog dialog(tr("Cronoprogramma dei lavori"), FormDialog::Ok | FormDialog::Cancel, this);
+
+    // 1. Dati e calendario
+    dialog.page(tr("Dati e calendario"));
+    dialog.group(tr("Cronoprogramma"));
+    if (!loadNote.isEmpty())
+        dialog.note(loadNote);
+    else
+        dialog.note(tr("Cronoprogramma salvato nel disegno: modificalo o segna l'avanzamento dei lavori."));
+    dialog.text(tr("Titolo:"), title);
+    dialog.text(tr("Redatto da:"), author, tr("nome e qualifica"));
+    dialog.choice(tr("Per:"), roles, role, [&role](const QVariant& v) { role = v; });
+    const int startField = dialog.text(tr("Inizio dei lavori:"), start, tr("GG/MM/AAAA"));
+    dialog.group(tr("Calendario"));
+    dialog.check(tr("Si lavora il sabato"), saturday);
+    dialog.check(tr("Si lavora la domenica"), sunday);
+    dialog.check(tr("Festività nazionali chiuse"), holidays);
+    dialog.number(tr("Ore lavorative al giorno:"), 1.0, 24.0, 1, hours, QStringLiteral(" h"));
+    const int patronField = dialog.text(tr("Santo patrono:"), patron, tr("GG/MM, facoltativo"));
+    const int closuresField = dialog.textArea(tr("Chiusure:"), closures, [&closures](const QString& v) { closures = v; }, 3,
+                                              tr("dal; al; motivo (es. 09/08/2027; 20/08/2027; ferie estive)"));
+    const int weatherField = dialog.text(tr("Maltempo (% giorni persi):"), weather, tr("12 valori da gennaio a dicembre, es. 20 15 10 ..."));
+    dialog.note(tr("Il maltempo allunga solo le lavorazioni all'aperto. I valori vanno presi dalle statistiche locali."));
+
+    // 2. Imprese e rese
+    dialog.page(tr("Imprese e rese"));
+    dialog.group(tr("Imprese"));
+    const int companiesField = dialog.textArea(tr("Imprese:"), companies, [&companies](const QString& v) { companies = v; }, 4,
+                                               tr("nome; squadre disponibili (una per riga)"));
+    dialog.note(tr("Le lavorazioni della stessa impresa si mettono in fila quando le squadre non bastano. Senza imprese le "
+                   "squadre non hanno limiti."));
+    dialog.group(tr("Rese"));
+    const int priceField = dialog.path(tr("Prezzario (CSV):"), pricePath, FormDialog::OpenFile, tr("facoltativo"), tr("CSV (*.csv)"));
+    const int costField = dialog.number(tr("Costo orario della manodopera:"), 5.0, 500.0, 2, cost, QStringLiteral(" €/h"));
+    dialog.note(tr("Dal prezzario le ore per unità: colonna delle ore, oppure prezzo × incidenza della manodopera ÷ costo orario. "
+                   "Le voci si cercano nella finestra di ogni lavorazione."));
+    const int ratesNote = dialog.note(tr("Archivio personale: %1 rese (si arricchisce con le lavorazioni finite).").arg(loadRates().size()));
+
+    // 3. Lavorazioni
+    dialog.page(tr("Lavorazioni"));
+    dialog.group(tr("Lavorazioni"));
+    int listField = -1, tasksNote = -1;
+    const auto refreshList = [&] {
+        const sc::Result r = compute();
+        QStringList lines;
+        for (std::size_t i = 0; i < plan.tasks.size(); ++i)
+            lines << taskLine(plan.tasks[i], r.ok && i < r.tasks.size() ? &r.tasks[i] : nullptr);
+        selected = plan.tasks.empty() ? -1 : std::clamp(selected, 0, static_cast<int>(plan.tasks.size()) - 1);
+        dialog.setItems(listField, lines, selected);
+        emit dialog.summaryChanged();
+    };
+    const auto editAt = [&](int i) {
+        if (i < 0 || static_cast<std::size_t>(i) >= plan.tasks.size())
+            return;
+        sc::Task t = plan.tasks[static_cast<std::size_t>(i)];
+        const std::string oldId = t.id;
+        if (!editScheduleTask(&dialog, t, plan, i, pricePath, cost))
+            return;
+        if (t.id != oldId)   // il codice nuovo anche nelle precedenze delle altre
+            for (sc::Task& other : plan.tasks)
+                for (sc::Link& l : other.predecessors)
+                    if (l.task == oldId)
+                        l.task = t.id;
+        plan.tasks[static_cast<std::size_t>(i)] = std::move(t);
+        tasksChanged = true;
+        refreshList();
+    };
+    listField = dialog.list({}, selected, [&selected](int i) { selected = i; }, editAt);
+    dialog.buttonsRow({{tr("Nuova"), [&] {
+                            sc::Task t;
+                            int n = static_cast<int>(plan.tasks.size()) + 1;
+                            const auto taken = [&plan](const std::string& id) {
+                                return std::any_of(plan.tasks.begin(), plan.tasks.end(), [&id](const sc::Task& x) { return x.id == id; });
+                            };
+                            while (taken("L" + std::to_string(n)))
+                                ++n;
+                            t.id = "L" + std::to_string(n);
+                            if (selected >= 0 && static_cast<std::size_t>(selected) < plan.tasks.size())
+                                t.predecessors.push_back({plan.tasks[static_cast<std::size_t>(selected)].id, sc::LinkType::FinishStart, 0});
+                            if (!editScheduleTask(&dialog, t, plan, -1, pricePath, cost))
+                                return;
+                            const int at = selected >= 0 ? selected + 1 : static_cast<int>(plan.tasks.size());
+                            plan.tasks.insert(plan.tasks.begin() + at, std::move(t));
+                            selected = at;
+                            tasksChanged = true;
+                            refreshList();
+                        }},
+                       {tr("Modifica"), [&] { editAt(selected); }},
+                       {tr("Elimina"), [&] {
+                            if (selected < 0 || static_cast<std::size_t>(selected) >= plan.tasks.size())
+                                return;
+                            const std::string gone = plan.tasks[static_cast<std::size_t>(selected)].id;
+                            plan.tasks.erase(plan.tasks.begin() + selected);
+                            for (sc::Task& t : plan.tasks)
+                                t.predecessors.erase(std::remove_if(t.predecessors.begin(), t.predecessors.end(),
+                                                                    [&gone](const sc::Link& l) { return l.task == gone; }),
+                                                     t.predecessors.end());
+                            tasksChanged = true;
+                            refreshList();
+                        }},
+                       {tr("Su"), [&] {
+                            if (selected > 0 && static_cast<std::size_t>(selected) < plan.tasks.size()) {
+                                std::swap(plan.tasks[static_cast<std::size_t>(selected)], plan.tasks[static_cast<std::size_t>(selected - 1)]);
+                                --selected;
+                                refreshList();
+                            }
+                        }},
+                       {tr("Giù"), [&] {
+                            if (selected >= 0 && static_cast<std::size_t>(selected + 1) < plan.tasks.size()) {
+                                std::swap(plan.tasks[static_cast<std::size_t>(selected)], plan.tasks[static_cast<std::size_t>(selected + 1)]);
+                                ++selected;
+                                refreshList();
+                            }
+                        }}});
+    dialog.buttonsRow({{tr("Quantità dal disegno"), [&] {
+                            QString why;
+                            std::vector<sc::Task> fresh = drawingTasks(&why);
+                            if (fresh.empty()) {
+                                dialog.setFieldText(tasksNote, why);
+                                return;
+                            }
+                            fillFromRates(fresh, loadRates());
+                            int updated = 0, added = 0;
+                            for (sc::Task& f : fresh) {
+                                auto it = std::find_if(plan.tasks.begin(), plan.tasks.end(), [&f](const sc::Task& t) { return t.id == f.id; });
+                                if (it != plan.tasks.end()) {
+                                    // Stesse voci: si tengono le rese già scritte, cambiano le quantità.
+                                    for (sc::WorkItem& item : f.items)
+                                        for (const sc::WorkItem& before : it->items)
+                                            if (before.description == item.description && before.unit == item.unit && before.hoursPerUnit > 0.0) {
+                                                item.hoursPerUnit = before.hoursPerUnit;
+                                                item.source = before.source;
+                                                item.reference = before.reference;
+                                            }
+                                    it->items = std::move(f.items);
+                                    ++updated;
+                                } else {
+                                    if (f.predecessors.empty() && std::any_of(plan.tasks.begin(), plan.tasks.end(), [](const sc::Task& t) { return t.id == "C1"; }))
+                                        f.predecessors.push_back({"C1", sc::LinkType::FinishStart, 0});
+                                    plan.tasks.push_back(std::move(f));
+                                    ++added;
+                                }
+                            }
+                            tasksChanged = true;
+                            dialog.setFieldText(tasksNote, tr("Dal disegno: %1 lavorazioni aggiornate, %2 aggiunte in fondo.").arg(updated).arg(added));
+                            refreshList();
+                        }},
+                       {tr("Rese dall'archivio"), [&] {
+                            const int n = fillFromRates(plan.tasks, loadRates());
+                            dialog.setFieldText(tasksNote, tr("%1 voci completate con le rese dell'archivio personale.").arg(n));
+                            refreshList();
+                        }}});
+    tasksNote = dialog.note(tr("Doppio clic per modificare una lavorazione: voci con le rese, impresa, squadra, precedenze e "
+                               "avanzamento. \"Quantità dal disegno\" aggiorna le vie cavi e i cavi dall'Impianto."));
+
+    // 4. Precedenze e avanzamento
+    dialog.page(tr("Precedenze"));
+    dialog.group(tr("Precedenze"));
+    const int linksField = dialog.textArea(tr("Precedenze:"), linksText, [&linksText](const QString& v) { linksText = v; }, 8,
+                                           tr("codice: dopo quali (es. A4: A1, A2 SS+3)"));
+    dialog.note(tr("Una riga per lavorazione. FS fine-inizio (normale), SS inizio-inizio, FF fine-fine; il ritardo in giorni "
+                   "lavorativi (+3, -2). Le lavorazioni senza riga non aspettano nessuno."));
+    dialog.group(tr("Avanzamento (direzione lavori)"));
+    const int statusField = dialog.text(tr("Data dell'avanzamento:"), statusDate, tr("GG/MM/AAAA"));
+    const int progressField = dialog.textArea(tr("Avanzamento:"), progressText, [&progressText](const QString& v) { progressText = v; }, 5,
+                                              tr("codice; inizio effettivo; fine effettiva; % (es. A1; 11/01/2027; 22/01/2027; 100)"));
+    dialog.check(tr("Le date calcolate diventano il riferimento (per misurare gli scostamenti)"), baseline);
+    dialog.note(plan.baseline.empty() ? tr("Non c'è ancora un riferimento: di solito si fissa con il piano approvato.")
+                                      : tr("Riferimento del %1: il diagramma mostra le date di riferimento sotto le barre.").arg(dateText(plan.baselineDate)));
+
+    // 5. Riepilogo
+    dialog.page(tr("Riepilogo"));
+    dialog.group(tr("Risultato"));
+    const int resultNote = dialog.note(QString());
+    const int resultList = dialog.list({}, -1, [](int) {});
+    dialog.group(tr("Cosa produrre"));
+    dialog.check(tr("Diagramma in un nuovo disegno (altrimenti accanto al disegno aperto)"), newDrawing);
+    dialog.check(tr("Tabella CSV"), csv);
+    dialog.check(tr("PDF del diagramma"), pdf);
+    dialog.check(tr("Salva le rese nell'archivio personale (lavorazioni finite e rese scritte a mano)"), rates);
+    dialog.note(d->filePath().isEmpty() ? tr("Il disegno non è ancora salvato: CSV e PDF non si scrivono. Salvalo e riapri il cronoprogramma.")
+                                        : tr("CSV e PDF si scrivono accanto al disegno (\"%1 - cronoprogramma\") e sostituiscono quelli di prima.")
+                                              .arg(QFileInfo(d->filePath()).completeBaseName()));
+    dialog.note(tr("Durate dalle quantità e dalle rese indicate: le verifica il redattore. Il cronoprogramma resta nel disegno e "
+                   "si riapre con lo stesso comando; si annulla con Ctrl+Z."));
+
+    const auto syncTexts = [&] {
+        if (!tasksChanged)
+            return;
+        fillTexts();
+        dialog.setFieldValue(linksField, linksText);
+        dialog.setFieldValue(progressField, progressText);
+        tasksChanged = false;
+    };
+
+    // Dai campi al piano, scheda per scheda.
+    const auto readPage = [&](int page, QMap<int, QString>* wrong) {
+        if (page == 0) {
+            plan.title = title.trimmed().left(200).toStdString();
+            plan.author = author.trimmed().left(200).toStdString();
+            plan.role = role.toString().toStdString();
+            const auto st = readDate(start);
+            if (!st || *st < 0)
+                wrong->insert(startField, tr("Data GG/MM/AAAA."));
+            else
+                plan.start = *st;
+            plan.calendar.saturday = saturday;
+            plan.calendar.sunday = sunday;
+            plan.calendar.nationalHolidays = holidays;
+            plan.calendar.hoursPerDay = hours;
+            plan.calendar.patronDay = plan.calendar.patronMonth = 0;
+            if (!patron.trimmed().isEmpty()) {
+                const QStringList parts = patron.trimmed().split(QRegularExpression(QStringLiteral("[/.-]")));
+                const int dd = parts.size() == 2 ? parts[0].toInt() : 0, mm = parts.size() == 2 ? parts[1].toInt() : 0;
+                if (dd < 1 || dd > 31 || mm < 1 || mm > 12)
+                    wrong->insert(patronField, tr("Giorno e mese come GG/MM (es. 07/12)."));
+                else {
+                    plan.calendar.patronDay = dd;
+                    plan.calendar.patronMonth = mm;
+                }
+            }
+            plan.calendar.closures.clear();
+            for (const QString& line : closures.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+                const QStringList f = line.split(QLatin1Char(';'));
+                const auto from = f.size() >= 2 ? readDate(f[0]) : std::nullopt, to = f.size() >= 2 ? readDate(f[1]) : std::nullopt;
+                if (line.trimmed().isEmpty())
+                    continue;
+                if (!from || !to || *from < 0 || *to < *from || *to - *from > 366 || plan.calendar.closures.size() >= 100) {
+                    wrong->insert(closuresField, tr("Riga \"%1\": dal; al; motivo (al non prima di dal, al massimo un anno).").arg(line.trimmed()));
+                    break;
+                }
+                plan.calendar.closures.push_back({*from, *to, f.mid(2).join(QLatin1Char(';')).trimmed().left(80).toStdString()});
+            }
+            plan.calendar.weatherLoss.fill(0.0);
+            const QStringList w = weather.split(QRegularExpression(QStringLiteral("[\\s;]+")), Qt::SkipEmptyParts);
+            if (!w.isEmpty()) {
+                bool good = w.size() == 12;
+                for (int m = 0; good && m < 12; ++m) {
+                    bool ok = false;
+                    double v = QLocale().toDouble(w[m], &ok);
+                    if (!ok)
+                        v = w[m].toDouble(&ok);
+                    good = ok && v >= 0.0 && v <= 90.0;
+                    if (good)
+                        plan.calendar.weatherLoss[static_cast<std::size_t>(m)] = v / 100.0;
+                }
+                if (!good)
+                    wrong->insert(weatherField, tr("12 valori da 0 a 90, da gennaio a dicembre."));
+            }
+        } else if (page == 1) {
+            plan.companies.clear();
+            for (const QString& line : companies.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+                const QStringList f = line.split(QLatin1Char(';'));
+                const QString name = f[0].trimmed().left(80);
+                bool ok = true;
+                const int n = f.size() > 1 && !f[1].trimmed().isEmpty() ? f[1].trimmed().toInt(&ok) : 1;
+                if (name.isEmpty())
+                    continue;
+                if (!ok || n < 1 || n > 50) {
+                    wrong->insert(companiesField, tr("Riga \"%1\": nome; squadre (da 1 a 50).").arg(line.trimmed()));
+                    break;
+                }
+                plan.companies.push_back({name.toStdString(), n});
+            }
+            if (!pricePath.trimmed().isEmpty() && !QFileInfo(pricePath.trimmed()).isFile())
+                wrong->insert(priceField, tr("Il file non c'è: controlla il percorso."));
+            if (!(cost >= 5.0 && cost <= 500.0))
+                wrong->insert(costField, tr("Da 5 a 500 €/h."));
+        } else if (page == 2) {
+            if (plan.tasks.empty())
+                wrong->insert(listField, tr("Serve almeno una lavorazione."));
+        } else if (page == 3) {
+            syncTexts();   // dopo modifiche nella scheda Lavorazioni i testi ripartono dal piano
+            // Precedenze: le lavorazioni senza riga restano senza.
+            std::map<std::string, std::vector<sc::Link>> links;
+            for (const QString& line : linksText.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+                if (line.trimmed().isEmpty())
+                    continue;
+                const int colon = line.indexOf(QLatin1Char(':'));
+                const std::string id = line.left(colon).trimmed().toStdString();
+                std::string why;
+                const auto parsed = colon > 0 ? sc::parseLinks(line.mid(colon + 1).toStdString(), &why) : std::nullopt;
+                if (colon <= 0 || !parsed) {
+                    wrong->insert(linksField, tr("Riga \"%1\": %2").arg(line.trimmed(), colon <= 0 ? tr("codice: precedenze") : qs(why)));
+                    break;
+                }
+                if (std::none_of(plan.tasks.begin(), plan.tasks.end(), [&id](const sc::Task& t) { return t.id == id; })) {
+                    wrong->insert(linksField, tr("Riga \"%1\": nessuna lavorazione %2.").arg(line.trimmed(), qs(id)));
+                    break;
+                }
+                links[id] = *parsed;
+            }
+            if (!wrong->contains(linksField))
+                for (sc::Task& t : plan.tasks)
+                    t.predecessors = links.count(t.id) ? links[t.id] : std::vector<sc::Link>{};
+            const auto status = readDate(statusDate);
+            if (!status)
+                wrong->insert(statusField, tr("Data GG/MM/AAAA."));
+            else
+                plan.statusDate = *status;
+            std::map<std::string, std::tuple<int, int, double>> progress;
+            for (const QString& line : progressText.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+                if (line.trimmed().isEmpty())
+                    continue;
+                const QStringList f = line.split(QLatin1Char(';'));
+                const std::string id = f[0].trimmed().toStdString();
+                const auto as = f.size() > 1 ? readDate(f[1]) : std::optional<int>(-1);
+                const auto af = f.size() > 2 ? readDate(f[2]) : std::optional<int>(-1);
+                bool ok = true;
+                double pct = f.size() > 3 && !f[3].trimmed().isEmpty() ? QLocale().toDouble(f[3].trimmed(), &ok) : 0.0;
+                if (!ok)
+                    pct = f[3].trimmed().toDouble(&ok);
+                const bool known = std::any_of(plan.tasks.begin(), plan.tasks.end(), [&id](const sc::Task& t) { return t.id == id; });
+                if (!known || !as || !af || !ok || pct < 0.0 || pct > 100.0 || (*as >= 0 && *af >= 0 && *af < *as) || (*af >= 0 && *as < 0)) {
+                    wrong->insert(progressField, tr("Riga \"%1\": codice; inizio effettivo; fine effettiva; % (date GG/MM/AAAA, fine non "
+                                                    "prima dell'inizio).").arg(line.trimmed()));
+                    break;
+                }
+                progress[id] = {*as, *af, *af >= 0 ? 100.0 : pct};
+            }
+            if (!wrong->contains(progressField))
+                for (sc::Task& t : plan.tasks) {
+                    const auto it = progress.find(t.id);
+                    t.actualStart = it == progress.end() ? -1 : std::get<0>(it->second);
+                    t.actualFinish = it == progress.end() ? -1 : std::get<1>(it->second);
+                    t.progress = it == progress.end() ? 0.0 : std::get<2>(it->second) / 100.0;
+                }
+            if (wrong->isEmpty()) {
+                if (plan.statusDate < 0 && std::any_of(plan.tasks.begin(), plan.tasks.end(), [](const sc::Task& t) { return t.actualStart >= 0; }))
+                    wrong->insert(statusField, tr("Con l'avanzamento serve la data."));
+                const sc::Result r = compute();
+                if (!r.ok) {
+                    QStringList errors;
+                    for (const std::string& e : r.errors)
+                        errors << qs(e);
+                    wrong->insert(linksField, errors.join(QStringLiteral("; ")));
+                }
+            }
+        }
+    };
+
+    const auto refreshResult = [&] {
+        const sc::Result r = compute();
+        if (!r.ok) {
+            QStringList errors;
+            for (const std::string& e : r.errors)
+                errors << qs(e);
+            dialog.setFieldText(resultNote, tr("Il piano non si calcola: %1.").arg(errors.join(QStringLiteral("; "))));
+            dialog.setItems(resultList, {}, -1);
+            return;
+        }
+        dialog.setFieldText(resultNote, tr("Inizio %1, fine %2: %3 giorni lavorativi, %4 giorni naturali e consecutivi, %5 uomini-giorno, "
+                                           "picco di %6 operai.")
+                                            .arg(qs(sc::formatDate(r.start)), qs(sc::formatDate(r.finish)))
+                                            .arg(r.workingDays)
+                                            .arg(r.calendarDays)
+                                            .arg(QLocale().toString(r.manDays, 'f', 0))
+                                            .arg(r.peakWorkers));
+        QStringList lines;
+        for (const std::string& w : r.warnings)
+            lines << tr("avviso: %1").arg(qs(w));
+        for (std::size_t i = 0; i < plan.tasks.size() && i < r.tasks.size(); ++i)
+            lines << taskLine(plan.tasks[i], &r.tasks[i]);
+        dialog.setItems(resultList, lines, -1);
+    };
+
+    int lastPage = 0;
+    connect(&dialog, &FormDialog::currentPageChanged, &dialog, [&] {
+        const int page = dialog.currentPage();
+        if (lastPage == 3 && page != 3) {   // indietro senza controlli: si tiene quello che si legge
+            QMap<int, QString> ignored;
+            readPage(3, &ignored);
+        }
+        if (page == 2)
+            refreshList();
+        if (page == 3)
+            syncTexts();
+        if (page == 4)
+            refreshResult();
+        if (page == 1)
+            dialog.setFieldText(ratesNote, tr("Archivio personale: %1 rese (si arricchisce con le lavorazioni finite).").arg(loadRates().size()));
+        lastPage = page;
+    });
+    refreshList();
+    tasksChanged = false;
+
+    dialog.setSteps(
+        [&] {
+            const sc::Result r = compute();
+            FormDialog::Summary out{{tr("Titolo"), title.isEmpty() ? tr("Da scrivere") : title},
+                                    {tr("Redatto da"), author.isEmpty() ? tr("Da scrivere") : author},
+                                    {tr("Inizio"), start.isEmpty() ? tr("Da scegliere") : start},
+                                    {tr("Imprese"), plan.companies.empty() ? tr("Nessun limite di squadre") : QString::number(plan.companies.size())},
+                                    {tr("Lavorazioni"), QString::number(plan.tasks.size())}};
+            if (r.ok) {
+                out.append({tr("Fine prevista"), qs(sc::formatDate(r.finish))});
+                out.append({tr("Giorni lavorativi"), QString::number(r.workingDays)});
+                out.append({tr("Uomini-giorno"), QLocale().toString(r.manDays, 'f', 0)});
+                out.append({tr("Avvisi"), QString::number(r.warnings.size())});
+            } else {
+                out.append({tr("Calcolo"), tr("Da completare")});
+            }
+            return out;
+        },
+        [&](int page) {
+            QMap<int, QString> wrong;
+            readPage(page, &wrong);
+            return wrong;
+        });
+    dialog.setButtonText(FormDialog::Ok, tr("Disegna il cronoprogramma"));
+    dialog.setSize(1100, 680);
+    if (dialog.exec() != QDialog::Accepted || !drawing)
+        return;
+    for (int page = 0; page < 4; ++page) {   // OK li ha già controllati: qui si rileggono in ordine
+        QMap<int, QString> ignored;
+        readPage(page, &ignored);
+    }
+
+    s.setValue(QStringLiteral("Cronoprogramma/redattore"), author.trimmed());
+    if (!pricePath.trimmed().isEmpty())
+        s.setValue(QStringLiteral("Cronoprogramma/prezzario"), QDir::fromNativeSeparators(pricePath.trimmed()));
+    s.setValue(QStringLiteral("Cronoprogramma/costoOrario"), cost);
+    s.setValue(QStringLiteral("Cronoprogramma/nuovoDisegno"), newDrawing);
+    s.setValue(QStringLiteral("Cronoprogramma/csv"), csv);
+    s.setValue(QStringLiteral("Cronoprogramma/pdf"), pdf);
+    s.setValue(QStringLiteral("Cronoprogramma/rese"), rates);
+
+    sc::Result result = compute();
+    if (!result.ok)
+        return;
+    if (baseline) {
+        sc::setBaseline(plan, result, today());
+        result = compute();
+    }
+    QString csvPath, pdfPath;
+    if (!drawing->filePath().isEmpty()) {
+        const QFileInfo info(drawing->filePath());
+        const QString base = info.dir().filePath(info.completeBaseName() + tr(" - cronoprogramma"));
+        if (csv)
+            csvPath = base + QStringLiteral(".csv");
+        if (pdf)
+            pdfPath = base + QStringLiteral(".pdf");
+    }
+    int ratesSaved = 0;
+    const QString problems = applySchedule(plan, result, newDrawing, drawing.data(), csvPath, pdfPath, rates, &ratesSaved);
+    QString text = tr("Cronoprogramma: fine dei lavori %1, %2 giorni lavorativi, %3 uomini-giorno")
+                       .arg(qs(sc::formatDate(result.finish)))
+                       .arg(result.workingDays)
+                       .arg(QLocale().toString(result.manDays, 'f', 0));
+    QStringList files;
+    if (!csvPath.isEmpty())
+        files << QDir::toNativeSeparators(csvPath);
+    if (!pdfPath.isEmpty())
+        files << QDir::toNativeSeparators(pdfPath);
+    if (!files.isEmpty())
+        text += tr("; file: %1").arg(files.join(QStringLiteral(", ")));
+    if (ratesSaved > 0)
+        text += tr("; %1 rese nell'archivio personale").arg(ratesSaved);
+    if (!result.warnings.empty())
+        text += tr("; %1 avvisi (nel riepilogo e nel CSV)").arg(result.warnings.size());
+    if (!problems.isEmpty())
+        text += tr(". Problemi: %1").arg(problems);
+    print(text + QLatin1Char('.'));
 }
 
 } // namespace cartesio

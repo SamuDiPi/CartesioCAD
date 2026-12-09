@@ -3437,8 +3437,8 @@ It is advisable to save a copy.</translation>
         <translation>          ESTRAIDATI (data to CSV)  DWGCONVERT (batch conversion)</translation>
     </message>
     <message>
-        <source>Impianto: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, fronte quadri dallo schema)  IMPORTALIBRERIA (libreria del costruttore installata)</source>
-        <translation>Plant: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, switchboard fronts from the diagram)  IMPORTALIBRERIA (installed manufacturer library)</translation>
+        <source>Impianto: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, fronte quadri dallo schema)  CRONOPROGRAMMA (CRONO, cronoprogramma dei lavori)  IMPORTALIBRERIA (libreria del costruttore installata)</source>
+        <translation>Plant: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, switchboard fronts from the diagram)  CRONOPROGRAMMA (CRONO, works schedule)  IMPORTALIBRERIA (installed manufacturer library)</translation>
     </message>
     <message>
         <source>Selezione: Maiusc+Spazio oggetto sovrapposto successivo  trascinando = lazo  SELECTPREVIOUS</source>
@@ -3881,6 +3881,12 @@ Command: VERIFICAIMPIANTO</translation>
 Comando: FRONTEQUADRO</source>
         <translation>From the PDF single-line diagram, the front of the switchboards with dimensions, enclosure, IP rating and form, plus the CSV bill of materials and the IFC file for BIM
 Command: FRONTEQUADRO</translation>
+    </message>
+    <message>
+        <source>Cronoprogramma dei lavori per il progetto esecutivo, il PSC e la direzione lavori: lavorazioni dalle quantità del disegno, durate dalle rese, diagramma di Gantt, CSV e PDF
+Comando: CRONOPROGRAMMA</source>
+        <translation>Works schedule for the construction design, the safety and coordination plan and site supervision: activities from the drawing quantities, durations from productivity rates, Gantt chart, CSV and PDF
+Command: CRONOPROGRAMMA</translation>
     </message>
     <message>
         <source>Importa libreria</source>
@@ -8027,6 +8033,390 @@ Insert: the layers keep their name and merge with those of the drawing with the 
     <message>
         <source>; le date diventano il riferimento</source>
         <translation>; the dates become the baseline</translation>
+    </message>
+    <message>
+        <source>CRONOPROGRAMMA: apri prima un disegno.</source>
+        <translation>CRONOPROGRAMMA: open a drawing first.</translation>
+    </message>
+    <message>
+        <source>Il disegno non ha un progetto dell&apos;impianto aperto (tavolozza Impianto): le quantità delle vie cavi e dei cavi non si possono contare.</source>
+        <translation>The drawing has no installation project open (Installation palette): the quantities of cable routes and cables cannot be counted.</translation>
+    </message>
+    <message>
+        <source>Il cronoprogramma salvato nel disegno non si legge (%1): se ne prepara uno nuovo.</source>
+        <translation>The schedule saved in the drawing cannot be read (%1): a new one is prepared.</translation>
+    </message>
+    <message>
+        <source>Le lavorazioni sono da completare a mano.</source>
+        <translation>The activities must be completed by hand.</translation>
+    </message>
+    <message>
+        <source>Lavorazioni proposte dalle quantità del disegno: completa le rese e aggiungi quelle che il disegno non conta.</source>
+        <translation>Activities proposed from the drawing quantities: complete the rates and add those the drawing does not count.</translation>
+    </message>
+    <message>
+        <source>Progettista (progetto esecutivo)</source>
+        <translation>Designer (construction design)</translation>
+    </message>
+    <message>
+        <source>Coordinatore per la sicurezza (PSC)</source>
+        <translation>Safety coordinator (safety plan)</translation>
+    </message>
+    <message>
+        <source>Direzione lavori</source>
+        <translation>Site supervision</translation>
+    </message>
+    <message>
+        <source>Impresa</source>
+        <translation>Contractor</translation>
+    </message>
+    <message>
+        <source>Cronoprogramma dei lavori</source>
+        <translation>Works schedule</translation>
+    </message>
+    <message>
+        <source>Dati e calendario</source>
+        <translation>Data and calendar</translation>
+    </message>
+    <message>
+        <source>Cronoprogramma salvato nel disegno: modificalo o segna l&apos;avanzamento dei lavori.</source>
+        <translation>Schedule saved in the drawing: edit it or record the progress of the works.</translation>
+    </message>
+    <message>
+        <source>Titolo:</source>
+        <translation>Title:</translation>
+    </message>
+    <message>
+        <source>Redatto da:</source>
+        <translation>Prepared by:</translation>
+    </message>
+    <message>
+        <source>nome e qualifica</source>
+        <translation>name and qualification</translation>
+    </message>
+    <message>
+        <source>Per:</source>
+        <translation>For:</translation>
+    </message>
+    <message>
+        <source>Inizio dei lavori:</source>
+        <translation>Start of works:</translation>
+    </message>
+    <message>
+        <source>GG/MM/AAAA</source>
+        <translation>DD/MM/YYYY</translation>
+    </message>
+    <message>
+        <source>Calendario</source>
+        <translation>Calendar</translation>
+    </message>
+    <message>
+        <source>Si lavora il sabato</source>
+        <translation>Work on Saturdays</translation>
+    </message>
+    <message>
+        <source>Si lavora la domenica</source>
+        <translation>Work on Sundays</translation>
+    </message>
+    <message>
+        <source>Festività nazionali chiuse</source>
+        <translation>Closed on national holidays</translation>
+    </message>
+    <message>
+        <source>Ore lavorative al giorno:</source>
+        <translation>Working hours per day:</translation>
+    </message>
+    <message>
+        <source>Santo patrono:</source>
+        <translation>Patron saint&apos;s day:</translation>
+    </message>
+    <message>
+        <source>GG/MM, facoltativo</source>
+        <translation>DD/MM, optional</translation>
+    </message>
+    <message>
+        <source>Chiusure:</source>
+        <translation>Closures:</translation>
+    </message>
+    <message>
+        <source>dal; al; motivo (es. 09/08/2027; 20/08/2027; ferie estive)</source>
+        <translation>from; to; reason (e.g. 09/08/2027; 20/08/2027; summer holidays)</translation>
+    </message>
+    <message>
+        <source>Maltempo (% giorni persi):</source>
+        <translation>Bad weather (% days lost):</translation>
+    </message>
+    <message>
+        <source>12 valori da gennaio a dicembre, es. 20 15 10 ...</source>
+        <translation>12 values from January to December, e.g. 20 15 10 ...</translation>
+    </message>
+    <message>
+        <source>Il maltempo allunga solo le lavorazioni all&apos;aperto. I valori vanno presi dalle statistiche locali.</source>
+        <translation>Bad weather only lengthens outdoor activities. Take the values from local statistics.</translation>
+    </message>
+    <message>
+        <source>Imprese e rese</source>
+        <translation>Contractors and rates</translation>
+    </message>
+    <message>
+        <source>Imprese</source>
+        <translation>Contractors</translation>
+    </message>
+    <message>
+        <source>Imprese:</source>
+        <translation>Contractors:</translation>
+    </message>
+    <message>
+        <source>nome; squadre disponibili (una per riga)</source>
+        <translation>name; crews available (one per line)</translation>
+    </message>
+    <message>
+        <source>Le lavorazioni della stessa impresa si mettono in fila quando le squadre non bastano. Senza imprese le squadre non hanno limiti.</source>
+        <translation>Activities of the same contractor are queued when there are not enough crews. Without contractors crews are unlimited.</translation>
+    </message>
+    <message>
+        <source>Rese</source>
+        <translation>Rates</translation>
+    </message>
+    <message>
+        <source>Prezzario (CSV):</source>
+        <translation>Price list (CSV):</translation>
+    </message>
+    <message>
+        <source>facoltativo</source>
+        <translation>optional</translation>
+    </message>
+    <message>
+        <source>Costo orario della manodopera:</source>
+        <translation>Hourly labour cost:</translation>
+    </message>
+    <message>
+        <source>Dal prezzario le ore per unità: colonna delle ore, oppure prezzo × incidenza della manodopera ÷ costo orario. Le voci si cercano nella finestra di ogni lavorazione.</source>
+        <translation>Hours per unit from the price list: the hours column, or price × labour share ÷ hourly cost. Items are searched in the window of each activity.</translation>
+    </message>
+    <message>
+        <source>Archivio personale: %1 rese (si arricchisce con le lavorazioni finite).</source>
+        <translation>Personal archive: %1 rates (it grows with finished activities).</translation>
+    </message>
+    <message>
+        <source>Lavorazioni</source>
+        <translation>Activities</translation>
+    </message>
+    <message>
+        <source>Nuova</source>
+        <translation>New</translation>
+    </message>
+    <message>
+        <source>Quantità dal disegno</source>
+        <translation>Quantities from drawing</translation>
+    </message>
+    <message>
+        <source>Dal disegno: %1 lavorazioni aggiornate, %2 aggiunte in fondo.</source>
+        <translation>From the drawing: %1 activities updated, %2 added at the end.</translation>
+    </message>
+    <message>
+        <source>Rese dall&apos;archivio</source>
+        <translation>Rates from archive</translation>
+    </message>
+    <message>
+        <source>%1 voci completate con le rese dell&apos;archivio personale.</source>
+        <translation>%1 items completed with the rates of the personal archive.</translation>
+    </message>
+    <message>
+        <source>Doppio clic per modificare una lavorazione: voci con le rese, impresa, squadra, precedenze e avanzamento. &quot;Quantità dal disegno&quot; aggiorna le vie cavi e i cavi dall&apos;Impianto.</source>
+        <translation>Double-click to edit an activity: items with rates, contractor, crew, dependencies and progress. &quot;Quantities from drawing&quot; updates cable routes and cables from the Installation.</translation>
+    </message>
+    <message>
+        <source>Precedenze</source>
+        <translation>Dependencies</translation>
+    </message>
+    <message>
+        <source>Precedenze:</source>
+        <translation>Dependencies:</translation>
+    </message>
+    <message>
+        <source>codice: dopo quali (es. A4: A1, A2 SS+3)</source>
+        <translation>code: after which (e.g. A4: A1, A2 SS+3)</translation>
+    </message>
+    <message>
+        <source>Una riga per lavorazione. FS fine-inizio (normale), SS inizio-inizio, FF fine-fine; il ritardo in giorni lavorativi (+3, -2). Le lavorazioni senza riga non aspettano nessuno.</source>
+        <translation>One line per activity. FS finish-start (normal), SS start-start, FF finish-finish; the lag in working days (+3, -2). Activities without a line wait for nothing.</translation>
+    </message>
+    <message>
+        <source>Avanzamento (direzione lavori)</source>
+        <translation>Progress (site supervision)</translation>
+    </message>
+    <message>
+        <source>Data dell&apos;avanzamento:</source>
+        <translation>Status date:</translation>
+    </message>
+    <message>
+        <source>Avanzamento:</source>
+        <translation>Progress:</translation>
+    </message>
+    <message>
+        <source>codice; inizio effettivo; fine effettiva; % (es. A1; 11/01/2027; 22/01/2027; 100)</source>
+        <translation>code; actual start; actual finish; % (e.g. A1; 11/01/2027; 22/01/2027; 100)</translation>
+    </message>
+    <message>
+        <source>Le date calcolate diventano il riferimento (per misurare gli scostamenti)</source>
+        <translation>The calculated dates become the baseline (to measure slippage)</translation>
+    </message>
+    <message>
+        <source>Non c&apos;è ancora un riferimento: di solito si fissa con il piano approvato.</source>
+        <translation>There is no baseline yet: it is usually set with the approved plan.</translation>
+    </message>
+    <message>
+        <source>Riferimento del %1: il diagramma mostra le date di riferimento sotto le barre.</source>
+        <translation>Baseline of %1: the chart shows the baseline dates under the bars.</translation>
+    </message>
+    <message>
+        <source>Cosa produrre</source>
+        <translation>Output</translation>
+    </message>
+    <message>
+        <source>Diagramma in un nuovo disegno (altrimenti accanto al disegno aperto)</source>
+        <translation>Chart in a new drawing (otherwise next to the open drawing)</translation>
+    </message>
+    <message>
+        <source>Tabella CSV</source>
+        <translation>CSV table</translation>
+    </message>
+    <message>
+        <source>PDF del diagramma</source>
+        <translation>PDF of the chart</translation>
+    </message>
+    <message>
+        <source>Salva le rese nell&apos;archivio personale (lavorazioni finite e rese scritte a mano)</source>
+        <translation>Save the rates in the personal archive (finished activities and rates written by hand)</translation>
+    </message>
+    <message>
+        <source>Il disegno non è ancora salvato: CSV e PDF non si scrivono. Salvalo e riapri il cronoprogramma.</source>
+        <translation>The drawing is not saved yet: CSV and PDF are not written. Save it and reopen the schedule.</translation>
+    </message>
+    <message>
+        <source>CSV e PDF si scrivono accanto al disegno (&quot;%1 - cronoprogramma&quot;) e sostituiscono quelli di prima.</source>
+        <translation>CSV and PDF are written next to the drawing (&quot;%1 - schedule&quot;) and replace the previous ones.</translation>
+    </message>
+    <message>
+        <source>Durate dalle quantità e dalle rese indicate: le verifica il redattore. Il cronoprogramma resta nel disegno e si riapre con lo stesso comando; si annulla con Ctrl+Z.</source>
+        <translation>Durations from the quantities and rates given: the author checks them. The schedule stays in the drawing and reopens with the same command; Ctrl+Z undoes it.</translation>
+    </message>
+    <message>
+        <source>Data GG/MM/AAAA.</source>
+        <translation>Date DD/MM/YYYY.</translation>
+    </message>
+    <message>
+        <source>Giorno e mese come GG/MM (es. 07/12).</source>
+        <translation>Day and month as DD/MM (e.g. 07/12).</translation>
+    </message>
+    <message>
+        <source>Riga &quot;%1&quot;: dal; al; motivo (al non prima di dal, al massimo un anno).</source>
+        <translation>Line &quot;%1&quot;: from; to; reason (to not before from, one year at most).</translation>
+    </message>
+    <message>
+        <source>12 valori da 0 a 90, da gennaio a dicembre.</source>
+        <translation>12 values from 0 to 90, from January to December.</translation>
+    </message>
+    <message>
+        <source>Riga &quot;%1&quot;: nome; squadre (da 1 a 50).</source>
+        <translation>Line &quot;%1&quot;: name; crews (1 to 50).</translation>
+    </message>
+    <message>
+        <source>Da 5 a 500 €/h.</source>
+        <translation>From 5 to 500 €/h.</translation>
+    </message>
+    <message>
+        <source>Serve almeno una lavorazione.</source>
+        <translation>At least one activity is needed.</translation>
+    </message>
+    <message>
+        <source>Riga &quot;%1&quot;: %2</source>
+        <translation>Line &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <source>codice: precedenze</source>
+        <translation>code: dependencies</translation>
+    </message>
+    <message>
+        <source>Riga &quot;%1&quot;: nessuna lavorazione %2.</source>
+        <translation>Line &quot;%1&quot;: no activity %2.</translation>
+    </message>
+    <message>
+        <source>Riga &quot;%1&quot;: codice; inizio effettivo; fine effettiva; % (date GG/MM/AAAA, fine non prima dell&apos;inizio).</source>
+        <translation>Line &quot;%1&quot;: code; actual start; actual finish; % (dates DD/MM/YYYY, finish not before start).</translation>
+    </message>
+    <message>
+        <source>Con l&apos;avanzamento serve la data.</source>
+        <translation>Progress needs the status date.</translation>
+    </message>
+    <message>
+        <source>Il piano non si calcola: %1.</source>
+        <translation>The plan cannot be calculated: %1.</translation>
+    </message>
+    <message>
+        <source>Inizio %1, fine %2: %3 giorni lavorativi, %4 giorni naturali e consecutivi, %5 uomini-giorno, picco di %6 operai.</source>
+        <translation>Start %1, end %2: %3 working days, %4 calendar days, %5 man-days, peak of %6 workers.</translation>
+    </message>
+    <message>
+        <source>Titolo</source>
+        <translation>Title</translation>
+    </message>
+    <message>
+        <source>Da scrivere</source>
+        <translation>To be written</translation>
+    </message>
+    <message>
+        <source>Redatto da</source>
+        <translation>Prepared by</translation>
+    </message>
+    <message>
+        <source>Inizio</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Nessun limite di squadre</source>
+        <translation>No crew limit</translation>
+    </message>
+    <message>
+        <source>Fine prevista</source>
+        <translation>Expected finish</translation>
+    </message>
+    <message>
+        <source>Giorni lavorativi</source>
+        <translation>Working days</translation>
+    </message>
+    <message>
+        <source>Uomini-giorno</source>
+        <translation>Man-days</translation>
+    </message>
+    <message>
+        <source>Avvisi</source>
+        <translation>Warnings</translation>
+    </message>
+    <message>
+        <source>Calcolo</source>
+        <translation>Calculation</translation>
+    </message>
+    <message>
+        <source>Da completare</source>
+        <translation>To be completed</translation>
+    </message>
+    <message>
+        <source>Disegna il cronoprogramma</source>
+        <translation>Draw the schedule</translation>
+    </message>
+    <message>
+        <source>Cronoprogramma: fine dei lavori %1, %2 giorni lavorativi, %3 uomini-giorno</source>
+        <translation>Schedule: end of works %1, %2 working days, %3 man-days</translation>
+    </message>
+    <message>
+        <source>; %1 rese nell&apos;archivio personale</source>
+        <translation>; %1 rates in the personal archive</translation>
+    </message>
+    <message>
+        <source>; %1 avvisi (nel riepilogo e nel CSV)</source>
+        <translation>; %1 warnings (in the summary and in the CSV)</translation>
     </message>
 </context>
 <context>
@@ -12184,6 +12574,342 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
     <message>
         <source>archivio personale (%1 campioni)</source>
         <translation>personal archive (%1 samples)</translation>
+    </message>
+    <message>
+        <source>Cronoprogramma dei lavori - %1</source>
+        <translation>Works schedule - %1</translation>
+    </message>
+    <message>
+        <source>Cantiere</source>
+        <translation>Site</translation>
+    </message>
+    <message>
+        <source>Quadri</source>
+        <translation>Switchboards</translation>
+    </message>
+    <message>
+        <source>Chiusura</source>
+        <translation>Closing</translation>
+    </message>
+    <message>
+        <source>Consegna dei lavori</source>
+        <translation>Handover of the site</translation>
+    </message>
+    <message>
+        <source>Allestimento del cantiere</source>
+        <translation>Site setup</translation>
+    </message>
+    <message>
+        <source>Fornitura dei quadri elettrici</source>
+        <translation>Supply of the switchboards</translation>
+    </message>
+    <message>
+        <source>Posa e collegamento dei quadri</source>
+        <translation>Switchboard installation and connection</translation>
+    </message>
+    <message>
+        <source>Prove, verifiche e documentazione finale</source>
+        <translation>Tests, inspections and final documentation</translation>
+    </message>
+    <message>
+        <source>Fine dei lavori</source>
+        <translation>End of works</translation>
+    </message>
+    <message>
+        <source>traguardo</source>
+        <translation>milestone</translation>
+    </message>
+    <message>
+        <source>fornitura</source>
+        <translation>supply</translation>
+    </message>
+    <message>
+        <source>lavoro</source>
+        <translation>work</translation>
+    </message>
+    <message>
+        <source>dopo %1</source>
+        <translation>after %1</translation>
+    </message>
+    <message>
+        <source>%1, 1 giorno naturale</source>
+        <translation>%1, 1 calendar day</translation>
+    </message>
+    <message>
+        <source>%1 - %2, %3 giorni naturali</source>
+        <translation>%1 - %2, %3 calendar days</translation>
+    </message>
+    <message>
+        <source>%1 - %2, %3 gg lav. (%4)</source>
+        <translation>%1 - %2, %3 working days (%4)</translation>
+    </message>
+    <message>
+        <source>durata non nota</source>
+        <translation>unknown duration</translation>
+    </message>
+    <message>
+        <source>critica</source>
+        <translation>critical</translation>
+    </message>
+    <message>
+        <source>fatto %1 %</source>
+        <translation>done %1 %</translation>
+    </message>
+    <message>
+        <source>(nessuna)</source>
+        <translation>(none)</translation>
+    </message>
+    <message>
+        <source>Nuova lavorazione</source>
+        <translation>New activity</translation>
+    </message>
+    <message>
+        <source>Lavorazione %1</source>
+        <translation>Activity %1</translation>
+    </message>
+    <message>
+        <source>Da correggere</source>
+        <translation>To be corrected</translation>
+    </message>
+    <message>
+        <source>Lavorazione</source>
+        <translation>Activity</translation>
+    </message>
+    <message>
+        <source>Codice:</source>
+        <translation>Code:</translation>
+    </message>
+    <message>
+        <source>es. A5</source>
+        <translation>e.g. A5</translation>
+    </message>
+    <message>
+        <source>Descrizione:</source>
+        <translation>Description:</translation>
+    </message>
+    <message>
+        <source>Tipo:</source>
+        <translation>Type:</translation>
+    </message>
+    <message>
+        <source>Lavoro (durata dalle voci o dai giorni)</source>
+        <translation>Work (duration from items or days)</translation>
+    </message>
+    <message>
+        <source>Fornitura (tempo di consegna in giorni naturali)</source>
+        <translation>Supply (delivery time in calendar days)</translation>
+    </message>
+    <message>
+        <source>Traguardo (un giorno, nessuna durata)</source>
+        <translation>Milestone (one day, no duration)</translation>
+    </message>
+    <message>
+        <source>Fase:</source>
+        <translation>Phase:</translation>
+    </message>
+    <message>
+        <source>es. Vie cavi</source>
+        <translation>e.g. Cable routes</translation>
+    </message>
+    <message>
+        <source>Impresa:</source>
+        <translation>Contractor:</translation>
+    </message>
+    <message>
+        <source>Area:</source>
+        <translation>Area:</translation>
+    </message>
+    <message>
+        <source>stessa area = sovrapposizione segnalata per il PSC</source>
+        <translation>same area = overlap reported for the safety plan</translation>
+    </message>
+    <message>
+        <source>Dopo:</source>
+        <translation>After:</translation>
+    </message>
+    <message>
+        <source>es. A1, A2 SS+3, Q1 FF-1</source>
+        <translation>e.g. A1, A2 SS+3, Q1 FF-1</translation>
+    </message>
+    <message>
+        <source>Precedenze separate da virgola: codice, poi FS (fine-inizio, normale), SS (inizio-inizio) o FF (fine-fine), poi il ritardo in giorni lavorativi (+3, -2).</source>
+        <translation>Dependencies separated by commas: code, then FS (finish-start, normal), SS (start-start) or FF (finish-finish), then the lag in working days (+3, -2).</translation>
+    </message>
+    <message>
+        <source>Non prima del:</source>
+        <translation>Not before:</translation>
+    </message>
+    <message>
+        <source>GG/MM/AAAA, facoltativa</source>
+        <translation>DD/MM/YYYY, optional</translation>
+    </message>
+    <message>
+        <source>Squadra e durata</source>
+        <translation>Crew and duration</translation>
+    </message>
+    <message>
+        <source>Operai per squadra:</source>
+        <translation>Workers per crew:</translation>
+    </message>
+    <message>
+        <source>Squadre:</source>
+        <translation>Crews:</translation>
+    </message>
+    <message>
+        <source>All&apos;aperto (risente del maltempo)</source>
+        <translation>Outdoor (affected by bad weather)</translation>
+    </message>
+    <message>
+        <source>Giorni (al posto delle voci):</source>
+        <translation>Days (instead of items):</translation>
+    </message>
+    <message>
+        <source>Origine dei giorni:</source>
+        <translation>Source of the days:</translation>
+    </message>
+    <message>
+        <source>cantiere (osservati)</source>
+        <translation>site (observed)</translation>
+    </message>
+    <message>
+        <source>prezzario</source>
+        <translation>price list</translation>
+    </message>
+    <message>
+        <source>manuale</source>
+        <translation>manual</translation>
+    </message>
+    <message>
+        <source>stima (da confermare)</source>
+        <translation>estimate (to be confirmed)</translation>
+    </message>
+    <message>
+        <source>Voci e rese</source>
+        <translation>Items and rates</translation>
+    </message>
+    <message>
+        <source>Voci (una per riga)</source>
+        <translation>Items (one per line)</translation>
+    </message>
+    <message>
+        <source>Voci:</source>
+        <translation>Items:</translation>
+    </message>
+    <message>
+        <source>descrizione; quantità; unità; ore per unità; origine; riferimento</source>
+        <translation>description; quantity; unit; hours per unit; source; reference</translation>
+    </message>
+    <message>
+        <source>Durata = quantità × ore per unità ÷ (operai × ore al giorno × squadre). Origine: cantiere, prezzario, stima o manuale. Le voci senza ore per unità non contano: si completano dall&apos;archivio personale, dal prezzario o a mano.</source>
+        <translation>Duration = quantity × hours per unit ÷ (workers × hours per day × crews). Source: cantiere, prezzario, stima or manuale. Items without hours per unit do not count: complete them from the personal archive, the price list or by hand.</translation>
+    </message>
+    <message>
+        <source>Cerca nel prezzario</source>
+        <translation>Search the price list</translation>
+    </message>
+    <message>
+        <source>Parole:</source>
+        <translation>Words:</translation>
+    </message>
+    <message>
+        <source>es. tubo rigido 25</source>
+        <translation>e.g. rigid conduit 25</translation>
+    </message>
+    <message>
+        <source>Aggiunta la voce %1 con quantità 0: scrivi la quantità.</source>
+        <translation>Item %1 added with quantity 0: write the quantity.</translation>
+    </message>
+    <message>
+        <source>Cerca</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>%1  %2  [%3]  %4 h/%3</source>
+        <translation>%1  %2  [%3]  %4 h/%3</translation>
+    </message>
+    <message>
+        <source>Nessuna voce trovata.</source>
+        <translation>No item found.</translation>
+    </message>
+    <message>
+        <source>Doppio clic su una voce per aggiungerla.</source>
+        <translation>Double-click an item to add it.</translation>
+    </message>
+    <message>
+        <source>Avanzamento</source>
+        <translation>Progress</translation>
+    </message>
+    <message>
+        <source>Avanzamento (direzione lavori)</source>
+        <translation>Progress (site supervision)</translation>
+    </message>
+    <message>
+        <source>Inizio effettivo:</source>
+        <translation>Actual start:</translation>
+    </message>
+    <message>
+        <source>GG/MM/AAAA</source>
+        <translation>DD/MM/YYYY</translation>
+    </message>
+    <message>
+        <source>Fine effettiva:</source>
+        <translation>Actual finish:</translation>
+    </message>
+    <message>
+        <source>Avanzamento:</source>
+        <translation>Progress:</translation>
+    </message>
+    <message>
+        <source>Con la fine effettiva la lavorazione è finita: le sue ore diventano rese osservate in cantiere per l&apos;archivio personale.</source>
+        <translation>With the actual finish the activity is done: its hours become rates observed on site for the personal archive.</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>Notes</translation>
+    </message>
+    <message>
+        <source>Note:</source>
+        <translation>Notes:</translation>
+    </message>
+    <message>
+        <source>Codice: da 1 a 20 lettere, cifre, punto o trattino basso (es. A5).</source>
+        <translation>Code: 1 to 20 letters, digits, dot or underscore (e.g. A5).</translation>
+    </message>
+    <message>
+        <source>Il codice %1 c&apos;è già.</source>
+        <translation>Code %1 already exists.</translation>
+    </message>
+    <message>
+        <source>Scrivi la descrizione.</source>
+        <translation>Write the description.</translation>
+    </message>
+    <message>
+        <source>Voci, %1.</source>
+        <translation>Items, %1.</translation>
+    </message>
+    <message>
+        <source>Dopo: %1.</source>
+        <translation>After: %1.</translation>
+    </message>
+    <message>
+        <source>Dopo: la lavorazione non può venire dopo se stessa.</source>
+        <translation>After: the activity cannot come after itself.</translation>
+    </message>
+    <message>
+        <source>Non prima del: data GG/MM/AAAA.</source>
+        <translation>Not before: date DD/MM/YYYY.</translation>
+    </message>
+    <message>
+        <source>Avanzamento: date GG/MM/AAAA.</source>
+        <translation>Progress: dates DD/MM/YYYY.</translation>
+    </message>
+    <message>
+        <source>Avanzamento: la fine effettiva è prima dell&apos;inizio.</source>
+        <translation>Progress: the actual finish is before the start.</translation>
+    </message>
+    <message>
+        <source>Avanzamento: con la fine effettiva serve anche l&apos;inizio effettivo.</source>
+        <translation>Progress: the actual finish also needs the actual start.</translation>
     </message>
 </context>
 <context>

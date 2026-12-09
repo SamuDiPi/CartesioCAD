@@ -64,6 +64,10 @@ class StartPage;
 class CanaloTab;
 class BlockLibrary;
 struct DocSummary;
+namespace schedule {
+struct Plan;
+struct Result;
+}
 
 // FRONTEQUADRO: cosa leggere e cosa produrre (vedi MainWindowSwitchboard.cpp).
 struct SwitchboardRequest {
@@ -149,6 +153,8 @@ private:
     bool writeDataExport(DrawingWidget* d, const QString& path, const DataExportOptions& options);
     // FRONTEQUADRO: fronte dei quadri dallo schema unifilare in PDF. Restituisce l'errore (vuoto se riuscito).
     void showSwitchboardFront();
+    // CRONOPROGRAMMA: finestra a passi sul cronoprogramma salvato nel disegno (MainWindowSchedule.cpp).
+    void showSchedule();
     void showLibraryImport();
     QString runLibraryImport(const LibraryImportRequest& request, bool interactive);
     // `result` (facoltativo) riceve i quadri calcolati (anche senza disegno: request.draw = false).
@@ -327,6 +333,10 @@ private:
     bool handleSwitchboardTool(const QString& tool, const QJsonObject& args, ClaudeLink::Reply& reply);
     // Strumenti cronoprogramma_* (cronoprogramma dei lavori, MainWindowSchedule.cpp): true se "tool" è uno di questi.
     bool handleScheduleTool(const QString& tool, const QJsonObject& args, DrawingWidget* d, ClaudeLink::Reply& reply);
+    // Salva il piano nel disegno, disegna il Gantt (al posto di quello di prima), scrive CSV e PDF e aggiorna le rese.
+    // Restituisce i problemi (vuoto se tutto bene). Comune alla finestra e a cronoprogramma_proponi.
+    QString applySchedule(const schedule::Plan& plan, const schedule::Result& result, bool newDrawing, DrawingWidget* source,
+                          const QString& csv, const QString& pdf, bool updateRates, int* ratesSaved = nullptr);
     QString configureClaudeDesktop();
     static QString claudeCodeCommand();
     void showClaudeDialog();
