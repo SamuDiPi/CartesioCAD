@@ -261,6 +261,63 @@ void testCsvFormulas()
     CHECK(libraryToJson(back) == libraryToJson(lib));
 }
 
+// Le librerie da cui vengono le schede usate si citano nel manuale d'uso (licenze come CC BY lo chiedono).
+void testCredits()
+{
+    const Library& builtin = builtinLibrary();
+    Library other;
+    other.name = "Schede di prova";
+    other.author = "Studio di prova";
+    other.source = "sito dello studio";
+    other.license = "CC BY 4.0";
+    other.units = {builtin.units[0]};
+    other.cards = {builtin.cards[0]};
+    other.cards[0].id = "scheda-di-prova";
+    Library personal;
+    personal.name = "Libreria personale";
+    personal.license = "personale";
+    personal.cards = {builtin.cards[1]};
+    personal.cards[0].id = "mia-scheda";
+
+    Plan plan;
+    plan.work = "Prova";
+    plan.cards = {builtin.cards[2], other.cards[0], personal.cards[0], builtin.cards[3]};
+    plan.cards[1].description = "Modificata nel piano: resta della libreria di prova.";
+    plan.cards[1].origin = "piano";
+    plan.units = builtin.units;
+    for (const Card& c : plan.cards) {
+        Element e;
+        e.id = "E" + std::to_string(plan.elements.size() + 1);
+        e.name = c.name;
+        e.card = c.id;
+        if (c.id != builtin.cards[3].id)   // scheda nel piano ma non usata da nessun elemento
+            plan.elements.push_back(e);
+    }
+    const std::vector<const Library*> libs{&builtin, &other, &personal};
+    std::vector<std::string> lines = creditLines(plan, libs, &personal);
+    CHECK(lines.size() == 2);
+    if (lines.size() == 2) {
+        CHECK(contains(lines[0], "libreria interna di CartesioCAD") && contains(lines[0], "GPL-3.0-or-later") &&
+              contains(lines[0], "documenti prodotti"));
+        CHECK(lines[1] == "\"Schede di prova\" - autore: Studio di prova - fonte: sito dello studio - licenza: CC BY 4.0");
+    }
+    // Solo la scheda personale: niente da citare.
+    Plan mine = plan;
+    mine.elements = {plan.elements[2]};
+    CHECK(creditLines(mine, libs, &personal).empty());
+
+    plan.credits = lines;
+    const auto parts = buildDocument(plan);
+    std::string use, maintenance;
+    for (const Block& b : parts[0].blocks)
+        use += b.text + "\n";
+    for (const Block& b : parts[1].blocks)
+        maintenance += b.text + "\n";
+    CHECK(contains(use, "FONTI DELLE SCHEDE") && contains(use, "Studio di prova"));
+    CHECK(!contains(maintenance, "FONTI DELLE SCHEDE"));
+    CHECK(contains(builtin.notes, "sezione 7 della GNU GPL v3"));
+}
+
 void testProposeElements()
 {
     DrawingFacts f;
@@ -521,6 +578,7 @@ int main()
     testLibraries();
     testLicenses();
     testCsvFormulas();
+    testCredits();
     testProposeElements();
     testCheck();
     testDocument();

@@ -11,6 +11,27 @@ solo dati che si ha il diritto di usare: schede scritte da sé o dal proprio stu
 licenza aperta, o dati di cui si ha il permesso scritto. Il contenuto delle banche dati di altri programmi non si
 copia, nemmeno riscritto voce per voce.
 
+## Licenza della libreria interna
+
+La libreria interna è distribuita con la GNU GPL versione 3 o successiva (`GPL-3.0-or-later`), con questo
+permesso aggiuntivo secondo la sezione 7 della licenza:
+
+> I testi di questa libreria si possono copiare e modificare senza condizioni nei documenti prodotti, come piani
+> di manutenzione, manuali, relazioni e fogli di calcolo, anche se quei documenti non sono distribuiti con la GPL.
+> Il permesso non riguarda la libreria in sé: distribuita come libreria, anche modificata, resta sotto la
+> GPL-3.0-or-later.
+
+Chi distribuisce una versione modificata della libreria può togliere questo permesso dalla propria versione
+(sezione 7 della GPL).
+
+## Citazione delle fonti nel documento
+
+Il manuale d'uso elenca, dopo la premessa, le librerie da cui vengono le schede usate nel piano: nome, autore,
+fonte e licenza. Contano anche le schede modificate nel piano, se vengono da una libreria. Così il documento
+rispetta le licenze che chiedono di citare la fonte (per esempio CC BY e CC BY-SA). Le licenze "condividi allo
+stesso modo" (come CC BY-SA) possono chiedere che il documento sia distribuito con la stessa licenza: è bene
+saperlo prima di importare una libreria così.
+
 ## Struttura del piano
 
 Il piano segue l'articolo 27 dell'Allegato I.7 al D.Lgs. 36/2023:

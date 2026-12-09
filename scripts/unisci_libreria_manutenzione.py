@@ -11,6 +11,11 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTS = ROOT / "data" / "manutenzione" / "parti"
 OUT = ROOT / "data" / "manutenzione" / "cartesiocad-impianti-elettrici.json"
+# Lo stesso testo è in data/manutenzione/README.md: vanno cambiati insieme.
+PERMISSION = ("Permesso aggiuntivo (sezione 7 della GNU GPL v3): i testi di questa libreria si possono copiare e "
+              "modificare senza condizioni nei documenti prodotti, come piani di manutenzione, manuali, relazioni e "
+              "fogli di calcolo, anche se quei documenti non sono distribuiti con la GPL. Il permesso non riguarda "
+              "la libreria in sé: distribuita come libreria, anche modificata, resta sotto la GPL-3.0-or-later.")
 
 # Ordine delle unità tecnologiche nel piano: dalla consegna dell'energia agli impianti speciali.
 ORDER = [
@@ -48,7 +53,8 @@ def main():
         "autore": "CartesioCAD",
         "licenza": "GPL-3.0-or-later",
         "note": "Schede scritte per CartesioCAD come punto di partenza: le frequenze sono proposte da confermare con "
-                "le istruzioni dei costruttori degli apparecchi installati e con le regole applicabili all'opera.",
+                "le istruzioni dei costruttori degli apparecchi installati e con le regole applicabili all'opera. "
+                + PERMISSION,
         "unita": units,
         "schede": cards,
     }

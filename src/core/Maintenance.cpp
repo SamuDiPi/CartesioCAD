@@ -1387,4 +1387,36 @@ std::vector<std::string> checkPlan(const Plan& plan)
     return problems;
 }
 
+std::vector<std::string> creditLines(const Plan& plan, const std::vector<const Library*>& libraries, const Library* personal)
+{
+    std::set<const Library*> used;
+    for (const Element& e : plan.elements) {
+        if (!plan.card(e.card))
+            continue;
+        for (auto it = libraries.rbegin(); it != libraries.rend(); ++it)
+            if (*it && (*it)->card(e.card)) {
+                used.insert(*it);
+                break;
+            }
+    }
+    std::vector<std::string> lines;
+    for (const Library* lib : libraries) {
+        if (!lib || !used.count(lib) || lib == personal)
+            continue;
+        if (lib == &builtinLibrary()) {
+            lines.push_back("\"" + lib->name + "\", libreria interna di CartesioCAD - licenza " + lib->license +
+                            ", con il permesso di usarne liberamente i testi nei documenti prodotti");
+            continue;
+        }
+        std::string line = "\"" + lib->name + "\"";
+        if (!lib->author.empty())
+            line += " - autore: " + lib->author;
+        if (!lib->source.empty() && lib->source != lib->author)
+            line += " - fonte: " + lib->source;
+        line += " - licenza: " + (lib->license.empty() ? std::string("non indicata") : lib->license);
+        lines.push_back(line);
+    }
+    return lines;
+}
+
 } // namespace cartesio::maintenance

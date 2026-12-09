@@ -180,6 +180,12 @@ private:
                 }
             add(Block::Kind::Spacer);
         }
+        if (use && !plan_.credits.empty()) {
+            add(Block::Kind::Caption, "FONTI DELLE SCHEDE");
+            for (const std::string& line : plan_.credits)
+                add(Block::Kind::Bullet, line);
+            add(Block::Kind::Spacer);
+        }
         add(Block::Kind::Caption, "CORPI D'OPERA:");
         add(Block::Kind::Bullet, "01 " + plan_.bodyName());
         add(Block::Kind::PageBreak);

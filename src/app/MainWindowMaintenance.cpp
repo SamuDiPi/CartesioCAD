@@ -223,6 +223,22 @@ mn::Library combinedLibrary(const std::vector<LoadedLibrary>& user)
 
 mn::Library currentLibrary() { return combinedLibrary(userLibraries()); }
 
+// Librerie da citare nel documento (nome, autore, fonte, licenza), nello stesso ordine di precedenza di combinedLibrary.
+std::vector<std::string> planCredits(const mn::Plan& plan)
+{
+    const std::vector<LoadedLibrary> user = userLibraries();
+    std::vector<const mn::Library*> libraries{&mn::builtinLibrary()};
+    const mn::Library* personal = nullptr;
+    for (const LoadedLibrary& l : user) {
+        if (!l.problem.isEmpty())
+            continue;
+        libraries.push_back(&l.lib);
+        if (l.personal)
+            personal = &l.lib;
+    }
+    return mn::creditLines(plan, libraries, personal);
+}
+
 bool writeText(const QString& path, const std::string& text)
 {
     QDir().mkpath(QFileInfo(path).absolutePath());
@@ -1030,7 +1046,9 @@ QString MainWindow::applyMaintenance(const mn::Plan& plan, DrawingWidget* target
             target->notifyChanged();
         }
     }
-    const std::vector<mn::Part> parts = mn::buildDocument(plan);
+    mn::Plan withCredits = plan;
+    withCredits.credits = planCredits(plan);
+    const std::vector<mn::Part> parts = mn::buildDocument(withCredits);
     const QString title = documentTitle(plan);
     if (!docx.isEmpty()) {
         QBuffer buffer;

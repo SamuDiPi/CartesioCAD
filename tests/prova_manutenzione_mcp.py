@@ -210,6 +210,10 @@ try:
         check("Pulizia dei filtri" in body, "scheda personale nel Word")
         check("Quadro di cantiere ASC" in body and "Impianti di cantiere" in body, "scheda e unità della libreria importata nel Word")
         check(body.count("PAGEREF") > 5, "indici con i riferimenti alle pagine")
+        credits = body[body.find("FONTI DELLE SCHEDE"):body.find("CORPI D'OPERA")]
+        check(body.count("FONTI DELLE SCHEDE") == 1 and "libreria interna di CartesioCAD" in credits
+              and "Cantieri dello studio" in credits and "licenza: personale" in credits
+              and "Libreria personale" not in credits, "fonti delle schede citate una volta nel manuale d'uso")
     check(pdf.exists() and pdf.stat().st_size > 5000 and pdf.read_bytes()[:5] == b"%PDF-", "PDF scritto")
     check(csv.exists() and "Termografia" in csv.read_text(encoding="utf-8-sig"), "CSV scritto")
 

@@ -124,6 +124,9 @@ struct Plan {
     std::vector<Element> elements;
     std::vector<Unit> units;      // unità del piano (copie modificabili)
     std::vector<Card> cards;      // schede del piano (copie modificabili)
+    // Fonti delle schede usate, una riga per libreria, nel manuale d'uso dopo la premessa. Non si salvano: le
+    // calcola il programma dalle librerie a ogni stampa (creditLines).
+    std::vector<std::string> credits;
 
     const Card* card(const std::string& id) const;
     Card* card(const std::string& id);
@@ -146,6 +149,11 @@ std::string libraryToCsv(const Library& lib);
 // Cella CSV (separatore ";") sicura da aprire nei fogli di calcolo: tra virgolette se serve, e con un apostrofo davanti
 // se comincia con = + - @ tabulazione o a capo, che il foglio leggerebbe come formula (CWE-1236). L'importazione lo toglie.
 std::string csvCell(std::string s);
+// Righe per la citazione delle fonti: una per libreria da cui vengono le schede usate negli elementi del piano,
+// anche se modificate nel piano (la libreria si riconosce dall'id della scheda). `libraries` nell'ordine di
+// precedenza (l'ultima vince, come in mergeLibraries); `personal` è la libreria personale, che non si cita.
+std::vector<std::string> creditLines(const Plan& plan, const std::vector<const Library*>& libraries,
+                                     const Library* personal = nullptr);
 // "" se la licenza dichiarata permette l'uso; altrimenti il motivo (licenza mancante, riservata o non riconosciuta).
 std::string licenseProblem(std::string_view license);
 // Problemi della libreria (codici ripetuti, unità mancanti, collegamenti a voci che non ci sono...); `known` sono le
