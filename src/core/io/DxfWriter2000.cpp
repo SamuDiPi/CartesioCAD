@@ -1458,6 +1458,10 @@ void Writer2000::objects()
     const unsigned scheduleRecord = doc_.schedule().empty() ? 0 : next();
     if (scheduleRecord)
         rootEntries.emplace_back("CARTESIO_CRONOPROGRAMMA", scheduleRecord);
+    // Piano di manutenzione: lo stato JSON in pezzi da 250 caratteri (1).
+    const unsigned maintenanceRecord = doc_.maintenance().empty() ? 0 : next();
+    if (maintenanceRecord)
+        rootEntries.emplace_back("CARTESIO_MANUTENZIONE", maintenanceRecord);
     dictionary(kRootDict, 0, rootEntries);
     // Testo lungo (JSON su una riga) in pezzi di caratteri interi lunghi al massimo 250 una volta scritti (un
     // carattere non ASCII diventa \U+XXXX, 7 caratteri): le righe dei DXF non superano i 255.
@@ -1493,6 +1497,17 @@ void Writer2000::objects()
         pair(100, "AcDbXrecord");
         pair(280, 1);
         chunks(doc_.schedule());
+    }
+    if (maintenanceRecord) {
+        pair(0, "XRECORD");
+        pair(5, hex(maintenanceRecord));
+        pair(102, "{ACAD_REACTORS");
+        pair(330, hex(kRootDict));
+        pair(102, "}");
+        pair(330, hex(kRootDict));
+        pair(100, "AcDbXrecord");
+        pair(280, 1);
+        chunks(doc_.maintenance());
     }
     if (canaloRecord) {
         pair(0, "XRECORD");

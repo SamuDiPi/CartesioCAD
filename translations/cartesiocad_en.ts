@@ -3437,8 +3437,8 @@ It is advisable to save a copy.</translation>
         <translation>          ESTRAIDATI (data to CSV)  DWGCONVERT (batch conversion)</translation>
     </message>
     <message>
-        <source>Impianto: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, fronte quadri dallo schema)  CRONOPROGRAMMA (CRONO, cronoprogramma dei lavori)  IMPORTALIBRERIA (libreria del costruttore installata)</source>
-        <translation>Plant: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, switchboard fronts from the diagram)  CRONOPROGRAMMA (CRONO, works schedule)  IMPORTALIBRERIA (installed manufacturer library)</translation>
+        <source>Impianto: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, fronte quadri dallo schema)  CRONOPROGRAMMA (CRONO, cronoprogramma dei lavori)  PIANOMANUTENZIONE (MANUTENZIONE, piano di manutenzione)  IMPORTALIBRERIA (libreria del costruttore installata)</source>
+        <translation>Plant: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, switchboard fronts from the diagram)  CRONOPROGRAMMA (CRONO, works schedule)  PIANOMANUTENZIONE (MANUTENZIONE, maintenance plan)  IMPORTALIBRERIA (installed manufacturer library)</translation>
     </message>
     <message>
         <source>Selezione: Maiusc+Spazio oggetto sovrapposto successivo  trascinando = lazo  SELECTPREVIOUS</source>
@@ -3887,6 +3887,16 @@ Command: FRONTEQUADRO</translation>
 Comando: CRONOPROGRAMMA</source>
         <translation>Works schedule for the construction design, the safety and coordination plan and site supervision: activities from the drawing quantities, durations from productivity rates, Gantt chart, CSV and PDF
 Command: CRONOPROGRAMMA</translation>
+    </message>
+    <message>
+        <source>Manutenzione</source>
+        <translation>Maintenance</translation>
+    </message>
+    <message>
+        <source>Piano di manutenzione dell&apos;impianto elettrico per il progetto esecutivo: elementi dal disegno, manuale d&apos;uso, manuale di manutenzione e programma dei controlli e degli interventi, in Word e PDF
+Comando: PIANOMANUTENZIONE</source>
+        <translation>Maintenance plan of the electrical installation for the construction design: elements from the drawing, user manual, maintenance manual and schedule of checks and interventions, in Word and PDF
+Command: PIANOMANUTENZIONE</translation>
     </message>
     <message>
         <source>Importa libreria</source>
@@ -8087,12 +8097,224 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <translation>Title:</translation>
     </message>
     <message>
+        <source>impossibile scrivere %1 (è aperto in un altro programma?)</source>
+        <translation>cannot write %1 (is it open in another program?)</translation>
+    </message>
+    <message>
+        <source>In CartesioCAD non c&apos;è nessun disegno aperto: il piano si salva nel disegno.</source>
+        <translation>No drawing is open in CartesioCAD: the plan is saved in the drawing.</translation>
+    </message>
+    <message>
+        <source>Piano da correggere: %1.</source>
+        <translation>Plan to be corrected: %1.</translation>
+    </message>
+    <message>
+        <source>La cartella %1 non c&apos;è.</source>
+        <translation>The folder %1 does not exist.</translation>
+    </message>
+    <message>
+        <source>Piano di manutenzione proposto dall&apos;assistente IA</source>
+        <translation>Maintenance plan proposed by the AI assistant</translation>
+    </message>
+    <message>
+        <source>il disegno è stato chiuso</source>
+        <translation>the drawing has been closed</translation>
+    </message>
+    <message>
+        <source>L&apos;utente ha applicato la proposta: piano di manutenzione salvato nel disegno (%1 elementi, %2 schede; Ctrl+Z annulla)</source>
+        <translation>The user applied the proposal: maintenance plan saved in the drawing (%1 elements, %2 sheets; Ctrl+Z undoes)</translation>
+    </message>
+    <message>
+        <source>; nessun file (disegno non salvato e nessuna cartella)</source>
+        <translation>; no files (drawing not saved and no folder)</translation>
+    </message>
+    <message>
+        <source>scheda scritta o modificata nel piano: %1</source>
+        <translation>sheet written or changed in the plan: %1</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>%1 elementi, %2 schede, %3 controlli e %4 interventi. Con OK il piano si salva nel disegno (si riapre con PIANOMANUTENZIONE)%5. Frequenze ed esecutori vanno confermati dal redattore. Si annulla con Ctrl+Z.</source>
+        <translation>%1 elements, %2 sheets, %3 checks and %4 interventions. With OK the plan is saved in the drawing (it reopens with PIANOMANUTENZIONE)%5. Frequencies and performers must be confirmed by the author. Ctrl+Z undoes it.</translation>
+    </message>
+    <message>
+        <source> e si scrivono %1 in %2</source>
+        <translation> and %1 are written to %2</translation>
+    </message>
+    <message>
+        <source>L&apos;utente ha rifiutato la proposta: niente salvato, nessun file.</source>
+        <translation>The user rejected the proposal: nothing saved, no files.</translation>
+    </message>
+    <message>
+        <source>Nessuna risposta dall&apos;utente entro %1 minuti: proposta ritirata.</source>
+        <translation>No answer from the user within %1 minutes: proposal withdrawn.</translation>
+    </message>
+    <message>
+        <source>PIANOMANUTENZIONE: apri prima un disegno.</source>
+        <translation>PIANOMANUTENZIONE: open a drawing first.</translation>
+    </message>
+    <message>
+        <source>Il piano salvato nel disegno non si legge (%1): se ne prepara uno nuovo.</source>
+        <translation>The plan saved in the drawing cannot be read (%1): a new one is prepared.</translation>
+    </message>
+    <message>
+        <source>Elementi proposti dal disegno: %1 (%2 voci non riconosciute). %3</source>
+        <translation>Elements proposed from the drawing: %1 (%2 items not recognised). %3</translation>
+    </message>
+    <message>
+        <source>Piano di manutenzione</source>
+        <translation>Maintenance plan</translation>
+    </message>
+    <message>
+        <source>Dati generali</source>
+        <translation>General data</translation>
+    </message>
+    <message>
+        <source>Piano di manutenzione dell&apos;impianto elettrico</source>
+        <translation>Maintenance plan of the electrical installation</translation>
+    </message>
+    <message>
+        <source>Piano salvato nel disegno: modificalo e riscrivi i documenti.</source>
+        <translation>Plan saved in the drawing: edit it and write the documents again.</translation>
+    </message>
+    <message>
+        <source>Opera:</source>
+        <translation>Project:</translation>
+    </message>
+    <message>
+        <source>Committente:</source>
+        <translation>Client:</translation>
+    </message>
+    <message>
+        <source>Luogo:</source>
+        <translation>Location:</translation>
+    </message>
+    <message>
         <source>Redatto da:</source>
         <translation>Prepared by:</translation>
     </message>
     <message>
         <source>nome e qualifica</source>
         <translation>name and qualification</translation>
+    </message>
+    <message>
+        <source>Data:</source>
+        <translation>Date:</translation>
+    </message>
+    <message>
+        <source>Premessa:</source>
+        <translation>Introduction:</translation>
+    </message>
+    <message>
+        <source>vuota = premessa standard (documento del progetto esecutivo, parti del piano, esecutori)</source>
+        <translation>empty = standard introduction (construction design document, parts of the plan, performers)</translation>
+    </message>
+    <message>
+        <source>Elementi dell&apos;impianto</source>
+        <translation>Installation elements</translation>
+    </message>
+    <message>
+        <source>Aggiungi dal disegno</source>
+        <translation>Add from the drawing</translation>
+    </message>
+    <message>
+        <source>Dal disegno: %1 elementi aggiunti in fondo (quelli con lo stesso nome restano come sono).</source>
+        <translation>From the drawing: %1 elements added at the end (those with the same name stay as they are).</translation>
+    </message>
+    <message>
+        <source>Non riconosciuti: %1%2.</source>
+        <translation>Not recognised: %1%2.</translation>
+    </message>
+    <message>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <source>Doppio clic per modificare un elemento e la sua scheda. &quot;Aggiungi dal disegno&quot; legge di nuovo quadri e apparecchi dello schema importato, vie cavi e cavi dell&apos;Impianto, legenda dei punti e blocchi.</source>
+        <translation>Double-click to edit an element and its sheet. &quot;Add from the drawing&quot; reads again the switchboards and devices of the imported diagram, the cable routes and cables of the Installation, the point legend and the blocks.</translation>
+    </message>
+    <message>
+        <source>Schede</source>
+        <translation>Sheets</translation>
+    </message>
+    <message>
+        <source>Schede usate nel piano</source>
+        <translation>Sheets used in the plan</translation>
+    </message>
+    <message>
+        <source>La scheda %1 c&apos;è già: codice non cambiato.</source>
+        <translation>The sheet %1 already exists: code not changed.</translation>
+    </message>
+    <message>
+        <source>PIANOMANUTENZIONE: libreria personale non scritta (%1).</source>
+        <translation>PIANOMANUTENZIONE: personal library not written (%1).</translation>
+    </message>
+    <message>
+        <source>Nuova scheda per l&apos;elemento scelto</source>
+        <translation>New sheet for the chosen element</translation>
+    </message>
+    <message>
+        <source>Scegli prima l&apos;elemento al passo Elementi.</source>
+        <translation>First choose the element in the Elements step.</translation>
+    </message>
+    <message>
+        <source>Ripristina dalla libreria</source>
+        <translation>Restore from the library</translation>
+    </message>
+    <message>
+        <source>Le schede interne sono scritte per CartesioCAD e sono un punto di partenza: frequenze ed esecutori vanno confermati con le istruzioni dei costruttori degli apparecchi scelti e con le regole che valgono per l&apos;opera. Le modifiche restano nel piano; con &quot;Salva la scheda anche nella libreria personale&quot; valgono anche per i piani successivi.</source>
+        <translation>The built-in sheets are written for CartesioCAD and are a starting point: frequencies and performers must be confirmed with the instructions of the manufacturers of the chosen devices and with the rules that apply to the project. Changes stay in the plan; with &quot;Also save the sheet in the personal library&quot; they also apply to the next plans.</translation>
+    </message>
+    <message>
+        <source>Documenti</source>
+        <translation>Documents</translation>
+    </message>
+    <message>
+        <source>Cosa scrivere</source>
+        <translation>What to write</translation>
+    </message>
+    <message>
+        <source>Word (.docx), modificabile</source>
+        <translation>Word (.docx), editable</translation>
+    </message>
+    <message>
+        <source>Programma dei controlli e degli interventi in CSV (foglio di calcolo)</source>
+        <translation>Schedule of checks and interventions in CSV (spreadsheet)</translation>
+    </message>
+    <message>
+        <source>Il documento ha manuale d&apos;uso, manuale di manutenzione e programma di manutenzione (prestazioni, controlli, interventi). I file si chiamano &quot;%1&quot; e sostituiscono quelli di prima. Il piano resta nel disegno e si riapre con lo stesso comando; si annulla con Ctrl+Z.</source>
+        <translation>The document has the user manual, the maintenance manual and the maintenance schedule (performance, checks, interventions). The files are named &quot;%1&quot; and replace the previous ones. The plan stays in the drawing and reopens with the same command; Ctrl+Z undoes it.</translation>
+    </message>
+    <message>
+        <source>%1 elementi, %2 schede, %3 controlli e %4 interventi nel programma.</source>
+        <translation>%1 elements, %2 sheets, %3 checks and %4 interventions in the schedule.</translation>
+    </message>
+    <message>
+        <source>da correggere: %1</source>
+        <translation>to be corrected: %1</translation>
+    </message>
+    <message>
+        <source>Nessun problema trovato.</source>
+        <translation>No problems found.</translation>
+    </message>
+    <message>
+        <source>La cartella non c&apos;è.</source>
+        <translation>The folder does not exist.</translation>
+    </message>
+    <message>
+        <source>Salva il piano</source>
+        <translation>Save the plan</translation>
+    </message>
+    <message>
+        <source>Piano di manutenzione salvato nel disegno: %1 elementi, %2 schede</source>
+        <translation>Maintenance plan saved in the drawing: %1 elements, %2 sheets</translation>
     </message>
     <message>
         <source>Per:</source>
@@ -8365,6 +8587,10 @@ Insert: the layers keep their name and merge with those of the drawing with the 
     <message>
         <source>Da scrivere</source>
         <translation>To be written</translation>
+    </message>
+    <message>
+        <source>Opera</source>
+        <translation>Project</translation>
     </message>
     <message>
         <source>Redatto da</source>
@@ -11804,8 +12030,272 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
         <translation>New page setup</translation>
     </message>
     <message>
+        <source>%1: ogni attività vuole la descrizione.</source>
+        <translation>%1: every activity needs a description.</translation>
+    </message>
+    <message>
+        <source>%1: mesi da 0 (quando serve) a 240.</source>
+        <translation>%1: months from 0 (when needed) to 240.</translation>
+    </message>
+    <message>
+        <source>%1: esecutore &quot;%2&quot; sconosciuto (utente, manutentore, impresa abilitata, organismo di verifica).</source>
+        <translation>%1: unknown performer &quot;%2&quot; (utente, manutentore, impresa abilitata, organismo di verifica).</translation>
+    </message>
+    <message>
+        <source>Ogni scheda vuole id e nome.</source>
+        <translation>Every sheet needs an id and a name.</translation>
+    </message>
+    <message>
+        <source>scheda %1</source>
+        <translation>sheet %1</translation>
+    </message>
+    <message>
+        <source>Al massimo %1 elementi.</source>
+        <translation>At most %1 elements.</translation>
+    </message>
+    <message>
+        <source>Ogni elemento vuole id e nome.</source>
+        <translation>Every element needs an id and a name.</translation>
+    </message>
+    <message>
+        <source>Elemento %1: quantità non valida.</source>
+        <translation>Element %1: invalid quantity.</translation>
+    </message>
+    <message>
+        <source>Al massimo %1 schede.</source>
+        <translation>At most %1 sheets.</translation>
+    </message>
+    <message>
+        <source>Quadri e apparecchi dallo schema unifilare importato: %1 quadri.</source>
+        <translation>Switchboards and devices from the imported single-line diagram: %1 switchboards.</translation>
+    </message>
+    <message>
+        <source>Quadri dalle sigle dei circuiti dell&apos;Impianto (%1): gli apparecchi si contano importando lo schema unifilare nella tavolozza Circuiti.</source>
+        <translation>Switchboards from the circuit codes of the Installation (%1): the devices are counted by importing the single-line diagram in the Circuits palette.</translation>
+    </message>
+    <message>
+        <source>Impianto: %1.</source>
+        <translation>Installation: %1.</translation>
+    </message>
+    <message>
+        <source>Nessun progetto dell&apos;Impianto aperto per questo disegno: vie cavi e cavi non si contano.</source>
+        <translation>No Installation project open for this drawing: cable routes and cables are not counted.</translation>
+    </message>
+    <message>
+        <source>SENZA SCHEDA</source>
+        <translation>NO SHEET</translation>
+    </message>
+    <message>
+        <source>%1  (%2)  —  %3, %4, %5  ·  %6</source>
+        <translation>%1  (%2)  —  %3, %4, %5  ·  %6</translation>
+    </message>
+    <message>
+        <source>%1 elemento</source>
+        <translation>%1 element</translation>
+    </message>
+    <message>
+        <source>%1 elementi</source>
+        <translation>%1 elements</translation>
+    </message>
+    <message>
+        <source>%1 controllo</source>
+        <translation>%1 check</translation>
+    </message>
+    <message>
+        <source>%1 controlli</source>
+        <translation>%1 checks</translation>
+    </message>
+    <message>
+        <source>%1 intervento</source>
+        <translation>%1 intervention</translation>
+    </message>
+    <message>
+        <source>%1 interventi</source>
+        <translation>%1 interventions</translation>
+    </message>
+    <message>
+        <source>scheda interna</source>
+        <translation>built-in sheet</translation>
+    </message>
+    <message>
+        <source>libreria personale</source>
+        <translation>personal library</translation>
+    </message>
+    <message>
+        <source>modificata nel piano</source>
+        <translation>changed in the plan</translation>
+    </message>
+    <message>
+        <source>(da scegliere)</source>
+        <translation>(to be chosen)</translation>
+    </message>
+    <message>
+        <source>Nuovo elemento</source>
+        <translation>New element</translation>
+    </message>
+    <message>
+        <source>Elemento %1</source>
+        <translation>Element %1</translation>
+    </message>
+    <message>
+        <source>Elemento</source>
+        <translation>Element</translation>
+    </message>
+    <message>
+        <source>es. E12</source>
+        <translation>e.g. E12</translation>
+    </message>
+    <message>
         <source>Nome:</source>
         <translation>Name:</translation>
+    </message>
+    <message>
+        <source>es. Quadro di piano Q1</source>
+        <translation>e.g. Floor switchboard Q1</translation>
+    </message>
+    <message>
+        <source>Scheda:</source>
+        <translation>Sheet:</translation>
+    </message>
+    <message>
+        <source>Ubicazione:</source>
+        <translation>Location:</translation>
+    </message>
+    <message>
+        <source>es. piano terra, locale tecnico</source>
+        <translation>e.g. ground floor, plant room</translation>
+    </message>
+    <message>
+        <source>Quantità:</source>
+        <translation>Quantity:</translation>
+    </message>
+    <message>
+        <source>Unità:</source>
+        <translation>Unit:</translation>
+    </message>
+    <message>
+        <source>cad, m</source>
+        <translation>pcs, m</translation>
+    </message>
+    <message>
+        <source>La scheda dà descrizione, uso, prestazioni, anomalie, controlli e interventi; le schede del piano si modificano al passo Schede.</source>
+        <translation>The sheet gives description, use, performance, faults, checks and interventions; the sheets of the plan are edited in the Sheets step.</translation>
+    </message>
+    <message>
+        <source>Servono codice e nome.</source>
+        <translation>Code and name are needed.</translation>
+    </message>
+    <message>
+        <source>Scegli la scheda dell&apos;elemento.</source>
+        <translation>Choose the sheet of the element.</translation>
+    </message>
+    <message>
+        <source>Nuova scheda</source>
+        <translation>New sheet</translation>
+    </message>
+    <message>
+        <source>Scheda: %1</source>
+        <translation>Sheet: %1</translation>
+    </message>
+    <message>
+        <source>Scheda</source>
+        <translation>Sheet</translation>
+    </message>
+    <message>
+        <source>es. quadro-bt</source>
+        <translation>e.g. quadro-bt</translation>
+    </message>
+    <message>
+        <source>Famiglia:</source>
+        <translation>Family:</translation>
+    </message>
+    <message>
+        <source>es. Quadri e protezioni</source>
+        <translation>e.g. Switchboards and protections</translation>
+    </message>
+    <message>
+        <source>Uso corretto:</source>
+        <translation>Correct use:</translation>
+    </message>
+    <message>
+        <source>Riferimenti:</source>
+        <translation>References:</translation>
+    </message>
+    <message>
+        <source>istruzioni del costruttore, leggi...</source>
+        <translation>manufacturer instructions, laws...</translation>
+    </message>
+    <message>
+        <source>Parole chiave:</source>
+        <translation>Keywords:</translation>
+    </message>
+    <message>
+        <source>per riconoscere gli elementi, separate da ; (es. quadro; centralino)</source>
+        <translation>to recognise the elements, separated by ; (e.g. quadro; centralino)</translation>
+    </message>
+    <message>
+        <source>Prestazioni e anomalie</source>
+        <translation>Performance and faults</translation>
+    </message>
+    <message>
+        <source>Una per riga</source>
+        <translation>One per line</translation>
+    </message>
+    <message>
+        <source>Prestazioni:</source>
+        <translation>Performance:</translation>
+    </message>
+    <message>
+        <source>Anomalie:</source>
+        <translation>Faults:</translation>
+    </message>
+    <message>
+        <source>Controlli e interventi</source>
+        <translation>Checks and interventions</translation>
+    </message>
+    <message>
+        <source>Una attività per riga</source>
+        <translation>One activity per line</translation>
+    </message>
+    <message>
+        <source>Controlli:</source>
+        <translation>Checks:</translation>
+    </message>
+    <message>
+        <source>descrizione; mesi; esecutore</source>
+        <translation>description; months; performer</translation>
+    </message>
+    <message>
+        <source>Interventi:</source>
+        <translation>Interventions:</translation>
+    </message>
+    <message>
+        <source>Mesi: 1 ogni mese, 12 ogni anno, 0 quando serve. Esecutore: utente, manutentore, impresa abilitata, organismo di verifica. Le frequenze vanno confermate con le istruzioni dei costruttori degli apparecchi scelti.</source>
+        <translation>Months: 1 every month, 12 every year, 0 when needed. Performer: utente (user), manutentore (maintainer), impresa abilitata (qualified contractor), organismo di verifica (inspection body). The frequencies must be confirmed with the instructions of the manufacturers of the chosen devices.</translation>
+    </message>
+    <message>
+        <source>Salva la scheda anche nella libreria personale (per i prossimi piani)</source>
+        <translation>Also save the sheet in the personal library (for the next plans)</translation>
+    </message>
+    <message>
+        <source>Controlli, %1.</source>
+        <translation>Checks, %1.</translation>
+    </message>
+    <message>
+        <source>Interventi, %1.</source>
+        <translation>Interventions, %1.</translation>
+    </message>
+    <message>
+        <source>Serve almeno un controllo o un intervento.</source>
+        <translation>At least one check or intervention is needed.</translation>
+    </message>
+    <message>
+        <source> - piano di manutenzione</source>
+        <translation> - maintenance plan</translation>
+    </message>
+    <message>
+        <source>Piano di manutenzione</source>
+        <translation>Maintenance plan</translation>
     </message>
     <message>
         <source>Importa impostazioni di pagina</source>

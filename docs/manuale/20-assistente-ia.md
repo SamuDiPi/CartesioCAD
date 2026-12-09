@@ -69,6 +69,16 @@ Per il progetto esecutivo, il piano di sicurezza e coordinamento (PSC) e la dire
 
 Ogni resa dichiara la sua origine (cantiere, prezzario, stima, manuale) e il diagramma riporta quante durate vengono da ciascuna: le stime vanno confermate. Esempio: *"fammi il cronoprogramma dell'impianto di questo disegno: inizio 11 gennaio, due squadre dell'impresa elettrica, quadro in consegna in 30 giorni, ferie dal 9 al 20 agosto"*. Durate e date sono valori da verificare a cura di chi redige il documento.
 
+### Piano di manutenzione
+
+Il piano di manutenzione dell'impianto elettrico si fa anche senza Claude, con il comando `PIANOMANUTENZIONE` (*Impianto*); Claude lavora sullo stesso piano salvato nel disegno.
+
+- **Dati del disegno** (`manutenzione_dati`): gli elementi proposti con la scheda riconosciuta, le voci non riconosciute, le schede disponibili e il piano già salvato. Gli elementi vengono da quadri e apparecchi dello schema, vie cavi e cavi dell'Impianto, legenda dei punti e blocchi.
+- **Schede** (`manutenzione_schede`): le schede complete, interne e della libreria personale.
+- **Proporre** (`manutenzione_proponi`): CartesioCAD mostra elementi e schede. Solo con **OK** il piano si salva nel disegno e si scrivono Word, PDF e CSV nella cartella del disegno. Si annulla con Ctrl+Z.
+
+Le schede nuove o modificate vanno scritte con l'utente, mai copiate da banche dati, manuali o norme di terzi. Esempio: *"prepara il piano di manutenzione di questo impianto: committente Comune di ..., i quadri sono in locale tecnico, c'è anche un gruppo di continuità"*. Frequenze ed esecutori vanno confermati da chi redige il piano.
+
 Claude non può aprire, cercare o cancellare file, non esegue script e non usa la rete per conto di CartesioCAD.
 
 ### Privacy e sicurezza

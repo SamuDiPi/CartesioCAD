@@ -64,6 +64,9 @@ class StartPage;
 class CanaloTab;
 class BlockLibrary;
 struct DocSummary;
+namespace maintenance {
+struct Plan;
+}
 namespace schedule {
 struct Plan;
 struct Result;
@@ -155,6 +158,8 @@ private:
     void showSwitchboardFront();
     // CRONOPROGRAMMA: finestra a passi sul cronoprogramma salvato nel disegno (MainWindowSchedule.cpp).
     void showSchedule();
+    // PIANOMANUTENZIONE: finestra a passi sul piano di manutenzione salvato nel disegno (MainWindowMaintenance.cpp).
+    void showMaintenance();
     void showLibraryImport();
     QString runLibraryImport(const LibraryImportRequest& request, bool interactive);
     // `result` (facoltativo) riceve i quadri calcolati (anche senza disegno: request.draw = false).
@@ -337,6 +342,11 @@ private:
     // Restituisce i problemi (vuoto se tutto bene). Comune alla finestra e a cronoprogramma_proponi.
     QString applySchedule(const schedule::Plan& plan, const schedule::Result& result, bool newDrawing, DrawingWidget* source,
                           const QString& csv, const QString& pdf, bool updateRates, int* ratesSaved = nullptr);
+    // Strumenti manutenzione_* (piano di manutenzione, MainWindowMaintenance.cpp): true se "tool" è uno di questi.
+    bool handleMaintenanceTool(const QString& tool, const QJsonObject& args, DrawingWidget* d, ClaudeLink::Reply& reply);
+    // Salva il piano nel disegno e scrive Word, PDF e CSV (percorsi vuoti = non si scrivono). Restituisce i problemi.
+    QString applyMaintenance(const maintenance::Plan& plan, DrawingWidget* target, const QString& docx, const QString& pdf,
+                             const QString& csv);
     QString configureClaudeDesktop();
     static QString claudeCodeCommand();
     void showClaudeDialog();

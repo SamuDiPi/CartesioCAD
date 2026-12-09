@@ -2201,6 +2201,11 @@ bool MainWindow::runScript(const QString& path)
                     FormDialog::grabNext(target, std::max(0, which.section(QLatin1Char(':'), 1).toInt() - 1));
                     showSchedule();
                     continue;
+                } else if (which.section(QLatin1Char(':'), 0, 0) == QLatin1String("PIANOMANUTENZIONE")) {
+                    // PIANOMANUTENZIONE:3 = al passo 3
+                    FormDialog::grabNext(target, std::max(0, which.section(QLatin1Char(':'), 1).toInt() - 1));
+                    showMaintenance();
+                    continue;
                 } else if (which == QLatin1String("IMPORTALIBRERIA")) {
                     FormDialog::grabNext(target);
                     showLibraryImport();

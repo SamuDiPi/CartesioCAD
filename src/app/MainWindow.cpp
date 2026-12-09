@@ -133,6 +133,7 @@ const QStringList kUiCommands = {
     QStringLiteral("ESTRAIDATI"), QStringLiteral("ESPORTADATI"), QStringLiteral("DATICSV"),
     QStringLiteral("FRONTEQUADRO"), QStringLiteral("FRONTEQ"), QStringLiteral("FQ"),
     QStringLiteral("CRONOPROGRAMMA"), QStringLiteral("CRONO"), QStringLiteral("GANTT"),
+    QStringLiteral("PIANOMANUTENZIONE"), QStringLiteral("MANUTENZIONE"),
     QStringLiteral("IMPORTALIBRERIA"), QStringLiteral("LIBRERIACOSTRUTTORE"),
     QStringLiteral("BEDIT"), QStringLiteral("BE"), QStringLiteral("EDITBLOCCO"), QStringLiteral("BSAVE"), QStringLiteral("BS"),
     QStringLiteral("SALVABLOCCO"), QStringLiteral("BCLOSE"), QStringLiteral("BC"), QStringLiteral("CHIUDIBLOCCO"),
@@ -2229,6 +2230,8 @@ bool MainWindow::handleUiCommand(const QString& word)
         later([this] { showSwitchboardFront(); });
     else if (is({"CRONOPROGRAMMA", "CRONO", "GANTT"}))
         later([this] { showSchedule(); });
+    else if (is({"PIANOMANUTENZIONE", "MANUTENZIONE"}))
+        later([this] { showMaintenance(); });
     else if (is({"IMPORTALIBRERIA", "LIBRERIACOSTRUTTORE"}))
         later([this] { showLibraryImport(); });
     else if (is({"LAYERSTATE", "LAS", "STATILAYER"}))
@@ -2493,7 +2496,7 @@ void MainWindow::showHelp()
     print(tr("Stili:    STYLE (ST)  MLEADERSTYLE (MLS)  DIMSTYLE   Quote: DIMTEDIT  DIMEDIT   Disegno: SPLINE (SPL)"));
     print(tr("File:     AUDIT  RECOVER  ETRANSMIT (archivio da inviare)  AGGIORNAMENTI  VERSIONEPRECEDENTE  ASSISTENTE"));
     print(tr("          ESTRAIDATI (dati in CSV)  DWGCONVERT (conversione in serie)"));
-    print(tr("Impianto: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, fronte quadri dallo schema)  CRONOPROGRAMMA (CRONO, cronoprogramma dei lavori)  IMPORTALIBRERIA (libreria del costruttore installata)"));
+    print(tr("Impianto: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, fronte quadri dallo schema)  CRONOPROGRAMMA (CRONO, cronoprogramma dei lavori)  PIANOMANUTENZIONE (MANUTENZIONE, piano di manutenzione)  IMPORTALIBRERIA (libreria del costruttore installata)"));
     print(tr("Selezione: Maiusc+Spazio oggetto sovrapposto successivo  trascinando = lazo  SELECTPREVIOUS"));
     print(tr("          Tutto/Ultimo/Precedente/Rimuovi nelle richieste  ISOLATEOBJECTS  HIDEOBJECTS  UNISOLATEOBJECTS"));
     print(tr("Script:   SCRIPT (SCR)  SETVAR  -LAYER  COLOR  OSMODE  ORTHOMODE  TILEMODE  ATTREQ ..."));

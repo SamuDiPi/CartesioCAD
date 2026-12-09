@@ -225,3 +225,26 @@ Negli script: `-FRONTEQUADRO schema.pdf [QUADRI a,b] [IFC file.ifc] [CSV file.cs
 5. **Riepilogo**: inizio e fine, giorni lavorativi e naturali, uomini-giorno, picco di operai, avvisi (durate non note o stimate, sovrapposizioni nella stessa area, coordinatore e notifica preliminare da verificare) e le date di ogni lavorazione. Con **Disegna il cronoprogramma** il diagramma di Gantt si disegna accanto al disegno (o in un disegno nuovo) al posto di quello di prima, e accanto al file del disegno si scrivono la tabella CSV e il PDF. Le lavorazioni finite con le date effettive e le rese scritte a mano vanno nell'archivio personale delle rese. Si annulla con Ctrl+Z.
 
 Le durate vengono solo dalle quantità e dalle rese indicate: dove manca una resa la lavorazione dura un giorno e il riepilogo lo segnala. Date e durate vanno verificate da chi redige il documento. Lo stesso piano si può preparare anche con l'assistente IA (strumenti `cronoprogramma_*`).
+
+## Piano di manutenzione (`PIANOMANUTENZIONE`, `MANUTENZIONE`)
+
+**Impianto > Manutenzione** prepara il piano di manutenzione dell'impianto elettrico, uno dei documenti del progetto esecutivo. Il piano comprende manuale d'uso, manuale di manutenzione e programma di manutenzione, diviso in prestazioni, controlli e interventi. È una procedura a passi: il piano si salva nel disegno (anche nel DWG) e con lo stesso comando si riapre per modificarlo.
+
+1. **Dati generali**: opera, committente, luogo, chi lo redige, data e premessa. Se la premessa resta vuota, il documento usa un testo standard che spiega le parti del piano e gli esecutori.
+2. **Elementi**: le parti dell'impianto, ognuna con la sua scheda, l'ubicazione e la quantità. Alla prima apertura gli elementi vengono dal disegno:
+   - i quadri e i loro apparecchi (magnetotermici, differenziali, scaricatori, sezionatori, fusibili, scatolati, strumenti), presi dallo schema unifilare importato nella tavolozza *Circuiti*; senza schema, dalle sigle dei circuiti dell'Impianto;
+   - le vie cavi e i cavi della distinta dell'Impianto, sommati per scheda;
+   - le voci della legenda dei punti, con il numero di punti;
+   - i blocchi del modello che hanno un nome riconoscibile;
+   - l'impianto di terra.
+   I pulsanti sono **Nuovo**, **Modifica** (anche con il doppio clic), **Elimina**, **Su** e **Giù**. **Aggiungi dal disegno** rilegge il disegno e aggiunge solo gli elementi nuovi. Le voci non riconosciute sono elencate sotto: vanno aggiunte a mano, se servono.
+3. **Schede**: le schede usate nel piano. Ogni scheda ha:
+   - descrizione e modalità d'uso corretto;
+   - prestazioni e anomalie riscontrabili (una per riga);
+   - controlli e interventi (`descrizione; mesi; esecutore`, una per riga; 0 mesi = quando serve);
+   - riferimenti e parole chiave, che servono a riconoscere gli elementi del disegno.
+
+   Gli esecutori possibili sono utente, manutentore, impresa abilitata e organismo di verifica. Le modifiche valgono per il piano. Con **Salva la scheda anche nella libreria personale** valgono anche per i piani successivi: la libreria è il file `schede-manutenzione.json` nella cartella dei dati di CartesioCAD. **Ripristina dalla libreria** rimette la scheda com'era.
+4. **Documenti**: il riepilogo con i problemi da correggere (elementi senza scheda, schede senza attività) e i file da scrivere: Word (.docx, modificabile), PDF e programma in CSV, nella cartella scelta. Con **Salva il piano** il piano va nel disegno e i file sostituiscono quelli di prima. Si annulla con Ctrl+Z.
+
+Le schede interne sono scritte per CartesioCAD e sono solo un punto di partenza. Frequenze ed esecutori vanno confermati da chi redige il piano, secondo le istruzioni dei costruttori degli apparecchi scelti e le regole che valgono per l'opera; le verifiche obbligatorie per legge prevalgono. CartesioCAD non contiene banche dati di terzi. Lo stesso piano si può preparare anche con l'assistente IA (strumenti `manutenzione_*`).

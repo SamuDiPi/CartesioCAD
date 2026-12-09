@@ -140,6 +140,14 @@ void MainWindow::setupCanalo(Ribbon* ribbon)
     connect(scheduleAct, &QAction::triggered, this, [this] { showSchedule(); });
     drawingActions_ << scheduleAct;
     electric->addLargeButton(scheduleAct);
+    auto* maintenanceAct = makeAction(tr("Manutenzione"), icon(Icon::MaintenanceIcon), {},
+                                      tr("Piano di manutenzione dell'impianto elettrico per il progetto esecutivo: elementi dal "
+                                         "disegno, manuale d'uso, manuale di manutenzione e programma dei controlli e degli "
+                                         "interventi, in Word e PDF\nComando: PIANOMANUTENZIONE"));
+    maintenanceAct->setObjectName(QStringLiteral("plant.maintenance"));
+    connect(maintenanceAct, &QAction::triggered, this, [this] { showMaintenance(); });
+    drawingActions_ << maintenanceAct;
+    electric->addLargeButton(maintenanceAct);
     auto* libraryAct = makeAction(tr("Importa libreria"), icon(Icon::ImportIcon), {},
                                   tr("Dalla libreria di blocchi del costruttore installata su questo PC i blocchi per il "
                                      "fronte quadro, in mm e senza marchi, nella tua cartella, con i cataloghi aggiornati\n"
