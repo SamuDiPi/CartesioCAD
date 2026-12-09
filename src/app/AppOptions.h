@@ -96,7 +96,7 @@ struct AppOptions {
     bool snapMarker = true;
     int snapMarkerSize = 6;            // pixel
     QColor snapMarkerColor = QColor(255, 196, 0);
-    int snapAperture = 10;             // pixel: raggio entro cui scatta lo snap
+    int snapAperture = 16;             // pixel: raggio entro cui scatta lo snap
     bool showAperture = false;
 
     // --- Selezione

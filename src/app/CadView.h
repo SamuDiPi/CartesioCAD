@@ -173,8 +173,14 @@ public:
     // Tolleranza di selezione (mirino) in unità del disegno su cui si lavora: la stessa per l'evidenziazione e
     // per il clic, così si seleziona sempre l'oggetto evidenziato.
     double pickTolerance() const;
+    double gripTolerance() const;   // zona in cui si prende una maniglia, in unità del disegno
     // Ciclo di selezione: con più oggetti sovrapposti sotto il mirino, Maiusc+Spazio evidenzia il successivo.
     void cycleHover();
+    void cycleSnap();
+    QString snapLabel() const;   // diagnosi: snap mostrato ("Fine 10,0 (2 nell'apertura)"), vuoto senza snap
+    int hotGripIndex() const { return hotGrip_ ? static_cast<int>(hotGrip_->index) : -1; }
+    const DraftSettings& draftSettings() const { return settings_; }
+    std::size_t snapCandidateCount() const { return snapCandidates_.size(); }
     // Oggetto scelto con il ciclo (0 = nessuna scelta: vale quello che vince da solo).
     EntityId pickHint() const { return hoverCandidates_.size() > 1 && cycleIndex_ > 0 ? hover_ : 0; }
     // Diagnosi: oggetti sovrapposti sotto il mirino e menu della maniglia calda.
@@ -400,6 +406,8 @@ private:
     mutable QCursor cursorCache_;
     QString appliedCursor_;
     std::optional<SnapPoint> snap_;
+    std::vector<SnapPoint> snapCandidates_;    // snap nell'apertura, dal più vicino (Tab passa al successivo)
+    std::optional<SnapPoint> forcedSnap_;      // scelto con Tab
     std::optional<PolarHit> polar_;
     // Puntamento snap a oggetto (OTRACK): punti agganciati (fermando il cursore su un punto di snap) e la linea di
     // allineamento (o l'incrocio di due) su cui sta il cursore.
@@ -458,6 +466,8 @@ private:
     bool panning_ = false;
     QPointF panLast_;
     QPointF leftPressPos_;
+    quint64 leftPressStamp_ = 0;   // ora della pressione (ms): distingue il clic mosso dal trascinamento
+    bool draggedSincePress(QPointF pos, quint64 timestamp) const;
     // Ultime pressioni del tasto sinistro: ora (del sistema) e oggetto sotto il mirino. Servono al doppio clic:
     // con Qt Quick la seconda pressione arriva prima del doppio clic (non va ripetuta), e il doppio clic apre la
     // modifica solo se i due clic sono sullo stesso oggetto (clic rapidi su oggetti vicini = selezione).

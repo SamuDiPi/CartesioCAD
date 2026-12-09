@@ -138,6 +138,10 @@ AppOptions AppOptions::load()
     o.snapMarkerSize = std::clamp(i("snapMarkerSize", o.snapMarkerSize), 2, 20);
     o.snapMarkerColor = color("snapMarkerColor", o.snapMarkerColor);
     o.snapAperture = std::clamp(i("snapAperture", o.snapAperture), 2, 50);
+    // Apertura predefinita portata da 10 a 16 pixel: chi aveva ancora la vecchia predefinita passa alla nuova
+    // (una volta sola); chi l'aveva cambiata tiene la sua.
+    if (i("snapApertureDefault", 10) < 16 && o.snapAperture == 10)
+        o.snapAperture = 16;
     o.showAperture = b("showAperture", o.showAperture);
     o.pickboxSize = std::clamp(i("pickboxSize", o.pickboxSize), 1, 20);
     o.systemCursor = b("systemCursor", o.systemCursor);
@@ -223,6 +227,7 @@ void AppOptions::save() const
     s.setValue(QStringLiteral("snapMarkerSize"), snapMarkerSize);
     s.setValue(QStringLiteral("snapMarkerColor"), snapMarkerColor.name());
     s.setValue(QStringLiteral("snapAperture"), snapAperture);
+    s.setValue(QStringLiteral("snapApertureDefault"), 16);
     s.setValue(QStringLiteral("showAperture"), showAperture);
     s.setValue(QStringLiteral("pickboxSize"), pickboxSize);
     s.setValue(QStringLiteral("systemCursor"), systemCursor);

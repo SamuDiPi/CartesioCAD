@@ -1,4 +1,5 @@
 // Test del nucleo di CartesioCAD. Nessuna dipendenza esterna: basta compilare ed eseguire.
+#include "core/PointerRules.h"
 #include "core/Document.h"
 #include "core/Geometry.h"
 #include "core/InputParser.h"
@@ -4592,9 +4593,86 @@ void testManualCoversCommands()
 // CanaloCAD: stessi numeri della pagina (casi generati con i suoi calcoli).
 #include "canalo_expected.inc"
 
+// Regole del puntatore: clic mosso, trascinamento, lazo o finestra; cosa si prende sotto il mirino; snap.
+void testPointerFeel()
+{
+    using namespace cartesio::pointer;
+    // Un clic mosso resta un clic; diventa trascinamento se tenuto premuto o se il tratto è lungo.
+    CHECK(!isDrag(0, 0) && !isDrag(8, 1000) && !isDrag(12, 1000));
+    CHECK(!isDrag(15, 100) && isDrag(15, 250) && isDrag(25, 0));
+    // Finestra o lazo: un tratto quasi diritto (anche orizzontale e un po' tremolante) è una finestra.
+    CHECK(strokeIsStraight({{0, 0}, {100, 80}}));
+    CHECK(strokeIsStraight({{0, 0}, {100, 6}, {200, -5}, {300, 4}}));
+    CHECK(strokeIsStraight({{0, 0}, {50, 60}, {100, 95}, {200, 200}}));
+    CHECK(!strokeIsStraight({{0, 0}, {100, 0}, {100, 100}, {0, 100}, {5, 5}}));   // anello
+    CHECK(!strokeIsStraight({{0, 0}, {150, 80}, {300, 0}}));                       // curva decisa
+    CHECK(!strokeIsStraight({{0, 0}, {200, 0}, {100, 0}}));                        // avanti e indietro
+
+    // Un testo copre una linea: proprio sulla linea vince la linea, nel resto del riquadro il testo;
+    // una linea solo vicina (oltre metà mirino) non ruba il clic al testo.
+    {
+        Document doc;
+        const EntityId line = doc.add(std::make_unique<LineEntity>(Vec2{-10, 1}, Vec2{30, 1}));
+        const EntityId text = doc.add(std::make_unique<TextEntity>(Vec2{0, 0}, 2.5, "Testo lungo"));
+        const double tol = 0.6;
+        const Entity* onLine = doc.pick({3, 1.05}, tol);
+        CHECK(onLine && onLine->id() == line);
+        const Entity* inBox = doc.pick({3, 1.5}, tol);
+        CHECK(inBox && inBox->id() == text);
+        const Entity* away = doc.pick({-5, 1.2}, tol);
+        CHECK(away && away->id() == line);
+        const auto all = doc.pickAll({3, 1.05}, tol);
+        CHECK(all.size() == 2 && all[0]->id() == line && all[1]->id() == text);
+    }
+    // Due linee quasi alla stessa distanza: vince quella disegnata sopra (l'ultima).
+    {
+        Document doc;
+        const EntityId below = doc.add(std::make_unique<LineEntity>(Vec2{0, 0}, Vec2{10, 0}));
+        const EntityId above = doc.add(std::make_unique<LineEntity>(Vec2{0, 0.02}, Vec2{10, 0.02}));
+        const Entity* e = doc.pick({5, -0.01}, 0.6);   // un filo più vicina a quella sotto
+        CHECK(e && e->id() == above);
+        e = doc.pick({5, -0.3}, 0.6);                  // nettamente più vicina a quella sotto
+        (void)below;
+        CHECK(e && e->id() == above);                  // 0,30 contro 0,32: ancora entro mezzo pixel
+        const EntityId far = doc.add(std::make_unique<LineEntity>(Vec2{0, 0.4}, Vec2{10, 0.4}));
+        e = doc.pick({5, 0.05}, 0.6);
+        CHECK(e && e->id() != far);
+    }
+    // Snap: fra punti quasi alla stessa distanza vince il tipo più preciso; lo snap mostrato resta finché un
+    // altro non è nettamente più vicino.
+    {
+        Document doc;
+        doc.add(std::make_unique<LineEntity>(Vec2{0, 0}, Vec2{10, 0}));
+        doc.add(std::make_unique<LineEntity>(Vec2{10, 0}, Vec2{10, 1.2}));   // medio in (10; 0,6), fine in (10; 0)
+        std::vector<const Entity*> all;
+        for (const auto& e : doc.entities())
+            all.push_back(e.get());
+        const int mode = Osnap::Endpoint | Osnap::Midpoint;
+        const Vec2 cursor{10.3, 0.32};   // medio a 0,41, fine a 0,44
+        const auto snaps = findSnaps(all, cursor, 2.0, mode);
+        CHECK(snaps.size() == 3);   // medio, e le due fini della linea corta: il vertice comune conta una volta
+        CHECK(!snaps.empty() && snaps.front().kind == SnapKind::Midpoint);
+        auto s = chooseSnap(snaps, cursor);
+        CHECK(s && s->kind == SnapKind::Midpoint);
+        s = chooseSnap(snaps, cursor, 0.1);   // entro la tolleranza vince Fine
+        CHECK(s && s->kind == SnapKind::Endpoint && std::abs(s->position.y) < 1e-9);
+        // Tenuta: mostrato il medio, il cursore va verso la fine; il medio resta finché la fine non è più vicina di 0,3.
+        const SnapPoint mid{{10, 0.6}, SnapKind::Midpoint};
+        s = chooseSnap(snaps, {10.3, 0.2}, 0.0, mid, 0.3);
+        CHECK(s && s->kind == SnapKind::Midpoint);
+        s = chooseSnap(findSnaps(all, {10.2, 0.05}, 2.0, mode), {10.2, 0.05}, 0.0, mid, 0.3);
+        CHECK(s && s->kind == SnapKind::Endpoint);
+        // Uno snap tenuto che non è più nell'apertura si lascia.
+        s = chooseSnap(findSnaps(all, {10.2, 0.05}, 0.3, mode), {10.2, 0.05}, 0.0, mid, 5.0);
+        CHECK(s && s->kind == SnapKind::Endpoint);
+        CHECK(!chooseSnap({}, cursor));
+    }
+}
+
 int main()
 {
     testInputParser();
+    testPointerFeel();
     testDataExport();
     testSwitchboard();
     testLibraryImport();

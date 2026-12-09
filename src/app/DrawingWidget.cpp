@@ -586,9 +586,14 @@ bool DrawingWidget::startGripEdit(Vec2 p)
     if (selection_.empty() || idlePicker_.corner()   // niente maniglie durante una finestra di selezione
         || selection_.size() > CadView::kGripObjectLimit)   // né oltre GRIPOBJLIMIT (non si vedono)
         return false;
-    // Solo dentro il quadratino disegnato: con la tolleranza del mirino di selezione, più larga,
-    // un clic vicino a una maniglia la "prendeva" e restava in attesa del trascinamento invece di selezionare.
-    const double tolerance = view_->pixelsToWorld(appOptions().gripSize + 1.0);
+    // La zona della vista (CadView::gripTolerance): poco più del quadratino disegnato. Con la tolleranza del mirino
+    // di selezione, più larga, un clic vicino a una maniglia la "prendeva" invece di selezionare.
+    // Fra più maniglie vicine vince la più vicina al clic.
+    const double tolerance = view_->gripTolerance();
+    double best = 2.0 * tolerance;
+    EntityId bestId = 0;
+    std::size_t bestIndex = 0;
+    Vec2 bestPosition;
     for (EntityId id : selection_) {
         const Entity* e = doc_.find(id);
         if (!e || !doc_.isLayerSelectable(e->layer()))
@@ -599,12 +604,19 @@ bool DrawingWidget::startGripEdit(Vec2 p)
         for (std::size_t i = 0; i < count; ++i) {
             if (points[i].kind == SnapKind::Quadrant && e->type() == EntityType::Arc)
                 continue;
-            if (std::abs(points[i].position.x - p.x) <= tolerance && std::abs(points[i].position.y - p.y) <= tolerance) {
-                ctx_.lastPoint = points[i].position;
-                commands_.start(makeGripEditCommand(id, i, points[i].position), "STIRA", ctx_);
-                return true;
+            const double dx = std::abs(points[i].position.x - p.x), dy = std::abs(points[i].position.y - p.y);
+            if (dx <= tolerance && dy <= tolerance && std::max(dx, dy) < best) {
+                best = std::max(dx, dy);
+                bestId = id;
+                bestIndex = i;
+                bestPosition = points[i].position;
             }
         }
+    }
+    if (bestId != 0) {
+        ctx_.lastPoint = bestPosition;
+        commands_.start(makeGripEditCommand(bestId, bestIndex, bestPosition), "STIRA", ctx_);
+        return true;
     }
     return false;
 }

@@ -2535,6 +2535,11 @@ bool MainWindow::handleCommandKey(QKeyEvent& key)
         d->view()->cycleHover();
         return true;
     }
+    // Con più punti di snap nell'apertura, Tab passa al successivo.
+    if (key.key() == Qt::Key_Tab && key.modifiers() == Qt::NoModifier && empty && d && d->view()->snapCandidateCount() > 1) {
+        d->view()->cycleSnap();
+        return true;
+    }
     if (key.key() == Qt::Key_Space && !(d && d->wantsLine())) {   // lo spazio equivale a Invio
         submitCommandLine();
         return true;

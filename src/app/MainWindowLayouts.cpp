@@ -837,7 +837,7 @@ bool MainWindow::runScript(const QString& path)
         }
         // Comandi sui file: nello script il nome del file segue il comando. Le diagnosi del mouse valgono anche
         // dentro un comando (es. il menu di una maniglia, la misura rapida).
-        static const QStringList kMouseDiagnostics = {"-EDITFIRST", "-HOVER", "-CYCLE", "-DRAG", "-GRIPMENU", "-ESC", "-DBLCLICK", "-TYPE", "-KEY",
+        static const QStringList kMouseDiagnostics = {"-SNAPTAB", "-PIXEL", "-EDITFIRST", "-HOVER", "-CYCLE", "-DRAG", "-GRIPMENU", "-ESC", "-DBLCLICK", "-TYPE", "-KEY",
                                                       "-QPPNG", "-CLICK", "-REALCLICK", "-WHEEL"};
         if (!d || !d->commands().isActive() || kMouseDiagnostics.contains(word)) {
             if (word == QLatin1String("OPEN") || word == QLatin1String("APRI")) {
@@ -1026,6 +1026,24 @@ bool MainWindow::runScript(const QString& path)
                           .arg(v->hoverCandidateCount())
                           .arg(v->gripMenuOpen() ? tr(", menu maniglia aperto") : QString())
                           .arg(quickPropertiesVisible() ? tr(", proprietà rapide (%1 righe)").arg(quickPropertiesRows()) : QString()));
+                if (!v->snapLabel().isEmpty())
+                    print(QStringLiteral("  snap: %1").arg(v->snapLabel()));
+                if (v->hotGripIndex() >= 0)
+                    print(QStringLiteral("  maniglia sotto il mouse: %1").arg(v->hotGripIndex()));
+                continue;
+            }
+            // Diagnosi: -PIXEL = quanto vale un pixel nel disegno e le misure in pixel di mirino, apertura e maniglie.
+            if (d && word == QLatin1String("-PIXEL")) {
+                print(QStringLiteral("-PIXEL: %1 mirino %2 apertura %3 maniglia %4 osnap %5")
+                          .arg(d->view()->pixelsToWorld(1.0), 0, 'g', 12).arg(appOptions().pickboxSize).arg(appOptions().snapAperture)
+                          .arg(appOptions().gripSize).arg(d->view()->draftSettings().osnap ? 1 : 0));
+                continue;
+            }
+            // Diagnosi: -SNAPTAB = il tasto Tab della riga di comando (snap successivo fra quelli nell'apertura).
+            if (d && word == QLatin1String("-SNAPTAB")) {
+                QKeyEvent tab(QEvent::KeyPress, Qt::Key_Tab, Qt::NoModifier);
+                const bool used = handleCommandKey(tab);
+                print(QStringLiteral("-SNAPTAB: %1; snap: %2").arg(used ? QStringLiteral("usato") : QStringLiteral("ignorato"), d->view()->snapLabel()));
                 continue;
             }
             // Diagnosi: -DBLCLICK x,y = doppio clic; se si apre la modifica del testo nel disegno ne scrive il
@@ -1333,13 +1351,19 @@ bool MainWindow::runScript(const QString& path)
                 print(tr("-CYCLE: evidenziato %1").arg(d->view()->hoveredEntity()));
                 continue;
             }
-            // Diagnosi: -DRAG x1,y1 x2,y2 ... = tasto sinistro premuto nel primo punto, trascinato per gli altri,
-            // rilasciato nell'ultimo (lazo).
+            // Diagnosi: -DRAG [300ms] x1,y1 x2,y2 ... = tasto sinistro premuto nel primo punto, trascinato per gli altri,
+            // rilasciato nell'ultimo (finestra o lazo). "300ms" = tasto tenuto premuto per quel tempo (senza, 0 ms:
+            // un tratto corto vale come un clic mosso).
             if (d && word == QLatin1String("-DRAG")) {
                 CadView* v = d->view();
                 std::vector<QPointF> pts;
+                quint64 heldMs = 0;
                 while (true) {
                     const QString t = nextToken();
+                    if (t.endsWith(QLatin1String("ms"), Qt::CaseInsensitive)) {
+                        heldMs = t.left(t.size() - 2).toULongLong();
+                        continue;
+                    }
                     const QStringList xy = t.split(QLatin1Char(','));
                     if (xy.size() != 2) {
                         if (!t.isEmpty() && t != QLatin1String("-"))
@@ -1350,12 +1374,15 @@ bool MainWindow::runScript(const QString& path)
                 }
                 if (pts.size() < 2)
                     continue;
-                const auto send = [v](QEvent::Type type, QPointF p, Qt::MouseButton b, Qt::MouseButtons bs) {
+                quint64 now = 100000;
+                const auto send = [v, &now](QEvent::Type type, QPointF p, Qt::MouseButton b, Qt::MouseButtons bs) {
                     QMouseEvent e(type, p, v->mapToGlobal(p), b, bs, Qt::NoModifier);
+                    e.setTimestamp(now);
                     QCoreApplication::sendEvent(v, &e);
                 };
                 send(QEvent::MouseMove, pts.front(), Qt::NoButton, Qt::NoButton);
                 send(QEvent::MouseButtonPress, pts.front(), Qt::LeftButton, Qt::LeftButton);
+                now += heldMs;
                 for (std::size_t i = 1; i < pts.size(); ++i) {   // passi intermedi: il lazo raccoglie i punti
                     for (int k = 1; k <= 8; ++k)
                         send(QEvent::MouseMove, pts[i - 1] + (pts[i] - pts[i - 1]) * (k / 8.0), Qt::NoButton, Qt::LeftButton);

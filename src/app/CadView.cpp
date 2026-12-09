@@ -14,6 +14,7 @@
 #include "app/Theme.h"
 #include "core/Document.h"
 #include "core/Geometry.h"
+#include "core/PointerRules.h"
 #include "core/commands/CommandManager.h"
 
 #include <QDateTime>
@@ -53,6 +54,8 @@ QColor layoutBackground()
 }
 
 constexpr double kPolarRadiusPx = 10.0;
+constexpr double kSnapTiePx = 2.0;    // snap quasi alla stessa distanza: vince il tipo più preciso
+constexpr double kSnapHoldPx = 5.0;   // lo snap mostrato resta finché un altro non è più vicino di così
 constexpr double kMinScale = 1e-6;
 constexpr double kMaxScale = 1e6;
 
@@ -272,6 +275,7 @@ void CadView::updateCursor(QPointF screenPos)
 {
     mouseScreen_ = screenPos;
     rawCursor_ = toWorld(screenPos);
+    const std::optional<SnapPoint> shownSnap = snap_;
     snap_.reset();
     polar_.reset();
     hover_ = 0;
@@ -306,8 +310,25 @@ void CadView::updateCursor(QPointF screenPos)
 
     // Snap ad oggetto: solo mentre un comando chiede un punto.
     if (settings_.osnap && command && !selecting && !measuring) {
-        const double radius = appOptions().snapAperture / effectiveScale();
-        snap_ = findSnap(doc_.entitiesNear(rawCursor_, radius), rawCursor_, radius, settings_.osmode, base);
+        const double px = 1.0 / effectiveScale();
+        const double radius = appOptions().snapAperture * px;
+        snapCandidates_ = findSnaps(doc_.entitiesNear(rawCursor_, radius), rawCursor_, radius, settings_.osmode, base);
+        // Lo snap scelto con Tab resta finché il suo punto è nell'apertura.
+        if (forcedSnap_) {
+            const SnapPoint wanted = *forcedSnap_;
+            forcedSnap_.reset();
+            for (const SnapPoint& c : snapCandidates_)
+                if (c.kind == wanted.kind && (c.kind == SnapKind::Nearest || distance(c.position, wanted.position) <= 1e-6 * px)) {
+                    forcedSnap_ = c;
+                    break;
+                }
+        }
+        // Altrimenti il più vicino; fra i punti entro 2 pixel dal più vicino il tipo più preciso, e lo snap già
+        // mostrato resta finché un altro non è più vicino di 5 pixel (niente sfarfallio fra due punti vicini).
+        snap_ = forcedSnap_ ? forcedSnap_ : chooseSnap(snapCandidates_, rawCursor_, kSnapTiePx * px, shownSnap, kSnapHoldPx * px);
+    } else {
+        snapCandidates_.clear();
+        forcedSnap_.reset();
     }
 
     Vec2 p = rawCursor_;
@@ -373,6 +394,38 @@ double CadView::pickTolerance() const
     return appOptions().pickboxSize / effectiveScale();
 }
 
+// Zona in cui si prende una maniglia: il quadratino disegnato più 3 pixel per lato. Il quadratino da solo era
+// difficile da centrare; più larga di così ruberebbe i clic di selezione fatti vicino a una maniglia.
+double CadView::gripTolerance() const
+{
+    return (appOptions().gripSize + 3.0) / effectiveScale();
+}
+
+// Tab durante un comando: passa allo snap successivo fra quelli nell'apertura (dal più vicino).
+void CadView::cycleSnap()
+{
+    if (snapCandidates_.size() < 2)
+        return;
+    std::size_t current = 0;
+    if (snap_)
+        for (std::size_t i = 0; i < snapCandidates_.size(); ++i)
+            if (snapCandidates_[i].kind == snap_->kind && distance(snapCandidates_[i].position, snap_->position) <= 1e-6 / effectiveScale()) {
+                current = i;
+                break;
+            }
+    forcedSnap_ = snapCandidates_[(current + 1) % snapCandidates_.size()];
+    updateCursor(mouseScreen_);
+    update();
+}
+
+QString CadView::snapLabel() const
+{
+    if (!snap_)
+        return QString();
+    return QStringLiteral("%1 %2,%3 (%4 nell'apertura)").arg(snapName(snap_->kind)).arg(snap_->position.x).arg(snap_->position.y)
+        .arg(snapCandidates_.size());
+}
+
 void CadView::cycleHover()
 {
     if (hoverCandidates_.size() < 2)
@@ -414,22 +467,24 @@ void CadView::updateHotGrip()
     std::optional<HotGrip> found;
     if (!commands_.isActive() && !idlePicker_.corner() && !selection_.empty()
         && selection_.size() <= kGripObjectLimit) {
-        // Lo stesso quadratino disegnato e usato dal clic (DrawingWidget::startGripEdit).
-        const double tol = (appOptions().gripSize + 1.0) / effectiveScale();
+        // La stessa zona usata dal clic (DrawingWidget::startGripEdit): fra più maniglie vicine vince la più vicina.
+        const double tol = gripTolerance();
+        double best = 2.0 * tol;
         for (EntityId id : selection_) {
             const Entity* e = doc_.find(id);
             if (!e || !doc_.isSelectable(*e))
                 continue;
             const auto points = e->gripPoints();
             const std::size_t count = e->type() == EntityType::Insert ? std::min<std::size_t>(1, points.size()) : points.size();
-            for (std::size_t i = 0; i < count && !found; ++i) {
+            for (std::size_t i = 0; i < count; ++i) {
                 if (points[i].kind == SnapKind::Quadrant && e->type() == EntityType::Arc)
                     continue;
-                if (std::abs(points[i].position.x - rawCursor_.x) <= tol && std::abs(points[i].position.y - rawCursor_.y) <= tol)
+                const double dx = std::abs(points[i].position.x - rawCursor_.x), dy = std::abs(points[i].position.y - rawCursor_.y);
+                if (dx <= tol && dy <= tol && std::max(dx, dy) < best) {
+                    best = std::max(dx, dy);
                     found = HotGrip{id, i, points[i].position};
+                }
             }
-            if (found)
-                break;
         }
     }
     const bool same = found && hotGrip_ && found->id == hotGrip_->id && found->index == hotGrip_->index;
@@ -2272,9 +2327,11 @@ void CadView::mousePressEvent(QMouseEvent* event)
         break;
     case Qt::LeftButton: {
         leftPressPos_ = pos;
+        leftPressStamp_ = event->timestamp();
         updateCursor(pos);
         const bool onGrip = !commands_.isActive() && hotGrip_.has_value();
         emit pointPicked(cursor_);
+        forcedSnap_.reset();   // lo snap scelto con Tab vale per un punto solo
         // Premuto su una maniglia: trascinando e rilasciando il punto si conferma al rilascio (oltre al clic e clic).
         gripDragArmed_ = onGrip && commands_.isActive();
         // Clic nel vuoto che ha aperto una finestra di selezione: trascinando col tasto premuto diventa un lazo.
@@ -2367,8 +2424,8 @@ void CadView::mouseMoveEvent(QMouseEvent* event)
     // Lazo: i punti del trascinamento (dopo qualche pixel, per non confonderlo con un clic).
     if (lassoArmed_ && (event->buttons() & Qt::LeftButton) && selectionCorner()) {
         if (!lassoDragging_) {
-            const QPointF moved = pos - leftPressPos_;
-            lassoDragging_ = std::abs(moved.x()) + std::abs(moved.y()) > 6.0;
+            // Un clic un po' mosso resta un clic: diventa trascinamento solo oltre la soglia (PointerRules.h).
+            lassoDragging_ = draggedSincePress(pos, event->timestamp());
         }
         if (lassoDragging_ && (lassoPath_.empty() || QLineF(toScreen(lassoPath_.back()), pos).length() >= 3.0))
             lassoPath_.push_back(toWorld(pos));
@@ -2399,8 +2456,7 @@ void CadView::mouseReleaseEvent(QMouseEvent* event)
     // Maniglia trascinata: al rilascio (se il mouse si è spostato) il punto d'arrivo conferma la modifica.
     if (event->button() == Qt::LeftButton && gripDragArmed_) {
         gripDragArmed_ = false;
-        const QPointF moved = event->position() - leftPressPos_;
-        if (commands_.isActive() && std::hypot(moved.x(), moved.y()) > 4.0) {
+        if (commands_.isActive() && draggedSincePress(event->position(), event->timestamp())) {
             updateCursor(event->position());
             emit pointPicked(cursor_);
             update();
@@ -2418,14 +2474,16 @@ void CadView::mouseReleaseEvent(QMouseEvent* event)
             lassoPath_.clear();
             polygon.push_back(toWorld(event->position()));
             double area = 0.0;
-            BBox box;
+            std::vector<pointer::Px> stroke;
+            stroke.reserve(polygon.size());
             for (std::size_t i = 0; i < polygon.size(); ++i) {
                 const Vec2 a = polygon[i], b = polygon[(i + 1) % polygon.size()];
                 area += a.x * b.y - b.x * a.y;
-                box.expand(a);
+                const QPointF s = toScreen(a);
+                stroke.push_back({s.x(), s.y()});
             }
             area /= 2.0;
-            if (std::abs(area) < 0.2 * box.width() * box.height()) {
+            if (pointer::strokeIsStraight(stroke)) {
                 updateCursor(event->position());
                 emit pointPicked(cursor_);
             } else {
@@ -2493,6 +2551,13 @@ void CadView::mouseDoubleClickEvent(QMouseEvent* event)
     }
     // Nel modello, un doppio clic che non apre niente vale come un secondo clic (selezione rapida).
     secondPress();
+}
+
+bool CadView::draggedSincePress(QPointF pos, quint64 timestamp) const
+{
+    const QPointF moved = pos - leftPressPos_;
+    const long long held = timestamp >= leftPressStamp_ ? static_cast<long long>(timestamp - leftPressStamp_) : 0;
+    return pointer::isDrag(std::hypot(moved.x(), moved.y()), held);
 }
 
 const ViewportEntity* CadView::activeViewportEntity() const

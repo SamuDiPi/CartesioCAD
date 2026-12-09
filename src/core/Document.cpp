@@ -133,37 +133,8 @@ std::vector<const Entity*> Document::entitiesInRect(const BBox& rect, double min
 
 const Entity* Document::pick(Vec2 p, double tolerance) const
 {
-    // Prima i bordi e le linee (a parità vince l'ultimo disegnato, quello sopra); l'interno di tratteggi e
-    // immagini solo se lì non c'è altro: un clic su una linea sopra un tratteggio seleziona la linea.
-    const Entity* best = nullptr;
-    double bestDistance = tolerance;
-    const Entity* inside = nullptr;
-    double insideArea = 0.0;
-    for (const Entity* e : entitiesNear(p, tolerance)) {
-        if (!isSelectable(*e))
-            continue;
-        if (e->type() == EntityType::Hatch || e->type() == EntityType::Image) {
-            const double edge = e->Entity::distanceTo(p);
-            if (edge <= bestDistance) {
-                bestDistance = edge;
-                best = e;
-            } else if (e->distanceTo(p) <= 0.0) {
-                const BBox b = e->bounds();
-                const double area = b.isValid() ? b.width() * b.height() : 0.0;
-                if (!inside || area < insideArea) {   // il più piccolo che contiene il punto
-                    inside = e;
-                    insideArea = area;
-                }
-            }
-            continue;
-        }
-        const double d = e->distanceTo(p);
-        if (d <= bestDistance) {
-            bestDistance = d;
-            best = e;
-        }
-    }
-    return best ? best : inside;
+    const auto all = pickAll(p, tolerance);
+    return all.empty() ? nullptr : all.front();
 }
 
 std::vector<EntityId> Document::selectInRect(const BBox& rect, bool crossing) const
@@ -186,34 +157,49 @@ std::vector<EntityId> Document::selectInRect(const BBox& rect, bool crossing) co
 
 std::vector<const Entity*> Document::pickAll(Vec2 p, double tolerance) const
 {
-    // Stesso ordine di pick(): bordi e linee per distanza (a parità l'ultimo disegnato), poi gli interni di
-    // tratteggi e immagini dal più piccolo.
+    // Si prende quello che si vede sotto il mirino:
+    // - linee e bordi per distanza; fra quelli quasi alla stessa distanza vince l'ultimo disegnato (quello sopra);
+    // - testi e solidi si prendono in tutto il riquadro, ma contano come a metà mirino: una linea che passa
+    //   proprio sotto il cursore vince sul riquadro di un testo che la copre, e il testo vince sulle linee solo vicine;
+    // - l'interno di tratteggi e immagini solo se lì non c'è altro, dal più piccolo.
     struct Candidate {
         const Entity* e;
-        int group;      // 0 = bordo o linea, 1 = interno
+        int group;      // 0 = bordo, linea o riquadro di un testo, 1 = interno
         double key;     // distanza o area
         std::size_t order;
     };
     std::vector<Candidate> found;
     std::size_t order = 0;
+    double nearest = tolerance;
     for (const Entity* e : entitiesNear(p, tolerance)) {
         ++order;
         if (!isSelectable(*e))
             continue;
-        if (e->type() == EntityType::Hatch || e->type() == EntityType::Image) {
+        const EntityType type = e->type();
+        if (type == EntityType::Hatch || type == EntityType::Image) {
             const double edge = e->Entity::distanceTo(p);
             if (edge <= tolerance) {
                 found.push_back({e, 0, edge, order});
+                nearest = std::min(nearest, edge);
             } else if (e->distanceTo(p) <= 0.0) {
                 const BBox b = e->bounds();
                 found.push_back({e, 1, b.isValid() ? b.width() * b.height() : 0.0, order});
             }
             continue;
         }
-        const double d = e->distanceTo(p);
-        if (d <= tolerance)
-            found.push_back({e, 0, d, order});
+        double d = e->distanceTo(p);
+        if (d > tolerance)
+            continue;
+        if (d <= 0.0 && (type == EntityType::Text || type == EntityType::MText || type == EntityType::Solid))
+            d = 0.5 * tolerance;
+        found.push_back({e, 0, d, order});
+        nearest = std::min(nearest, d);
     }
+    // Distanze entro un dodicesimo del mirino (mezzo pixel con il mirino predefinito) valgono come uguali.
+    const double tie = nearest + tolerance / 12.0;
+    for (Candidate& c : found)
+        if (c.group == 0 && c.key <= tie)
+            c.key = nearest;
     std::stable_sort(found.begin(), found.end(), [](const Candidate& a, const Candidate& b) {
         if (a.group != b.group)
             return a.group < b.group;

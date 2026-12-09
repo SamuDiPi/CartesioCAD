@@ -96,20 +96,42 @@ void tangentPoints(const Prim& p, Vec2 base, std::vector<Vec2>& out)
             out.push_back(p.pointAt(a));
 }
 
+// Ordine fra snap alla stessa distanza: prima i punti propri dell'oggetto, poi quelli costruiti.
+int snapRank(SnapKind kind)
+{
+    switch (kind) {
+    case SnapKind::Endpoint: return 0;
+    case SnapKind::Intersection: return 1;
+    case SnapKind::Midpoint: return 2;
+    case SnapKind::Center: return 3;
+    case SnapKind::Node: return 4;
+    case SnapKind::Quadrant: return 5;
+    case SnapKind::Insertion: return 6;
+    case SnapKind::Perpendicular: return 7;
+    case SnapKind::Tangent: return 8;
+    case SnapKind::Nearest: return 9;
+    }
+    return 9;
+}
+
 } // namespace
 
-std::optional<SnapPoint> findSnap(const std::vector<const Entity*>& nearby, Vec2 cursor, double radius, int mode,
-                                  std::optional<Vec2> base)
+std::vector<SnapPoint> findSnaps(const std::vector<const Entity*>& nearby, Vec2 cursor, double radius, int mode,
+                                 std::optional<Vec2> base)
 {
-    std::optional<SnapPoint> best;
-    double bestDistance = radius;
-    // A parità di distanza vince il primo trovato: punti finali e centri prima delle intersezioni.
+    struct Found {
+        SnapPoint point;
+        double d;
+    };
+    std::vector<Found> found;
     const auto consider = [&](Vec2 p, SnapKind kind) {
         const double d = distance(p, cursor);
-        if (d < bestDistance || (!best && d <= bestDistance)) {
-            bestDistance = d;
-            best = SnapPoint{p, kind};
-        }
+        if (d > radius)
+            return;
+        for (const Found& f : found)   // lo stesso punto dato da due oggetti (un vertice comune) conta una volta
+            if (f.point.kind == kind && distance(f.point.position, p) <= 1e-9 * (1.0 + std::abs(p.x) + std::abs(p.y)))
+                return;
+        found.push_back({SnapPoint{p, kind}, d});
     };
 
     std::vector<SnapPoint> points;
@@ -122,63 +144,103 @@ std::optional<SnapPoint> findSnap(const std::vector<const Entity*>& nearby, Vec2
     }
 
     constexpr int geometric = Osnap::Intersection | Osnap::Perpendicular | Osnap::Tangent | Osnap::Nearest;
-    if ((mode & geometric) == 0)
-        return best;
+    if (mode & geometric) {
+        // Solo i tratti che passano vicino al cursore.
+        struct Near {
+            Prim prim;
+            std::size_t owner;
+        };
+        std::vector<Near> prims;
+        for (std::size_t i = 0; i < nearby.size(); ++i) {
+            if (!hasSnapGeometry(*nearby[i]))
+                continue;
+            std::vector<Prim> near;
+            nearby[i]->primsNear(cursor, radius, near);
+            for (const Prim& p : near)
+                prims.push_back({p, i});
+        }
 
-    // Solo i tratti che passano vicino al cursore.
-    struct Near {
-        Prim prim;
-        std::size_t owner;
-    };
-    std::vector<Near> prims;
-    for (std::size_t i = 0; i < nearby.size(); ++i) {
-        if (!hasSnapGeometry(*nearby[i]))
-            continue;
-        std::vector<Prim> near;
-        nearby[i]->primsNear(cursor, radius, near);
-        for (const Prim& p : near)
-            prims.push_back({p, i});
-    }
-
-    if (mode & Osnap::Intersection) {
-        for (std::size_t i = 0; i < prims.size(); ++i)
-            for (std::size_t j = i + 1; j < prims.size(); ++j)
-                if (prims[i].owner != prims[j].owner)
-                    for (Vec2 p : primIntersections(prims[i].prim, prims[j].prim))
-                        consider(p, SnapKind::Intersection);
-    }
-    if (base) {
-        std::vector<Vec2> points;
-        for (const Near& n : prims) {
-            points.clear();
-            if (mode & Osnap::Perpendicular) {
-                perpendicularFeet(n.prim, *base, points);
-                for (Vec2 p : points)
-                    if (distance(p, *base) > 1e-9)
-                        consider(p, SnapKind::Perpendicular);
-            }
-            points.clear();
-            if (mode & Osnap::Tangent) {
-                tangentPoints(n.prim, *base, points);
-                for (Vec2 p : points)
-                    consider(p, SnapKind::Tangent);
+        if (mode & Osnap::Intersection) {
+            for (std::size_t i = 0; i < prims.size(); ++i)
+                for (std::size_t j = i + 1; j < prims.size(); ++j)
+                    if (prims[i].owner != prims[j].owner)
+                        for (Vec2 p : primIntersections(prims[i].prim, prims[j].prim))
+                            consider(p, SnapKind::Intersection);
+        }
+        if (base) {
+            std::vector<Vec2> feet;
+            for (const Near& n : prims) {
+                feet.clear();
+                if (mode & Osnap::Perpendicular) {
+                    perpendicularFeet(n.prim, *base, feet);
+                    for (Vec2 p : feet)
+                        if (distance(p, *base) > 1e-9)
+                            consider(p, SnapKind::Perpendicular);
+                }
+                feet.clear();
+                if (mode & Osnap::Tangent) {
+                    tangentPoints(n.prim, *base, feet);
+                    for (Vec2 p : feet)
+                        consider(p, SnapKind::Tangent);
+                }
             }
         }
-    }
-    if (best || !(mode & Osnap::Nearest))
-        return best;
-
-    // Vicino: il punto dell'oggetto più vicino al cursore, solo se non c'è altro.
-    double nearest = radius;
-    for (const Near& n : prims) {
-        const Vec2 p = nearestOnPrim(n.prim, cursor);
-        const double d = distance(p, cursor);
-        if (d <= nearest) {
-            nearest = d;
-            best = SnapPoint{p, SnapKind::Nearest};
+        // Vicino: il punto dell'oggetto più vicino al cursore, solo se non c'è altro.
+        if (found.empty() && (mode & Osnap::Nearest)) {
+            std::optional<Found> nearest;
+            for (const Near& n : prims) {
+                const Vec2 p = nearestOnPrim(n.prim, cursor);
+                const double d = distance(p, cursor);
+                if (d <= radius && (!nearest || d <= nearest->d))
+                    nearest = Found{SnapPoint{p, SnapKind::Nearest}, d};
+            }
+            if (nearest)
+                found.push_back(*nearest);
         }
     }
-    return best;
+
+    std::stable_sort(found.begin(), found.end(), [](const Found& a, const Found& b) {
+        if (a.d != b.d)
+            return a.d < b.d;
+        return snapRank(a.point.kind) < snapRank(b.point.kind);
+    });
+    std::vector<SnapPoint> result;
+    result.reserve(found.size());
+    for (const Found& f : found)
+        result.push_back(f.point);
+    return result;
+}
+
+std::optional<SnapPoint> chooseSnap(const std::vector<SnapPoint>& candidates, Vec2 cursor, double tie,
+                                    const std::optional<SnapPoint>& held, double hold)
+{
+    if (candidates.empty())
+        return std::nullopt;
+    // Fra i punti quasi alla stessa distanza del più vicino (entro `tie`) vince il tipo più preciso.
+    const double nearest = distance(candidates.front().position, cursor);
+    const SnapPoint* best = &candidates.front();
+    for (const SnapPoint& c : candidates) {
+        if (distance(c.position, cursor) > nearest + tie)
+            break;   // sono in ordine di distanza
+        if (snapRank(c.kind) < snapRank(best->kind))
+            best = &c;
+    }
+    // Lo snap già mostrato resta finché un altro non è più vicino di `hold`: il marcatore non salta avanti e
+    // indietro fra due punti vicini. Vicino segue il cursore e non si tiene.
+    if (held && held->kind != SnapKind::Nearest && hold > 0.0)
+        for (const SnapPoint& c : candidates)
+            if (c.kind == held->kind && distance(c.position, held->position) <= 1e-9 * (1.0 + std::abs(c.position.x) + std::abs(c.position.y))) {
+                if (distance(best->position, cursor) >= distance(c.position, cursor) - hold)
+                    return c;
+                break;
+            }
+    return *best;
+}
+
+std::optional<SnapPoint> findSnap(const std::vector<const Entity*>& nearby, Vec2 cursor, double radius, int mode,
+                                  std::optional<Vec2> base)
+{
+    return chooseSnap(findSnaps(nearby, cursor, radius, mode, base), cursor);
 }
 
 } // namespace cartesio

@@ -27,6 +27,16 @@ constexpr int Default = Endpoint | Midpoint | Center | Node | Quadrant | Interse
 
 int snapBit(SnapKind kind);
 
+// Tutti i punti di snap entro `radius` dal cursore fra gli oggetti `nearby`, dal più vicino.
+// `base` è l'ultimo punto del comando: serve a Perpendicolare e Tangente.
+// Vicino c'è solo se non c'è nessun altro punto di snap nel raggio.
+std::vector<SnapPoint> findSnaps(const std::vector<const Entity*>& nearby, Vec2 cursor, double radius, int mode,
+                                 std::optional<Vec2> base = std::nullopt);
+// Lo snap da usare fra i candidati di findSnaps: il più vicino; fra quelli entro `tie` dal più vicino il tipo più
+// preciso (Fine, Intersezione, Medio, Centro...). `held` è lo snap mostrato finora: resta finché un altro non è
+// più vicino di `hold`, così il marcatore non sfarfalla fra due punti vicini.
+std::optional<SnapPoint> chooseSnap(const std::vector<SnapPoint>& candidates, Vec2 cursor, double tie = 0.0,
+                                    const std::optional<SnapPoint>& held = std::nullopt, double hold = 0.0);
 // Cerca il punto di snap più vicino al cursore entro `radius`, fra gli oggetti `nearby`.
 // `base` è l'ultimo punto del comando: serve a Perpendicolare e Tangente.
 // Vicino vale solo se non c'è nessun altro punto di snap nel raggio.
