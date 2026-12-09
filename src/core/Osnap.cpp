@@ -96,6 +96,9 @@ void tangentPoints(const Prim& p, Vec2 base, std::vector<Vec2>& out)
             out.push_back(p.pointAt(a));
 }
 
+// Tratti al massimo fra cui cercare intersezioni, perpendicolari e tangenti (i più vicini al cursore).
+constexpr std::size_t kMaxSnapPrims = 256;
+
 // Ordine fra snap alla stessa distanza: prima i punti propri dell'oggetto, poi quelli costruiti.
 int snapRank(SnapKind kind)
 {
@@ -126,12 +129,8 @@ std::vector<SnapPoint> findSnaps(const std::vector<const Entity*>& nearby, Vec2 
     std::vector<Found> found;
     const auto consider = [&](Vec2 p, SnapKind kind) {
         const double d = distance(p, cursor);
-        if (d > radius)
-            return;
-        for (const Found& f : found)   // lo stesso punto dato da due oggetti (un vertice comune) conta una volta
-            if (f.point.kind == kind && distance(f.point.position, p) <= 1e-9 * (1.0 + std::abs(p.x) + std::abs(p.y)))
-                return;
-        found.push_back({SnapPoint{p, kind}, d});
+        if (d <= radius)
+            found.push_back({SnapPoint{p, kind}, d});
     };
 
     std::vector<SnapPoint> points;
@@ -158,6 +157,20 @@ std::vector<SnapPoint> findSnaps(const std::vector<const Entity*>& nearby, Vec2 
             nearby[i]->primsNear(cursor, radius, near);
             for (const Prim& p : near)
                 prims.push_back({p, i});
+        }
+        // A zoom lontano nell'apertura entrano migliaia di tratti e le coppie da provare crescono col quadrato:
+        // si tengono i più vicini al cursore, che sono quelli che contano per lo snap.
+        if (prims.size() > kMaxSnapPrims) {
+            std::vector<std::pair<double, std::size_t>> byDistance;
+            byDistance.reserve(prims.size());
+            for (std::size_t i = 0; i < prims.size(); ++i)
+                byDistance.emplace_back(distance(nearestOnPrim(prims[i].prim, cursor), cursor), i);
+            std::nth_element(byDistance.begin(), byDistance.begin() + kMaxSnapPrims, byDistance.end());
+            std::vector<Near> kept;
+            kept.reserve(kMaxSnapPrims);
+            for (std::size_t i = 0; i < kMaxSnapPrims; ++i)
+                kept.push_back(prims[byDistance[i].second]);
+            prims = std::move(kept);
         }
 
         if (mode & Osnap::Intersection) {
@@ -204,10 +217,16 @@ std::vector<SnapPoint> findSnaps(const std::vector<const Entity*>& nearby, Vec2 
             return a.d < b.d;
         return snapRank(a.point.kind) < snapRank(b.point.kind);
     });
+    // Lo stesso punto dato da due oggetti (un vertice comune) conta una volta: dopo l'ordinamento sono vicini.
     std::vector<SnapPoint> result;
     result.reserve(found.size());
-    for (const Found& f : found)
+    for (const Found& f : found) {
+        const Vec2 p = f.point.position;
+        if (!result.empty() && result.back().kind == f.point.kind
+            && distance(result.back().position, p) <= 1e-9 * (1.0 + std::abs(p.x) + std::abs(p.y)))
+            continue;
         result.push_back(f.point);
+    }
     return result;
 }
 

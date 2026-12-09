@@ -1443,11 +1443,15 @@ bool MainWindow::runScript(const QString& path)
                     print(QStringLiteral("  sotto il clic: niente"));
                 QMouseEvent move(QEvent::MouseMove, s, g, Qt::NoButton, Qt::NoButton, Qt::NoModifier);
                 QCoreApplication::sendEvent(v, &move);
+                QElapsedTimer clickTimer;
+                clickTimer.start();
                 QMouseEvent press(QEvent::MouseButtonPress, s, g, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
                 QCoreApplication::sendEvent(v, &press);
                 QMouseEvent release(QEvent::MouseButtonRelease, s, g, Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
                 QCoreApplication::sendEvent(v, &release);
+                const double pressMs = clickTimer.nsecsElapsed() / 1e6;
                 QCoreApplication::processEvents();
+                print(QStringLiteral("  tempo del clic: %1 ms, con gli aggiornamenti in coda %2 ms").arg(pressMs, 0, 'f', 2).arg(clickTimer.nsecsElapsed() / 1e6, 0, 'f', 2));
                 print(tr("-CLICK %1,%2: %3 selezionati%4%5")
                           .arg(xy[0], xy[1])
                           .arg(d->selection().size())

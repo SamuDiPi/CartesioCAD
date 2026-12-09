@@ -79,6 +79,12 @@ void Document::ensureBounds() const
                 next.push_back(boundsCache_[i]);
                 continue;
             }
+            // Oltre la fine dei vecchi ingombri, con tutti i precedenti al loro posto: è un oggetto nuovo aggiunto in
+            // fondo (il caso di ogni punto cliccato in un comando), non serve cercarlo.
+            if (!mapped && i >= boundsCache_.size()) {
+                next.push_back({serial, e.bounds()});
+                continue;
+            }
             if (!mapped) {
                 bySerial.reserve(boundsCache_.size());
                 for (std::size_t k = 0; k < boundsCache_.size(); ++k)
@@ -591,23 +597,25 @@ void Document::addBlock(std::shared_ptr<BlockDef> block)
     ++revision_;
 }
 
+void Document::linkEntity(Entity& e)
+{
+    if (e.type() == EntityType::Insert) {
+        auto& insert = static_cast<InsertEntity&>(e);
+        insert.block = findBlock(insert.blockName);
+    } else if (e.type() == EntityType::Dimension) {
+        auto& dim = static_cast<DimensionEntity&>(e);
+        if (!dim.blockName.empty())
+            dim.block = findBlock(dim.blockName);
+    }
+}
+
 void Document::linkBlocks()
 {
-    const auto link = [this](Entity& e) {
-        if (e.type() == EntityType::Insert) {
-            auto& insert = static_cast<InsertEntity&>(e);
-            insert.block = findBlock(insert.blockName);
-        } else if (e.type() == EntityType::Dimension) {
-            auto& dim = static_cast<DimensionEntity&>(e);
-            if (!dim.blockName.empty())
-                dim.block = findBlock(dim.blockName);
-        }
-    };
     for (auto& e : entities_)
-        link(*e);
+        linkEntity(*e);
     for (auto& b : blocks_)
         for (auto& e : b->entities)
-            link(*e);
+            linkEntity(*e);
 }
 
 // -------------------------------------------------------------------- modifiche
@@ -984,15 +992,20 @@ void Document::apply(const Step& step, bool forward)
     // Avanti: prima le tabelle (es. il layer nuovo), poi gli oggetti; indietro al contrario.
     if (forward && step.tablesAfter)
         restoreTables(*step.tablesAfter);
-    applyEntities(step, forward);
+    std::vector<Entity*> placed;
+    applyEntities(step, forward, &placed);
     if (!forward && step.tablesBefore)
         restoreTables(*step.tablesBefore);
-    // Gli oggetti rimessi possono puntare a definizioni di blocco vecchie: si ricollegano.
-    if (!step.added.empty() || !step.removed.empty() || step.tablesAfter)
+    // Gli oggetti rimessi possono puntare a definizioni di blocco vecchie: si ricollegano. Se le tabelle non sono
+    // cambiate bastano gli oggetti appena messi (su un disegno grande ricollegarli tutti a ogni punto si sente).
+    if (step.tablesAfter || step.tablesBefore)
         linkBlocks();
+    else
+        for (Entity* e : placed)
+            linkEntity(*e);
 }
 
-void Document::applyEntities(const Step& step, bool forward)
+void Document::applyEntities(const Step& step, bool forward, std::vector<Entity*>* placed)
 {
     if (!step.orderAfter.empty()) {   // DRAWORDER
         setOrder(forward ? step.orderAfter : step.orderBefore);
@@ -1011,14 +1024,18 @@ void Document::applyEntities(const Step& step, bool forward)
     // un oggetto coperto poteva finire sopra gli altri).
     std::vector<std::pair<std::size_t, const Entity*>> positioned;
     std::vector<const Entity*> appended;
-    std::unordered_map<EntityId, std::size_t> position;
-    for (std::size_t i = 0; i < entities_.size(); ++i)
-        position.emplace(entities_[i]->id(), i);
+    // Posizione degli oggetti modificati: dall'indice degli id (le sostituzioni sul posto non lo cambiano).
+    const bool indexWasCurrent = idRevision_ == revision_ && idIndex_.size() == entities_.size();
+    if (!removeIds.empty() && !indexWasCurrent)
+        rebuildIdIndex();
     for (std::size_t i = 0; i < toInsert.size(); ++i) {
         const auto& e = toInsert[i];
         if (removeIds.erase(e->id())) {
-            if (const auto it = position.find(e->id()); it != position.end()) {
+            if (const auto it = idIndex_.find(e->id());
+                it != idIndex_.end() && it->second < entities_.size() && entities_[it->second]->id() == e->id()) {
                 entities_[it->second] = e->clone();   // modifica: resta al suo posto
+                if (placed)
+                    placed->push_back(entities_[it->second].get());
                 continue;
             }
         }
@@ -1030,13 +1047,31 @@ void Document::applyEntities(const Step& step, bool forward)
     if (!removeIds.empty())
         std::erase_if(entities_, [&](const std::unique_ptr<Entity>& x) { return removeIds.count(x->id()) > 0; });
     std::sort(positioned.begin(), positioned.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
-    for (const auto& [at, e] : positioned)
+    // L'indice degli id resta valido se si è solo sostituito sul posto o aggiunto in fondo: si aggiorna invece di
+    // rifarlo da capo alla prossima ricerca.
+    const bool keepIndex = (indexWasCurrent || idRevision_ == revision_) && idIndex_.size() == entities_.size()
+                           && removeIds.empty() && positioned.empty();
+    std::vector<EntityId> placedIds;
+    for (const auto& [at, e] : positioned) {
         entities_.insert(entities_.begin() + static_cast<std::ptrdiff_t>(std::min(at, entities_.size())), e->clone());
-    for (const Entity* e : appended)
+        placedIds.push_back(e->id());
+    }
+    for (const Entity* e : appended) {
         entities_.push_back(e->clone());
+        if (keepIndex)
+            idIndex_[e->id()] = entities_.size() - 1;
+        if (placed)
+            placed->push_back(entities_.back().get());
+    }
 
     ++revision_;
     ++entityRevision_;   // solo oggetti
+    if (keepIndex && idIndex_.size() == entities_.size())
+        idRevision_ = revision_;
+    if (placed)
+        for (EntityId id : placedIds)   // rimessi in mezzo: i puntatori si prendono a elenco fermo
+            if (const Entity* e = find(id))
+                placed->push_back(const_cast<Entity*>(e));
 }
 
 void Document::removeById(EntityId id)

@@ -542,7 +542,8 @@ private:
     void setOrder(const std::vector<EntityId>& order);
 
     void apply(const Step& step, bool forward);
-    void applyEntities(const Step& step, bool forward);
+    void applyEntities(const Step& step, bool forward, std::vector<Entity*>* placed = nullptr);
+    void linkEntity(Entity& e);
     void removeById(EntityId id);
     void prepareNew(Entity& e);
 
