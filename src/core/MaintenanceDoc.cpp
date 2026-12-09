@@ -889,12 +889,8 @@ std::string programCsv(const Plan& plan)
 {
     const auto cell = [](std::string s) {
         std::replace(s.begin(), s.end(), '\n', ' ');
-        if (s.find_first_of(";\"") == std::string::npos)
-            return s;
-        std::string q = "\"";
-        for (char c : s)
-            q += c == '"' ? std::string("\"\"") : std::string(1, c);
-        return q + "\"";
+        std::replace(s.begin(), s.end(), '\r', ' ');
+        return csvCell(std::move(s));
     };
     std::string out = "\xEF\xBB\xBF" "Codice;Unità tecnologica;Elemento manutenibile;Tipo;Attività;Descrizione;Tipologia;Frequenza;"
                       "Esecutore;Ditte;Elementi dell'opera\r\n";

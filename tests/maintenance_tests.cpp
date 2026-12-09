@@ -235,6 +235,32 @@ void testLicenses()
     CHECK(contains(licenseProblem("boh"), "non riconosciuta"));
 }
 
+// Una libreria ricevuta da altri non deve far eseguire formule a chi apre il CSV esportato (CWE-1236).
+void testCsvFormulas()
+{
+    CHECK(csvCell("=HYPERLINK(\"http://x\")") == "\"'=HYPERLINK(\"\"http://x\"\")\"");
+    CHECK(csvCell("+QG1") == "'+QG1" && csvCell("-1") == "'-1" && csvCell("@SUM(A1)") == "'@SUM(A1)");
+    CHECK(csvCell("\t=1") == "'\t=1" && csvCell("Quadro +QG1") == "Quadro +QG1" && csvCell("a;b") == "\"a;b\"");
+
+    Library lib = builtinLibrary();
+    lib.cards[0].name = "=cmd|' /C calc'!A0";
+    lib.cards[0].description = "+39 sempre";
+    lib.cards[0].controls[0].description = "-2 gradi; @nota";
+    lib.units[0].name = "@Quadri";
+    const std::string csv = libraryToCsv(lib);
+    for (const char* bad : {";=", ";\"=", ";+", ";\"+", ";-", ";\"-", ";@", ";\"@", "\n=", "\n+", "\n-", "\n@"})
+        CHECK(!contains(csv, bad));
+    Library back;
+    std::string err;
+    CHECK(libraryFromCsv(csv, back, &err));
+    back.name = lib.name;
+    back.source = lib.source;
+    back.author = lib.author;
+    back.license = lib.license;
+    back.notes = lib.notes;
+    CHECK(libraryToJson(back) == libraryToJson(lib));
+}
+
 void testProposeElements()
 {
     DrawingFacts f;
@@ -494,6 +520,7 @@ int main()
     testCards();
     testLibraries();
     testLicenses();
+    testCsvFormulas();
     testProposeElements();
     testCheck();
     testDocument();

@@ -795,6 +795,19 @@ Library mergeLibraries(const std::vector<const Library*>& libs)
 
 namespace {
 
+bool formulaStart(std::string_view s)
+{
+    return !s.empty() && std::string_view("=+-@\t\r").find(s.front()) != std::string_view::npos;
+}
+
+// Toglie l'apostrofo che csvCell mette davanti alle celle che sembrerebbero formule.
+std::string unguardCell(std::string s)
+{
+    if (s.size() > 1 && s.front() == '\'' && formulaStart(std::string_view(s).substr(1)))
+        s.erase(0, 1);
+    return s;
+}
+
 std::vector<std::vector<std::string>> parseCsv(std::string_view text, char sep)
 {
     std::vector<std::vector<std::string>> rows;
@@ -820,14 +833,14 @@ std::vector<std::vector<std::string>> parseCsv(std::string_view text, char sep)
             quoted = true;
             any = true;
         } else if (c == sep) {
-            row.push_back(trim(cell));
+            row.push_back(unguardCell(trim(cell)));
             cell.clear();
             any = true;
         } else if (c == '\n' || c == '\r') {
             if (c == '\r' && i + 1 < text.size() && text[i + 1] == '\n')
                 ++i;
             if (any || !cell.empty()) {
-                row.push_back(trim(cell));
+                row.push_back(unguardCell(trim(cell)));
                 rows.push_back(std::move(row));
             }
             row.clear();
@@ -839,20 +852,10 @@ std::vector<std::vector<std::string>> parseCsv(std::string_view text, char sep)
         }
     }
     if (any || !cell.empty()) {
-        row.push_back(trim(cell));
+        row.push_back(unguardCell(trim(cell)));
         rows.push_back(std::move(row));
     }
     return rows;
-}
-
-std::string csvCell(std::string s)
-{
-    if (s.find_first_of(";\"\n\r") == std::string::npos)
-        return s;
-    std::string q = "\"";
-    for (char c : s)
-        q += c == '"' ? std::string("\"\"") : std::string(1, c);
-    return q + "\"";
 }
 
 const char* kCsvColumns[] = {"tipo", "unita", "scheda", "nome", "descrizione", "tipologia", "frequenza", "esecutore", "ditte",
@@ -860,6 +863,18 @@ const char* kCsvColumns[] = {"tipo", "unita", "scheda", "nome", "descrizione", "
                              "riferimenti", "parole"};
 
 } // namespace
+
+std::string csvCell(std::string s)
+{
+    if (formulaStart(s))
+        s.insert(0, 1, '\'');
+    if (s.find_first_of(";\"\n\r") == std::string::npos)
+        return s;
+    std::string q = "\"";
+    for (char c : s)
+        q += c == '"' ? std::string("\"\"") : std::string(1, c);
+    return q + "\"";
+}
 
 bool libraryFromCsv(std::string_view text, Library& out, std::string* error)
 {

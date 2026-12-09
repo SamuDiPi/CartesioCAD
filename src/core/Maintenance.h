@@ -143,6 +143,9 @@ std::string libraryToJson(const Library& lib);
 // Libreria da CSV (una riga per voce, colonna "tipo"; separatore ";" o ","); fonte e licenza vanno indicate a parte.
 bool libraryFromCsv(std::string_view text, Library& out, std::string* error);
 std::string libraryToCsv(const Library& lib);
+// Cella CSV (separatore ";") sicura da aprire nei fogli di calcolo: tra virgolette se serve, e con un apostrofo davanti
+// se comincia con = + - @ tabulazione o a capo, che il foglio leggerebbe come formula (CWE-1236). L'importazione lo toglie.
+std::string csvCell(std::string s);
 // "" se la licenza dichiarata permette l'uso; altrimenti il motivo (licenza mancante, riservata o non riconosciuta).
 std::string licenseProblem(std::string_view license);
 // Problemi della libreria (codici ripetuti, unità mancanti, collegamenti a voci che non ci sono...); `known` sono le
