@@ -1,0 +1,1776 @@
+{
+  "unita": [
+    {
+      "id": "fotovoltaico",
+      "nome": "Impianto fotovoltaico",
+      "descrizione": "Impianto che trasforma la radiazione solare in energia elettrica e la cede all'impianto dell'edificio o alla rete. Comprende i moduli con le strutture di sostegno, i cavi e i quadri lato corrente continua, gli inverter, il dispositivo di interfaccia, l'eventuale sistema di accumulo e il monitoraggio della produzione.",
+      "requisiti": [
+        {
+          "nome": "Rispetto delle regole di connessione",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "L'impianto deve funzionare in parallelo con la rete secondo le regole del gestore e le condizioni del contratto di connessione.",
+          "prestazioni": "Si ottiene con apparecchi conformi, regolazioni uguali a quelle dichiarate al gestore e prove periodiche delle protezioni; si verifica con i rapporti di prova e il registro dell'impianto.",
+          "livello_minimo": "Regolazioni e prove conformi alle regole del gestore di rete e alle norme tecniche applicabili."
+        },
+        {
+          "nome": "Sicurezza degli interventi sull'impianto",
+          "classe_requisiti": "Sicurezza d'intervento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Chi interviene sull'impianto deve poter mettere fuori tensione le parti su cui lavora, sapendo che i moduli restano in tensione finché sono illuminati.",
+          "prestazioni": "Si ottiene con sezionatori lato corrente continua e alternata accessibili, segnaletica di avvertimento sui quadri e sugli accessi e schemi aggiornati; si verifica a vista e con la prova di manovra.",
+          "livello_minimo": "Sezionamento possibile da posizione sicura e segnaletica presente come da progetto."
+        }
+      ]
+    },
+    {
+      "id": "ricarica-veicoli",
+      "nome": "Ricarica dei veicoli elettrici",
+      "descrizione": "Impianto per la ricarica dei veicoli elettrici, privato o aperto al pubblico. Comprende le stazioni di ricarica a parete e su colonnina, le linee e le protezioni dedicate e il sistema che gestisce la potenza disponibile fra i punti di ricarica e gli altri carichi.",
+      "requisiti": [
+        {
+          "nome": "Protezione dei circuiti di ricarica",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Ogni punto di ricarica deve essere alimentato da un circuito dedicato e protetto contro i sovraccarichi, i cortocircuiti e i contatti indiretti, anche con correnti di guasto continue.",
+          "prestazioni": "Si ottiene con le protezioni di progetto a monte o a bordo della stazione; si verifica con la prova dei differenziali e il controllo delle regolazioni.",
+          "livello_minimo": "Protezioni del tipo e delle caratteristiche di progetto, intervento corretto alla prova."
+        },
+        {
+          "nome": "Compatibilità con la potenza disponibile",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "La ricarica non deve far superare la potenza disponibile della fornitura né la portata delle linee.",
+          "prestazioni": "Si ottiene con la limitazione della corrente impostata sulle stazioni o con il sistema di gestione dei carichi; si verifica con le letture dei consumi e l'assenza di interventi del limitatore del contatore.",
+          "livello_minimo": "Nessun superamento della potenza contrattuale e della portata delle linee nei valori di progetto."
+        }
+      ]
+    },
+    {
+      "id": "terra",
+      "nome": "Impianto di terra ed equipotenziale",
+      "descrizione": "Insieme di dispersori, conduttori di terra, collettori, conduttori di protezione e collegamenti equipotenziali che porta a terra le masse e le masse estranee. Insieme alle protezioni dei circuiti assicura la protezione delle persone contro i contatti indiretti.",
+      "requisiti": [
+        {
+          "nome": "Coordinamento con le protezioni",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto di terra deve essere coordinato con i dispositivi di protezione in modo che un guasto verso terra provochi l'apertura del circuito prima che le tensioni di contatto diventino pericolose.",
+          "prestazioni": "Si ottiene con una resistenza di terra e una continuità dei conduttori adeguate; si verifica con la misura della resistenza di terra o dell'impedenza dell'anello di guasto e con la prova dei differenziali.",
+          "livello_minimo": "Valori di progetto, comunque entro i limiti delle norme tecniche applicabili."
+        }
+      ]
+    },
+    {
+      "id": "lps",
+      "nome": "Protezione contro i fulmini",
+      "descrizione": "Impianto che protegge la struttura, le persone e gli impianti interni dagli effetti dei fulmini: captatori, calate, dispersori e limitatori di sovratensione sulle linee entranti. La sua necessità e la sua estensione derivano dalla valutazione del rischio.",
+      "requisiti": [
+        {
+          "nome": "Efficienza della protezione contro i fulmini",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le misure di protezione devono restare quelle previste dalla valutazione del rischio per tutta la vita dell'opera.",
+          "prestazioni": "Si ottiene mantenendo integri e collegati captatori, calate, dispersori e limitatori; si verifica con i controlli periodici e dopo ogni fulminazione o modifica della struttura.",
+          "livello_minimo": "Misure di protezione uguali a quelle della valutazione del rischio e del progetto."
+        }
+      ]
+    },
+    {
+      "id": "automazione",
+      "nome": "Automazione dell'edificio",
+      "descrizione": "Sistema che comanda e controlla luci, tapparelle, clima, carichi e allarmi tecnici attraverso un bus di comando comune. Comprende la linea bus con gli alimentatori, i sensori e le pulsantiere, gli attuatori e il sistema di supervisione e programmazione.",
+      "requisiti": [
+        {
+          "nome": "Comando di riserva",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Le funzioni essenziali (luci delle vie di passaggio, tapparelle, carichi principali) devono restare comandabili anche se la supervisione o la rete dati non funzionano.",
+          "prestazioni": "Si ottiene con comandi locali sul bus indipendenti dalla supervisione e con comandi manuali sugli attuatori; si verifica con la prova a supervisione spenta.",
+          "livello_minimo": "Funzioni essenziali comandabili localmente come previsto in progetto."
+        },
+        {
+          "nome": "Documentazione della programmazione",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Gestione",
+          "descrizione": "La configurazione del sistema (indirizzi, funzioni, scenari, parametri) deve essere documentata e conservata in modo da poter ripristinare o modificare il sistema anche da un tecnico diverso dall'installatore.",
+          "prestazioni": "Si ottiene con la copia del progetto di programmazione, l'elenco dei dispositivi e gli schemi consegnati al committente; si verifica controllando che la copia corrisponda al sistema installato.",
+          "livello_minimo": "Copia aggiornata dopo ogni modifica, conservata dal committente."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "fotovoltaico",
+      "nome": "Moduli fotovoltaici e strutture di sostegno",
+      "unita": "fotovoltaico",
+      "descrizione": "Moduli che convertono la radiazione solare in corrente continua, collegati in stringhe, con le strutture che li fissano alla copertura, alla facciata o al terreno. Le strutture metalliche sono collegate a terra dove previsto dal progetto.",
+      "uso": "Sui moduli non si cammina, non si appoggiano oggetti e non si creano ombre con nuove installazioni vicine. La pulizia si fa con acqua e mezzi non abrasivi, senza detergenti aggressivi, e da personale con le protezioni per i lavori in quota. I moduli producono tensione appena illuminati: non si scollegano e non si toccano i connettori.",
+      "requisiti": [
+        {
+          "nome": "Produzione coerente con l'irraggiamento",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il campo fotovoltaico deve produrre l'energia attesa in rapporto all'irraggiamento e alla temperatura.",
+          "prestazioni": "Si ottiene con moduli puliti, integri e senza ombreggiamenti; si verifica confrontando la produzione con quella attesa e le stringhe fra loro.",
+          "livello_minimo": "Produzione coerente con i valori di progetto, tenuto conto del degrado dichiarato nelle istruzioni del costruttore."
+        },
+        {
+          "nome": "Integrità dei moduli",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Vetro, cornice, cassetta di giunzione e retro dei moduli devono restare integri per mantenere l'isolamento e la tenuta all'acqua.",
+          "prestazioni": "Si ottiene con un'installazione corretta e la sostituzione dei moduli danneggiati; si verifica con il controllo a vista e, dove serve, con la termografia.",
+          "livello_minimo": "Nessuna rottura del vetro, delaminazione o cassetta di giunzione aperta."
+        },
+        {
+          "nome": "Stabilità delle strutture",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Strutture e fissaggi devono resistere al peso proprio, al vento e alla neve senza deformazioni.",
+          "prestazioni": "Si ottiene con strutture e ancoraggi dimensionati in progetto e serraggi mantenuti; si verifica con il controllo dei fissaggi e della corrosione.",
+          "livello_minimo": "Fissaggi serrati, nessuna deformazione o corrosione passante; valori di serraggio secondo le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Calo della produzione", "descrizione": "Energia prodotta inferiore all'attesa a parità di irraggiamento." },
+        { "nome": "Sporcizia e ombreggiamenti", "descrizione": "Polvere, foglie, guano o nuove ombre che riducono la luce sui moduli." },
+        { "nome": "Moduli danneggiati", "descrizione": "Vetro rotto, delaminazione, macchie scure o punti caldi sulle celle." },
+        { "nome": "Fissaggi allentati o corrosi", "descrizione": "Morsetti, staffe o bulloni allentati, deformati o con ruggine." },
+        { "nome": "Infiltrazioni nella copertura", "descrizione": "Acqua che entra dagli ancoraggi o dalle forature della copertura sotto i moduli." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della produzione",
+          "descrizione": "Lettura dell'energia prodotta sul display o sul sistema di monitoraggio e confronto con lo stesso periodo degli anni precedenti; un calo evidente si segnala al manutentore.",
+          "tipologia": "Controllo",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Produzione coerente con l'irraggiamento"],
+          "anomalie": ["Calo della produzione"]
+        },
+        {
+          "nome": "Controllo a vista del campo",
+          "descrizione": "Controllo dello stato dei moduli, della pulizia, delle ombre, delle strutture, dei fissaggi e degli ancoraggi alla copertura.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Integrità dei moduli", "Stabilità delle strutture"],
+          "anomalie": ["Sporcizia e ombreggiamenti", "Moduli danneggiati", "Fissaggi allentati o corrosi", "Infiltrazioni nella copertura"]
+        },
+        {
+          "nome": "Termografia dei moduli",
+          "descrizione": "Ripresa termografica del campo in esercizio con buon irraggiamento per individuare celle, diodi o connessioni surriscaldati.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Integrità dei moduli", "Produzione coerente con l'irraggiamento"],
+          "anomalie": ["Moduli danneggiati", "Calo della produzione"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei moduli",
+          "descrizione": "Lavaggio dei moduli con acqua demineralizzata e spazzole morbide, nelle ore fresche, secondo le istruzioni del costruttore; la frequenza dipende dal luogo e dall'inclinazione.",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Serraggio e ripristino delle strutture",
+          "descrizione": "Serraggio dei fissaggi, trattamento delle parti corrose e sostituzione dei componenti deformati.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Sostituzione dei moduli",
+          "descrizione": "Sostituzione dei moduli guasti con altri di caratteristiche elettriche compatibili con la stringa, a stringa sezionata.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista; Tecnico fotovoltaico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore dei moduli e delle strutture; progetto dell'impianto.",
+      "parole": "fotovoltaic; modulo fotovoltaic; pannell solar; campo fotovoltaic; generatore fotovoltaic"
+    },
+    {
+      "id": "inverter-fv",
+      "nome": "Inverter",
+      "unita": "fotovoltaico",
+      "descrizione": "Convertitore che trasforma la corrente continua del campo fotovoltaico in corrente alternata sincronizzata con la rete e ne insegue il punto di massima potenza. Spesso contiene anche il controllo dell'isolamento del campo e la protezione di interfaccia.",
+      "uso": "L'inverter va lasciato in un luogo aerato, senza oggetti che coprano le prese d'aria. Le segnalazioni e i codici di allarme si leggono sul display o sull'applicazione di monitoraggio e si comunicano al manutentore. Non si apre l'involucro e non si spegne scollegando i connettori: si usano i sezionatori nell'ordine indicato dal costruttore.",
+      "requisiti": [
+        {
+          "nome": "Conversione efficiente",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "L'inverter deve convertire l'energia del campo con il rendimento dichiarato e senza limitazioni non previste.",
+          "prestazioni": "Si ottiene con ventilazione efficiente e temperatura ambiente entro i limiti; si verifica con i dati di produzione e l'assenza di riduzioni di potenza per temperatura.",
+          "livello_minimo": "Rendimento e potenza secondo le istruzioni del costruttore."
+        },
+        {
+          "nome": "Dissipazione del calore",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il calore prodotto deve essere smaltito senza superare le temperature ammesse dai componenti.",
+          "prestazioni": "Si ottiene con dissipatori e ventole puliti e spazi liberi attorno all'apparecchio; si verifica a vista e con le temperature lette dall'inverter.",
+          "livello_minimo": "Distanze e temperature secondo le istruzioni del costruttore."
+        },
+        {
+          "nome": "Sorveglianza dell'isolamento",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'inverter deve segnalare o impedire il funzionamento con l'isolamento verso terra del campo ridotto.",
+          "prestazioni": "Si ottiene con il controllo di isolamento integrato attivo; si verifica con la lettura degli eventi registrati e la misura dell'isolamento del campo.",
+          "livello_minimo": "Funzione attiva con la soglia indicata dal costruttore e dalle norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Allarmi o arresti dell'inverter", "descrizione": "Codici di errore, spie rosse o arresti ripetuti dell'apparecchio." },
+        { "nome": "Surriscaldamento", "descrizione": "Riduzioni di potenza per temperatura, dissipatori caldi o ventole ferme." },
+        { "nome": "Guasto di isolamento", "descrizione": "Segnalazione di isolamento basso del campo o di corrente di dispersione." },
+        { "nome": "Rumori anomali", "descrizione": "Ronzii o vibrazioni più forti del solito." },
+        { "nome": "Comunicazione assente", "descrizione": "L'inverter non trasmette i dati al sistema di monitoraggio." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle segnalazioni",
+          "descrizione": "Lettura del display o dell'applicazione: stato di funzionamento, potenza istantanea e allarmi attivi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Conversione efficiente"],
+          "anomalie": ["Allarmi o arresti dell'inverter", "Comunicazione assente"]
+        },
+        {
+          "nome": "Controllo funzionale",
+          "descrizione": "Lettura del registro eventi, controllo delle temperature, delle ventole, delle prese d'aria, dei serraggi dei morsetti e della versione del firmware.",
+          "tipologia": "Controllo",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Dissipazione del calore", "Sorveglianza dell'isolamento"],
+          "anomalie": ["Surriscaldamento", "Guasto di isolamento", "Rumori anomali"]
+        },
+        {
+          "nome": "Termografia dei collegamenti",
+          "descrizione": "Ripresa termografica dei morsetti lato corrente continua e alternata sotto carico.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Dissipazione del calore"],
+          "anomalie": ["Surriscaldamento"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia di filtri e dissipatori",
+          "descrizione": "Pulizia delle prese d'aria, dei filtri e dei dissipatori con l'apparecchio fuori servizio.",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Aggiornamento del firmware",
+          "descrizione": "Installazione degli aggiornamenti forniti dal costruttore, mantenendo le regolazioni richieste dal gestore di rete.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Sostituzione dell'inverter o delle sue parti",
+          "descrizione": "Sostituzione di ventole, schede o dell'intero apparecchio con uno compatibile e con le stesse regolazioni di rete, aggiornando la documentazione dell'impianto.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista; Tecnico fotovoltaico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; regole del gestore di rete.",
+      "parole": "inverter; inverter fotovoltaic; microinverter; convertitore static; convertitore fotovoltaic"
+    },
+    {
+      "id": "quadri-fv",
+      "nome": "Quadri di campo e di parallelo stringhe",
+      "unita": "fotovoltaico",
+      "descrizione": "Quadri sul lato in corrente continua che raccolgono le stringhe, con fusibili di stringa, sezionatori, limitatori di sovratensione ed eventuali misure di corrente. Possono essere all'aperto, vicino ai moduli, o all'interno vicino all'inverter.",
+      "uso": "I quadri restano chiusi; li aprono solo persone esperte o avvertite, sapendo che le parti in corrente continua restano in tensione con il sezionatore aperto finché i moduli sono illuminati. I sezionatori in corrente continua si manovrano solo dopo aver fermato l'inverter.",
+      "requisiti": [
+        {
+          "nome": "Sezionamento sicuro in corrente continua",
+          "classe_requisiti": "Sicurezza d'intervento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I dispositivi di sezionamento devono interrompere e separare le stringhe in corrente continua alla tensione massima del campo.",
+          "prestazioni": "Si ottiene con apparecchi adatti alla corrente continua e alla tensione del campo; si verifica con la prova di manovra.",
+          "livello_minimo": "Apparecchi con le caratteristiche di progetto, manovra regolare."
+        },
+        {
+          "nome": "Tenuta dell'involucro",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "L'involucro deve proteggere gli apparecchi da acqua, polvere, raggi solari e animali.",
+          "prestazioni": "Si ottiene con guarnizioni, pressacavi e coperchi integri; si verifica a vista.",
+          "livello_minimo": "Grado di protezione di progetto mantenuto."
+        },
+        {
+          "nome": "Protezione delle stringhe",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Fusibili e limitatori devono proteggere le stringhe dalle correnti inverse e dalle sovratensioni.",
+          "prestazioni": "Si ottiene con fusibili e limitatori del tipo di progetto ed efficienti; si verifica con il controllo dei fusibili, degli indicatori e delle correnti di stringa.",
+          "livello_minimo": "Componenti del tipo e delle caratteristiche di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Fusibile di stringa interrotto", "descrizione": "Stringa senza corrente per l'intervento del fusibile." },
+        { "nome": "Condensa o infiltrazioni", "descrizione": "Acqua o umidità all'interno del quadro." },
+        { "nome": "Morsetti surriscaldati", "descrizione": "Collegamenti allentati, anneriti o caldi." },
+        { "nome": "Limitatore a fine vita", "descrizione": "Indicatore del limitatore di sovratensione in posizione di guasto." },
+        { "nome": "Involucro danneggiato", "descrizione": "Coperchio, guarnizioni o pressacavi rotti o degradati dal sole." }
+      ],
+      "controlli": [
+        {
+          "nome": "Ispezione del quadro",
+          "descrizione": "Controllo dell'involucro, delle guarnizioni, dei pressacavi, della condensa, dei fusibili e degli indicatori dei limitatori.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Tenuta dell'involucro", "Protezione delle stringhe"],
+          "anomalie": ["Condensa o infiltrazioni", "Involucro danneggiato", "Limitatore a fine vita", "Fusibile di stringa interrotto"]
+        },
+        {
+          "nome": "Misura delle correnti e tensioni di stringa",
+          "descrizione": "Misura della tensione a vuoto e della corrente di ciascuna stringa e confronto fra stringhe uguali.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Protezione delle stringhe"],
+          "anomalie": ["Fusibile di stringa interrotto"]
+        },
+        {
+          "nome": "Serraggi e prova dei sezionatori",
+          "descrizione": "Controllo dei serraggi dei morsetti, ripresa termografica sotto carico e prova di manovra dei sezionatori a inverter fermo.",
+          "tipologia": "Prova",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Sezionamento sicuro in corrente continua", "Sicurezza degli interventi sull'impianto"],
+          "anomalie": ["Morsetti surriscaldati"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione di fusibili e cartucce",
+          "descrizione": "Sostituzione dei fusibili di stringa e delle cartucce dei limitatori con altri dello stesso tipo, a stringhe sezionate e dopo aver cercato la causa.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Ripristino dell'involucro",
+          "descrizione": "Sostituzione di guarnizioni, pressacavi e coperchi danneggiati e asciugatura dell'interno.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore del quadro e degli apparecchi; schema dell'impianto.",
+      "parole": "quadro di campo; quadri di campo; quadro di parallelo; parallelo stringh; quadro stringh; string box; quadro lato cc; quadro cc"
+    },
+    {
+      "id": "interfaccia-fv",
+      "nome": "Dispositivo e protezione di interfaccia",
+      "unita": "fotovoltaico",
+      "descrizione": "Protezione che sorveglia tensione e frequenza della rete e, quando escono dai limiti o la rete manca, separa l'impianto di produzione aprendo il dispositivo di interfaccia. Può essere un relè separato con un interruttore o un contattore, oppure una funzione integrata nell'inverter.",
+      "uso": "Le regolazioni della protezione di interfaccia sono fissate dal gestore di rete e non si cambiano. Il dispositivo non si esclude né si ponticella. Gli interventi si leggono dal registro eventi e si segnalano al manutentore se ripetuti.",
+      "requisiti": [
+        {
+          "nome": "Intervento della protezione di interfaccia",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La protezione deve separare l'impianto dalla rete entro i limiti di tensione, frequenza e tempo stabiliti.",
+          "prestazioni": "Si ottiene con regolazioni uguali a quelle richieste; si verifica con la prova strumentale delle soglie e dei tempi.",
+          "livello_minimo": "Soglie e tempi secondo le regole del gestore di rete."
+        },
+        {
+          "nome": "Apertura del dispositivo di interfaccia",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il dispositivo comandato deve aprire al comando della protezione e alla mancanza di alimentazione ausiliaria.",
+          "prestazioni": "Si ottiene con un dispositivo efficiente e una logica di comando a sicurezza positiva; si verifica con la prova di sgancio.",
+          "livello_minimo": "Apertura a ogni prova di sgancio."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Regolazioni non conformi", "descrizione": "Soglie o tempi diversi da quelli richiesti dal gestore." },
+        { "nome": "Mancata apertura", "descrizione": "Il dispositivo non apre al comando della protezione." },
+        { "nome": "Interventi ripetuti", "descrizione": "Distacchi frequenti dell'impianto senza disservizi evidenti della rete." },
+        { "nome": "Alimentazione ausiliaria guasta", "descrizione": "Batteria tampone o alimentatore del relè esauriti o guasti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Lettura degli interventi",
+          "descrizione": "Controllo delle segnalazioni del relè o dell'inverter e del numero di distacchi registrati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [],
+          "anomalie": ["Interventi ripetuti"]
+        },
+        {
+          "nome": "Prova di sgancio",
+          "descrizione": "Prova di apertura del dispositivo comandata dalla protezione e per mancanza dell'alimentazione ausiliaria.",
+          "tipologia": "Prova",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Apertura del dispositivo di interfaccia"],
+          "anomalie": ["Mancata apertura", "Alimentazione ausiliaria guasta"]
+        },
+        {
+          "nome": "Verifica della protezione di interfaccia",
+          "descrizione": "Prova con cassetta di prova delle soglie e dei tempi di intervento, con rapporto da conservare; la periodicità e le modalità sono quelle richieste dal gestore di rete.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista",
+          "requisiti": ["Intervento della protezione di interfaccia", "Rispetto delle regole di connessione"],
+          "anomalie": ["Regolazioni non conformi", "Mancata apertura"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino delle regolazioni",
+          "descrizione": "Reimpostazione delle soglie richieste dal gestore e nuova prova con rapporto.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Sostituzione del relè o del dispositivo",
+          "descrizione": "Sostituzione con apparecchi conformi alle regole del gestore di rete, con prova e comunicazione dove richiesta.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "Regole del gestore di rete; regolamento di esercizio; istruzioni del costruttore.",
+      "parole": "dispositivo di interfacci; protezione di interfacci; relè di interfacci; sistema di protezione di interfacci; ddi; spi"
+    },
+    {
+      "id": "accumulo",
+      "nome": "Sistema di accumulo elettrochimico",
+      "unita": "fotovoltaico",
+      "descrizione": "Batterie ricaricabili con il loro sistema di gestione e il convertitore che le carica con l'energia prodotta o dalla rete e le scarica quando serve. Può essere integrato con l'inverter o separato, in armadio o a parete.",
+      "uso": "Il locale o lo spazio del sistema resta aerato, asciutto e alla temperatura indicata dal costruttore, senza materiali combustibili vicino. Non si aprono gli involucri delle batterie. Gli allarmi, lo stato di carica e il rigonfiamento o l'odore anomalo si segnalano subito al manutentore; in caso di fumo non si usa acqua e si chiamano i soccorsi.",
+      "requisiti": [
+        {
+          "nome": "Capacità utile",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il sistema deve accumulare e restituire l'energia prevista.",
+          "prestazioni": "Si ottiene con batterie efficienti e gestite correttamente; si verifica con lo stato di salute indicato dal sistema e con i cicli di carica e scarica.",
+          "livello_minimo": "Capacità non inferiore a quella garantita nelle istruzioni del costruttore."
+        },
+        {
+          "nome": "Sicurezza delle batterie",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le batterie devono funzionare entro i limiti di tensione, corrente e temperatura, senza rischio di surriscaldamento o di incendio.",
+          "prestazioni": "Si ottiene con il sistema di gestione attivo, ventilazione e distanze di progetto; si verifica con il registro allarmi e il controllo a vista.",
+          "livello_minimo": "Condizioni di installazione secondo progetto, istruzioni del costruttore e regole di prevenzione incendi applicabili."
+        },
+        {
+          "nome": "Condizioni ambientali del locale",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Temperatura e umidità del luogo di installazione devono restare nei limiti ammessi.",
+          "prestazioni": "Si ottiene con ventilazione o climatizzazione adeguate; si verifica con le temperature registrate dal sistema.",
+          "livello_minimo": "Valori secondo le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Capacità ridotta", "descrizione": "Autonomia o energia restituita sensibilmente inferiori al previsto." },
+        { "nome": "Allarmi del sistema di gestione", "descrizione": "Segnalazioni di squilibrio delle celle, temperatura o errori di comunicazione." },
+        { "nome": "Rigonfiamento o perdite", "descrizione": "Moduli batteria deformati, odore anomalo o perdite di elettrolita." },
+        { "nome": "Temperatura del locale fuori limiti", "descrizione": "Locale troppo caldo o troppo freddo per le batterie." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dello stato e degli allarmi",
+          "descrizione": "Lettura dello stato di carica, delle temperature e degli allarmi sul display o sull'applicazione.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Capacità utile"],
+          "anomalie": ["Allarmi del sistema di gestione", "Temperatura del locale fuori limiti"]
+        },
+        {
+          "nome": "Controllo del sistema",
+          "descrizione": "Lettura del registro eventi e dello stato di salute, controllo a vista degli involucri, dei collegamenti, della ventilazione e degli spazi liberi attorno.",
+          "tipologia": "Controllo",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Sicurezza delle batterie", "Condizioni ambientali del locale"],
+          "anomalie": ["Rigonfiamento o perdite", "Allarmi del sistema di gestione", "Temperatura del locale fuori limiti"]
+        },
+        {
+          "nome": "Prova di capacità",
+          "descrizione": "Ciclo di carica e scarica controllato o lettura della capacità misurata dal sistema, confrontata con la garanzia.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Capacità utile"],
+          "anomalie": ["Capacità ridotta"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Aggiornamento del sistema di gestione",
+          "descrizione": "Installazione degli aggiornamenti forniti dal costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Sostituzione dei moduli batteria",
+          "descrizione": "Sostituzione dei moduli guasti o a fine vita con altri compatibili indicati dal costruttore; quelli rimossi si consegnano allo smaltimento autorizzato.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista; Tecnico fotovoltaico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; regole del gestore di rete; norme di prevenzione incendi applicabili.",
+      "parole": "accumul; sistema di accumul; batteria di accumul; batterie di accumul; storage; bess"
+    },
+    {
+      "id": "cavi-fv",
+      "nome": "Cavi e connettori lato corrente continua",
+      "unita": "fotovoltaico",
+      "descrizione": "Cavi per uso solare e connettori a innesto che collegano i moduli in stringa e le stringhe ai quadri di campo e agli inverter. Sono esposti al sole, all'acqua e agli sbalzi di temperatura.",
+      "uso": "I connettori non si staccano mai sotto carico né con i moduli illuminati se l'inverter non è fermo. I cavi non vanno calpestati, piegati o fissati su spigoli; si usano solo connettori dello stesso tipo e costruttore fra loro.",
+      "requisiti": [
+        {
+          "nome": "Isolamento del campo",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I cavi e i connettori devono mantenere l'isolamento verso terra e fra le polarità.",
+          "prestazioni": "Si ottiene con cavi e connettori integri e ben innestati; si verifica con la misura della resistenza di isolamento del campo.",
+          "livello_minimo": "Valori non inferiori a quelli delle norme tecniche applicabili e delle istruzioni del costruttore dell'inverter."
+        },
+        {
+          "nome": "Connessioni sicure",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Connettori e terminali non devono riscaldarsi né formare archi.",
+          "prestazioni": "Si ottiene con connettori compatibili, crimpati con l'attrezzo adatto e completamente innestati; si verifica a vista e con la termografia.",
+          "livello_minimo": "Nessun connettore surriscaldato, aperto o di tipo misto."
+        },
+        {
+          "nome": "Posa protetta",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I cavi devono essere fissati e protetti da raggi solari, abrasioni e animali.",
+          "prestazioni": "Si ottiene con fascette resistenti ai raggi ultravioletti, canali o tubi dove serve; si verifica a vista.",
+          "livello_minimo": "Cavi fissati, senza tratti penzolanti o appoggiati sulla copertura."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Isolamento ridotto", "descrizione": "Resistenza di isolamento bassa o segnalazione dell'inverter." },
+        { "nome": "Connettori surriscaldati o aperti", "descrizione": "Connettori anneriti, deformati, non innestati o di tipo diverso fra loro." },
+        { "nome": "Guaine danneggiate", "descrizione": "Guaine screpolate, abrase o rosicchiate da animali." },
+        { "nome": "Cavi non fissati", "descrizione": "Cavi penzolanti, appoggiati su spigoli o in acqua stagnante." }
+      ],
+      "controlli": [
+        {
+          "nome": "Ispezione di cavi e connettori",
+          "descrizione": "Controllo nei tratti accessibili dei fissaggi, delle guaine e dei connettori.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Posa protetta", "Connessioni sicure"],
+          "anomalie": ["Guaine danneggiate", "Cavi non fissati", "Connettori surriscaldati o aperti"]
+        },
+        {
+          "nome": "Misura dell'isolamento del campo",
+          "descrizione": "Misura della resistenza di isolamento delle stringhe verso terra a inverter sezionato.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Isolamento del campo"],
+          "anomalie": ["Isolamento ridotto"]
+        },
+        {
+          "nome": "Termografia dei connettori",
+          "descrizione": "Ripresa termografica dei connettori accessibili sotto carico.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Connessioni sicure"],
+          "anomalie": ["Connettori surriscaldati o aperti"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione di connettori e tratti di cavo",
+          "descrizione": "Sostituzione dei connettori difettosi con coppie compatibili e dei tratti di cavo danneggiati, a stringa sezionata e con i moduli coperti o al buio.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista; Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Rifissaggio dei cavi",
+          "descrizione": "Sostituzione delle fascette degradate e protezione dei tratti esposti.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore dei cavi, dei connettori e dell'inverter.",
+      "parole": "cavo solar; cavi solar; cavo fotovoltaic; cavi fotovoltaic; connettore fotovoltaic; connettori fotovoltaic; stringa fotovoltaic; stringhe fotovoltaic; h1z2z2"
+    },
+    {
+      "id": "monitoraggio-fv",
+      "nome": "Sistema di monitoraggio della produzione",
+      "unita": "fotovoltaico",
+      "descrizione": "Apparecchi e programmi che raccolgono i dati di inverter, contatori, sensori di irraggiamento e accumulo, li registrano e segnalano gli allarmi. Possono essere locali o accessibili via rete.",
+      "uso": "Si consulta la produzione almeno una volta al mese e si attivano le notifiche degli allarmi. Le credenziali di accesso si custodiscono e si cambiano quelle iniziali. Se i dati non arrivano si controlla prima la connessione di rete e poi si chiama il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Continuità dei dati",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Il sistema deve acquisire e conservare i dati senza interruzioni significative.",
+          "prestazioni": "Si ottiene con alimentazione e connessione stabili; si verifica controllando i periodi senza dati.",
+          "livello_minimo": "Nessuna interruzione dei dati superiore a quella indicata in progetto o dal gestore del servizio."
+        },
+        {
+          "nome": "Attendibilità delle misure",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Le energie e le potenze lette devono corrispondere a quelle reali.",
+          "prestazioni": "Si ottiene con sensori e contatori efficienti; si verifica confrontando i dati con il contatore di produzione.",
+          "livello_minimo": "Scostamenti entro i valori di progetto."
+        },
+        {
+          "nome": "Protezione degli accessi",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "L'accesso al sistema e ai comandi deve essere riservato alle persone autorizzate.",
+          "prestazioni": "Si ottiene con credenziali personali, aggiornamenti di sicurezza e rete separata dove possibile; si verifica con l'elenco degli utenti abilitati.",
+          "livello_minimo": "Nessuna credenziale iniziale attiva; aggiornamenti di sicurezza installati."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Dati mancanti", "descrizione": "Periodi senza dati o apparecchi non raggiungibili." },
+        { "nome": "Letture incoerenti", "descrizione": "Valori diversi dal contatore o fra apparecchi uguali." },
+        { "nome": "Allarmi non notificati", "descrizione": "Le notifiche degli allarmi non arrivano ai destinatari." },
+        { "nome": "Accessi non protetti", "descrizione": "Credenziali iniziali, condivise o programmi non aggiornati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Consultazione dei dati",
+          "descrizione": "Controllo che i dati arrivino regolarmente e lettura degli allarmi.",
+          "tipologia": "Controllo",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Continuità dei dati"],
+          "anomalie": ["Dati mancanti", "Allarmi non notificati"]
+        },
+        {
+          "nome": "Confronto con il contatore",
+          "descrizione": "Confronto dell'energia registrata con la lettura del contatore di produzione e controllo dei sensori di irraggiamento e temperatura.",
+          "tipologia": "Verifica",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico",
+          "requisiti": ["Attendibilità delle misure"],
+          "anomalie": ["Letture incoerenti"]
+        },
+        {
+          "nome": "Controllo degli accessi e degli aggiornamenti",
+          "descrizione": "Controllo degli utenti abilitati, delle credenziali e della versione dei programmi.",
+          "tipologia": "Controllo",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico informatico",
+          "requisiti": ["Protezione degli accessi"],
+          "anomalie": ["Accessi non protetti"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino della comunicazione",
+          "descrizione": "Ricerca e risoluzione del guasto di comunicazione o di alimentazione degli apparecchi di raccolta dati.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico fotovoltaico"
+        },
+        {
+          "nome": "Aggiornamento dei programmi",
+          "descrizione": "Installazione degli aggiornamenti di sicurezza e funzionali forniti dal costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico informatico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "monitoraggio fotovoltaic; monitoraggio della produzion; contatore di produzion; datalogger; data logger; sensore di irraggiament"
+    },
+    {
+      "id": "wallbox",
+      "nome": "Stazione di ricarica a parete",
+      "unita": "ricarica-veicoli",
+      "descrizione": "Apparecchio fissato a parete o su supporto, di solito in corrente alternata, che alimenta il veicolo attraverso un cavo fisso o una presa dedicata. Dialoga con il veicolo per avviare la ricarica solo a collegamento avvenuto e regola la corrente.",
+      "uso": "Si usano solo cavi adatti e integri, senza prolunghe né adattatori. Il cavo si riavvolge sull'apposito supporto senza lasciarlo a terra dove può essere schiacciato. Le spie di guasto e gli interventi del differenziale si segnalano al manutentore. Il tasto di prova del differenziale, se presente, si preme alle scadenze indicate.",
+      "requisiti": [
+        {
+          "nome": "Integrità di cavo e presa",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Cavo, spina e presa devono essere integri e senza parti attive accessibili.",
+          "prestazioni": "Si ottiene con un uso corretto e la sostituzione dei componenti danneggiati; si verifica a vista.",
+          "livello_minimo": "Nessuna guaina danneggiata, contatto annerito o involucro rotto."
+        },
+        {
+          "nome": "Ricarica regolare",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La stazione deve avviare, regolare e interrompere la ricarica in sicurezza.",
+          "prestazioni": "Si ottiene con elettronica e comunicazione con il veicolo efficienti; si verifica con una ricarica di prova.",
+          "livello_minimo": "Ricarica alla corrente impostata in progetto."
+        },
+        {
+          "nome": "Protezione dagli agenti esterni",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "L'involucro deve proteggere dall'acqua, dalla polvere e dagli urti adatti al luogo.",
+          "prestazioni": "Si ottiene con involucro e guarnizioni integri e con protezioni contro gli urti dei veicoli dove servono; si verifica a vista.",
+          "livello_minimo": "Grado di protezione di progetto mantenuto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Cavo o spina danneggiati", "descrizione": "Guaina tagliata, schiacciata o spina con contatti anneriti." },
+        { "nome": "Ricarica non avviata o interrotta", "descrizione": "La stazione non riconosce il veicolo o interrompe la ricarica senza motivo." },
+        { "nome": "Intervento delle protezioni", "descrizione": "Interventi ripetuti del differenziale o del magnetotermico della linea." },
+        { "nome": "Involucro danneggiato o urtato", "descrizione": "Involucro rotto, staccato dal supporto o con infiltrazioni." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista prima dell'uso",
+          "descrizione": "Controllo dello stato del cavo, della spina, della presa e delle spie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Integrità di cavo e presa"],
+          "anomalie": ["Cavo o spina danneggiati", "Involucro danneggiato o urtato"]
+        },
+        {
+          "nome": "Prova del differenziale",
+          "descrizione": "Prova di intervento con il tasto del differenziale che protegge la stazione.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Protezione dei circuiti di ricarica"],
+          "anomalie": ["Intervento delle protezioni"]
+        },
+        {
+          "nome": "Verifica della stazione",
+          "descrizione": "Controllo dei serraggi, dell'involucro, delle impostazioni di corrente, prova di ricarica e misura dei tempi e delle correnti di intervento del differenziale.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Ricarica regolare", "Protezione dagli agenti esterni", "Protezione dei circuiti di ricarica"],
+          "anomalie": ["Ricarica non avviata o interrotta", "Intervento delle protezioni", "Involucro danneggiato o urtato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione del cavo o della presa",
+          "descrizione": "Sostituzione con ricambi indicati dal costruttore.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Aggiornamento del firmware",
+          "descrizione": "Installazione degli aggiornamenti forniti dal costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Sostituzione della stazione",
+          "descrizione": "Sostituzione con un apparecchio di caratteristiche compatibili con la linea e le protezioni, aggiornando la dichiarazione di conformità.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.M. 37/2008.",
+      "parole": "wallbox; wall box; stazione di ricarica a parete; ricarica a parete; punto di ricarica; ricarica veicol"
+    },
+    {
+      "id": "colonnina",
+      "nome": "Stazione di ricarica su colonnina",
+      "unita": "ricarica-veicoli",
+      "descrizione": "Stazione a pavimento, in corrente alternata o continua, con uno o più punti di ricarica, usata in parcheggi privati, aziendali o aperti al pubblico. Può avere sistemi di identificazione, pagamento e comunicazione con un gestore remoto.",
+      "uso": "Gli utenti seguono le indicazioni sul display, non forzano i connettori e riagganciano il cavo al termine. Il proprietario mantiene libero e illuminato lo spazio attorno, le protezioni contro gli urti integre e il numero per le segnalazioni esposto. Guasti, danni e allarmi si segnalano al manutentore o al gestore del servizio.",
+      "requisiti": [
+        {
+          "nome": "Disponibilità del servizio",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "I punti di ricarica devono essere disponibili e funzionanti negli orari previsti.",
+          "prestazioni": "Si ottiene con manutenzione preventiva e sorveglianza remota; si verifica con lo stato dei punti di ricarica e il registro dei guasti.",
+          "livello_minimo": "Disponibilità indicata nel contratto di servizio o in progetto."
+        },
+        {
+          "nome": "Integrità della stazione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Involucro, connettori e cavi devono essere integri e senza parti attive accessibili, anche dopo urti o atti vandalici.",
+          "prestazioni": "Si ottiene con protezioni contro gli urti, ancoraggio stabile e sostituzione delle parti danneggiate; si verifica a vista.",
+          "livello_minimo": "Nessun danno che esponga parti in tensione o comprometta il grado di protezione."
+        },
+        {
+          "nome": "Raffreddamento efficiente",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le stazioni di potenza devono smaltire il calore senza riduzioni di potenza.",
+          "prestazioni": "Si ottiene con filtri e ventole puliti ed efficienti; si verifica con il controllo dei filtri e delle temperature.",
+          "livello_minimo": "Secondo le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Punto di ricarica fuori servizio", "descrizione": "Punto non disponibile, bloccato o in errore." },
+        { "nome": "Connettore o cavo danneggiati", "descrizione": "Connettori rotti, contatti anneriti o cavi schiacciati." },
+        { "nome": "Urti o atti vandalici", "descrizione": "Involucro, display o protezioni danneggiati." },
+        { "nome": "Filtri intasati", "descrizione": "Filtri e prese d'aria ostruiti, con aumento delle temperature." },
+        { "nome": "Comunicazione con il gestore assente", "descrizione": "La stazione non dialoga con il sistema remoto e non autorizza le ricariche." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista della stazione",
+          "descrizione": "Controllo dello stato dell'involucro, dei connettori, dei cavi, delle protezioni contro gli urti e del display.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Integrità della stazione"],
+          "anomalie": ["Connettore o cavo danneggiati", "Urti o atti vandalici", "Punto di ricarica fuori servizio"]
+        },
+        {
+          "nome": "Manutenzione preventiva",
+          "descrizione": "Controllo dei serraggi, dei contattori, dei filtri e delle ventole, del registro errori e della comunicazione, con prova di ricarica su ogni punto.",
+          "tipologia": "Controllo",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista; Tecnico della ricarica",
+          "requisiti": ["Disponibilità del servizio", "Raffreddamento efficiente"],
+          "anomalie": ["Filtri intasati", "Comunicazione con il gestore assente", "Punto di ricarica fuori servizio"]
+        },
+        {
+          "nome": "Prove delle protezioni",
+          "descrizione": "Misura dei tempi e delle correnti di intervento dei differenziali, controllo della continuità del conduttore di protezione e dell'isolamento dei cavi di ricarica.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Protezione dei circuiti di ricarica", "Integrità della stazione"],
+          "anomalie": ["Connettore o cavo danneggiati"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e sostituzione dei filtri",
+          "descrizione": "Pulizia dell'involucro e delle prese d'aria e sostituzione dei filtri.",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico della ricarica"
+        },
+        {
+          "nome": "Sostituzione di connettori e cavi",
+          "descrizione": "Sostituzione con ricambi indicati dal costruttore.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico della ricarica"
+        },
+        {
+          "nome": "Riparazione della stazione",
+          "descrizione": "Sostituzione di schede, moduli di potenza o dell'involucro danneggiato e nuova prova di funzionamento.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista; Tecnico della ricarica"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; contratto di servizio; D.M. 37/2008.",
+      "parole": "colonnina di ricaric; colonnine di ricaric; stazione di ricaric; ricarica pubblic; ricarica rapid; ricarica in corrente continu"
+    },
+    {
+      "id": "gestione-ricarica",
+      "nome": "Sistema di gestione dei carichi e della ricarica",
+      "unita": "ricarica-veicoli",
+      "descrizione": "Sistema che misura i consumi dell'edificio e distribuisce la potenza disponibile fra i punti di ricarica, eventualmente dando priorità all'energia prodotta dal fotovoltaico. Comprende misuratori di corrente, un controllore e le comunicazioni con le stazioni.",
+      "uso": "Le impostazioni di potenza e di priorità si cambiano solo con il manutentore, perché sono legate alla potenza della fornitura e alla portata delle linee. Se il limitatore del contatore interviene durante la ricarica si segnala subito il problema.",
+      "requisiti": [
+        {
+          "nome": "Limitazione della potenza",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il sistema deve ridurre la potenza di ricarica quando i consumi dell'edificio aumentano.",
+          "prestazioni": "Si ottiene con misure corrette e tempi di risposta adeguati; si verifica con una prova a carico dell'edificio elevato.",
+          "livello_minimo": "Nessun superamento della potenza impostata in progetto."
+        },
+        {
+          "nome": "Comportamento in caso di guasto",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Se il controllore o le comunicazioni si guastano, le stazioni devono portarsi a una potenza ridotta di sicurezza.",
+          "prestazioni": "Si ottiene con le impostazioni di riserva sulle stazioni; si verifica scollegando la comunicazione durante una prova.",
+          "livello_minimo": "Potenza di riserva impostata secondo progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Superamento della potenza", "descrizione": "Interventi del limitatore del contatore o delle protezioni durante la ricarica." },
+        { "nome": "Misure errate", "descrizione": "Misuratori di corrente scollegati, invertiti o guasti." },
+        { "nome": "Comunicazione interrotta", "descrizione": "Le stazioni non ricevono i comandi del controllore." },
+        { "nome": "Impostazioni modificate", "descrizione": "Limiti di potenza diversi da quelli di progetto." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del funzionamento",
+          "descrizione": "Lettura sull'applicazione della potenza distribuita, delle sessioni di ricarica e degli allarmi.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Compatibilità con la potenza disponibile"],
+          "anomalie": ["Superamento della potenza", "Comunicazione interrotta"]
+        },
+        {
+          "nome": "Prova della gestione dei carichi",
+          "descrizione": "Controllo delle impostazioni, confronto delle misure con uno strumento portatile, prova di riduzione della potenza e del comportamento senza comunicazione.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Limitazione della potenza", "Comportamento in caso di guasto"],
+          "anomalie": ["Misure errate", "Impostazioni modificate", "Comunicazione interrotta"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino delle impostazioni",
+          "descrizione": "Reimpostazione dei limiti e delle priorità di progetto e annotazione delle modifiche.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Sostituzione di misuratori e controllore",
+          "descrizione": "Sostituzione dei componenti guasti e nuova prova di funzionamento.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; contratto di fornitura.",
+      "parole": "gestione della ricaric; gestione dei caric; bilanciamento dei caric; bilanciamento dinamic; load balancing"
+    },
+    {
+      "id": "terra",
+      "nome": "Impianto di terra",
+      "unita": "terra",
+      "descrizione": "Dispersori intenzionali e di fatto (picchetti, corde e anelli interrati, ferri delle fondazioni) e conduttore di terra che li collega al collettore principale. Disperde nel terreno le correnti di guasto e di fulmine.",
+      "uso": "I dispersori, i pozzetti e il conduttore di terra non si scollegano e non si coprono in modo da renderli inaccessibili. Scavi e lavori vicino ai dispersori si fanno conoscendone la posizione e avvisando il manutentore, che controlla i collegamenti a lavori finiti.",
+      "requisiti": [
+        {
+          "nome": "Resistenza di terra adeguata",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La resistenza di terra deve restare entro il valore che assicura l'intervento delle protezioni.",
+          "prestazioni": "Si ottiene con dispersori efficienti e collegamenti integri; si verifica con la misura della resistenza di terra.",
+          "livello_minimo": "Valori di progetto, comunque entro i limiti delle norme tecniche applicabili."
+        },
+        {
+          "nome": "Integrità dei collegamenti",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Giunzioni e morsetti dei dispersori e del conduttore di terra devono restare serrati e non corrosi.",
+          "prestazioni": "Si ottiene con materiali compatibili e protezione dalla corrosione; si verifica a vista nei pozzetti e con la prova di continuità.",
+          "livello_minimo": "Nessuna giunzione allentata o corrosa."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Collegamenti allentati o corrosi", "descrizione": "Morsetti e giunzioni allentati, ossidati o corrosi." },
+        { "nome": "Conduttori interrotti", "descrizione": "Conduttore di terra tagliato o staccato dal dispersore." },
+        { "nome": "Valori di resistenza aumentati", "descrizione": "Resistenza di terra superiore a quella misurata in precedenza o a quella di progetto." },
+        { "nome": "Pozzetti inaccessibili", "descrizione": "Pozzetti coperti, allagati o pieni di detriti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei collegamenti",
+          "descrizione": "Controllo dei pozzetti, dei morsetti dei dispersori e del conduttore di terra nei tratti accessibili.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Integrità dei collegamenti"],
+          "anomalie": ["Collegamenti allentati o corrosi", "Conduttori interrotti", "Pozzetti inaccessibili"]
+        },
+        {
+          "nome": "Misura della resistenza di terra",
+          "descrizione": "Misura della resistenza di terra o dell'impedenza dell'anello di guasto e confronto con i valori precedenti.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Resistenza di terra adeguata", "Coordinamento con le protezioni"],
+          "anomalie": ["Valori di resistenza aumentati"]
+        },
+        {
+          "nome": "Verifica periodica di legge",
+          "descrizione": "Verifica periodica dell'impianto di terra nei luoghi di lavoro (D.P.R. 462/2001), richiesta dal datore di lavoro: ogni 5 anni, ogni 2 anni nei cantieri, nei locali a uso medico e negli ambienti a maggior rischio in caso d'incendio.",
+          "tipologia": "Verifica",
+          "frequenza": "5 anni",
+          "esecutore": "organismo di verifica",
+          "ditte": "Organismo abilitato",
+          "requisiti": ["Coordinamento con le protezioni", "Resistenza di terra adeguata"],
+          "anomalie": ["Valori di resistenza aumentati", "Conduttori interrotti"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino dei collegamenti",
+          "descrizione": "Pulizia, serraggio o sostituzione dei morsetti e delle giunzioni allentati o corrosi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Integrazione dei dispersori",
+          "descrizione": "Aggiunta di dispersori o rifacimento dei tratti danneggiati quando i valori misurati non sono più adeguati, con nuova misura.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "D.P.R. 462/2001; D.Lgs. 81/2008; D.M. 37/2008.",
+      "parole": "terra; dispersor; collettor; equipotenzial; nodo equipotenzial; picchett; impianto di terra; pozzetto di terra; anello disperdent"
+    },
+    {
+      "id": "collettore-terra",
+      "nome": "Collettore principale e conduttori di protezione",
+      "unita": "terra",
+      "descrizione": "Morsetto o barra a cui fanno capo il conduttore di terra, i conduttori di protezione delle masse e gli equipotenziali principali, con i conduttori di protezione che arrivano fino alle prese e agli apparecchi.",
+      "uso": "Il collettore resta accessibile e chiuso nella sua cassetta; i conduttori non si scollegano nemmeno temporaneamente con l'impianto in tensione. Nuove masse e nuovi apparecchi si collegano solo tramite il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Continuità dei conduttori di protezione",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Ogni massa deve essere collegata al collettore senza interruzioni.",
+          "prestazioni": "Si ottiene con conduttori integri e morsetti serrati; si verifica con la prova di continuità.",
+          "livello_minimo": "Continuità su tutte le masse, con valori secondo le norme tecniche applicabili."
+        },
+        {
+          "nome": "Identificazione dei conduttori",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I conduttori sul collettore devono essere identificati e sezionabili uno per volta per le misure.",
+          "prestazioni": "Si ottiene con targhette o etichette e morsetti singoli; si verifica a vista.",
+          "livello_minimo": "Ogni conduttore identificato con la sua provenienza."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Morsetti allentati", "descrizione": "Conduttori non serrati sul collettore o sulle masse." },
+        { "nome": "Conduttore di protezione interrotto", "descrizione": "Massa scollegata o conduttore tagliato." },
+        { "nome": "Identificazioni mancanti", "descrizione": "Conduttori senza etichetta o con etichette illeggibili." },
+        { "nome": "Corrosione del collettore", "descrizione": "Barra o morsetti ossidati per umidità." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del collettore",
+          "descrizione": "Controllo dello stato del collettore, dei serraggi e delle etichette dei conduttori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Identificazione dei conduttori"],
+          "anomalie": ["Morsetti allentati", "Identificazioni mancanti", "Corrosione del collettore"]
+        },
+        {
+          "nome": "Prova di continuità",
+          "descrizione": "Prova della continuità dei conduttori di protezione fra il collettore e le masse, a campione sulle prese.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Continuità dei conduttori di protezione", "Coordinamento con le protezioni"],
+          "anomalie": ["Conduttore di protezione interrotto"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Serraggio e ripristino",
+          "descrizione": "Serraggio dei morsetti, pulizia delle parti ossidate e ripristino dei conduttori interrotti.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Aggiornamento delle identificazioni",
+          "descrizione": "Rifacimento delle etichette e aggiornamento dello schema dopo ogni modifica.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; schema dell'impianto.",
+      "parole": "collettore di terra; collettore principale di terra; conduttore di protezion; conduttori di protezion; barra di terra"
+    },
+    {
+      "id": "equipotenziali",
+      "nome": "Collegamenti equipotenziali",
+      "unita": "terra",
+      "descrizione": "Conduttori che collegano al collettore le masse estranee (tubazioni metalliche entranti, strutture, canalizzazioni) e, nei locali da bagno, nelle piscine e nei locali medici, i collegamenti supplementari fra masse e masse estranee vicine.",
+      "uso": "Durante lavori idraulici, di riscaldamento o di finitura non si staccano i collegamenti equipotenziali; se si sostituisce una tubazione metallica con una in materiale isolante o viceversa si avvisa il manutentore. Nei locali da bagno i collegamenti non si nascondono senza lasciare un punto accessibile.",
+      "requisiti": [
+        {
+          "nome": "Equipotenzialità delle masse estranee",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le masse estranee devono essere allo stesso potenziale delle masse dell'impianto.",
+          "prestazioni": "Si ottiene con collegamenti integri e ben serrati; si verifica con la prova di continuità.",
+          "livello_minimo": "Valori secondo le norme tecniche applicabili e il progetto."
+        },
+        {
+          "nome": "Collegamenti accessibili",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Le connessioni devono poter essere ispezionate e provate.",
+          "prestazioni": "Si ottiene con morsetti in posizione accessibile o in scatole ispezionabili; si verifica a vista.",
+          "livello_minimo": "Connessioni ispezionabili come da progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Collegamento staccato", "descrizione": "Conduttore scollegato dalla tubazione o dalla struttura." },
+        { "nome": "Fascette corrose", "descrizione": "Fascette o morsetti ossidati per umidità o contatto fra metalli diversi." },
+        { "nome": "Collegamenti non più accessibili", "descrizione": "Connessioni coperte da finiture o arredi." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dei collegamenti",
+          "descrizione": "Controllo delle fascette e dei morsetti sulle tubazioni e sulle strutture nei punti accessibili.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Collegamenti accessibili"],
+          "anomalie": ["Collegamento staccato", "Fascette corrose", "Collegamenti non più accessibili"]
+        },
+        {
+          "nome": "Prova di continuità degli equipotenziali",
+          "descrizione": "Prova della continuità fra le masse estranee e il collettore o il nodo del locale.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Equipotenzialità delle masse estranee"],
+          "anomalie": ["Collegamento staccato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino dei collegamenti",
+          "descrizione": "Sostituzione delle fascette corrose e ricollegamento dei conduttori staccati.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; schema dell'impianto.",
+      "parole": "equipotenziale supplementar; equipotenziali supplementar; collegamento equipotenzial; collegamenti equipotenzial; equipotenziale principal"
+    },
+    {
+      "id": "lps",
+      "nome": "Captatori e calate",
+      "unita": "lps",
+      "descrizione": "Aste, funi, maglie e parti metalliche della copertura che intercettano il fulmine, con le calate che conducono la corrente fino ai dispersori, i giunti e i sezionamenti di misura.",
+      "uso": "Sui captatori e sulle calate non si fissano antenne, cavi o altri impianti. Lavori sulla copertura o in facciata non devono interrompere le calate. Dopo una fulminazione si chiama il manutentore per un controllo.",
+      "requisiti": [
+        {
+          "nome": "Continuità di captatori e calate",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il percorso dalla captazione ai dispersori deve essere continuo.",
+          "prestazioni": "Si ottiene con giunti serrati e conduttori integri; si verifica a vista e con la prova di continuità.",
+          "livello_minimo": "Continuità secondo il progetto e le norme tecniche applicabili."
+        },
+        {
+          "nome": "Fissaggi stabili",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Aste e conduttori devono restare fissati alla struttura anche con il vento.",
+          "prestazioni": "Si ottiene con supporti integri e ben serrati; si verifica a vista.",
+          "livello_minimo": "Nessun supporto mancante o allentato."
+        },
+        {
+          "nome": "Distanze di sicurezza",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Fra captatori, calate e altri impianti metallici devono restare le distanze o i collegamenti previsti per evitare scariche pericolose.",
+          "prestazioni": "Si ottiene non installando nuovi impianti vicino alle calate senza verifica; si verifica a vista confrontando con il progetto.",
+          "livello_minimo": "Distanze e collegamenti come da progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Calate staccate o interrotte", "descrizione": "Conduttori tagliati, staccati o mancanti." },
+        { "nome": "Corrosione dei giunti", "descrizione": "Giunti ossidati o con metalli incompatibili." },
+        { "nome": "Danni dopo una fulminazione", "descrizione": "Fusioni, annerimenti o deformazioni su captatori e calate." },
+        { "nome": "Impianti estranei troppo vicini", "descrizione": "Antenne, cavi o tubazioni installati vicino ai captatori o alle calate." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista",
+          "descrizione": "Controllo di captatori, calate, supporti, giunti e sezionamenti di misura e delle installazioni nuove vicine.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Fissaggi stabili", "Distanze di sicurezza"],
+          "anomalie": ["Calate staccate o interrotte", "Corrosione dei giunti", "Danni dopo una fulminazione", "Impianti estranei troppo vicini"]
+        },
+        {
+          "nome": "Prova di continuità",
+          "descrizione": "Prova della continuità delle calate ai sezionamenti di misura.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Continuità di captatori e calate", "Efficienza della protezione contro i fulmini"],
+          "anomalie": ["Calate staccate o interrotte", "Corrosione dei giunti"]
+        },
+        {
+          "nome": "Verifica periodica di legge",
+          "descrizione": "Verifica periodica dell'impianto di protezione contro i fulmini nei luoghi di lavoro (D.P.R. 462/2001), richiesta dal datore di lavoro: ogni 5 anni, ogni 2 anni nei cantieri, nei locali a uso medico e negli ambienti a maggior rischio in caso d'incendio.",
+          "tipologia": "Verifica",
+          "frequenza": "5 anni",
+          "esecutore": "organismo di verifica",
+          "ditte": "Organismo abilitato",
+          "requisiti": ["Efficienza della protezione contro i fulmini", "Continuità di captatori e calate"],
+          "anomalie": ["Calate staccate o interrotte"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino delle parti danneggiate",
+          "descrizione": "Sostituzione di supporti, giunti e tratti di conduttore danneggiati o corrosi.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Controllo dopo fulminazione",
+          "descrizione": "Ispezione e prova di continuità dopo ogni fulminazione accertata o modifica della copertura.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "D.P.R. 462/2001; D.Lgs. 81/2008; valutazione del rischio di fulminazione.",
+      "parole": "parafulmin; captator; fulmin; calat; lps; asta di captazion; maglia di captazion"
+    },
+    {
+      "id": "dispersori-lps",
+      "nome": "Dispersori della protezione contro i fulmini",
+      "unita": "lps",
+      "descrizione": "Dispersori a picchetto, ad anello o di fondazione a cui arrivano le calate, con i pozzetti di ispezione e i collegamenti all'impianto di terra dell'edificio.",
+      "uso": "I pozzetti restano accessibili e chiusi; vicino alle calate e ai dispersori non si scava senza conoscerne la posizione. Pavimentazioni nuove attorno alle calate si concordano con il progettista per non aumentare il rischio per le persone.",
+      "requisiti": [
+        {
+          "nome": "Efficienza dei dispersori",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I dispersori devono disperdere la corrente del fulmine nel terreno.",
+          "prestazioni": "Si ottiene con dispersori integri e collegati fra loro e all'impianto di terra; si verifica con la misura della resistenza di terra.",
+          "livello_minimo": "Valori di progetto e delle norme tecniche applicabili."
+        },
+        {
+          "nome": "Pozzetti ispezionabili",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I pozzetti devono permettere l'ispezione e la misura.",
+          "prestazioni": "Si ottiene con chiusini integri e pozzetti puliti; si verifica a vista.",
+          "livello_minimo": "Pozzetti accessibili e senza detriti."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Dispersore scollegato", "descrizione": "Calata o collegamento all'impianto di terra staccati." },
+        { "nome": "Corrosione dei dispersori", "descrizione": "Dispersori o morsetti corrosi nei pozzetti." },
+        { "nome": "Resistenza aumentata", "descrizione": "Valore misurato superiore a quello precedente o di progetto." },
+        { "nome": "Pozzetti danneggiati o allagati", "descrizione": "Chiusini rotti, pozzetti pieni d'acqua o di terra." }
+      ],
+      "controlli": [
+        {
+          "nome": "Ispezione dei pozzetti",
+          "descrizione": "Controllo dei pozzetti, dei chiusini e dei collegamenti fra calate, dispersori e impianto di terra.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Pozzetti ispezionabili"],
+          "anomalie": ["Dispersore scollegato", "Corrosione dei dispersori", "Pozzetti danneggiati o allagati"]
+        },
+        {
+          "nome": "Misura dei dispersori",
+          "descrizione": "Misura della resistenza dei dispersori, separati ai sezionamenti di misura dove previsto, e confronto con i valori precedenti.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Efficienza dei dispersori", "Efficienza della protezione contro i fulmini"],
+          "anomalie": ["Resistenza aumentata"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei pozzetti e ripristino dei collegamenti",
+          "descrizione": "Pulizia dei pozzetti, sostituzione dei chiusini e dei morsetti corrosi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Integrazione dei dispersori",
+          "descrizione": "Aggiunta o rifacimento di dispersori quando i valori misurati non sono più adeguati.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "D.P.R. 462/2001; progetto della protezione contro i fulmini.",
+      "parole": "dispersore del parafulmin; dispersori del parafulmin; dispersore lps; dispersori lps; pozzetto del parafulmin"
+    },
+    {
+      "id": "spd-ingresso",
+      "nome": "Limitatori di sovratensione all'ingresso delle linee",
+      "unita": "lps",
+      "descrizione": "Limitatori installati dove le linee di energia, telefoniche e di segnale entrano nell'edificio o in una zona protetta, per scaricare a terra le correnti di fulmine e limitare le sovratensioni. Sono coordinati con quelli installati nei quadri a valle.",
+      "uso": "Gli indicatori di stato si guardano alle scadenze indicate e dopo ogni temporale forte; se segnalano la fine della vita si chiama il manutentore. Non si tolgono i limitatori dalle linee di segnale per risolvere disturbi.",
+      "requisiti": [
+        {
+          "nome": "Limitatori efficienti",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I limitatori devono essere in grado di intervenire.",
+          "prestazioni": "Si ottiene sostituendo le cartucce a fine vita; si verifica con gli indicatori di stato o con apparecchi di prova.",
+          "livello_minimo": "Indicatori in posizione di funzionamento."
+        },
+        {
+          "nome": "Collegamento a terra corto",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I conduttori fra le linee, il limitatore e la barra di terra devono essere corti e serrati.",
+          "prestazioni": "Si ottiene con la posa di progetto e serraggi mantenuti; si verifica a vista.",
+          "livello_minimo": "Lunghezze e sezioni di progetto, morsetti serrati."
+        },
+        {
+          "nome": "Coordinamento con le linee protette",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "I limitatori devono essere adatti alla tensione e al tipo delle linee protette, senza disturbare i segnali.",
+          "prestazioni": "Si ottiene con limitatori del tipo di progetto; si verifica controllando che corrispondano al progetto.",
+          "livello_minimo": "Tipo e caratteristiche di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Indicatore di fine vita", "descrizione": "Indicatore di stato in posizione di guasto." },
+        { "nome": "Cartuccia mancante o diversa", "descrizione": "Cartuccia tolta o sostituita con una di tipo diverso." },
+        { "nome": "Protezione a monte intervenuta", "descrizione": "Fusibile o interruttore a monte del limitatore aperto." },
+        { "nome": "Collegamento a terra allentato", "descrizione": "Conduttore verso la barra di terra allentato o staccato." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo degli indicatori",
+          "descrizione": "Controllo degli indicatori di stato dei limitatori nei quadri e nelle cassette accessibili.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Limitatori efficienti"],
+          "anomalie": ["Indicatore di fine vita"]
+        },
+        {
+          "nome": "Controllo dei limitatori",
+          "descrizione": "Controllo delle cartucce, delle protezioni a monte, dei collegamenti a terra e della corrispondenza con il progetto, anche dopo fulminazioni.",
+          "tipologia": "Controllo",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Collegamento a terra corto", "Coordinamento con le linee protette", "Efficienza della protezione contro i fulmini"],
+          "anomalie": ["Cartuccia mancante o diversa", "Protezione a monte intervenuta", "Collegamento a terra allentato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione delle cartucce",
+          "descrizione": "Sostituzione delle cartucce a fine vita con altre dello stesso tipo, a linea sezionata.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Ripristino dei collegamenti",
+          "descrizione": "Serraggio o rifacimento dei collegamenti alla barra di terra.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; valutazione del rischio di fulminazione.",
+      "parole": "spd di ingress; spd tipo 1; scaricatore di corrente di fulmin; limitatore di ingress; scaricatore di line; scaricatore per linee di segnal; spd per linee di segnal"
+    },
+    {
+      "id": "bus-edificio",
+      "nome": "Linea bus e alimentatori",
+      "unita": "automazione",
+      "descrizione": "Cavo del bus di comando che collega tutti i dispositivi, con gli alimentatori, gli accoppiatori fra linee e le interfacce verso la rete dati. Porta i messaggi fra sensori e attuatori e, spesso, l'alimentazione dei dispositivi.",
+      "uso": "Sul cavo del bus non si collegano dispositivi estranei e non si usano i suoi conduttori di riserva per altri scopi. Se più comandi smettono di funzionare insieme si controlla che l'alimentatore del bus sia acceso e si chiama il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Alimentazione del bus",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni linea deve essere alimentata con tensione e corrente sufficienti per i dispositivi collegati.",
+          "prestazioni": "Si ottiene con alimentatori dimensionati in progetto ed efficienti; si verifica misurando la tensione nei punti più lontani.",
+          "livello_minimo": "Tensione entro i limiti indicati dalle istruzioni del costruttore."
+        },
+        {
+          "nome": "Comunicazione affidabile",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "I messaggi devono arrivare a destinazione senza perdite né ritardi percepibili.",
+          "prestazioni": "Si ottiene con cavo integro, topologia di progetto e traffico contenuto; si verifica con il controllo del traffico e degli errori.",
+          "livello_minimo": "Nessun errore ricorrente nel registro di diagnostica."
+        },
+        {
+          "nome": "Separazione dalle linee di energia",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il bus deve restare separato o adeguatamente isolato dai circuiti di energia.",
+          "prestazioni": "Si ottiene con la posa di progetto e la separazione nelle scatole e nei quadri; si verifica a vista.",
+          "livello_minimo": "Separazione come da progetto e norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Alimentatore guasto", "descrizione": "Alimentatore spento, in sovraccarico o in allarme." },
+        { "nome": "Tensione del bus bassa", "descrizione": "Dispositivi lontani che non rispondono o si riavviano." },
+        { "nome": "Errori di comunicazione", "descrizione": "Messaggi persi, comandi lenti o dispositivi non raggiungibili." },
+        { "nome": "Cavo danneggiato", "descrizione": "Cavo tagliato, schiacciato o con conduttori in corto." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo degli alimentatori",
+          "descrizione": "Controllo delle spie degli alimentatori e degli accoppiatori nei quadri.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi",
+          "requisiti": ["Alimentazione del bus"],
+          "anomalie": ["Alimentatore guasto"]
+        },
+        {
+          "nome": "Diagnostica della linea",
+          "descrizione": "Misura della tensione del bus e lettura del traffico e degli errori con lo strumento di diagnostica.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi",
+          "requisiti": ["Alimentazione del bus", "Comunicazione affidabile"],
+          "anomalie": ["Tensione del bus bassa", "Errori di comunicazione", "Cavo danneggiato"]
+        },
+        {
+          "nome": "Controllo della posa",
+          "descrizione": "Controllo nei quadri e nelle scatole accessibili della separazione dai circuiti di energia e dello stato del cavo.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Separazione dalle linee di energia"],
+          "anomalie": ["Cavo danneggiato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dell'alimentatore",
+          "descrizione": "Sostituzione con un alimentatore di caratteristiche uguali o superiori indicate dal progetto.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi"
+        },
+        {
+          "nome": "Ripristino della linea",
+          "descrizione": "Ricerca e riparazione dei tratti di cavo guasti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; documentazione della programmazione.",
+      "parole": "linea bus; bus di camp; bus di comand; alimentatore bus; accoppiatore di line; domotic; building automation"
+    },
+    {
+      "id": "attuatori",
+      "nome": "Attuatori e moduli di uscita",
+      "unita": "automazione",
+      "descrizione": "Dispositivi, di solito nei quadri, che ricevono i comandi dal bus e azionano i carichi: relè per luci e prese, regolatori di luminosità, comandi di tapparelle e tende, uscite per valvole e ventilconvettori.",
+      "uso": "Dove gli attuatori hanno comandi manuali, si usano solo in caso di guasto del bus e poi si rimettono in automatico. Non si collegano carichi di potenza o tipo diverso da quelli previsti. Comandi che non rispondono si segnalano al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Esecuzione dei comandi",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni uscita deve eseguire i comandi ricevuti e riportarne lo stato.",
+          "prestazioni": "Si ottiene con dispositivi efficienti e configurati; si verifica con la prova delle funzioni.",
+          "livello_minimo": "Tutte le funzioni di progetto eseguite."
+        },
+        {
+          "nome": "Carichi compatibili",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I carichi collegati non devono superare le caratteristiche delle uscite.",
+          "prestazioni": "Si ottiene rispettando potenze e tipi di carico di progetto; si verifica con il controllo dei carichi e delle temperature.",
+          "livello_minimo": "Carichi entro i limiti delle istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Uscita che non risponde", "descrizione": "Il carico non si accende, non si spegne o non si muove al comando." },
+        { "nome": "Contatti incollati o usurati", "descrizione": "Relè che restano chiusi o fanno contatto incerto." },
+        { "nome": "Surriscaldamento dei dispositivi", "descrizione": "Attuatori o regolatori caldi per carichi eccessivi o scarsa ventilazione." },
+        { "nome": "Comando manuale dimenticato", "descrizione": "Uscite lasciate in manuale che non seguono i comandi del bus." }
+      ],
+      "controlli": [
+        {
+          "nome": "Prova dei comandi",
+          "descrizione": "Prova delle principali funzioni dai comandi dell'ambiente e segnalazione di quelle che non rispondono.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Esecuzione dei comandi"],
+          "anomalie": ["Uscita che non risponde"]
+        },
+        {
+          "nome": "Controllo degli attuatori",
+          "descrizione": "Prova di tutte le uscite, controllo dei comandi manuali, dei serraggi e delle temperature nei quadri.",
+          "tipologia": "Prova",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi; Elettricista",
+          "requisiti": ["Esecuzione dei comandi", "Carichi compatibili", "Comando di riserva"],
+          "anomalie": ["Contatti incollati o usurati", "Surriscaldamento dei dispositivi", "Comando manuale dimenticato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione degli attuatori",
+          "descrizione": "Sostituzione del dispositivo guasto con uno compatibile e caricamento della stessa configurazione.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; documentazione della programmazione.",
+      "parole": "attuator; attuatore bus; attuatori bus; modulo di uscit; moduli di uscit; dimmer"
+    },
+    {
+      "id": "sensori-bus",
+      "nome": "Sensori e pulsantiere bus",
+      "unita": "automazione",
+      "descrizione": "Dispositivi che inviano informazioni e comandi sul bus: pulsantiere, sensori di presenza e luminosità, termostati ambiente, contatti di finestra, stazioni meteo e moduli di ingresso.",
+      "uso": "Pulsantiere e sensori si puliscono con un panno asciutto o appena umido, senza solventi. I sensori di presenza e luminosità non si coprono con arredi o tende. Comandi che non rispondono o temperature non coerenti si segnalano al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Rilevazione corretta",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "I sensori devono rilevare presenza, luminosità, temperatura e condizioni esterne con la precisione richiesta.",
+          "prestazioni": "Si ottiene con sensori puliti, non schermati e regolati; si verifica confrontando con uno strumento portatile.",
+          "livello_minimo": "Scostamenti entro i valori di progetto."
+        },
+        {
+          "nome": "Comandi riconoscibili",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Le pulsantiere devono essere integre, con funzioni chiare e segnalazioni leggibili.",
+          "prestazioni": "Si ottiene con etichette e simboli aggiornati; si verifica a vista.",
+          "livello_minimo": "Tutti i tasti identificati."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Comando non trasmesso", "descrizione": "La pressione del tasto non produce effetto." },
+        { "nome": "Misure errate dei sensori", "descrizione": "Temperatura, luminosità o vento letti diversi dal reale." },
+        { "nome": "Sensore schermato o sporco", "descrizione": "Sensore coperto da arredi o con lente sporca." },
+        { "nome": "Etichette mancanti", "descrizione": "Tasti senza indicazione della funzione." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dei comandi",
+          "descrizione": "Controllo che pulsantiere e sensori rispondano e che le etichette siano leggibili.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Comandi riconoscibili"],
+          "anomalie": ["Comando non trasmesso", "Etichette mancanti", "Sensore schermato o sporco"]
+        },
+        {
+          "nome": "Prova e taratura dei sensori",
+          "descrizione": "Prova dei sensori di presenza, confronto delle misure di temperatura, luminosità e vento con strumenti portatili e regolazione delle soglie.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi",
+          "requisiti": ["Rilevazione corretta"],
+          "anomalie": ["Misure errate dei sensori", "Sensore schermato o sporco"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia della stazione meteo",
+          "descrizione": "Pulizia dei sensori esterni di vento, pioggia e luminosità.",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi"
+        },
+        {
+          "nome": "Sostituzione dei dispositivi",
+          "descrizione": "Sostituzione dei sensori o delle pulsantiere guasti e caricamento della configurazione.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; documentazione della programmazione.",
+      "parole": "sensore bus; sensori bus; pulsantiera bus; pulsantiere bus; pulsantiera domotic; modulo di ingress; moduli di ingress; termostato bus; stazione meteo"
+    },
+    {
+      "id": "supervisione",
+      "nome": "Sistema di supervisione e programmazione",
+      "unita": "automazione",
+      "descrizione": "Pannelli, server e applicazioni che mostrano lo stato dell'impianto, permettono i comandi a distanza, gli scenari, gli orari e gli allarmi, con la configurazione di programmazione dei dispositivi.",
+      "uso": "Si accede solo con le proprie credenziali; quelle iniziali si cambiano alla consegna. Orari e scenari si modificano dalle pagine previste per l'utente; le modifiche alla programmazione le fa il manutentore, che aggiorna la copia della configurazione. Gli allarmi tecnici si leggono e si segnalano.",
+      "requisiti": [
+        {
+          "nome": "Disponibilità della supervisione",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "La supervisione deve mostrare stati e allarmi aggiornati e inviare i comandi.",
+          "prestazioni": "Si ottiene con alimentazione protetta, server e rete efficienti; si verifica controllando gli stati e gli allarmi di prova.",
+          "livello_minimo": "Funzioni di progetto disponibili."
+        },
+        {
+          "nome": "Sicurezza informatica",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il sistema deve essere protetto contro accessi non autorizzati, soprattutto dall'esterno.",
+          "prestazioni": "Si ottiene con credenziali personali, accesso remoto protetto, aggiornamenti e rete separata; si verifica con il controllo degli utenti e delle versioni.",
+          "livello_minimo": "Nessuna credenziale iniziale; aggiornamenti di sicurezza installati; accesso remoto solo tramite collegamento protetto."
+        },
+        {
+          "nome": "Copia di sicurezza",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "La configurazione della supervisione e dei dispositivi deve poter essere ripristinata.",
+          "prestazioni": "Si ottiene con copie periodiche conservate fuori dal sistema; si verifica con una prova di ripristino.",
+          "livello_minimo": "Copia aggiornata all'ultima modifica."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Supervisione non raggiungibile", "descrizione": "Pannelli o applicazioni senza dati o senza collegamento." },
+        { "nome": "Allarmi non segnalati", "descrizione": "Gli allarmi tecnici non arrivano ai destinatari." },
+        { "nome": "Programmi non aggiornati", "descrizione": "Versioni con vulnerabilità note o non più assistite." },
+        { "nome": "Configurazione non salvata", "descrizione": "Modifiche fatte senza aggiornare la copia." },
+        { "nome": "Orologio sbagliato", "descrizione": "Ora di sistema errata, con orari e scenari sfasati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo degli allarmi",
+          "descrizione": "Lettura degli allarmi e controllo che la supervisione mostri stati e ora corretti.",
+          "tipologia": "Controllo",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Disponibilità della supervisione"],
+          "anomalie": ["Supervisione non raggiungibile", "Allarmi non segnalati", "Orologio sbagliato"]
+        },
+        {
+          "nome": "Controllo della sicurezza informatica",
+          "descrizione": "Controllo degli utenti abilitati, delle credenziali, dell'accesso remoto e delle versioni dei programmi.",
+          "tipologia": "Verifica",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi; Tecnico informatico",
+          "requisiti": ["Sicurezza informatica"],
+          "anomalie": ["Programmi non aggiornati"]
+        },
+        {
+          "nome": "Controllo della configurazione",
+          "descrizione": "Confronto fra la configurazione installata e la copia conservata, prova di funzionamento senza supervisione e prova di invio degli allarmi.",
+          "tipologia": "Verifica",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi",
+          "requisiti": ["Copia di sicurezza", "Documentazione della programmazione", "Comando di riserva"],
+          "anomalie": ["Configurazione non salvata", "Allarmi non segnalati"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Aggiornamento dei programmi",
+          "descrizione": "Installazione degli aggiornamenti di sicurezza e funzionali con prova delle funzioni dopo l'aggiornamento.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi; Tecnico informatico"
+        },
+        {
+          "nome": "Copia della configurazione",
+          "descrizione": "Salvataggio della configurazione e del progetto di programmazione e consegna della copia al committente.",
+          "frequenza": "12 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi"
+        },
+        {
+          "nome": "Ripristino del sistema",
+          "descrizione": "Ripristino della supervisione o dei dispositivi dalla copia dopo un guasto.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Integratore di sistemi"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; documentazione della programmazione.",
+      "parole": "supervision; software di supervision; scada; server domotic; touch panel; pannello touch; gateway bus"
+    }
+  ]
+}

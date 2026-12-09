@@ -1,0 +1,1268 @@
+{
+  "unita": [
+    {
+      "id": "videosorveglianza",
+      "nome": "Videosorveglianza",
+      "descrizione": "Impianto che riprende, mostra e registra le immagini di aree interne ed esterne dell'edificio. Comprende le telecamere con i loro supporti, il videoregistratore con l'archivio delle immagini, i monitor della postazione di controllo e gli apparati che alimentano e collegano le telecamere.",
+      "requisiti": [
+        {
+          "nome": "Copertura delle aree da sorvegliare",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le telecamere devono inquadrare con continuità le aree previste dal progetto, di giorno e di notte.",
+          "prestazioni": "Si verifica confrontando le inquadrature con le planimetrie di progetto e controllando le immagini in diverse condizioni di luce.",
+          "livello_minimo": "Inquadrature e qualità delle immagini pari ai valori di progetto."
+        },
+        {
+          "nome": "Trattamento delle immagini conforme alla protezione dei dati personali",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Le immagini devono essere riprese, conservate e consultate secondo le regole sulla protezione dei dati personali, con i cartelli informativi esposti prima delle aree riprese.",
+          "prestazioni": "Si verifica la presenza e la leggibilità dei cartelli, il tempo di conservazione impostato e l'accesso alle immagini riservato alle persone autorizzate.",
+          "livello_minimo": "Cartelli presenti e leggibili; tempi di conservazione e accessi come stabilito dal titolare del trattamento."
+        }
+      ]
+    },
+    {
+      "id": "fonia-dati",
+      "nome": "Trasmissione fonia e dati",
+      "descrizione": "Rete che trasporta voce e dati all'interno dell'edificio: armadi e unità rack, pannelli di permutazione, cablaggio in rame e in fibra ottica, prese dati, apparati attivi, punti di accesso senza fili e centralino telefonico con i terminali.",
+      "requisiti": [
+        {
+          "nome": "Continuità del servizio di rete",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La rete deve garantire il collegamento di tutte le postazioni previste con le prestazioni di progetto, senza interruzioni non programmate.",
+          "prestazioni": "Si verifica con prove di collegamento dalle postazioni, controllo degli allarmi degli apparati e misure periodiche sui collegamenti.",
+          "livello_minimo": "Tutte le postazioni collegate con le prestazioni dei valori di progetto."
+        },
+        {
+          "nome": "Identificazione e documentazione della rete",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Cavi, prese, pannelli e apparati devono essere numerati in modo univoco e riportati in una documentazione aggiornata.",
+          "prestazioni": "Etichette durevoli su ogni elemento e registro delle permutazioni aggiornato dopo ogni modifica.",
+          "livello_minimo": "Corrispondenza completa tra etichette, documentazione e stato reale della rete."
+        }
+      ]
+    },
+    {
+      "id": "citofonia",
+      "nome": "Citofonia e videocitofonia",
+      "descrizione": "Impianto che permette di comunicare a voce, ed eventualmente con l'immagine, fra l'ingresso dell'edificio e gli alloggi o gli uffici, e di comandare l'apertura degli accessi. Comprende il posto esterno, i posti interni, l'alimentatore e i distributori.",
+      "requisiti": [
+        {
+          "nome": "Comunicazione chiara fra ingresso e interni",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "La chiamata, la conversazione e l'eventuale immagine devono arrivare a ogni posto interno in modo chiaro e senza disturbi.",
+          "prestazioni": "Si verifica con prove di chiamata e conversazione da ogni pulsante verso il relativo posto interno.",
+          "livello_minimo": "Chiamata, voce e immagine comprensibili su tutti i posti interni."
+        },
+        {
+          "nome": "Comando affidabile degli accessi",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il comando di apertura dai posti interni deve azionare la serratura solo quando richiesto.",
+          "prestazioni": "Si verifica con prove di apertura da ogni posto interno e controllo che la serratura non si apra da sola.",
+          "livello_minimo": "Apertura a ogni comando e nessuna apertura spontanea."
+        }
+      ]
+    },
+    {
+      "id": "tv-sat",
+      "nome": "Ricezione televisiva terrestre e satellitare",
+      "descrizione": "Impianto che capta i segnali televisivi e radio terrestri e satellitari, li amplifica e li distribuisce alle prese degli alloggi o dei locali. Comprende antenne e parabole con i supporti, il centralino di amplificazione, i multiswitch e la rete di distribuzione in cavo coassiale.",
+      "requisiti": [
+        {
+          "nome": "Segnale adeguato alle prese",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "A ogni presa deve arrivare un segnale di livello e qualità sufficienti per la ricezione di tutti i canali previsti.",
+          "prestazioni": "Si verifica con misure di livello e qualità del segnale alle prese con lo strumento di misura per segnali televisivi.",
+          "livello_minimo": "Livelli e qualità del segnale entro i valori di progetto e delle norme tecniche applicabili."
+        },
+        {
+          "nome": "Stabilità degli elementi esterni",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Antenne, parabole, pali e supporti devono resistere al vento e agli agenti atmosferici senza spostarsi né cadere.",
+          "prestazioni": "Fissaggi dimensionati per il vento della zona, controllati periodicamente da personale che lavora in quota in sicurezza.",
+          "livello_minimo": "Nessun movimento, deformazione o allentamento dei fissaggi."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "telecamere",
+      "nome": "Telecamere fisse e brandeggiabili con supporti",
+      "unita": "videosorveglianza",
+      "descrizione": "Telecamere che riprendono le aree sorvegliate, fisse o con movimento comandato a distanza, complete di custodia, staffe e supporti. Possono avere illuminatori per la visione notturna e funzioni di rilevamento del movimento.",
+      "uso": "Le telecamere non vanno spostate, coperte né orientate diversamente da come previsto dal progetto. Davanti all'obiettivo non si mettono piante, insegne o altri ostacoli. Se un'immagine appare sfocata, scura o assente si avvisa il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Immagini nitide e correttamente inquadrate",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni telecamera deve fornire immagini a fuoco, ben esposte e con l'inquadratura di progetto.",
+          "prestazioni": "Si verifica osservando le immagini dal monitor di giorno e di notte e confrontandole con quelle di riferimento.",
+          "livello_minimo": "Dettaglio e inquadratura pari ai valori di progetto."
+        },
+        {
+          "nome": "Tenuta della custodia agli agenti atmosferici",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Custodie e connessioni delle telecamere all'esterno devono impedire l'ingresso di acqua e polvere.",
+          "prestazioni": "Guarnizioni integre, pressacavi serrati e grado di protezione adatto al luogo di installazione.",
+          "livello_minimo": "Grado di protezione secondo le istruzioni del costruttore e il progetto."
+        },
+        {
+          "nome": "Fissaggio sicuro dei supporti",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Staffe e supporti devono tenere la telecamera ferma e non costituire pericolo di caduta.",
+          "prestazioni": "Si verifica il serraggio dei fissaggi e l'assenza di corrosione o deformazioni.",
+          "livello_minimo": "Nessun gioco, corrosione passante o deformazione dei supporti."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Immagine assente", "descrizione": "La telecamera non trasmette immagini per guasto, mancanza di alimentazione o interruzione del collegamento." },
+        { "nome": "Immagine sfocata o sporca", "descrizione": "L'immagine è poco nitida per sporco, condensa o ragnatele sul vetro, o per perdita della messa a fuoco." },
+        { "nome": "Inquadratura spostata", "descrizione": "La telecamera è stata urtata, manomessa o si è spostata e non riprende più l'area prevista." },
+        { "nome": "Visione notturna insufficiente", "descrizione": "Di notte l'immagine è buia o abbagliata per guasto degli illuminatori o riflessi sul vetro." },
+        { "nome": "Infiltrazioni nella custodia", "descrizione": "Acqua o umidità entrano nella custodia per guarnizioni o pressacavi deteriorati." },
+        { "nome": "Supporti allentati o corrosi", "descrizione": "Staffe e viti si allentano o si corrodono e la telecamera vibra o rischia di cadere." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle immagini dal monitor",
+          "descrizione": "Osservare le immagini di tutte le telecamere dal monitor e segnalare quelle assenti, sfocate o con inquadratura diversa dal solito.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Immagini nitide e correttamente inquadrate", "Copertura delle aree da sorvegliare"],
+          "anomalie": ["Immagine assente", "Immagine sfocata o sporca", "Inquadratura spostata"]
+        },
+        {
+          "nome": "Controllo di inquadratura, fuoco e visione notturna",
+          "descrizione": "Verificare inquadratura, messa a fuoco ed esposizione di ogni telecamera di giorno e al buio, il funzionamento degli illuminatori e dei movimenti delle telecamere brandeggiabili.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di impianti di sicurezza",
+          "requisiti": ["Immagini nitide e correttamente inquadrate", "Copertura delle aree da sorvegliare"],
+          "anomalie": ["Inquadratura spostata", "Visione notturna insufficiente", "Immagine sfocata o sporca"]
+        },
+        {
+          "nome": "Ispezione di custodie e supporti",
+          "descrizione": "Controllare l'integrità delle custodie, delle guarnizioni e dei pressacavi, il serraggio delle staffe e l'assenza di corrosione.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di impianti di sicurezza",
+          "requisiti": ["Tenuta della custodia agli agenti atmosferici", "Fissaggio sicuro dei supporti"],
+          "anomalie": ["Infiltrazioni nella custodia", "Supporti allentati o corrosi"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia dei vetri e delle custodie", "descrizione": "Pulire vetri frontali e custodie con prodotti non abrasivi, togliendo ragnatele, insetti e depositi.", "frequenza": "6 mesi", "esecutore": "manutentore", "ditte": "Tecnico di impianti di sicurezza" },
+        { "nome": "Riorientamento e messa a fuoco", "descrizione": "Riportare inquadratura e messa a fuoco a quelle di progetto e serrare i supporti.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di impianti di sicurezza" },
+        { "nome": "Sostituzione della telecamera", "descrizione": "Sostituire la telecamera guasta con una di caratteristiche uguali o migliori e ripristinarne la configurazione.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Tecnico di impianti di sicurezza" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "telecamer; videocamer; tvcc; cctv; dome; brandeggi"
+    },
+    {
+      "id": "videoregistratore",
+      "nome": "Videoregistratore e archivio delle immagini",
+      "unita": "videosorveglianza",
+      "descrizione": "Apparato che riceve le immagini delle telecamere, le registra su dischi e ne permette la ricerca e l'esportazione. Conserva le registrazioni per il tempo stabilito e le cancella automaticamente alla scadenza.",
+      "uso": "Il videoregistratore va tenuto in un locale chiuso, aerato e accessibile solo alle persone autorizzate. Le immagini si consultano ed esportano solo per gli scopi previsti, e sono conservate per il tempo stabilito secondo le regole sulla protezione dei dati personali. Le spie di guasto o i messaggi di errore vanno segnalati subito al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Registrazione continua delle immagini",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il videoregistratore deve registrare senza interruzioni tutte le telecamere previste, con la qualità e i tempi di conservazione impostati.",
+          "prestazioni": "Si verifica cercando e riproducendo registrazioni recenti di ogni telecamera e controllando lo stato dei dischi.",
+          "livello_minimo": "Nessuna interruzione di registrazione; conservazione pari a quella stabilita."
+        },
+        {
+          "nome": "Protezione dell'accesso alle registrazioni",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Le registrazioni devono essere accessibili solo agli utenti autorizzati, con credenziali personali e registro degli accessi.",
+          "prestazioni": "Password non predefinite, utenti con permessi limitati, programma interno aggiornato.",
+          "livello_minimo": "Nessuna credenziale predefinita attiva; aggiornamenti di sicurezza del costruttore installati."
+        },
+        {
+          "nome": "Data e ora corrette",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Data e ora delle registrazioni devono essere esatte per poter usare le immagini.",
+          "prestazioni": "Sincronizzazione automatica dell'orologio o controllo periodico.",
+          "livello_minimo": "Scarto dell'orologio di pochi secondi."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Registrazione interrotta", "descrizione": "Una o più telecamere non vengono registrate per guasto, configurazione errata o disco pieno." },
+        { "nome": "Guasto dei dischi", "descrizione": "I dischi segnalano errori o si guastano con perdita delle registrazioni." },
+        { "nome": "Surriscaldamento", "descrizione": "L'apparato scalda per ventole bloccate, polvere o locale poco aerato." },
+        { "nome": "Orologio sfasato", "descrizione": "Data e ora delle registrazioni non corrispondono a quelle reali." },
+        { "nome": "Accessi non autorizzati", "descrizione": "Credenziali deboli o programma non aggiornato permettono l'accesso alle immagini a persone non autorizzate." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle spie e dei messaggi",
+          "descrizione": "Controllare che le spie del videoregistratore non segnalino guasti e che a video non compaiano messaggi di errore dei dischi o di perdita di segnale.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Registrazione continua delle immagini"],
+          "anomalie": ["Registrazione interrotta", "Guasto dei dischi"]
+        },
+        {
+          "nome": "Prova di ricerca e riproduzione",
+          "descrizione": "Cercare e riprodurre registrazioni di ogni telecamera in giorni diversi, verificare il tempo di conservazione effettivo, l'orologio e lo stato dei dischi.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di impianti di sicurezza",
+          "requisiti": ["Registrazione continua delle immagini", "Data e ora corrette", "Trattamento delle immagini conforme alla protezione dei dati personali"],
+          "anomalie": ["Registrazione interrotta", "Guasto dei dischi", "Orologio sfasato"]
+        },
+        {
+          "nome": "Verifica della sicurezza degli accessi",
+          "descrizione": "Verificare utenti e permessi, la modifica delle credenziali predefinite, il registro degli accessi e la presenza degli aggiornamenti di sicurezza del costruttore.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di impianti di sicurezza",
+          "requisiti": ["Protezione dell'accesso alle registrazioni", "Trattamento delle immagini conforme alla protezione dei dati personali"],
+          "anomalie": ["Accessi non autorizzati"]
+        },
+        {
+          "nome": "Controllo della ventilazione",
+          "descrizione": "Controllare il funzionamento delle ventole, la pulizia delle griglie e la temperatura del locale.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di impianti di sicurezza",
+          "requisiti": ["Registrazione continua delle immagini"],
+          "anomalie": ["Surriscaldamento"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia dalla polvere", "descrizione": "Aspirare la polvere da griglie e ventole con l'apparato spento secondo le istruzioni del costruttore.", "frequenza": "ogni anno", "esecutore": "manutentore", "ditte": "Tecnico di impianti di sicurezza" },
+        { "nome": "Aggiornamento del programma interno", "descrizione": "Installare gli aggiornamenti di sicurezza rilasciati dal costruttore e salvare la configurazione.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di impianti di sicurezza" },
+        { "nome": "Sostituzione dei dischi", "descrizione": "Sostituire i dischi guasti o a fine vita con dischi adatti alla registrazione continua.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di impianti di sicurezza" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; regole sulla protezione dei dati personali; norme tecniche applicabili.",
+      "parole": "videoregistrator; nvr; dvr; registratore video; archivio immagini"
+    },
+    {
+      "id": "postazione-video",
+      "nome": "Monitor e postazione di controllo",
+      "unita": "videosorveglianza",
+      "descrizione": "Postazione da cui il personale osserva le immagini in diretta e le registrazioni: monitor, tastiere o joystick di comando ed eventuale computer di gestione.",
+      "uso": "I monitor vanno collocati in modo che le immagini non siano visibili a persone non autorizzate. La postazione si usa con le proprie credenziali e si chiude quando ci si allontana. Gli schermi si puliscono solo con panni morbidi e prodotti adatti.",
+      "requisiti": [
+        {
+          "nome": "Visualizzazione corretta delle immagini",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "I monitor devono mostrare tutte le telecamere con luminosità, contrasto e disposizione adatti alla sorveglianza.",
+          "prestazioni": "Si verifica controllando la visualizzazione e i comandi della postazione.",
+          "livello_minimo": "Tutte le telecamere visibili e comandabili come da progetto."
+        },
+        {
+          "nome": "Riservatezza della postazione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Le immagini devono essere visibili solo al personale autorizzato.",
+          "prestazioni": "Posizione dei monitor non esposta al pubblico, accesso con credenziali e blocco automatico della sessione.",
+          "livello_minimo": "Nessuna immagine visibile da persone non autorizzate."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Monitor spento o difettoso", "descrizione": "Il monitor non si accende o mostra righe, macchie o colori alterati." },
+        { "nome": "Comandi non funzionanti", "descrizione": "Tastiere o joystick non comandano le telecamere o la riproduzione." },
+        { "nome": "Immagini visibili a estranei", "descrizione": "I monitor sono visibili da zone aperte al pubblico o la postazione resta aperta incustodita." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della visualizzazione",
+          "descrizione": "Controllare che i monitor siano accesi e mostrino tutte le telecamere e che i comandi rispondano.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Visualizzazione corretta delle immagini"],
+          "anomalie": ["Monitor spento o difettoso", "Comandi non funzionanti"]
+        },
+        {
+          "nome": "Verifica della postazione",
+          "descrizione": "Verificare il funzionamento di monitor e comandi, la posizione degli schermi rispetto alle zone aperte al pubblico e le impostazioni di blocco della sessione.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di impianti di sicurezza",
+          "requisiti": ["Visualizzazione corretta delle immagini", "Riservatezza della postazione"],
+          "anomalie": ["Monitor spento o difettoso", "Comandi non funzionanti", "Immagini visibili a estranei"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Regolazione dei monitor e dei comandi", "descrizione": "Regolare luminosità, contrasto e disposizione delle immagini e ripristinare i comandi.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di impianti di sicurezza" },
+        { "nome": "Sostituzione del monitor o dei comandi", "descrizione": "Sostituire monitor, tastiere o joystick guasti con elementi compatibili.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di impianti di sicurezza" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; regole sulla protezione dei dati personali.",
+      "parole": "postazione video; postazione di controllo; monitor videosorveglianz; sala controllo"
+    },
+    {
+      "id": "alimentazione-video",
+      "nome": "Alimentatori e switch con alimentazione sulla rete dati",
+      "unita": "videosorveglianza",
+      "descrizione": "Apparati che alimentano le telecamere e le collegano al videoregistratore: alimentatori dedicati e switch che forniscono l'alimentazione sullo stesso cavo dati. Possono essere sostenuti da un gruppo di continuità.",
+      "uso": "Gli apparati restano chiusi nei loro armadi e non si scollegano né si spengono senza avvisare il responsabile dell'impianto. Non si collegano agli switch dell'impianto apparecchi estranei alla videosorveglianza.",
+      "requisiti": [
+        {
+          "nome": "Alimentazione sufficiente alle telecamere",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Alimentatori e switch devono fornire a ogni telecamera la potenza necessaria, anche con illuminatori e riscaldatori accesi.",
+          "prestazioni": "Potenza disponibile superiore all'assorbimento complessivo con il margine di progetto; si verifica dalle indicazioni degli apparati.",
+          "livello_minimo": "Potenza disponibile non inferiore ai valori di progetto."
+        },
+        {
+          "nome": "Continuità in mancanza di rete",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Dove previsto, l'impianto deve continuare a funzionare per il tempo di progetto in mancanza di alimentazione dalla rete.",
+          "prestazioni": "Gruppo di continuità o batterie dimensionate e provate periodicamente.",
+          "livello_minimo": "Autonomia pari ai valori di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Sovraccarico dell'alimentazione", "descrizione": "La potenza richiesta supera quella disponibile e alcune telecamere si spengono o si riavviano." },
+        { "nome": "Porte guaste", "descrizione": "Porte dello switch o uscite dell'alimentatore non forniscono più tensione o dati." },
+        { "nome": "Surriscaldamento degli apparati", "descrizione": "Gli apparati scaldano per ventilazione insufficiente o polvere." },
+        { "nome": "Batterie esaurite", "descrizione": "Le batterie di riserva non garantiscono più l'autonomia prevista." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle spie degli apparati",
+          "descrizione": "Controllare le spie di alimentazione e di guasto di alimentatori e switch, per quanto visibili senza aprire gli armadi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Alimentazione sufficiente alle telecamere"],
+          "anomalie": ["Porte guaste", "Sovraccarico dell'alimentazione"]
+        },
+        {
+          "nome": "Verifica di carico e temperatura",
+          "descrizione": "Verificare la potenza assorbita rispetto a quella disponibile, lo stato delle porte e la temperatura degli apparati.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Alimentazione sufficiente alle telecamere"],
+          "anomalie": ["Sovraccarico dell'alimentazione", "Porte guaste", "Surriscaldamento degli apparati"]
+        },
+        {
+          "nome": "Prova di funzionamento senza rete",
+          "descrizione": "Togliere l'alimentazione di rete e verificare che telecamere e registrazione proseguano per il tempo previsto.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Continuità in mancanza di rete"],
+          "anomalie": ["Batterie esaurite"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia e controllo dei collegamenti", "descrizione": "Aspirare la polvere dagli apparati e controllare connettori e cavi di alimentazione.", "frequenza": "ogni anno", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Sostituzione delle batterie", "descrizione": "Sostituire le batterie di riserva a fine vita o quando non garantiscono l'autonomia.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione dell'apparato guasto", "descrizione": "Sostituire alimentatore o switch guasto con uno di potenza e caratteristiche adeguate e ripristinare la configurazione.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "alimentatore telecamer; alimentatore tvcc; switch poe; poe"
+    },
+    {
+      "id": "armadi-rack",
+      "nome": "Armadi e unità rack",
+      "unita": "fonia-dati",
+      "descrizione": "Armadi a pavimento o a parete che contengono pannelli di permutazione, apparati attivi, cassetti ottici e accessori, con ventilazione, ripiani, passacavi e prese di alimentazione dedicate.",
+      "uso": "L'armadio va tenuto chiuso a chiave e aperto solo da personale autorizzato. Non si ostruiscono le griglie di aerazione e non si appoggiano oggetti sopra o dentro l'armadio. Il locale deve restare pulito, asciutto e a temperatura adatta agli apparati.",
+      "requisiti": [
+        {
+          "nome": "Temperatura interna adeguata agli apparati",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La temperatura all'interno dell'armadio deve restare entro i limiti di funzionamento degli apparati installati.",
+          "prestazioni": "Ventilazione naturale o forzata, griglie libere e locale climatizzato dove serve; si verifica con misure di temperatura.",
+          "livello_minimo": "Temperatura entro i limiti delle istruzioni del costruttore degli apparati."
+        },
+        {
+          "nome": "Ordine e accessibilità dei collegamenti",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Cavi e bretelle devono essere ordinati e guidati in modo da poter intervenire su un collegamento senza disturbare gli altri.",
+          "prestazioni": "Passacavi, guide e fascette usati con criterio; nessun cavo che ostacola la chiusura o la ventilazione.",
+          "livello_minimo": "Ogni collegamento rintracciabile e raggiungibile senza scollegarne altri."
+        },
+        {
+          "nome": "Collegamento a terra dell'armadio",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Struttura, portelle e apparati devono essere collegati all'impianto di terra.",
+          "prestazioni": "Conduttori di collegamento integri e serrati sulle parti metalliche.",
+          "livello_minimo": "Continuità dei collegamenti di terra secondo le norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Surriscaldamento interno", "descrizione": "La temperatura sale per ventole guaste, griglie ostruite o troppi apparati." },
+        { "nome": "Disordine dei cavi", "descrizione": "Cavi e bretelle aggrovigliati che ostacolano gli interventi e la ventilazione." },
+        { "nome": "Portelle o serrature danneggiate", "descrizione": "L'armadio non si chiude più correttamente o la serratura non funziona." },
+        { "nome": "Polvere all'interno", "descrizione": "Accumulo di polvere sugli apparati e sui filtri." },
+        { "nome": "Collegamenti di terra interrotti", "descrizione": "Conduttori di terra scollegati, allentati o mancanti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dell'armadio",
+          "descrizione": "Controllare che l'armadio sia chiuso, le griglie libere, le ventole in funzione e le spie degli apparati senza segnalazioni di guasto.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Temperatura interna adeguata agli apparati"],
+          "anomalie": ["Surriscaldamento interno", "Portelle o serrature danneggiate"]
+        },
+        {
+          "nome": "Ispezione interna",
+          "descrizione": "Ispezionare l'interno: ordine dei cavi, pulizia, funzionamento delle ventole, temperatura, fissaggio degli apparati e stato delle serrature.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Temperatura interna adeguata agli apparati", "Ordine e accessibilità dei collegamenti"],
+          "anomalie": ["Disordine dei cavi", "Polvere all'interno", "Surriscaldamento interno", "Portelle o serrature danneggiate"]
+        },
+        {
+          "nome": "Verifica dei collegamenti di terra",
+          "descrizione": "Verificare la continuità dei collegamenti di terra della struttura, delle portelle e degli apparati.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Collegamento a terra dell'armadio"],
+          "anomalie": ["Collegamenti di terra interrotti"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia interna e dei filtri", "descrizione": "Aspirare la polvere e pulire o sostituire i filtri delle ventole.", "frequenza": "ogni anno", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Riordino dei cavi", "descrizione": "Riordinare cavi e bretelle nelle guide e togliere quelli non più usati.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Sostituzione di ventole e accessori", "descrizione": "Sostituire ventole, serrature o accessori guasti.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto della rete; norme tecniche applicabili.",
+      "parole": "armadio rack; rack; armadio dati; armadio di rete; centro stella"
+    },
+    {
+      "id": "permutazione",
+      "nome": "Pannelli di permutazione e bretelle",
+      "unita": "fonia-dati",
+      "descrizione": "Pannelli su cui terminano i cavi della rete e bretelle che collegano le porte dei pannelli agli apparati attivi o fra loro. Permettono di cambiare i collegamenti senza toccare il cablaggio fisso.",
+      "uso": "Le bretelle si spostano solo da personale incaricato, annotando ogni cambio nel registro delle permutazioni. Non si piegano le bretelle in modo stretto e non si tirano per sfilarle.",
+      "requisiti": [
+        {
+          "nome": "Collegamenti corrispondenti al registro",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Ogni porta deve essere etichettata e il registro delle permutazioni deve corrispondere ai collegamenti reali.",
+          "prestazioni": "Etichette leggibili e registro aggiornato a ogni modifica; si verifica a campione.",
+          "livello_minimo": "Piena corrispondenza fra registro e collegamenti."
+        },
+        {
+          "nome": "Bretelle adatte alla categoria della rete",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le bretelle devono essere della categoria o del tipo di fibra del cablaggio e in buono stato.",
+          "prestazioni": "Bretelle con le caratteristiche di progetto, senza schiacciamenti né connettori danneggiati.",
+          "livello_minimo": "Categoria o tipo pari ai valori di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Etichette mancanti o illeggibili", "descrizione": "Porte e bretelle non identificabili." },
+        { "nome": "Registro non aggiornato", "descrizione": "Il registro delle permutazioni non corrisponde ai collegamenti reali." },
+        { "nome": "Bretelle danneggiate", "descrizione": "Bretelle schiacciate, piegate o con la linguetta del connettore rotta." },
+        { "nome": "Connettori allentati", "descrizione": "Connettori non ben inseriti che causano interruzioni intermittenti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle etichette e del registro",
+          "descrizione": "Confrontare a campione il registro delle permutazioni con i collegamenti reali e controllare le etichette.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Collegamenti corrispondenti al registro", "Identificazione e documentazione della rete"],
+          "anomalie": ["Etichette mancanti o illeggibili", "Registro non aggiornato"]
+        },
+        {
+          "nome": "Ispezione di bretelle e connettori",
+          "descrizione": "Ispezionare bretelle e connettori, verificandone lo stato, il corretto inserimento e la categoria.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Bretelle adatte alla categoria della rete"],
+          "anomalie": ["Bretelle danneggiate", "Connettori allentati"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Aggiornamento del registro e delle etichette", "descrizione": "Aggiornare registro ed etichette dopo ogni modifica dei collegamenti.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Sostituzione delle bretelle", "descrizione": "Sostituire le bretelle danneggiate con altre della stessa categoria o tipo di fibra.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" }
+      ],
+      "riferimenti": "Progetto della rete; norme tecniche applicabili.",
+      "parole": "permutazion; patch panel; pannello di permutazione; bretell; patch cord"
+    },
+    {
+      "id": "cablaggio-strutturato",
+      "nome": "Cavi in rame e prese dati",
+      "unita": "fonia-dati",
+      "descrizione": "Cavi a coppie ritorte che collegano i pannelli di permutazione alle prese dati delle postazioni, con le prese a muro, a pavimento o in torretta.",
+      "uso": "Le bretelle si inseriscono e si tolgono dalla presa tenendo il connettore, senza tirare il cavo. Le prese non vanno usate come appoggio né danneggiate con arredi. Una presa che non funziona si segnala indicandone il numero sull'etichetta.",
+      "requisiti": [
+        {
+          "nome": "Prestazioni trasmissive del collegamento",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni collegamento fra pannello e presa deve garantire le prestazioni della categoria di progetto.",
+          "prestazioni": "Si verifica con misure di certificazione del collegamento con lo strumento apposito.",
+          "livello_minimo": "Esito positivo delle misure secondo la categoria di progetto e le norme tecniche applicabili."
+        },
+        {
+          "nome": "Integrità delle prese e dei cavi",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Prese, placche e cavi devono restare integri e fissati.",
+          "prestazioni": "Prese ben fissate, placche integre, cavi posati senza schiacciamenti né pieghe strette.",
+          "livello_minimo": "Nessun danno visibile."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Presa non funzionante", "descrizione": "La postazione collegata alla presa non comunica con la rete." },
+        { "nome": "Prestazioni ridotte", "descrizione": "Il collegamento funziona a velocità ridotta o con errori per cavi danneggiati o terminazioni difettose." },
+        { "nome": "Presa danneggiata", "descrizione": "Placca rotta, presa staccata dalla scatola o contatti deformati." },
+        { "nome": "Cavo danneggiato", "descrizione": "Cavo schiacciato, tagliato o piegato oltre il raggio ammesso." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista delle prese",
+          "descrizione": "Controllare che le prese dati siano integre e ben fissate e segnalare quelle che non danno collegamento.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Integrità delle prese e dei cavi"],
+          "anomalie": ["Presa danneggiata", "Presa non funzionante"]
+        },
+        {
+          "nome": "Misure sui collegamenti",
+          "descrizione": "Misurare con lo strumento di certificazione i collegamenti segnalati e un campione degli altri.",
+          "tipologia": "Misura",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Prestazioni trasmissive del collegamento", "Continuità del servizio di rete"],
+          "anomalie": ["Prestazioni ridotte", "Cavo danneggiato", "Presa non funzionante"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Ripristino della terminazione", "descrizione": "Rifare la terminazione della presa o del pannello e ripetere la misura.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Sostituzione di prese o cavi", "descrizione": "Sostituire prese o tratte di cavo danneggiate con componenti della stessa categoria e certificare il collegamento.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" }
+      ],
+      "riferimenti": "Progetto della rete; istruzioni del costruttore; norme tecniche applicabili.",
+      "parole": "presa dati; presa rj45; rj45; cablaggio strutturat; cavo dati; cavo utp; cavo ftp; utp; ftp"
+    },
+    {
+      "id": "fibra-ottica",
+      "nome": "Cavi in fibra ottica e cassetti ottici",
+      "unita": "fonia-dati",
+      "descrizione": "Cavi in fibra ottica che collegano gli armadi fra loro o con l'esterno, terminati in cassetti ottici con giunti, connettori e bretelle ottiche.",
+      "uso": "I cassetti ottici si aprono solo da personale incaricato. Non si guarda mai dentro un connettore o una fibra in funzione: la luce trasmessa può danneggiare la vista. I connettori liberi restano chiusi con i loro tappi.",
+      "requisiti": [
+        {
+          "nome": "Attenuazione entro i limiti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni tratta in fibra deve avere un'attenuazione compatibile con gli apparati collegati.",
+          "prestazioni": "Si verifica con misure di attenuazione o riflettometriche sulle tratte.",
+          "livello_minimo": "Attenuazione non superiore ai valori di progetto."
+        },
+        {
+          "nome": "Protezione delle fibre e dei connettori",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Fibre, giunti e connettori devono essere protetti da polvere, schiacciamenti e pieghe strette.",
+          "prestazioni": "Cassetti chiusi, tappi sui connettori liberi, raggi di curvatura rispettati.",
+          "livello_minimo": "Raggi di curvatura secondo le istruzioni del costruttore; nessun connettore scoperto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Attenuazione eccessiva", "descrizione": "Il segnale arriva troppo debole per connettori sporchi, giunti difettosi o fibre piegate." },
+        { "nome": "Connettori sporchi o danneggiati", "descrizione": "Polvere o graffi sulle facce dei connettori riducono il segnale." },
+        { "nome": "Fibra interrotta", "descrizione": "La fibra è rotta e il collegamento è perso." },
+        { "nome": "Cassetto aperto o disordinato", "descrizione": "Il cassetto non è chiuso o le fibre al suo interno sono piegate e non protette." }
+      ],
+      "controlli": [
+        {
+          "nome": "Ispezione dei cassetti ottici",
+          "descrizione": "Ispezionare i cassetti: chiusura, ordine delle fibre, tappi sui connettori liberi e stato delle bretelle ottiche.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Protezione delle fibre e dei connettori"],
+          "anomalie": ["Cassetto aperto o disordinato", "Connettori sporchi o danneggiati"]
+        },
+        {
+          "nome": "Misura dell'attenuazione",
+          "descrizione": "Misurare l'attenuazione delle tratte e confrontarla con i valori del collaudo.",
+          "tipologia": "Misura",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Attenuazione entro i limiti", "Continuità del servizio di rete"],
+          "anomalie": ["Attenuazione eccessiva", "Fibra interrotta"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia dei connettori", "descrizione": "Pulire le facce dei connettori con gli strumenti appositi e controllarle prima di reinserirle.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Ripristino della fibra", "descrizione": "Giuntare o sostituire la tratta interrotta e ripetere la misura.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" }
+      ],
+      "riferimenti": "Progetto della rete; istruzioni del costruttore; norme tecniche applicabili.",
+      "parole": "fibra ottic; cassetto ottic; bretella ottic; giunto ottic; cavo ottic"
+    },
+    {
+      "id": "apparati-rete",
+      "nome": "Apparati attivi: switch e router",
+      "unita": "fonia-dati",
+      "descrizione": "Apparati che smistano il traffico della rete interna e la collegano all'esterno: switch, router e apparati di protezione della rete, installati negli armadi rack.",
+      "uso": "Gli apparati non si spengono, non si riavviano e non si scollegano senza il responsabile della rete. Le configurazioni si cambiano solo da personale incaricato, che ne conserva una copia. Le spie di guasto vanno segnalate.",
+      "requisiti": [
+        {
+          "nome": "Funzionamento regolare degli apparati",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Gli apparati devono smistare il traffico senza errori, sovraccarichi o riavvii inattesi.",
+          "prestazioni": "Si verifica dai registri e dagli indicatori degli apparati e con prove di collegamento.",
+          "livello_minimo": "Nessun errore persistente; prestazioni secondo i valori di progetto."
+        },
+        {
+          "nome": "Sicurezza della configurazione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Gli apparati devono avere credenziali non predefinite, programma interno aggiornato e configurazione salvata.",
+          "prestazioni": "Aggiornamenti di sicurezza installati, accessi di gestione limitati, copia della configurazione conservata.",
+          "livello_minimo": "Nessuna vulnerabilità nota senza correzione disponibile non applicata."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Apparato bloccato o spento", "descrizione": "L'apparato non risponde o non è alimentato e le postazioni collegate restano senza rete." },
+        { "nome": "Errori sulle porte", "descrizione": "Le porte registrano errori o si disattivano per cavi difettosi o guasti." },
+        { "nome": "Surriscaldamento dell'apparato", "descrizione": "L'apparato scalda per ventole guaste o ventilazione insufficiente." },
+        { "nome": "Programma interno non aggiornato", "descrizione": "Mancano correzioni di sicurezza rilasciate dal costruttore." },
+        { "nome": "Configurazione non salvata", "descrizione": "Manca una copia aggiornata della configurazione per il ripristino." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle spie",
+          "descrizione": "Controllare che le spie di alimentazione e di stato degli apparati non segnalino guasti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Funzionamento regolare degli apparati"],
+          "anomalie": ["Apparato bloccato o spento", "Surriscaldamento dell'apparato"]
+        },
+        {
+          "nome": "Verifica dello stato degli apparati",
+          "descrizione": "Verificare registri, errori sulle porte, temperatura, ventole e carico degli apparati.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Funzionamento regolare degli apparati", "Continuità del servizio di rete"],
+          "anomalie": ["Errori sulle porte", "Surriscaldamento dell'apparato"]
+        },
+        {
+          "nome": "Verifica della sicurezza e delle copie",
+          "descrizione": "Verificare la presenza degli aggiornamenti di sicurezza, le credenziali e la copia aggiornata della configurazione.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Sicurezza della configurazione"],
+          "anomalie": ["Programma interno non aggiornato", "Configurazione non salvata"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Aggiornamento del programma interno", "descrizione": "Installare gli aggiornamenti di sicurezza del costruttore in un momento concordato e salvare la configurazione.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Sostituzione dell'apparato", "descrizione": "Sostituire l'apparato guasto e caricare la configurazione salvata.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; documentazione della rete.",
+      "parole": "switch di rete; switch; router; apparato attiv; firewall"
+    },
+    {
+      "id": "punti-accesso",
+      "nome": "Punti di accesso senza fili",
+      "unita": "fonia-dati",
+      "descrizione": "Apparati installati a parete o a soffitto che collegano alla rete i dispositivi senza fili, con l'eventuale controllore che li gestisce.",
+      "uso": "I punti di accesso non vanno spostati, coperti o schermati con controsoffitti metallici, scaffali o arredi. Le credenziali di accesso alla rete si comunicano solo alle persone autorizzate. Le zone con segnale debole si segnalano al responsabile della rete.",
+      "requisiti": [
+        {
+          "nome": "Copertura senza fili",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il segnale deve coprire le aree previste con intensità sufficiente.",
+          "prestazioni": "Si verifica con misure di intensità del segnale nelle aree servite.",
+          "livello_minimo": "Intensità del segnale non inferiore ai valori di progetto."
+        },
+        {
+          "nome": "Protezione dell'accesso senza fili",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "L'accesso alla rete deve essere protetto con cifratura aggiornata e credenziali riservate, separando la rete degli ospiti.",
+          "prestazioni": "Cifratura aggiornata, credenziali cambiate periodicamente, rete ospiti separata.",
+          "livello_minimo": "Nessuna rete aperta non prevista; aggiornamenti di sicurezza installati."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Zone senza segnale", "descrizione": "In alcune aree il segnale è assente o troppo debole." },
+        { "nome": "Punto di accesso spento", "descrizione": "L'apparato non è alimentato o è guasto." },
+        { "nome": "Interferenze", "descrizione": "Altre reti o apparecchi disturbano la trasmissione e rallentano i collegamenti." },
+        { "nome": "Accesso non protetto", "descrizione": "Credenziali diffuse, cifratura superata o programma interno non aggiornato." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del collegamento senza fili",
+          "descrizione": "Controllare che le spie dei punti di accesso siano accese e che i dispositivi si colleghino nelle aree abituali.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Copertura senza fili"],
+          "anomalie": ["Punto di accesso spento", "Zone senza segnale"]
+        },
+        {
+          "nome": "Misura della copertura",
+          "descrizione": "Misurare l'intensità del segnale e le interferenze nelle aree servite.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Copertura senza fili"],
+          "anomalie": ["Zone senza segnale", "Interferenze"]
+        },
+        {
+          "nome": "Verifica della sicurezza",
+          "descrizione": "Verificare cifratura, credenziali, separazione della rete ospiti e aggiornamenti del programma interno.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di reti dati",
+          "requisiti": ["Protezione dell'accesso senza fili"],
+          "anomalie": ["Accesso non protetto"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Regolazione dei canali e delle potenze", "descrizione": "Regolare canali e potenze di trasmissione per ridurre le interferenze e migliorare la copertura.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" },
+        { "nome": "Sostituzione del punto di accesso", "descrizione": "Sostituire l'apparato guasto e ripristinarne la configurazione.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di reti dati" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto della rete.",
+      "parole": "access point; punto di accesso; rete senza fili; wireless; wlan"
+    },
+    {
+      "id": "centralino-telefonico",
+      "nome": "Centralino e terminali telefonici",
+      "unita": "fonia-dati",
+      "descrizione": "Sistema che gestisce le linee telefoniche esterne e gli interni: centralino tradizionale o su rete dati, apparecchi telefonici, eventuali segreterie e messaggi di attesa.",
+      "uso": "Gli apparecchi si puliscono con panni leggermente umidi e non si scollegano dalla presa. Le modifiche agli interni e alle regole di instradamento si chiedono al responsabile. Le chiamate di emergenza devono restare sempre possibili: ogni guasto si segnala subito.",
+      "requisiti": [
+        {
+          "nome": "Disponibilità delle chiamate",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni interno deve poter chiamare e ricevere, compresi i numeri di emergenza.",
+          "prestazioni": "Si verifica con prove di chiamata interna, esterna e verso i numeri di emergenza secondo le indicazioni del gestore.",
+          "livello_minimo": "Chiamate possibili da tutti gli interni previsti."
+        },
+        {
+          "nome": "Funzionamento in mancanza di rete",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Dove previsto, il centralino deve funzionare per il tempo di progetto in mancanza di alimentazione dalla rete.",
+          "prestazioni": "Gruppo di continuità o batterie provati periodicamente.",
+          "livello_minimo": "Autonomia pari ai valori di progetto."
+        },
+        {
+          "nome": "Protezione da usi fraudolenti",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Il centralino deve essere protetto da accessi non autorizzati e chiamate fraudolente.",
+          "prestazioni": "Credenziali non predefinite, limiti sulle chiamate, programma aggiornato.",
+          "livello_minimo": "Nessuna credenziale predefinita attiva."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Linea assente", "descrizione": "Non c'è segnale di linea o le chiamate esterne non partono." },
+        { "nome": "Audio disturbato", "descrizione": "Fruscii, eco o interruzioni durante le conversazioni." },
+        { "nome": "Terminale guasto", "descrizione": "L'apparecchio telefonico non si accende, ha tasti o display difettosi." },
+        { "nome": "Batterie di riserva esaurite", "descrizione": "In mancanza di rete il centralino si spegne prima del tempo previsto." },
+        { "nome": "Traffico anomalo", "descrizione": "Chiamate verso numeri insoliti o in orari di chiusura dovute ad accessi non autorizzati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo degli apparecchi",
+          "descrizione": "Controllare che gli apparecchi diano il segnale di linea e che display e tasti funzionino.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Disponibilità delle chiamate"],
+          "anomalie": ["Linea assente", "Terminale guasto"]
+        },
+        {
+          "nome": "Prova del centralino",
+          "descrizione": "Provare chiamate interne ed esterne, instradamenti, segreterie e qualità dell'audio; controllare i registri di traffico.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di telefonia",
+          "requisiti": ["Disponibilità delle chiamate", "Protezione da usi fraudolenti"],
+          "anomalie": ["Linea assente", "Audio disturbato", "Traffico anomalo"]
+        },
+        {
+          "nome": "Prova di funzionamento senza rete",
+          "descrizione": "Togliere l'alimentazione di rete e verificare che il centralino funzioni per il tempo previsto.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di telefonia",
+          "requisiti": ["Funzionamento in mancanza di rete"],
+          "anomalie": ["Batterie di riserva esaurite"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Aggiornamento e copia della configurazione", "descrizione": "Installare gli aggiornamenti del costruttore e salvare una copia della configurazione.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di telefonia" },
+        { "nome": "Sostituzione delle batterie", "descrizione": "Sostituire le batterie di riserva a fine vita.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico di telefonia" },
+        { "nome": "Sostituzione dei terminali", "descrizione": "Sostituire gli apparecchi guasti con apparecchi compatibili e configurarli.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Tecnico di telefonia" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; indicazioni del gestore delle linee.",
+      "parole": "centralino telefonic; telefon; pbx; derivato telefonic; presa telefonic"
+    },
+    {
+      "id": "posto-esterno",
+      "nome": "Pulsantiera e posto esterno",
+      "unita": "citofonia",
+      "descrizione": "Pulsantiera all'ingresso dell'edificio con i pulsanti di chiamata, il microfono, l'altoparlante, l'eventuale telecamera e i cartellini con i nomi, montata in una scatola da incasso o da parete.",
+      "uso": "I pulsanti si premono senza forzare e la pulsantiera si pulisce con un panno morbido senza prodotti aggressivi né getti d'acqua. I cartellini dei nomi vanno tenuti aggiornati. Se la chiamata non arriva o la voce non si sente si avvisa il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Funzionamento di pulsanti, voce e telecamera",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Ogni pulsante deve chiamare il posto interno giusto, con voce chiara e immagine visibile dove prevista.",
+          "prestazioni": "Si verifica con prove di chiamata da ogni pulsante.",
+          "livello_minimo": "Tutti i pulsanti funzionanti con voce e immagine comprensibili."
+        },
+        {
+          "nome": "Resistenza agli agenti atmosferici e agli urti",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il posto esterno deve resistere a pioggia, sole e urti senza infiltrazioni né danni.",
+          "prestazioni": "Grado di protezione e resistenza agli urti adatti al luogo, eventuale tettuccio di protezione.",
+          "livello_minimo": "Grado di protezione secondo il progetto e le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Pulsante non funzionante", "descrizione": "Premendo il pulsante la chiamata non arriva al posto interno." },
+        { "nome": "Voce debole o disturbata", "descrizione": "Microfono o altoparlante sporchi, umidi o guasti." },
+        { "nome": "Infiltrazioni d'acqua", "descrizione": "L'acqua entra nella pulsantiera e ossida i contatti." },
+        { "nome": "Cartellini illeggibili", "descrizione": "Nomi sbiaditi, mancanti o non aggiornati, o illuminazione dei cartellini spenta." },
+        { "nome": "Danni da urti o manomissioni", "descrizione": "Placca, pulsanti o vetro della telecamera rotti o manomessi." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista della pulsantiera",
+          "descrizione": "Controllare che la pulsantiera sia integra, pulita, con i cartellini leggibili e illuminati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Resistenza agli agenti atmosferici e agli urti"],
+          "anomalie": ["Cartellini illeggibili", "Danni da urti o manomissioni"]
+        },
+        {
+          "nome": "Prova di chiamata da tutti i pulsanti",
+          "descrizione": "Provare la chiamata e la conversazione da ogni pulsante e controllare l'immagine sui posti interni video.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Funzionamento di pulsanti, voce e telecamera", "Comunicazione chiara fra ingresso e interni"],
+          "anomalie": ["Pulsante non funzionante", "Voce debole o disturbata"]
+        },
+        {
+          "nome": "Ispezione interna del posto esterno",
+          "descrizione": "Aprire la pulsantiera e controllare guarnizioni, contatti, ossidazioni e serraggio dei morsetti.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Resistenza agli agenti atmosferici e agli urti"],
+          "anomalie": ["Infiltrazioni d'acqua"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia della pulsantiera", "descrizione": "Pulire placca, pulsanti e vetro della telecamera con prodotti non aggressivi.", "frequenza": "6 mesi", "esecutore": "utente", "ditte": "" },
+        { "nome": "Aggiornamento dei cartellini", "descrizione": "Sostituire i cartellini dei nomi quando cambiano gli occupanti.", "frequenza": "quando occorre", "esecutore": "utente", "ditte": "" },
+        { "nome": "Riparazione o sostituzione dei moduli", "descrizione": "Sostituire pulsanti, moduli audio o video e guarnizioni guasti.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "pulsantier; posto esterno; targa citofonic; citofono esterno; videocitofono esterno"
+    },
+    {
+      "id": "posto-interno",
+      "nome": "Citofoni e videocitofoni interni",
+      "unita": "citofonia",
+      "descrizione": "Apparecchi all'interno degli alloggi o dei locali che ricevono la chiamata dal posto esterno, permettono la conversazione, mostrano l'immagine se video e comandano l'apertura della porta o del cancello.",
+      "uso": "L'apparecchio si usa con i suoi tasti, senza forzare la cornetta né premere sullo schermo. Si pulisce con un panno appena umido, a schermo spento. Se la suoneria o l'apertura non funzionano si avvisa l'amministratore o il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Ricezione della chiamata e conversazione",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il posto interno deve suonare alla chiamata e permettere una conversazione chiara, con immagine nitida se video.",
+          "prestazioni": "Si verifica con una chiamata dal posto esterno.",
+          "livello_minimo": "Suoneria udibile, voce e immagine comprensibili."
+        },
+        {
+          "nome": "Comando di apertura funzionante",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il tasto di apertura deve azionare la serratura dell'accesso.",
+          "prestazioni": "Si verifica premendo il tasto durante una chiamata.",
+          "livello_minimo": "Apertura a ogni comando."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Suoneria assente", "descrizione": "Il posto interno non suona alla chiamata." },
+        { "nome": "Conversazione disturbata", "descrizione": "Ronzii, voce debole o interrotta." },
+        { "nome": "Schermo senza immagine", "descrizione": "Nel videocitofono l'immagine non compare o è disturbata." },
+        { "nome": "Apertura non funzionante", "descrizione": "Il tasto di apertura non aziona la serratura." },
+        { "nome": "Cornetta o tasti danneggiati", "descrizione": "Cavo della cornetta rotto o tasti bloccati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo di chiamata e apertura",
+          "descrizione": "Verificare durante l'uso quotidiano che il citofono suoni, che si senta bene, che compaia l'immagine e che la porta si apra.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Ricezione della chiamata e conversazione", "Comando di apertura funzionante"],
+          "anomalie": ["Suoneria assente", "Conversazione disturbata", "Schermo senza immagine", "Apertura non funzionante"]
+        },
+        {
+          "nome": "Verifica dei posti interni",
+          "descrizione": "Verificare a campione chiamata, audio, immagine, apertura e stato dei collegamenti dei posti interni.",
+          "tipologia": "Verifica",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Ricezione della chiamata e conversazione", "Comando di apertura funzionante", "Comando affidabile degli accessi"],
+          "anomalie": ["Conversazione disturbata", "Apertura non funzionante", "Cornetta o tasti danneggiati"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Sostituzione del posto interno", "descrizione": "Sostituire l'apparecchio guasto con uno compatibile con l'impianto e programmarlo.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "citofon; videocitofon; posto interno; apriporta"
+    },
+    {
+      "id": "alimentatore-citofonia",
+      "nome": "Alimentatore e distributori",
+      "unita": "citofonia",
+      "descrizione": "Alimentatore dell'impianto citofonico, eventuali distributori video, interfacce e relè per la serratura, installati in un quadro o in una scatola di derivazione.",
+      "uso": "L'alimentatore resta chiuso nel suo quadro o nella sua scatola e non si scollega. In caso di mancato funzionamento di tutto l'impianto si controlla prima l'interruttore che lo alimenta e poi si avvisa il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Alimentazione stabile dell'impianto",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'alimentatore deve fornire tensione stabile a tutti i posti e alla serratura.",
+          "prestazioni": "Si verifica misurando la tensione di uscita a carico.",
+          "livello_minimo": "Tensioni entro le istruzioni del costruttore."
+        },
+        {
+          "nome": "Protezione dei circuiti di alimentazione",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il circuito che alimenta l'apparato deve essere protetto e sezionabile, e le parti in tensione non accessibili.",
+          "prestazioni": "Interruttore di protezione dedicato, involucro chiuso, collegamenti serrati.",
+          "livello_minimo": "Secondo le norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Impianto fuori servizio", "descrizione": "Nessun posto funziona per mancanza di alimentazione o guasto dell'alimentatore." },
+        { "nome": "Tensione insufficiente", "descrizione": "La tensione di uscita è bassa e alcuni posti o la serratura funzionano male." },
+        { "nome": "Surriscaldamento dell'alimentatore", "descrizione": "L'alimentatore scalda per sovraccarico o ventilazione insufficiente." },
+        { "nome": "Collegamenti allentati od ossidati", "descrizione": "Morsetti allentati o ossidati causano funzionamenti intermittenti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Misura delle tensioni",
+          "descrizione": "Misurare le tensioni di uscita dell'alimentatore a carico e controllare la temperatura.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Alimentazione stabile dell'impianto"],
+          "anomalie": ["Tensione insufficiente", "Surriscaldamento dell'alimentatore"]
+        },
+        {
+          "nome": "Ispezione dei collegamenti",
+          "descrizione": "Controllare il serraggio e lo stato dei morsetti di alimentatore e distributori e la protezione del circuito di alimentazione.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Protezione dei circuiti di alimentazione"],
+          "anomalie": ["Collegamenti allentati od ossidati", "Impianto fuori servizio"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Serraggio dei collegamenti", "descrizione": "Serrare i morsetti allentati e pulire quelli ossidati.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione dell'alimentatore", "descrizione": "Sostituire l'alimentatore o il distributore guasto con uno compatibile.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "alimentatore citofon; alimentatore videocitofon; distributore video; relè apriporta"
+    },
+    {
+      "id": "antenne",
+      "nome": "Antenne e parabole con supporti e pali",
+      "unita": "tv-sat",
+      "descrizione": "Antenne per la ricezione terrestre e parabole con convertitore per quella satellitare, montate su pali, zanche e controventature sulla copertura o in facciata, con il collegamento all'impianto di protezione dove previsto.",
+      "uso": "Sul tetto si sale solo con le protezioni contro le cadute e per questo il controllo delle antenne è affidato all'antennista. Dopo forti temporali o vento si controlla da terra che antenne e parabole non siano piegate o spostate. Non si appendono altri oggetti ai pali.",
+      "requisiti": [
+        {
+          "nome": "Puntamento corretto",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Antenne e parabole devono essere orientate verso i trasmettitori e i satelliti previsti.",
+          "prestazioni": "Si verifica con la misura del segnale ricevuto all'uscita dell'antenna.",
+          "livello_minimo": "Segnale ricevuto pari ai valori di progetto."
+        },
+        {
+          "nome": "Resistenza alla corrosione",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Pali, staffe, bulloneria e antenne devono resistere alla corrosione.",
+          "prestazioni": "Materiali zincati o inossidabili, connettori protetti dall'acqua.",
+          "livello_minimo": "Nessuna corrosione che riduca la resistenza o la ricezione."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Antenna o parabola disorientata", "descrizione": "Il vento o un urto hanno spostato l'antenna e la ricezione peggiora." },
+        { "nome": "Palo o supporti instabili", "descrizione": "Zanche, tiranti o bulloni allentati e palo che oscilla." },
+        { "nome": "Corrosione", "descrizione": "Ruggine su pali, staffe e bulloneria." },
+        { "nome": "Connettori infiltrati", "descrizione": "Acqua nei connettori o nel convertitore della parabola con perdita del segnale." },
+        { "nome": "Elementi danneggiati", "descrizione": "Elementi dell'antenna piegati o rotti, parabola ammaccata." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo da terra dopo il maltempo",
+          "descrizione": "Osservare da terra, senza salire sul tetto, che antenne e parabole siano al loro posto e non piegate.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Stabilità degli elementi esterni"],
+          "anomalie": ["Antenna o parabola disorientata", "Elementi danneggiati"]
+        },
+        {
+          "nome": "Ispezione in copertura",
+          "descrizione": "Ispezionare pali, zanche, tiranti, bulloneria, antenne, parabole e connettori, con accesso sicuro alla copertura.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Antennista",
+          "requisiti": ["Stabilità degli elementi esterni", "Resistenza alla corrosione"],
+          "anomalie": ["Palo o supporti instabili", "Corrosione", "Connettori infiltrati", "Elementi danneggiati"]
+        },
+        {
+          "nome": "Misura del segnale ricevuto",
+          "descrizione": "Misurare il livello e la qualità del segnale all'uscita delle antenne e del convertitore.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Antennista",
+          "requisiti": ["Puntamento corretto"],
+          "anomalie": ["Antenna o parabola disorientata", "Connettori infiltrati"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Riorientamento", "descrizione": "Riorientare antenne e parabole con lo strumento di misura e serrare i fissaggi.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Antennista" },
+        { "nome": "Serraggio e trattamento dei supporti", "descrizione": "Serrare zanche, tiranti e bulloneria e trattare o sostituire le parti corrose.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Antennista" },
+        { "nome": "Sostituzione di antenne, convertitori o connettori", "descrizione": "Sostituire gli elementi danneggiati con altri di caratteristiche adatte ai canali da ricevere.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Antennista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "antenna; antenne; parabol; lnb; palo antenna; antenna tv"
+    },
+    {
+      "id": "centralino-tv",
+      "nome": "Amplificatori, centralino e multiswitch",
+      "unita": "tv-sat",
+      "descrizione": "Apparati che amplificano, filtrano e miscelano i segnali delle antenne e li smistano verso le colonne o le prese: alimentatori, amplificatori, centralini programmabili e multiswitch per il segnale satellitare.",
+      "uso": "Gli apparati restano nel loro contenitore chiuso, in un luogo asciutto e aerato, e non si spengono né si regolano senza l'antennista. Se più televisori perdono contemporaneamente i canali si controlla che l'apparato sia alimentato e poi si chiama l'antennista.",
+      "requisiti": [
+        {
+          "nome": "Amplificazione e filtraggio corretti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Gli apparati devono portare i segnali ai livelli di progetto senza distorsioni né disturbi.",
+          "prestazioni": "Si verifica con misure di livello e qualità all'uscita degli apparati.",
+          "livello_minimo": "Livelli di uscita pari ai valori di progetto."
+        },
+        {
+          "nome": "Protezione da umidità e calore",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Gli apparati devono essere protetti da acqua, condensa e surriscaldamento.",
+          "prestazioni": "Contenitore chiuso, in luogo asciutto e aerato.",
+          "livello_minimo": "Nessuna traccia di umidità né di surriscaldamento."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Apparato non alimentato", "descrizione": "L'alimentatore o l'apparato sono guasti o senza tensione e tutte le prese restano senza segnale." },
+        { "nome": "Livelli errati", "descrizione": "Segnali troppo deboli o troppo forti per regolazioni errate o cambiamenti dei canali." },
+        { "nome": "Canali mancanti", "descrizione": "Alcuni canali non arrivano per programmazione non aggiornata dopo cambi di frequenza." },
+        { "nome": "Umidità o surriscaldamento", "descrizione": "Condensa, acqua o calore eccessivo nel contenitore degli apparati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della spia di alimentazione",
+          "descrizione": "Controllare, dove accessibile senza attrezzi, che la spia di alimentazione dell'apparato sia accesa.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Amplificazione e filtraggio corretti"],
+          "anomalie": ["Apparato non alimentato"]
+        },
+        {
+          "nome": "Misura dei livelli in uscita",
+          "descrizione": "Misurare livelli e qualità dei segnali in uscita e verificare la presenza di tutti i canali previsti.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Antennista",
+          "requisiti": ["Amplificazione e filtraggio corretti", "Segnale adeguato alle prese"],
+          "anomalie": ["Livelli errati", "Canali mancanti"]
+        },
+        {
+          "nome": "Ispezione del contenitore",
+          "descrizione": "Ispezionare il contenitore degli apparati, la ventilazione, i connettori e l'assenza di umidità.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Antennista",
+          "requisiti": ["Protezione da umidità e calore"],
+          "anomalie": ["Umidità o surriscaldamento"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Regolazione e riprogrammazione", "descrizione": "Regolare i livelli e riprogrammare il centralino dopo cambi dei canali trasmessi.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Antennista" },
+        { "nome": "Sostituzione dell'apparato", "descrizione": "Sostituire amplificatore, alimentatore o multiswitch guasto e regolare i livelli.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Antennista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "centralino tv; centralino d'antenna; amplificatore tv; amplificatore d'antenna; multiswitch"
+    },
+    {
+      "id": "distribuzione-tv",
+      "nome": "Cavi coassiali, derivatori e prese TV",
+      "unita": "tv-sat",
+      "descrizione": "Rete in cavo coassiale che porta il segnale dal centralino alle prese, con partitori, derivatori, resistenze di chiusura e prese TV e satellitari.",
+      "uso": "Il cavo del televisore si inserisce e si toglie dalla presa tenendo il connettore. Le prese non vanno forzate né usate come appoggio. Se un solo televisore riceve male si prova prima un altro cavo di collegamento e poi si chiama l'antennista.",
+      "requisiti": [
+        {
+          "nome": "Continuità e schermatura della rete coassiale",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Cavi, connettori e derivatori devono trasmettere il segnale senza perdite eccessive né disturbi esterni.",
+          "prestazioni": "Cavi e connettori di qualità adeguata, ben montati, con le uscite libere chiuse.",
+          "livello_minimo": "Attenuazioni entro i valori di progetto."
+        },
+        {
+          "nome": "Integrità delle prese TV",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Aspetto",
+          "descrizione": "Prese e placche devono essere integre e ben fissate.",
+          "prestazioni": "Si verifica a vista.",
+          "livello_minimo": "Nessun danno visibile."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Segnale debole alla presa", "descrizione": "Le immagini si bloccano o mancano canali per livello insufficiente." },
+        { "nome": "Connettori ossidati o allentati", "descrizione": "Connettori montati male, ossidati o allentati causano perdite e disturbi." },
+        { "nome": "Cavo coassiale danneggiato", "descrizione": "Cavo schiacciato, piegato o con la guaina rovinata." },
+        { "nome": "Uscite non chiuse", "descrizione": "Uscite libere dei derivatori senza resistenza di chiusura con riflessioni e disturbi." },
+        { "nome": "Presa TV danneggiata", "descrizione": "Presa rotta o staccata dalla scatola." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della ricezione ai televisori",
+          "descrizione": "Controllare che i televisori ricevano tutti i canali senza blocchi e che le prese siano integre.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Integrità delle prese TV", "Segnale adeguato alle prese"],
+          "anomalie": ["Segnale debole alla presa", "Presa TV danneggiata"]
+        },
+        {
+          "nome": "Misura del segnale alle prese",
+          "descrizione": "Misurare livello e qualità del segnale a un campione di prese, comprese le più lontane dal centralino.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Antennista",
+          "requisiti": ["Segnale adeguato alle prese", "Continuità e schermatura della rete coassiale"],
+          "anomalie": ["Segnale debole alla presa", "Connettori ossidati o allentati", "Cavo coassiale danneggiato"]
+        },
+        {
+          "nome": "Ispezione dei derivatori",
+          "descrizione": "Ispezionare partitori e derivatori nelle scatole, i connettori e le resistenze di chiusura delle uscite libere.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Antennista",
+          "requisiti": ["Continuità e schermatura della rete coassiale"],
+          "anomalie": ["Uscite non chiuse", "Connettori ossidati o allentati"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Rifacimento dei connettori", "descrizione": "Rifare i connettori ossidati o mal montati e chiudere le uscite libere.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Antennista" },
+        { "nome": "Sostituzione di cavi, derivatori o prese", "descrizione": "Sostituire tratte di cavo, derivatori o prese danneggiati con componenti adatti e misurare il segnale.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Antennista" }
+      ],
+      "riferimenti": "Progetto dell'impianto; istruzioni del costruttore; norme tecniche applicabili.",
+      "parole": "presa tv; presa televisiv; presa sat; cavo coassial; coassial; derivator; partitor"
+    }
+  ]
+}

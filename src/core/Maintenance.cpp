@@ -11,239 +11,13 @@ namespace cartesio::maintenance {
 
 namespace {
 
-// ------------------------------------------------------------------ schede interne
-// Scritte per CartesioCAD: descrizioni generali e frequenze proposte, da confermare caso per caso con le istruzioni
-// dei costruttori e le regole applicabili all'opera.
-
-Activity act(const char* d, int months, Who who) { return Activity{d, months, who}; }
-
-std::vector<Card> makeCards()
-{
-    std::vector<Card> c;
-    const auto add = [&c](Card card) {
-        card.origin = "CartesioCAD";
-        c.push_back(std::move(card));
-    };
-    add({"quadro-bt", "Quadro elettrico di bassa tensione", "Quadri e protezioni",
-         "Involucro con gli apparecchi di protezione, comando e sezionamento che alimenta e protegge i circuiti a valle: "
-         "carpenteria, sbarre e cablaggi, morsettiere, targhe e schema.",
-         "Il quadro va tenuto chiuso; lo aprono e ci lavorano solo persone esperte o avvertite. Le manovre degli "
-         "apparecchi si fanno dal fronte. Davanti al quadro lo spazio resta libero e asciutto; non si appoggiano oggetti "
-         "sopra o dentro l'involucro. Ogni modifica va riportata sullo schema conservato nel quadro.",
-         {"Protezione contro i contatti diretti e la penetrazione di corpi solidi e acqua pari al grado IP di progetto",
-          "Temperatura interna entro i limiti degli apparecchi installati",
-          "Collegamenti serrati, senza surriscaldamenti", "Targhe e schema leggibili e aggiornati"},
-         {"Surriscaldamento di morsetti o sbarre", "Polvere, umidità o condensa all'interno", "Portelle e serrature danneggiate",
-          "Targhe mancanti o illeggibili", "Odore di bruciato o rumori anomali", "Schema non aggiornato"},
-         {act("Controllo a vista dell'involucro, delle portelle e delle segnalazioni", 6, Who::User),
-          act("Controllo dei serraggi dei collegamenti e delle sbarre", 12, Who::Technician),
-          act("Controllo termografico dei collegamenti sotto carico", 24, Who::Technician),
-          act("Controllo della continuità dei conduttori di protezione nel quadro", 24, Who::Technician)},
-         {act("Pulizia interna con aspirazione della polvere, a quadro fuori tensione", 12, Who::Technician),
-          act("Serraggio dei collegamenti allentati e sostituzione dei componenti danneggiati", 0, Who::Technician),
-          act("Aggiornamento dello schema e delle targhe dopo ogni modifica", 0, Who::Qualified)},
-         "Istruzioni del costruttore del quadro; dichiarazione di conformità dell'impianto.",
-         "quadro; centralino; armadio elettrico; qgbt; quadretto", ""});
-    add({"interruttore-mt", "Interruttore automatico magnetotermico", "Quadri e protezioni",
-         "Apparecchio che apre il circuito in caso di sovraccarico o cortocircuito e permette di sezionarlo per la manovra.",
-         "Si riarma solo dopo aver individuato ed eliminato la causa dell'intervento. Non va sostituito con un "
-         "apparecchio di corrente nominale diversa senza verifica del progettista.",
-         {"Intervento coordinato con la portata della linea protetta", "Manovra regolare, senza impuntamenti"},
-         {"Interventi ripetuti senza causa evidente", "Leva dura o bloccata", "Riscaldamento o annerimento dei morsetti"},
-         {act("Prova di manovra di apertura e chiusura", 12, Who::Technician),
-          act("Controllo dei serraggi e della temperatura dei morsetti", 12, Who::Technician)},
-         {act("Sostituzione dell'apparecchio guasto con uno di caratteristiche uguali", 0, Who::Qualified)},
-         "Istruzioni del costruttore.", "magnetotermic; interruttore automatico; automatico; mcb", ""});
-    add({"interruttore-diff", "Interruttore differenziale", "Quadri e protezioni",
-         "Apparecchio che apre il circuito quando una corrente verso terra supera la soglia, per la protezione delle "
-         "persone e contro gli incendi.",
-         "Il tasto di prova va premuto alle scadenze indicate: l'apparecchio deve aprire subito. Se interviene spesso "
-         "si chiama il manutentore; non si esclude né si sostituisce con un apparecchio di soglia diversa.",
-         {"Intervento alla prova con il tasto", "Tempo e corrente di intervento entro i valori di targa"},
-         {"Mancato intervento alla prova", "Interventi intempestivi", "Leva dura o bloccata"},
-         {act("Prova di intervento con il tasto di prova", 6, Who::User),
-          act("Misura della corrente e del tempo di intervento con lo strumento", 24, Who::Technician)},
-         {act("Ricerca delle dispersioni verso terra in caso di interventi ripetuti", 0, Who::Technician),
-          act("Sostituzione dell'apparecchio guasto con uno di caratteristiche uguali", 0, Who::Qualified)},
-         "Istruzioni del costruttore.", "differenzial; salvavita; rcd; relè differenzial; toroide", ""});
-    add({"interruttore-potenza", "Interruttore scatolato o aperto", "Quadri e protezioni",
-         "Interruttore di potenza per le partenze principali, con sganciatori regolabili ed eventuali accessori "
-         "(bobine, contatti, motori di manovra).",
-         "Le regolazioni degli sganciatori si cambiano solo su indicazione del progettista e vanno annotate. Le "
-         "manovre si fanno con le protezioni del quadro chiuse.",
-         {"Regolazioni uguali a quelle di progetto", "Manovra e sgancio regolari", "Contatti senza usura eccessiva"},
-         {"Regolazioni diverse da quelle annotate", "Manovra difficoltosa", "Riscaldamento dei terminali", "Accessori non funzionanti"},
-         {act("Controllo delle regolazioni degli sganciatori", 12, Who::Technician),
-          act("Prova di apertura con gli accessori di sgancio", 12, Who::Technician),
-          act("Controllo termografico dei terminali sotto carico", 24, Who::Technician)},
-         {act("Manutenzione dei meccanismi e dei contatti secondo il costruttore", 60, Who::Technician),
-          act("Sostituzione dei componenti usurati", 0, Who::Qualified)},
-         "Istruzioni del costruttore.", "scatolat; interruttore aperto; interruttore di potenza; mccb; acb", ""});
-    add({"sezionatore", "Sezionatore e interruttore di manovra", "Quadri e protezioni",
-         "Apparecchio per separare un circuito dalla rete e mettere in sicurezza le parti a valle.",
-         "Il sezionamento si fa senza carico se l'apparecchio non è adatto a interromperlo; durante i lavori si blocca "
-         "in posizione aperta.",
-         {"Separazione visibile o segnalata in modo sicuro", "Manovra regolare"},
-         {"Manovra difficoltosa", "Indicatore di posizione non affidabile", "Riscaldamento dei morsetti"},
-         {act("Prova di manovra e controllo dell'indicatore di posizione", 12, Who::Technician)},
-         {act("Sostituzione dell'apparecchio guasto", 0, Who::Qualified)},
-         "Istruzioni del costruttore.", "sezionator; manovra; interruttore di manovra; ims", ""});
-    add({"fusibili", "Fusibili e portafusibili", "Quadri e protezioni",
-         "Protezione contro il cortocircuito e il sovraccarico con cartucce sostituibili.",
-         "Le cartucce si sostituiscono a circuito sezionato con cartucce dello stesso tipo e della stessa corrente.",
-         {"Cartucce del tipo e della corrente di progetto", "Contatti puliti e serrati"},
-         {"Cartuccia di tipo diverso", "Contatti ossidati o surriscaldati", "Portafusibile danneggiato"},
-         {act("Controllo del tipo delle cartucce e dello stato dei contatti", 12, Who::Technician)},
-         {act("Sostituzione delle cartucce intervenute", 0, Who::Technician)},
-         "Istruzioni del costruttore.", "fusibil; portafusibil", ""});
-    add({"spd", "Limitatore di sovratensione (SPD)", "Quadri e protezioni",
-         "Apparecchio che scarica verso terra le sovratensioni di origine atmosferica o di manovra.",
-         "L'indicatore di stato si guarda alle scadenze indicate e dopo ogni temporale forte: se segnala la fine "
-         "della vita va chiamato il manutentore.",
-         {"Indicatore di stato nella posizione di funzionamento", "Collegamento a terra corto e serrato"},
-         {"Indicatore di fine vita", "Cartuccia mancante", "Collegamento a terra allentato"},
-         {act("Controllo dell'indicatore di stato", 6, Who::User),
-          act("Controllo dei collegamenti e della protezione a monte", 12, Who::Technician)},
-         {act("Sostituzione delle cartucce a fine vita con altre dello stesso tipo", 0, Who::Technician)},
-         "Istruzioni del costruttore.", "scaricator; spd; sovratension; limitator", ""});
-    add({"strumenti", "Strumenti di misura e analizzatori", "Quadri e protezioni",
-         "Strumenti per la lettura delle grandezze elettriche: tensioni, correnti, potenze, energia.",
-         "Le letture anomale si segnalano al manutentore; i trasformatori di corrente non si aprono mai con il circuito "
-         "secondario in tensione.",
-         {"Letture coerenti con i carichi", "Display e comunicazione funzionanti"},
-         {"Letture assenti o incoerenti", "Display spento"},
-         {act("Confronto delle letture con uno strumento portatile", 24, Who::Technician)},
-         {act("Sostituzione dello strumento guasto", 0, Who::Technician)},
-         "Istruzioni del costruttore.", "strumento; multimetr; analizzator; contator; voltmetr; amperometr", ""});
-    add({"cavi", "Linee in cavo", "Distribuzione",
-         "Cavi di alimentazione dei quadri e dei circuiti terminali, posati nelle vie cavi.",
-         "Le linee non vanno sovraccaricate con utenze non previste. Nelle vie cavi non si aggiungono cavi senza "
-         "verificare il riempimento e la portata.",
-         {"Isolamento verso terra e fra i conduttori adeguato", "Temperatura di esercizio entro i limiti",
-          "Guaine integre e cavi identificati"},
-         {"Guaine danneggiate, schiacciate o surriscaldate", "Isolamento ridotto", "Identificazioni mancanti"},
-         {act("Controllo a vista delle guaine nei tratti accessibili", 12, Who::Technician),
-          act("Misura della resistenza di isolamento delle linee principali", 60, Who::Technician)},
-         {act("Sostituzione dei tratti di cavo danneggiati", 0, Who::Qualified)},
-         "Istruzioni del costruttore dei cavi.", "cavo; cavi; conduttor; fg16; fg18; fg17; fs17; n07; linea in cavo", ""});
-    add({"tubazioni", "Tubazioni protettive e cassette di derivazione", "Distribuzione",
-         "Tubi rigidi e flessibili, a vista o incassati, con le cassette di derivazione e i raccordi.",
-         "Le cassette restano chiuse con i coperchi; non si fanno passare nei tubi cavi di sistemi diversi senza "
-         "separazione.",
-         {"Continuità della protezione meccanica", "Grado di protezione delle cassette mantenuto", "Fissaggi stabili"},
-         {"Tubi rotti o staccati", "Coperchi mancanti", "Infiltrazioni d'acqua nelle cassette"},
-         {act("Controllo a vista di tubi, raccordi e coperchi nei tratti a vista", 12, Who::Technician)},
-         {act("Ripristino dei tratti danneggiati e dei coperchi", 0, Who::Technician)},
-         "", "tubo; tubi; tubazion; corrugat; guaina; cassett; scatola di derivazion", ""});
-    add({"canali", "Canali e passerelle portacavi", "Distribuzione",
-         "Canali chiusi e passerelle con i loro accessori e staffaggi.",
-         "Non si appoggiano carichi sulle passerelle; i coperchi dei canali restano montati.",
-         {"Stabilità degli staffaggi", "Continuità del collegamento a terra se metallici", "Coperchi e separatori al loro posto"},
-         {"Staffe allentate o deformate", "Coperchi mancanti", "Corrosione", "Accumulo di polvere"},
-         {act("Controllo a vista di staffaggi, coperchi e giunzioni", 12, Who::Technician),
-          act("Controllo della continuità a terra dei tratti metallici", 60, Who::Technician)},
-         {act("Pulizia e ripristino di staffe e coperchi", 0, Who::Technician)},
-         "", "canale; canal; passerell; canalin; portacav", ""});
-    add({"cavidotti", "Cavidotti interrati e pozzetti", "Distribuzione",
-         "Tubi interrati per i cavi all'esterno con i pozzetti di ispezione e i chiusini.",
-         "I chiusini restano chiusi; sopra i tracciati non si scava senza conoscere la posizione dei cavidotti.",
-         {"Pozzetti asciutti e accessibili", "Chiusini integri e carrabili dove previsto"},
-         {"Acqua o detriti nei pozzetti", "Chiusini rotti o mancanti", "Cedimenti del terreno lungo il tracciato"},
-         {act("Ispezione dei pozzetti e dei chiusini", 12, Who::Technician)},
-         {act("Pulizia dei pozzetti e sostituzione dei chiusini danneggiati", 0, Who::Technician)},
-         "", "cavidott; pozzett; interrat; chiusin", ""});
-    add({"terra", "Impianto di terra", "Terra e fulmini",
-         "Dispersori, conduttore di terra, collettore principale, conduttori di protezione e collegamenti equipotenziali.",
-         "I collegamenti a terra non si scollegano; i nuovi apparecchi e le nuove masse vanno collegati dal manutentore.",
-         {"Resistenza di terra coordinata con le protezioni", "Continuità dei conduttori di protezione ed equipotenziali",
-          "Collegamenti serrati e senza corrosione"},
-         {"Collegamenti allentati o corrosi", "Conduttori interrotti", "Valori di resistenza aumentati"},
-         {act("Controllo a vista del collettore e dei collegamenti accessibili", 12, Who::Technician),
-          act("Misura della resistenza di terra e prova della continuità dei conduttori di protezione", 24, Who::Technician),
-          act("Verifica periodica dove prevista per i luoghi di lavoro (D.P.R. 462/2001): ogni 5 anni, ogni 2 anni nei "
-              "cantieri, nei locali a uso medico e negli ambienti a maggior rischio in caso d'incendio", 60, Who::Verifier)},
-         {act("Ripristino dei collegamenti allentati o corrosi", 0, Who::Technician)},
-         "D.P.R. 462/2001; D.Lgs. 81/2008.", "terra; dispersor; collettor; equipotenzial; nodo equipotenzial; picchett", ""});
-    add({"lps", "Impianto di protezione contro i fulmini", "Terra e fulmini",
-         "Captatori, calate, dispersori e collegamenti che conducono a terra la corrente del fulmine.",
-         "Non si fissano antenne o altri impianti sui captatori e sulle calate; dopo una fulminazione si chiama il manutentore.",
-         {"Continuità di captatori e calate", "Fissaggi stabili", "Collegamento all'impianto di terra"},
-         {"Calate staccate o interrotte", "Corrosione dei giunti", "Danni dopo una fulminazione"},
-         {act("Controllo a vista di captatori, calate e giunti", 12, Who::Technician),
-          act("Verifica periodica dove prevista per i luoghi di lavoro (D.P.R. 462/2001)", 60, Who::Verifier)},
-         {act("Ripristino delle parti danneggiate", 0, Who::Qualified)},
-         "D.P.R. 462/2001.", "parafulmin; captator; fulmin; calat; lps", ""});
-    add({"prese-comandi", "Prese e apparecchi di comando", "Utilizzatori",
-         "Prese a spina, interruttori, deviatori e pulsanti dei circuiti terminali con le loro scatole e placche.",
-         "Le spine si inseriscono e tolgono tenendo la spina, non il cavo; non si usano adattatori multipli in "
-         "cascata; le placche rotte si fanno sostituire.",
-         {"Placche integre", "Contatti saldi, senza riscaldamento", "Grado di protezione adatto al locale"},
-         {"Placche rotte", "Prese allentate o annerite", "Comandi che non rispondono"},
-         {act("Controllo a vista di placche e prese", 12, Who::User),
-          act("Controllo della continuità del conduttore di protezione delle prese", 60, Who::Technician)},
-         {act("Sostituzione dei frutti e delle placche danneggiate", 0, Who::Technician)},
-         "", "presa; prese; deviator; invertitor; pulsant; comando; frutto; interruttore luce; schuko", ""});
-    add({"illuminazione", "Apparecchi di illuminazione", "Utilizzatori",
-         "Apparecchi di illuminazione ordinaria interni ed esterni con le loro sorgenti e alimentatori.",
-         "La pulizia si fa ad apparecchio spento e freddo; le sorgenti si sostituiscono con altre delle stesse "
-         "caratteristiche.",
-         {"Illuminamento adeguato all'uso del locale", "Apparecchi puliti e ben fissati", "Grado di protezione mantenuto"},
-         {"Sorgenti spente o tremolanti", "Diffusori sporchi o rotti", "Fissaggi allentati", "Ingresso di acqua o insetti"},
-         {act("Controllo del funzionamento", 6, Who::User),
-          act("Controllo dei fissaggi e del grado di protezione", 24, Who::Technician)},
-         {act("Pulizia di diffusori e ottiche", 12, Who::Technician),
-          act("Sostituzione di sorgenti e alimentatori guasti", 0, Who::Technician)},
-         "Istruzioni del costruttore.",
-         "lampad; illuminazion; plafonier; punto luce; luce; luci; faretto; proiettor; downlight; lampion; armatura stradal; apparecchio illuminant", ""});
-    add({"illuminazione-sicurezza", "Illuminazione di sicurezza", "Utilizzatori",
-         "Apparecchi che illuminano le vie di esodo e segnalano le uscite quando manca la rete, autonomi o alimentati "
-         "da una sorgente centralizzata.",
-         "Le spie di presenza rete e di carica si guardano alle scadenze indicate; gli apparecchi non si coprono e "
-         "non si spostano. Le prove e il loro esito si annotano nel registro.",
-         {"Accensione alla mancanza di rete", "Autonomia dichiarata in progetto", "Segnaletica visibile"},
-         {"Spie spente o in allarme", "Autonomia ridotta", "Batterie esaurite", "Apparecchi coperti o danneggiati"},
-         {act("Controllo delle spie di presenza rete e di carica", 1, Who::User),
-          act("Prova di accensione simulando la mancanza di rete", 6, Who::Technician),
-          act("Prova di autonomia completa e annotazione nel registro", 12, Who::Technician)},
-         {act("Sostituzione delle batterie a fine vita secondo il costruttore", 0, Who::Technician),
-          act("Sostituzione degli apparecchi guasti", 0, Who::Technician)},
-         "Istruzioni del costruttore; registro dei controlli.",
-         "emergenz; illuminazione di sicurezza; lampada di sicurezza; segnaletic; uscita di sicurezza; autonom", ""});
-    add({"ups", "Gruppo di continuità (UPS)", "Sorgenti",
-         "Apparecchio che alimenta i carichi privilegiati con le batterie quando manca la rete.",
-         "Gli allarmi del pannello si segnalano al manutentore; il locale resta ventilato e alla temperatura indicata "
-         "dal costruttore.",
-         {"Commutazione senza interruzione dei carichi", "Autonomia di progetto", "Ventilazione efficiente"},
-         {"Allarmi sul pannello", "Batterie gonfie o con perdite", "Ventole rumorose o ferme", "Temperatura del locale alta"},
-         {act("Controllo degli allarmi e delle segnalazioni", 1, Who::User),
-          act("Prova di intervento e controllo dell'autonomia", 12, Who::Technician)},
-         {act("Pulizia dei filtri e delle ventole", 12, Who::Technician),
-          act("Sostituzione delle batterie a fine vita secondo il costruttore", 0, Who::Technician)},
-         "Istruzioni del costruttore.", "ups; gruppo di continuit; continuita; batteri", ""});
-    add({"gruppo-elettrogeno", "Gruppo elettrogeno", "Sorgenti",
-         "Motore con generatore che alimenta l'impianto quando manca la rete, con quadro di commutazione.",
-         "Il gruppo resta in automatico; il serbatoio si mantiene rifornito; le prove si annotano nel registro.",
-         {"Avviamento e commutazione nei tempi di progetto", "Livelli di carburante, olio e liquido regolari"},
-         {"Mancato avviamento", "Perdite di olio o carburante", "Batteria di avviamento scarica", "Allarmi sul quadro"},
-         {act("Controllo dei livelli e delle segnalazioni", 1, Who::User),
-          act("Prova di avviamento e di funzionamento sotto carico", 1, Who::Technician)},
-         {act("Tagliando del motore secondo il costruttore", 12, Who::Technician),
-          act("Sostituzione della batteria di avviamento", 0, Who::Technician)},
-         "Istruzioni del costruttore.", "elettrogen; generator; motogenerator", ""});
-    add({"fotovoltaico", "Impianto fotovoltaico", "Sorgenti",
-         "Moduli, strutture di sostegno, quadri di campo, inverter e collegamenti alla rete.",
-         "La produzione si controlla con il sistema di monitoraggio; sui moduli non si cammina e non si interviene con "
-         "l'impianto in esercizio.",
-         {"Produzione coerente con l'irraggiamento", "Moduli puliti e integri", "Isolamento del campo adeguato"},
-         {"Calo della produzione", "Moduli sporchi o rotti", "Allarmi dell'inverter", "Connettori danneggiati"},
-         {act("Controllo della produzione e degli allarmi", 1, Who::User),
-          act("Controllo a vista di moduli, strutture e connettori", 12, Who::Technician),
-          act("Misura dell'isolamento del campo e prova delle protezioni d'interfaccia", 24, Who::Technician)},
-         {act("Pulizia dei moduli", 12, Who::Technician),
-          act("Sostituzione dei componenti guasti", 0, Who::Qualified)},
-         "Istruzioni del costruttore; regole del gestore di rete.", "fotovoltaic; inverter; modulo fotovoltaic; pannell solar", ""});
-    return c;
-}
+// Limiti per i dati letti da file o dall'assistente: testi, voci per scheda, schede e unità per libreria.
+constexpr std::size_t kMaxName = 300;
+constexpr std::size_t kMaxText = 8000;
+constexpr std::size_t kMaxItems = 200;
+constexpr std::size_t kMaxCards = 5000;
+constexpr std::size_t kMaxUnits = 500;
+constexpr std::size_t kMaxElements = 5000;
 
 std::string lower(std::string_view s)
 {
@@ -276,6 +50,19 @@ std::string trim(std::string_view s)
     return std::string(s.substr(a, b - a));
 }
 
+// Taglia senza spezzare un carattere UTF-8.
+std::string clip(std::string s, std::size_t max)
+{
+    s = trim(s);
+    if (s.size() <= max)
+        return s;
+    std::size_t n = max;
+    while (n > 0 && (static_cast<unsigned char>(s[n]) & 0xC0) == 0x80)
+        --n;
+    s.resize(n);
+    return s;
+}
+
 std::vector<std::string> split(std::string_view s, char sep)
 {
     std::vector<std::string> out;
@@ -288,22 +75,42 @@ std::vector<std::string> split(std::string_view s, char sep)
     return out;
 }
 
-std::string number(double v)
+bool startsWith(std::string_view s, std::string_view p) { return s.substr(0, p.size()) == p; }
+
+std::string str(const json::Value& o, const char* key, std::size_t max = kMaxText) { return clip(o[key].toString(), max); }
+
+std::vector<std::string> names(const json::Value& v)
 {
-    char buf[32];
-    std::snprintf(buf, sizeof buf, "%.2f", v);
-    std::string s = buf;
-    while (!s.empty() && s.back() == '0')
-        s.pop_back();
-    if (!s.empty() && s.back() == '.')
-        s.pop_back();
-    std::replace(s.begin(), s.end(), '.', ',');
-    return s;
+    std::vector<std::string> out;
+    if (v.isString()) {
+        for (const std::string& s : split(v.toString(), ';'))
+            if (!s.empty() && out.size() < kMaxItems)
+                out.push_back(clip(s, kMaxName));
+        return out;
+    }
+    for (const json::Value& x : v.items())
+        if (const std::string s = clip(x.toString(), kMaxName); !s.empty() && out.size() < kMaxItems)
+            out.push_back(s);
+    return out;
+}
+
+json::Value namesJson(const std::vector<std::string>& list)
+{
+    json::Value a = json::Value::array();
+    for (const std::string& s : list)
+        a.push(s);
+    return a;
+}
+
+void setIf(json::Value& o, const char* key, const std::string& value)
+{
+    if (!value.empty())
+        o.set(key, value);
 }
 
 } // namespace
 
-// ------------------------------------------------------------------ nomi
+// ------------------------------------------------------------------ nomi e frequenze
 
 const char* whoName(Who w)
 {
@@ -328,7 +135,7 @@ bool whoFromName(std::string_view name, Who& out)
             return true;
         }
     }
-    if (n.rfind("tecnic", 0) == 0) {
+    if (n.rfind("tecnic", 0) == 0 || n.rfind("personale", 0) == 0) {
         out = Who::Technician;
         return true;
     }
@@ -339,18 +146,96 @@ bool whoFromName(std::string_view name, Who& out)
     return false;
 }
 
-std::string frequencyText(int months)
+Frequency Frequency::months(int m)
 {
-    if (months <= 0)
-        return "quando serve";
-    if (months == 1)
-        return "ogni mese";
-    if (months == 12)
-        return "ogni anno";
-    if (months % 12 == 0)
-        return "ogni " + std::to_string(months / 12) + " anni";
-    return "ogni " + std::to_string(months) + " mesi";
+    if (m <= 0)
+        return {0, Unit::WhenNeeded};
+    if (m % 12 == 0)
+        return {m / 12, Unit::Year};
+    return {m, Unit::Month};
 }
+
+int Frequency::days() const
+{
+    switch (unit) {
+    case Unit::Day: return value;
+    case Unit::Week: return value * 7;
+    case Unit::Month: return value * 30;
+    case Unit::Year: return value * 365;
+    case Unit::WhenNeeded: return 10000000;
+    case Unit::OnFailure: return 10000001;
+    }
+    return 0;
+}
+
+std::string frequencyText(const Frequency& f)
+{
+    const auto every = [&f](const char* one, const char* many) {
+        return f.value <= 1 ? std::string("ogni ") + one : "ogni " + std::to_string(f.value) + " " + many;
+    };
+    switch (f.unit) {
+    case Frequency::Unit::Day: return every("giorno", "giorni");
+    case Frequency::Unit::Week: return every("settimana", "settimane");
+    case Frequency::Unit::Month: return every("mese", "mesi");
+    case Frequency::Unit::Year: return every("anno", "anni");
+    case Frequency::Unit::WhenNeeded: return "quando occorre";
+    case Frequency::Unit::OnFailure: return "a guasto";
+    }
+    return "quando occorre";
+}
+
+bool parseFrequency(std::string_view text, Frequency& out)
+{
+    std::string t = lower(trim(text));
+    if (t.empty())
+        return false;
+    if (startsWith(t, "quando") || t == "al bisogno" || t == "se necessario") {
+        out = {0, Frequency::Unit::WhenNeeded};
+        return true;
+    }
+    if (startsWith(t, "a guasto") || t == "guasto" || startsWith(t, "a rottura")) {
+        out = {0, Frequency::Unit::OnFailure};
+        return true;
+    }
+    if (startsWith(t, "ogni"))
+        t = trim(t.substr(4));
+    int value = 1;
+    std::size_t i = 0;
+    if (i < t.size() && std::isdigit(static_cast<unsigned char>(t[i]))) {
+        value = 0;
+        while (i < t.size() && std::isdigit(static_cast<unsigned char>(t[i]))) {
+            value = value * 10 + (t[i] - '0');
+            if (value > 1000)
+                return false;
+            ++i;
+        }
+    }
+    const std::string unit = trim(t.substr(i));
+    Frequency f{value, Frequency::Unit::Month};
+    if (unit.empty()) {
+        if (i == 0)
+            return false;
+        f = Frequency::months(value);   // numero solo: mesi
+        out = f;
+        return true;
+    }
+    if (startsWith(unit, "giorn"))
+        f.unit = Frequency::Unit::Day;
+    else if (startsWith(unit, "settiman"))
+        f.unit = Frequency::Unit::Week;
+    else if (startsWith(unit, "mes"))
+        f.unit = Frequency::Unit::Month;
+    else if (startsWith(unit, "ann"))
+        f.unit = Frequency::Unit::Year;
+    else
+        return false;
+    if (value < 1)
+        return false;
+    out = f;
+    return true;
+}
+
+// ------------------------------------------------------------------ piano e librerie
 
 const Card* Plan::card(const std::string& id) const
 {
@@ -368,10 +253,52 @@ Card* Plan::card(const std::string& id)
     return nullptr;
 }
 
-const std::vector<Card>& builtinCards()
+const Unit* Plan::unit(const std::string& id) const
 {
-    static const std::vector<Card> cards = makeCards();
-    return cards;
+    for (const Unit& u : units)
+        if (u.id == id)
+            return &u;
+    return nullptr;
+}
+
+Unit* Plan::unit(const std::string& id)
+{
+    for (Unit& u : units)
+        if (u.id == id)
+            return &u;
+    return nullptr;
+}
+
+const Unit* Library::unit(const std::string& id) const
+{
+    for (const Unit& u : units)
+        if (u.id == id)
+            return &u;
+    return nullptr;
+}
+
+const Card* Library::card(const std::string& id) const
+{
+    for (const Card& c : cards)
+        if (c.id == id)
+            return &c;
+    return nullptr;
+}
+
+std::string makeId(std::string_view text)
+{
+    std::string out;
+    for (char ch : lower(trim(text))) {
+        if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '-' || ch == '_')
+            out += ch;
+        else if ((std::isspace(static_cast<unsigned char>(ch)) || ch == '/' || ch == '.' || ch == '\'') && !out.empty() && out.back() != '-')
+            out += '-';
+    }
+    while (!out.empty() && out.back() == '-')
+        out.pop_back();
+    if (out.size() > 40)
+        out.resize(40);
+    return out;
 }
 
 std::vector<std::string> words(std::string_view text)
@@ -404,7 +331,7 @@ std::string matchCard(std::string_view text, const std::vector<Card>& cards)
             std::size_t score = 0;
             bool all = true;
             for (const std::string& k : kw) {
-                // Parole di una o due lettere (sigle): uguali; le altre: radice all'inizio della parola.
+                // Parole di tre lettere o meno (sigle): uguali; le altre: radice all'inizio della parola.
                 const bool found = std::any_of(ws.begin(), ws.end(), [&k](const std::string& w) {
                     return k.size() <= 3 ? w == k : w.rfind(k, 0) == 0;
                 });
@@ -421,6 +348,867 @@ std::string matchCard(std::string_view text, const std::vector<Card>& cards)
         }
     }
     return best;
+}
+
+// ------------------------------------------------------------------ JSON di schede e unità
+
+namespace {
+
+json::Value requirementJson(const Requirement& r)
+{
+    json::Value o = json::Value::object();
+    o.set("nome", r.name);
+    setIf(o, "classe_requisiti", r.reqClass);
+    setIf(o, "classe_esigenza", r.needClass);
+    setIf(o, "descrizione", r.description);
+    setIf(o, "prestazioni", r.performance);
+    setIf(o, "livello_minimo", r.minimum);
+    return o;
+}
+
+bool requirementFrom(const json::Value& v, Requirement& r, std::string* error, const std::string& where)
+{
+    r = Requirement{};
+    if (v.isString()) {   // versione 1: una prestazione per riga
+        r.name = clip(v.toString(), kMaxName);
+    } else {
+        r.name = str(v, "nome", kMaxName);
+        r.reqClass = str(v, "classe_requisiti", kMaxName);
+        r.needClass = str(v, "classe_esigenza", kMaxName);
+        r.description = str(v, "descrizione");
+        r.performance = str(v, "prestazioni");
+        r.minimum = str(v, "livello_minimo");
+    }
+    if (r.name.empty()) {
+        if (error)
+            *error = where + ": un requisito senza nome";
+        return false;
+    }
+    return true;
+}
+
+json::Value activityJson(const Activity& a, bool control)
+{
+    json::Value o = json::Value::object();
+    o.set("nome", a.name);
+    setIf(o, "descrizione", a.description);
+    if (control)
+        setIf(o, "tipologia", a.type);
+    o.set("frequenza", frequencyText(a.frequency));
+    o.set("esecutore", whoName(a.who));
+    setIf(o, "ditte", a.trades);
+    if (!a.requirements.empty())
+        o.set("requisiti", namesJson(a.requirements));
+    if (!a.anomalies.empty())
+        o.set("anomalie", namesJson(a.anomalies));
+    return o;
+}
+
+bool activityFrom(const json::Value& v, Activity& a, std::string* error, const std::string& where)
+{
+    a = Activity{};
+    a.name = str(v, "nome", kMaxName);
+    a.description = str(v, "descrizione");
+    if (a.name.empty() && a.description.empty()) {
+        if (error)
+            *error = where + ": un'attività senza nome né descrizione";
+        return false;
+    }
+    a.type = str(v, "tipologia", kMaxName);
+    const json::Value& f = v["frequenza"];
+    const json::Value& m = v["mesi"];   // versione 1
+    if (!f.isNull()) {
+        if (!parseFrequency(f.toString(), a.frequency)) {
+            if (error)
+                *error = where + ", " + a.title() + ": frequenza \"" + clip(f.toString(), 60) +
+                         "\" non valida (es. \"6 mesi\", \"ogni anno\", \"quando occorre\", \"a guasto\")";
+            return false;
+        }
+    } else if (!m.isNull()) {
+        const double months = m.toNumber(-1.0);
+        if (!(months >= 0.0 && months <= 1200.0)) {
+            if (error)
+                *error = where + ", " + a.title() + ": mesi da 0 (quando occorre) a 1200";
+            return false;
+        }
+        a.frequency = Frequency::months(static_cast<int>(months));
+    }
+    const std::string who = str(v, "esecutore", kMaxName);
+    if (!who.empty() && !whoFromName(who, a.who)) {
+        if (error)
+            *error = where + ", " + a.title() + ": esecutore \"" + clip(who, 60) +
+                     "\" sconosciuto (utente, manutentore, impresa abilitata, organismo di verifica)";
+        return false;
+    }
+    a.trades = str(v, "ditte", kMaxName);
+    a.requirements = names(v["requisiti"]);
+    a.anomalies = names(v["anomalie"]);
+    return true;
+}
+
+template <class T, class F>
+bool listFrom(const json::Value& v, std::vector<T>& out, F read)
+{
+    out.clear();
+    for (const json::Value& x : v.items()) {
+        if (out.size() >= kMaxItems)
+            break;
+        T item;
+        if (!read(x, item))
+            return false;
+        out.push_back(std::move(item));
+    }
+    return true;
+}
+
+} // namespace
+
+json::Value unitToJson(const Unit& u)
+{
+    json::Value o = json::Value::object();
+    o.set("id", u.id);
+    o.set("nome", u.name);
+    setIf(o, "descrizione", u.description);
+    json::Value reqs = json::Value::array();
+    for (const Requirement& r : u.requirements)
+        reqs.push(requirementJson(r));
+    o.set("requisiti", std::move(reqs));
+    setIf(o, "origine", u.origin);
+    return o;
+}
+
+bool unitFromJson(const json::Value& v, Unit& u, std::string* error)
+{
+    u = Unit{};
+    if (!v.isObject()) {
+        if (error)
+            *error = "un'unità tecnologica non è un oggetto";
+        return false;
+    }
+    u.name = str(v, "nome", kMaxName);
+    u.id = makeId(v.has("id") ? v.str("id") : u.name);
+    if (u.id.empty() || u.name.empty()) {
+        if (error)
+            *error = "ogni unità tecnologica vuole id e nome";
+        return false;
+    }
+    u.description = str(v, "descrizione");
+    u.origin = str(v, "origine", kMaxName);
+    const std::string where = "unità " + u.id;
+    return listFrom(v["requisiti"], u.requirements,
+                    [&](const json::Value& x, Requirement& r) { return requirementFrom(x, r, error, where); });
+}
+
+json::Value cardToJson(const Card& c)
+{
+    json::Value o = json::Value::object();
+    o.set("id", c.id);
+    o.set("nome", c.name);
+    o.set("unita", c.unit);
+    setIf(o, "descrizione", c.description);
+    setIf(o, "uso", c.use);
+    json::Value reqs = json::Value::array(), anomalies = json::Value::array(), controls = json::Value::array(),
+                interventions = json::Value::array();
+    for (const Requirement& r : c.requirements)
+        reqs.push(requirementJson(r));
+    for (const Anomaly& a : c.anomalies) {
+        json::Value x = json::Value::object();
+        x.set("nome", a.name);
+        setIf(x, "descrizione", a.description);
+        anomalies.push(std::move(x));
+    }
+    for (const Activity& a : c.controls)
+        controls.push(activityJson(a, true));
+    for (const Activity& a : c.interventions)
+        interventions.push(activityJson(a, false));
+    o.set("requisiti", std::move(reqs));
+    o.set("anomalie", std::move(anomalies));
+    o.set("controlli", std::move(controls));
+    o.set("interventi", std::move(interventions));
+    setIf(o, "riferimenti", c.references);
+    setIf(o, "parole", c.keywords);
+    setIf(o, "origine", c.origin);
+    return o;
+}
+
+bool cardFromJson(const json::Value& v, Card& c, std::string* error)
+{
+    c = Card{};
+    if (!v.isObject()) {
+        if (error)
+            *error = "una scheda non è un oggetto";
+        return false;
+    }
+    c.name = str(v, "nome", kMaxName);
+    c.id = makeId(v.has("id") ? v.str("id") : c.name);
+    if (c.id.empty() || c.name.empty()) {
+        if (error)
+            *error = "ogni scheda vuole id e nome";
+        return false;
+    }
+    c.unit = makeId(v.str("unita"));
+    if (c.unit.empty() && v.has("famiglia"))   // versione 1
+        c.unit = makeId(v.str("famiglia"));
+    c.description = str(v, "descrizione");
+    c.use = str(v, "uso");
+    c.references = str(v, "riferimenti", 2000);
+    c.keywords = str(v, v.has("parole") ? "parole" : "parole_chiave", 2000);
+    c.origin = str(v, "origine", kMaxName);
+    const std::string where = "scheda " + c.id;
+    const json::Value& reqs = v.has("requisiti") ? v["requisiti"] : v["prestazioni"];   // versione 1: prestazioni
+    if (!listFrom(reqs, c.requirements, [&](const json::Value& x, Requirement& r) { return requirementFrom(x, r, error, where); }))
+        return false;
+    if (!listFrom(v["anomalie"], c.anomalies, [&](const json::Value& x, Anomaly& a) {
+            a.name = clip(x.isString() ? x.toString() : x.str("nome"), kMaxName);
+            a.description = x.isString() ? std::string() : str(x, "descrizione");
+            if (a.name.empty() && error)
+                *error = where + ": un'anomalia senza nome";
+            return !a.name.empty();
+        }))
+        return false;
+    if (!listFrom(v["controlli"], c.controls, [&](const json::Value& x, Activity& a) { return activityFrom(x, a, error, where); }))
+        return false;
+    if (!listFrom(v["interventi"], c.interventions, [&](const json::Value& x, Activity& a) {
+            if (!activityFrom(x, a, error, where))
+                return false;
+            a.type.clear();
+            a.requirements.clear();
+            a.anomalies.clear();
+            return true;
+        }))
+        return false;
+    return true;
+}
+
+// ------------------------------------------------------------------ librerie JSON
+
+namespace {
+
+// Le schede della versione 1 hanno la famiglia al posto dell'unità: l'unità si crea con quel nome.
+void addFamilyUnits(const json::Value& cards, Library& lib)
+{
+    for (const json::Value& v : cards.items())
+        if (v.has("famiglia") && !v.has("unita")) {
+            const std::string name = str(v, "famiglia", kMaxName);
+            const std::string id = makeId(name);
+            if (!id.empty() && !lib.unit(id) && lib.units.size() < kMaxUnits)
+                lib.units.push_back(Unit{id, name, {}, {}, {}});
+        }
+}
+
+} // namespace
+
+bool libraryFromJson(std::string_view text, Library& out, std::string* error)
+{
+    json::Value root;
+    std::string why;
+    if (!json::parse(text, root, &why)) {
+        if (error)
+            *error = "JSON non valido, " + why;
+        return false;
+    }
+    if (!root.isObject()) {
+        if (error)
+            *error = "il file non contiene un oggetto JSON";
+        return false;
+    }
+    const std::string format = root.str("formato");
+    if (!format.empty() && format != "cartesiocad-manutenzione") {
+        if (error)
+            *error = "formato \"" + clip(format, 60) + "\" sconosciuto (atteso \"cartesiocad-manutenzione\")";
+        return false;
+    }
+    if (root["versione"].toNumber(1) > 2) {
+        if (error)
+            *error = "libreria di una versione più recente di CartesioCAD";
+        return false;
+    }
+    Library lib;
+    lib.name = str(root, "nome", kMaxName);
+    lib.source = str(root, "fonte", kMaxName);
+    lib.author = str(root, "autore", kMaxName);
+    lib.license = str(root, "licenza", kMaxName);
+    lib.notes = str(root, "note");
+    const json::Value& units = root["unita"];
+    const json::Value& cards = root["schede"];
+    if (units.size() > kMaxUnits || cards.size() > kMaxCards) {
+        if (error)
+            *error = "al massimo " + std::to_string(kMaxUnits) + " unità e " + std::to_string(kMaxCards) + " schede";
+        return false;
+    }
+    for (const json::Value& v : units.items()) {
+        Unit u;
+        if (!unitFromJson(v, u, error))
+            return false;
+        lib.units.push_back(std::move(u));
+    }
+    addFamilyUnits(cards, lib);
+    for (const json::Value& v : cards.items()) {
+        Card c;
+        if (!cardFromJson(v, c, error))
+            return false;
+        lib.cards.push_back(std::move(c));
+    }
+    if (lib.units.empty() && lib.cards.empty()) {
+        if (error)
+            *error = "la libreria non ha né unità né schede";
+        return false;
+    }
+    out = std::move(lib);
+    return true;
+}
+
+std::string libraryToJson(const Library& lib)
+{
+    json::Value root = json::Value::object();
+    root.set("formato", "cartesiocad-manutenzione");
+    root.set("versione", 2);
+    root.set("nome", lib.name);
+    root.set("fonte", lib.source);
+    root.set("autore", lib.author);
+    root.set("licenza", lib.license);
+    setIf(root, "note", lib.notes);
+    json::Value units = json::Value::array(), cards = json::Value::array();
+    for (const Unit& u : lib.units) {
+        json::Value o = unitToJson(u);
+        o.set("origine", json::Value());   // l'origine è la libreria stessa
+        json::Value clean = json::Value::object();
+        for (const auto& [k, v] : o.members())
+            if (k != "origine")
+                clean.set(k, v);
+        units.push(std::move(clean));
+    }
+    for (const Card& c : lib.cards) {
+        const json::Value o = cardToJson(c);
+        json::Value clean = json::Value::object();
+        for (const auto& [k, v] : o.members())
+            if (k != "origine")
+                clean.set(k, v);
+        cards.push(std::move(clean));
+    }
+    root.set("unita", std::move(units));
+    root.set("schede", std::move(cards));
+    return json::dump(root, 2) + "\n";
+}
+
+std::string licenseProblem(std::string_view license)
+{
+    const std::string l = lower(trim(license));
+    if (l.empty())
+        return "manca la licenza: indica con quale licenza sono pubblicati i dati, oppure \"personale\" se le schede "
+               "le hai scritte tu o il tuo studio";
+    for (const char* refused : {"riservat", "proprietar", "tutti i diritti", "all rights", "copyright", "confidenzial", "uso interno"})
+        if (l.find(refused) != std::string::npos && l.find("permesso") == std::string::npos)
+            return "la licenza \"" + clip(std::string(license), 80) + "\" non permette di riusare i dati: servono schede "
+                   "tue, dati con una licenza aperta o un permesso scritto (\"permesso: ...\")";
+    if (startsWith(l, "permesso")) {
+        if (trim(l.substr(8)).size() < 6)
+            return "indica il permesso: chi l'ha dato e quando (es. \"permesso: lettera del 12/03/2026 di ...\")";
+        return {};
+    }
+    for (const char* ok : {"personale", "propria", "proprie", "scritte da", "cc0", "cc-by", "cc by", "creative commons", "gpl",
+                           "lgpl", "agpl", "mit", "bsd", "apache", "odbl", "odc-by", "odc by", "pddl", "iodl",
+                           "italian open data", "pubblico dominio", "public domain", "eupl", "mpl"})
+        if (startsWith(l, ok))
+            return {};
+    return "licenza \"" + clip(std::string(license), 80) + "\" non riconosciuta. Valgono: \"personale\" (schede scritte da "
+           "te o dal tuo studio), licenze aperte (CC0, CC BY, CC BY-SA, ODbL, IODL, GPL, MIT...) o \"permesso: ...\" con "
+           "il permesso scritto di chi possiede i dati";
+}
+
+std::vector<std::string> checkLibrary(const Library& lib, const std::vector<Unit>& known)
+{
+    std::vector<std::string> problems;
+    const auto add = [&problems](std::string p) {
+        if (problems.size() < 50)
+            problems.push_back(std::move(p));
+    };
+    std::set<std::string> unitIds, cardIds;
+    for (const Unit& u : lib.units)
+        if (!unitIds.insert(u.id).second)
+            add("unità \"" + u.id + "\" ripetuta");
+    const auto findUnit = [&](const std::string& id) -> const Unit* {
+        if (const Unit* u = lib.unit(id))
+            return u;
+        for (const Unit& u : known)
+            if (u.id == id)
+                return &u;
+        return nullptr;
+    };
+    for (const Card& c : lib.cards) {
+        const std::string where = "scheda " + c.id;
+        if (!cardIds.insert(c.id).second)
+            add(where + " ripetuta");
+        const Unit* u = findUnit(c.unit);
+        if (c.unit.empty())
+            add(where + ": manca l'unità tecnologica");
+        else if (!u)
+            add(where + ": l'unità \"" + c.unit + "\" non c'è");
+        if (c.controls.empty() && c.interventions.empty())
+            add(where + ": nessun controllo e nessun intervento");
+        for (const Activity& a : c.controls) {
+            for (const std::string& r : a.requirements) {
+                const auto same = [&r](const Requirement& x) { return lower(x.name) == lower(r); };
+                if (std::none_of(c.requirements.begin(), c.requirements.end(), same)
+                    && (!u || std::none_of(u->requirements.begin(), u->requirements.end(), same)))
+                    add(where + ", " + a.title() + ": il requisito \"" + r + "\" non c'è");
+            }
+            for (const std::string& n : a.anomalies)
+                if (std::none_of(c.anomalies.begin(), c.anomalies.end(), [&n](const Anomaly& x) { return lower(x.name) == lower(n); }))
+                    add(where + ", " + a.title() + ": l'anomalia \"" + n + "\" non c'è");
+        }
+    }
+    return problems;
+}
+
+Library mergeLibraries(const std::vector<const Library*>& libs)
+{
+    Library out;
+    for (const Library* lib : libs) {
+        if (!lib)
+            continue;
+        if (out.name.empty()) {
+            out.name = lib->name;
+            out.source = lib->source;
+            out.author = lib->author;
+            out.license = lib->license;
+        }
+        for (const Unit& u : lib->units) {
+            auto it = std::find_if(out.units.begin(), out.units.end(), [&u](const Unit& x) { return x.id == u.id; });
+            if (it != out.units.end())
+                *it = u;
+            else
+                out.units.push_back(u);
+        }
+        for (const Card& c : lib->cards) {
+            auto it = std::find_if(out.cards.begin(), out.cards.end(), [&c](const Card& x) { return x.id == c.id; });
+            if (it != out.cards.end())
+                *it = c;
+            else
+                out.cards.push_back(c);
+        }
+    }
+    return out;
+}
+
+// ------------------------------------------------------------------ librerie CSV
+
+namespace {
+
+std::vector<std::vector<std::string>> parseCsv(std::string_view text, char sep)
+{
+    std::vector<std::vector<std::string>> rows;
+    std::vector<std::string> row;
+    std::string cell;
+    bool quoted = false, any = false;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        const char c = text[i];
+        if (quoted) {
+            if (c == '"') {
+                if (i + 1 < text.size() && text[i + 1] == '"') {
+                    cell += '"';
+                    ++i;
+                } else {
+                    quoted = false;
+                }
+            } else {
+                cell += c;
+            }
+            continue;
+        }
+        if (c == '"') {
+            quoted = true;
+            any = true;
+        } else if (c == sep) {
+            row.push_back(trim(cell));
+            cell.clear();
+            any = true;
+        } else if (c == '\n' || c == '\r') {
+            if (c == '\r' && i + 1 < text.size() && text[i + 1] == '\n')
+                ++i;
+            if (any || !cell.empty()) {
+                row.push_back(trim(cell));
+                rows.push_back(std::move(row));
+            }
+            row.clear();
+            cell.clear();
+            any = false;
+        } else {
+            cell += c;
+            any = true;
+        }
+    }
+    if (any || !cell.empty()) {
+        row.push_back(trim(cell));
+        rows.push_back(std::move(row));
+    }
+    return rows;
+}
+
+std::string csvCell(std::string s)
+{
+    if (s.find_first_of(";\"\n\r") == std::string::npos)
+        return s;
+    std::string q = "\"";
+    for (char c : s)
+        q += c == '"' ? std::string("\"\"") : std::string(1, c);
+    return q + "\"";
+}
+
+const char* kCsvColumns[] = {"tipo", "unita", "scheda", "nome", "descrizione", "tipologia", "frequenza", "esecutore", "ditte",
+                             "classe_requisiti", "classe_esigenza", "prestazioni", "livello_minimo", "collegati", "uso",
+                             "riferimenti", "parole"};
+
+} // namespace
+
+bool libraryFromCsv(std::string_view text, Library& out, std::string* error)
+{
+    if (startsWith(text, "\xEF\xBB\xBF"))
+        text.remove_prefix(3);
+    const std::size_t eol = text.find_first_of("\r\n");
+    const std::string_view header = text.substr(0, eol);
+    const char sep = std::count(header.begin(), header.end(), ';') >= std::count(header.begin(), header.end(), ',') ? ';' : ',';
+    const auto rows = parseCsv(text, sep);
+    if (rows.empty()) {
+        if (error)
+            *error = "il file è vuoto";
+        return false;
+    }
+    std::map<std::string, std::size_t> col;
+    for (std::size_t i = 0; i < rows[0].size(); ++i)
+        col[makeId(rows[0][i])] = i;
+    for (const char* need : {"tipo", "nome"})
+        if (!col.count(need)) {
+            if (error)
+                *error = std::string("manca la colonna \"") + need + "\" nella prima riga (intestazione)";
+            return false;
+        }
+    // makeId cambia "_" in "_" e "classe requisiti" in "classe-requisiti": si accettano entrambe le forme.
+    const auto get = [&col](const std::vector<std::string>& row, const char* name) -> std::string {
+        auto it = col.find(name);
+        if (it == col.end()) {
+            std::string alt = name;
+            std::replace(alt.begin(), alt.end(), '_', '-');
+            it = col.find(alt);
+        }
+        if (it == col.end() || it->second >= row.size())
+            return {};
+        return clip(row[it->second], kMaxText);
+    };
+    Library lib;
+    for (std::size_t r = 1; r < rows.size(); ++r) {
+        const auto& row = rows[r];
+        const std::string line = "riga " + std::to_string(r + 1);
+        const std::string kind = makeId(get(row, "tipo"));
+        const std::string name = clip(get(row, "nome"), kMaxName);
+        if (kind.empty() && name.empty())
+            continue;
+        const auto fail = [&](const std::string& why) {
+            if (error)
+                *error = line + ": " + why;
+            return false;
+        };
+        if (name.empty())
+            return fail("manca il nome");
+        const std::string unitId = makeId(get(row, "unita"));
+        const std::string cardId = makeId(get(row, "scheda"));
+        Card* card = nullptr;
+        if (kind != "unita" && !cardId.empty()) {
+            for (Card& c : lib.cards)
+                if (c.id == cardId)
+                    card = &c;
+        }
+        if (kind == "unita") {
+            Unit u;
+            u.id = unitId.empty() ? makeId(name) : unitId;
+            u.name = name;
+            u.description = get(row, "descrizione");
+            if (lib.unit(u.id))
+                return fail("unità \"" + u.id + "\" ripetuta");
+            if (lib.units.size() >= kMaxUnits)
+                return fail("troppe unità");
+            lib.units.push_back(std::move(u));
+        } else if (kind == "scheda") {
+            Card c;
+            c.id = cardId.empty() ? makeId(name) : cardId;
+            c.name = name;
+            c.unit = unitId;
+            c.description = get(row, "descrizione");
+            c.use = get(row, "uso");
+            c.references = get(row, "riferimenti");
+            c.keywords = get(row, "parole");
+            if (lib.card(c.id))
+                return fail("scheda \"" + c.id + "\" ripetuta");
+            if (lib.cards.size() >= kMaxCards)
+                return fail("troppe schede");
+            lib.cards.push_back(std::move(c));
+        } else if (kind == "requisito") {
+            Requirement q{name, get(row, "classe_requisiti"), get(row, "classe_esigenza"), get(row, "descrizione"),
+                          get(row, "prestazioni"), get(row, "livello_minimo")};
+            if (cardId.empty()) {
+                auto it = std::find_if(lib.units.begin(), lib.units.end(), [&unitId](const Unit& u) { return u.id == unitId; });
+                if (it == lib.units.end())
+                    return fail("l'unità \"" + unitId + "\" va scritta prima, in una riga di tipo unita");
+                if (it->requirements.size() < kMaxItems)
+                    it->requirements.push_back(std::move(q));
+            } else {
+                if (!card)
+                    return fail("la scheda \"" + cardId + "\" va scritta prima, in una riga di tipo scheda");
+                if (card->requirements.size() < kMaxItems)
+                    card->requirements.push_back(std::move(q));
+            }
+        } else if (kind == "anomalia" || kind == "controllo" || kind == "intervento") {
+            if (!card)
+                return fail("la scheda \"" + cardId + "\" va scritta prima, in una riga di tipo scheda");
+            if (kind == "anomalia") {
+                if (card->anomalies.size() < kMaxItems)
+                    card->anomalies.push_back({name, get(row, "descrizione")});
+                continue;
+            }
+            Activity a;
+            a.name = name;
+            a.description = get(row, "descrizione");
+            const std::string freq = get(row, "frequenza");
+            if (!freq.empty() && !parseFrequency(freq, a.frequency))
+                return fail("frequenza \"" + clip(freq, 60) + "\" non valida (es. \"6 mesi\", \"ogni anno\", \"quando occorre\")");
+            const std::string who = get(row, "esecutore");
+            if (!who.empty() && !whoFromName(who, a.who))
+                return fail("esecutore \"" + clip(who, 60) + "\" sconosciuto (utente, manutentore, impresa abilitata, organismo di verifica)");
+            a.trades = clip(get(row, "ditte"), kMaxName);
+            if (kind == "controllo") {
+                a.type = clip(get(row, "tipologia"), kMaxName);
+                for (const std::string& part : split(get(row, "collegati"), '|')) {
+                    const std::size_t colon = part.find(':');
+                    if (colon == std::string::npos)
+                        continue;
+                    const std::string what = lower(trim(part.substr(0, colon)));
+                    for (const std::string& n : split(part.substr(colon + 1), ';'))
+                        if (!n.empty())
+                            (startsWith(what, "requisit") ? a.requirements : a.anomalies).push_back(clip(n, kMaxName));
+                }
+                if (card->controls.size() < kMaxItems)
+                    card->controls.push_back(std::move(a));
+            } else if (card->interventions.size() < kMaxItems) {
+                card->interventions.push_back(std::move(a));
+            }
+        } else {
+            return fail("tipo \"" + clip(get(row, "tipo"), 40) + "\" sconosciuto (unita, scheda, requisito, anomalia, controllo, intervento)");
+        }
+    }
+    if (lib.units.empty() && lib.cards.empty()) {
+        if (error)
+            *error = "nessuna unità e nessuna scheda";
+        return false;
+    }
+    out = std::move(lib);
+    return true;
+}
+
+std::string libraryToCsv(const Library& lib)
+{
+    std::string out = "\xEF\xBB\xBF";
+    for (std::size_t i = 0; i < std::size(kCsvColumns); ++i)
+        out += std::string(i ? ";" : "") + kCsvColumns[i];
+    out += "\r\n";
+    const auto line = [&out](std::map<std::string, std::string> v) {
+        for (std::size_t i = 0; i < std::size(kCsvColumns); ++i)
+            out += std::string(i ? ";" : "") + csvCell(v[kCsvColumns[i]]);
+        out += "\r\n";
+    };
+    const auto requirement = [&line](const std::string& unit, const std::string& card, const Requirement& r) {
+        line({{"tipo", "requisito"}, {"unita", unit}, {"scheda", card}, {"nome", r.name}, {"descrizione", r.description},
+              {"classe_requisiti", r.reqClass}, {"classe_esigenza", r.needClass}, {"prestazioni", r.performance},
+              {"livello_minimo", r.minimum}});
+    };
+    for (const Unit& u : lib.units) {
+        line({{"tipo", "unita"}, {"unita", u.id}, {"nome", u.name}, {"descrizione", u.description}});
+        for (const Requirement& r : u.requirements)
+            requirement(u.id, "", r);
+    }
+    for (const Card& c : lib.cards) {
+        line({{"tipo", "scheda"}, {"unita", c.unit}, {"scheda", c.id}, {"nome", c.name}, {"descrizione", c.description},
+              {"uso", c.use}, {"riferimenti", c.references}, {"parole", c.keywords}});
+        for (const Requirement& r : c.requirements)
+            requirement(c.unit, c.id, r);
+        for (const Anomaly& a : c.anomalies)
+            line({{"tipo", "anomalia"}, {"unita", c.unit}, {"scheda", c.id}, {"nome", a.name}, {"descrizione", a.description}});
+        for (int pass = 0; pass < 2; ++pass)
+            for (const Activity& a : pass == 0 ? c.controls : c.interventions) {
+                std::string linked;
+                const auto join = [](const std::vector<std::string>& v) {
+                    std::string s;
+                    for (const std::string& x : v)
+                        s += (s.empty() ? "" : "; ") + x;
+                    return s;
+                };
+                if (!a.requirements.empty())
+                    linked += "requisiti: " + join(a.requirements);
+                if (!a.anomalies.empty())
+                    linked += (linked.empty() ? "" : " | ") + std::string("anomalie: ") + join(a.anomalies);
+                line({{"tipo", pass == 0 ? "controllo" : "intervento"}, {"unita", c.unit}, {"scheda", c.id}, {"nome", a.name},
+                      {"descrizione", a.description}, {"tipologia", a.type}, {"frequenza", frequencyText(a.frequency)},
+                      {"esecutore", whoName(a.who)}, {"ditte", a.trades}, {"collegati", linked}});
+            }
+    }
+    return out;
+}
+
+// ------------------------------------------------------------------ libreria interna
+
+namespace {
+#include "maintenance_library.inc"   // generato da CMake: kBuiltinLibrary (data/manutenzione/cartesiocad-impianti-elettrici.json)
+} // namespace
+
+const Library& builtinLibrary()
+{
+    static const Library lib = [] {
+        Library l;
+        std::string error;
+        const std::string_view text(reinterpret_cast<const char*>(kBuiltinLibrary), sizeof kBuiltinLibrary);
+        if (!libraryFromJson(text, l, &error)) {
+            std::fprintf(stderr, "libreria interna della manutenzione non valida: %s\n", error.c_str());
+            l = Library{};
+        }
+        for (Unit& u : l.units)
+            u.origin = "CartesioCAD";
+        for (Card& c : l.cards)
+            c.origin = "CartesioCAD";
+        return l;
+    }();
+    return lib;
+}
+
+const std::vector<Card>& builtinCards() { return builtinLibrary().cards; }
+
+// ------------------------------------------------------------------ JSON del piano
+
+std::string planToJson(const Plan& p)
+{
+    json::Value o = json::Value::object();
+    o.set("versione", 2);
+    o.set("opera", p.work);
+    o.set("committente", p.client);
+    o.set("comune", p.municipality);
+    o.set("provincia", p.province);
+    o.set("redattore", p.author);
+    o.set("studio", p.firm);
+    o.set("data", p.date);
+    setIf(o, "corpo", p.body);
+    o.set("premessa", p.introduction);
+    json::Value elements = json::Value::array(), units = json::Value::array(), cards = json::Value::array();
+    for (const Element& e : p.elements) {
+        json::Value x = json::Value::object();
+        x.set("id", e.id);
+        x.set("nome", e.name);
+        x.set("scheda", e.card);
+        x.set("quantita", e.quantity);
+        x.set("unita", e.unit);
+        setIf(x, "ubicazione", e.location);
+        setIf(x, "origine", e.origin);
+        setIf(x, "note", e.notes);
+        elements.push(std::move(x));
+    }
+    for (const Unit& u : p.units)
+        units.push(unitToJson(u));
+    for (const Card& c : p.cards)
+        cards.push(cardToJson(c));
+    o.set("elementi", std::move(elements));
+    o.set("unita", std::move(units));
+    o.set("schede", std::move(cards));
+    return json::dump(o);
+}
+
+bool planFromJson(std::string_view text, Plan& out, std::string* error)
+{
+    json::Value v;
+    std::string why;
+    if (!json::parse(text, v, &why)) {
+        if (error)
+            *error = "JSON non valido, " + why;
+        return false;
+    }
+    return planFromJsonValue(v, out, error);
+}
+
+bool planFromJsonValue(const json::Value& o, Plan& out, std::string* error)
+{
+    if (!o.isObject()) {
+        if (error)
+            *error = "il piano non è un oggetto JSON";
+        return false;
+    }
+    Plan p;
+    p.work = str(o, "opera", kMaxName);
+    p.client = str(o, "committente", kMaxName);
+    p.municipality = str(o, o.has("comune") ? "comune" : "luogo", kMaxName);
+    p.province = str(o, "provincia", kMaxName);
+    p.author = str(o, "redattore", kMaxName);
+    p.firm = str(o, "studio", kMaxName);
+    p.date = str(o, "data", 40);
+    p.body = str(o, "corpo", kMaxName);
+    p.introduction = str(o, "premessa");
+    const json::Value& elements = o["elementi"];
+    if (elements.size() > kMaxElements || o["schede"].size() > kMaxCards || o["unita"].size() > kMaxUnits) {
+        if (error)
+            *error = "al massimo " + std::to_string(kMaxElements) + " elementi, " + std::to_string(kMaxCards) + " schede e " +
+                     std::to_string(kMaxUnits) + " unità";
+        return false;
+    }
+    for (const json::Value& x : elements.items()) {
+        Element e;
+        e.id = str(x, "id", 20);
+        e.name = str(x, "nome", kMaxName);
+        e.card = makeId(x.str("scheda"));
+        e.location = str(x, "ubicazione", kMaxName);
+        e.quantity = x["quantita"].toNumber(1.0);
+        e.unit = x.has("unita") ? str(x, "unita", 20) : std::string("cad");
+        e.origin = x.has("origine") ? str(x, "origine", 40) : std::string("manuale");
+        e.notes = str(x, "note", 1000);
+        if (e.id.empty() || e.name.empty()) {
+            if (error)
+                *error = "ogni elemento vuole id e nome";
+            return false;
+        }
+        if (!(e.quantity >= 0.0 && e.quantity < 1e9)) {
+            if (error)
+                *error = "elemento " + e.id + ": quantità non valida";
+            return false;
+        }
+        p.elements.push_back(std::move(e));
+    }
+    for (const json::Value& x : o["unita"].items()) {
+        Unit u;
+        if (!unitFromJson(x, u, error))
+            return false;
+        if (!p.unit(u.id))
+            p.units.push_back(std::move(u));
+    }
+    const Library& builtin = builtinLibrary();
+    for (const json::Value& x : o["schede"].items()) {
+        Card c;
+        if (!cardFromJson(x, c, error))
+            return false;
+        // Versione 1: le schede interne passano all'unità della libreria interna; le altre a un'unità con il nome
+        // della famiglia.
+        if (x.has("famiglia") && !x.has("unita")) {
+            if (const Card* b = builtin.card(c.id); b && builtin.unit(b->unit))
+                c.unit = b->unit;
+            else if (!c.unit.empty() && !p.unit(c.unit))
+                p.units.push_back(Unit{c.unit, str(x, "famiglia", kMaxName), {}, {}, "piano"});
+        }
+        if (!c.unit.empty() && !p.unit(c.unit)) {
+            if (const Unit* u = builtin.unit(c.unit))
+                p.units.push_back(*u);
+        }
+        if (p.card(c.id)) {
+            if (error)
+                *error = "scheda \"" + c.id + "\" ripetuta";
+            return false;
+        }
+        p.cards.push_back(std::move(c));
+    }
+    out = std::move(p);
+    return true;
 }
 
 // ------------------------------------------------------------------ elementi dal disegno
@@ -449,6 +1237,12 @@ std::vector<Element> proposeElements(const DrawingFacts& facts, const std::vecto
         e.origin = std::move(origin);
         out.push_back(std::move(e));
     };
+    const auto cardName = [&cards](const std::string& id, const std::string& fallback) {
+        for (const Card& c : cards)
+            if (c.id == id)
+                return c.name;
+        return fallback;
+    };
     const std::string boardCard = matchCard("quadro", cards);
     for (const BoardFacts& b : facts.boards) {
         push("Quadro " + b.name, boardCard, b.name, 1.0, "cad", "quadri");
@@ -459,11 +1253,7 @@ std::vector<Element> proposeElements(const DrawingFacts& facts, const std::vecto
                     unmatched->push_back(kind + " (" + b.name + ")");
                 continue;
             }
-            const Card* c = nullptr;
-            for (const Card& x : cards)
-                if (x.id == card)
-                    c = &x;
-            push((c ? c->name : kind) + " - " + b.name, card, b.name, n, "cad", "quadri");
+            push(cardName(card, kind) + " - " + b.name, card, b.name, n, "cad", "quadri");
         }
     }
     // Vie cavi e cavi: una riga per scheda e unità, con le quantità sommate.
@@ -483,13 +1273,8 @@ std::vector<Element> proposeElements(const DrawingFacts& facts, const std::vecto
             order.push_back(key);
         sums[key] += q.qty;
     }
-    for (const auto& key : order) {
-        std::string name = key.first;
-        for (const Card& c : cards)
-            if (c.id == key.first)
-                name = c.name;
-        push(name, key.first, "", std::round(sums[key] * 100.0) / 100.0, key.second, "impianto");
-    }
+    for (const auto& key : order)
+        push(cardName(key.first, key.first), key.first, "", std::round(sums[key] * 100.0) / 100.0, key.second, "impianto");
     // Legenda dei punti: una riga per lettera riconosciuta.
     for (const auto& l : facts.legend) {
         const std::string card = matchCard(l.description, cards);
@@ -519,8 +1304,45 @@ std::vector<Element> proposeElements(const DrawingFacts& facts, const std::vecto
     // L'impianto di terra c'è in ogni impianto con quadri, anche se il disegno non lo mostra.
     const std::string earth = matchCard("impianto di terra", cards);
     if (!earth.empty() && std::none_of(out.begin(), out.end(), [&earth](const Element& e) { return e.card == earth; }))
-        push("Impianto di terra", earth, "", 1.0, "cad", "proposta");
+        push(cardName(earth, "Impianto di terra"), earth, "", 1.0, "cad", "proposta");
     return out;
+}
+
+void completePlan(Plan& plan, const Library& library, bool prune)
+{
+    for (const Element& e : plan.elements)
+        if (!e.card.empty() && !plan.card(e.card))
+            if (const Card* c = library.card(e.card))
+                plan.cards.push_back(*c);
+    if (prune)
+        plan.cards.erase(std::remove_if(plan.cards.begin(), plan.cards.end(),
+                                        [&plan](const Card& c) {
+                                            return std::none_of(plan.elements.begin(), plan.elements.end(),
+                                                                [&c](const Element& e) { return e.card == c.id; });
+                                        }),
+                         plan.cards.end());
+    for (const Card& c : plan.cards)
+        if (!c.unit.empty() && !plan.unit(c.unit))
+            if (const Unit* u = library.unit(c.unit))
+                plan.units.push_back(*u);
+    if (prune)
+        plan.units.erase(std::remove_if(plan.units.begin(), plan.units.end(),
+                                        [&plan](const Unit& u) {
+                                            return std::none_of(plan.cards.begin(), plan.cards.end(),
+                                                                [&u](const Card& c) { return c.unit == u.id; });
+                                        }),
+                         plan.units.end());
+    // Nell'ordine della libreria; quelle che la libreria non ha restano in fondo.
+    const auto rank = [](const auto& list, const std::string& id) {
+        for (std::size_t i = 0; i < list.size(); ++i)
+            if (list[i].id == id)
+                return i;
+        return list.size();
+    };
+    std::stable_sort(plan.units.begin(), plan.units.end(),
+                     [&](const Unit& a, const Unit& b) { return rank(library.units, a.id) < rank(library.units, b.id); });
+    std::stable_sort(plan.cards.begin(), plan.cards.end(),
+                     [&](const Card& a, const Card& b) { return rank(library.cards, a.id) < rank(library.cards, b.id); });
 }
 
 std::vector<std::string> checkPlan(const Plan& plan)
@@ -548,605 +1370,6 @@ std::vector<std::string> checkPlan(const Plan& plan)
     if (plan.elements.empty())
         problems.push_back("nessun elemento");
     return problems;
-}
-
-// ------------------------------------------------------------------ testi della finestra
-
-std::string formatActivities(const std::vector<Activity>& list)
-{
-    std::string out;
-    for (const Activity& a : list)
-        out += a.description + "; " + std::to_string(a.months) + "; " + whoName(a.who) + "\n";
-    if (!out.empty())
-        out.pop_back();
-    return out;
-}
-
-bool parseActivities(std::string_view text, std::vector<Activity>& out, std::string* error)
-{
-    out.clear();
-    int line = 0;
-    for (const std::string& raw : split(text, '\n')) {
-        ++line;
-        if (raw.empty())
-            continue;
-        const std::vector<std::string> f = split(raw, ';');
-        Activity a;
-        a.description = f[0];
-        if (a.description.empty()) {
-            if (error)
-                *error = "riga " + std::to_string(line) + ": manca la descrizione";
-            return false;
-        }
-        if (f.size() > 1 && !f[1].empty()) {
-            const std::string m = lower(f[1]);
-            if (m.rfind("quando", 0) == 0 || m.rfind("a guasto", 0) == 0) {
-                a.months = 0;
-            } else {
-                char* end = nullptr;
-                const long v = std::strtol(m.c_str(), &end, 10);
-                if (end == m.c_str() || v < 0 || v > 240) {
-                    if (error)
-                        *error = "riga " + std::to_string(line) + ": la frequenza è in mesi, da 0 (quando serve) a 240";
-                    return false;
-                }
-                a.months = static_cast<int>(v);
-            }
-        }
-        if (f.size() > 2 && !f[2].empty() && !whoFromName(f[2], a.who)) {
-            if (error)
-                *error = "riga " + std::to_string(line) + ": esecutore \"" + f[2] +
-                         "\" sconosciuto (utente, manutentore, impresa abilitata, organismo di verifica)";
-            return false;
-        }
-        out.push_back(std::move(a));
-    }
-    return true;
-}
-
-std::string formatLines(const std::vector<std::string>& lines)
-{
-    std::string out;
-    for (const std::string& l : lines)
-        out += l + "\n";
-    if (!out.empty())
-        out.pop_back();
-    return out;
-}
-
-std::vector<std::string> parseLines(std::string_view text)
-{
-    std::vector<std::string> out;
-    for (std::string l : split(text, '\n')) {
-        while (!l.empty() && (l[0] == '-' || l[0] == '*'))
-            l = trim(l.substr(1));
-        if (!l.empty())
-            out.push_back(l);
-    }
-    return out;
-}
-
-// ------------------------------------------------------------------ documento
-
-namespace {
-
-Block heading(Block::Kind k, std::string text) { return Block{k, std::move(text), {}, {}}; }
-Block para(std::string text) { return Block{Block::Kind::Paragraph, std::move(text), {}, {}}; }
-Block bullet(std::string text) { return Block{Block::Kind::Bullet, std::move(text), {}, {}}; }
-
-// Schede usate, nell'ordine del primo elemento che le usa.
-std::vector<const Card*> usedCards(const Plan& plan)
-{
-    std::vector<const Card*> out;
-    for (const Element& e : plan.elements)
-        if (const Card* c = plan.card(e.card); c && std::find(out.begin(), out.end(), c) == out.end())
-            out.push_back(c);
-    std::stable_sort(out.begin(), out.end(), [&plan](const Card* a, const Card* b) {
-        // Per famiglia, nell'ordine in cui le famiglie compaiono.
-        const auto rank = [&plan](const Card* c) {
-            int i = 0;
-            std::vector<std::string> seen;
-            for (const Element& e : plan.elements)
-                if (const Card* x = plan.card(e.card); x && std::find(seen.begin(), seen.end(), x->family) == seen.end()) {
-                    if (x->family == c->family)
-                        return i;
-                    seen.push_back(x->family);
-                    ++i;
-                }
-            return i;
-        };
-        return rank(a) < rank(b);
-    });
-    return out;
-}
-
-std::string quantityText(const Element& e)
-{
-    if (!(e.quantity > 0.0))
-        return "";
-    return number(e.quantity) + " " + e.unit;
-}
-
-std::string elementList(const Plan& plan, const std::string& card)
-{
-    std::string out;
-    for (const Element& e : plan.elements)
-        if (e.card == card) {
-            if (!out.empty())
-                out += "\n";
-            out += e.id + " " + e.name;
-            const std::string q = quantityText(e);
-            if (!e.location.empty() || !q.empty())
-                out += " (" + e.location + (e.location.empty() || q.empty() ? "" : ", ") + q + ")";
-        }
-    return out;
-}
-
-std::string elementCodes(const Plan& plan, const std::string& card)
-{
-    std::string out;
-    for (const Element& e : plan.elements)
-        if (e.card == card)
-            out += (out.empty() ? "" : ", ") + e.id;
-    return out;
-}
-
-void activityTable(std::vector<Block>& doc, const std::vector<Activity>& list)
-{
-    Block t{Block::Kind::Table, {}, {{"Attività", "Frequenza", "Esecutore"}}, {60, 20, 20}};
-    for (const Activity& a : list)
-        t.rows.push_back({a.description, frequencyText(a.months), whoName(a.who)});
-    doc.push_back(std::move(t));
-}
-
-} // namespace
-
-std::vector<Block> buildDocument(const Plan& plan)
-{
-    std::vector<Block> doc;
-    const std::vector<const Card*> cards = usedCards(plan);
-    doc.push_back(heading(Block::Kind::Title, "Piano di manutenzione dell'impianto elettrico"));
-    Block data{Block::Kind::Table, {}, {{"Dati generali", ""}}, {30, 70}};
-    const std::pair<const char*, const std::string*> rows[] = {
-        {"Opera", &plan.work}, {"Committente", &plan.client}, {"Luogo", &plan.place}, {"Redattore", &plan.author}, {"Data", &plan.date}};
-    for (const auto& [label, value] : rows)
-        if (!value->empty())
-            data.rows.push_back({label, *value});
-    if (data.rows.size() > 1)
-        doc.push_back(std::move(data));
-
-    doc.push_back(heading(Block::Kind::Heading1, "Premessa"));
-    if (!trim(plan.introduction).empty()) {
-        for (const std::string& l : parseLines(plan.introduction))
-            doc.push_back(para(l));
-    } else {
-        doc.push_back(para("Il presente piano di manutenzione riguarda l'impianto elettrico dell'opera ed è redatto come "
-                           "documento del progetto esecutivo (D.Lgs. 36/2023, Allegato I.7). Si compone del manuale d'uso, "
-                           "del manuale di manutenzione e del programma di manutenzione, articolato nei sottoprogrammi delle "
-                           "prestazioni, dei controlli e degli interventi."));
-        doc.push_back(para("Le frequenze e gli esecutori indicati sono quelli previsti in progetto: le istruzioni dei "
-                           "costruttori degli apparecchi effettivamente installati e le verifiche obbligatorie per legge "
-                           "prevalgono e vanno riportate nel piano all'atto della consegna dell'opera. Il piano va "
-                           "aggiornato durante la vita dell'opera con gli interventi eseguiti e le modifiche dell'impianto."));
-    }
-    doc.push_back(para("Esecutori: utente = chi usa l'opera, senza attrezzi né apertura di involucri; manutentore = "
-                       "personale esperto o avvertito con la strumentazione adatta; impresa abilitata = impresa abilitata "
-                       "all'installazione degli impianti elettrici (D.M. 37/2008), che rilascia la dichiarazione di "
-                       "conformità delle modifiche; organismo di verifica = soggetto abilitato alle verifiche periodiche "
-                       "previste dalla legge."));
-
-    doc.push_back(heading(Block::Kind::Heading1, "Elenco degli elementi"));
-    Block list{Block::Kind::Table, {}, {{"Codice", "Elemento", "Ubicazione", "Quantità", "Scheda"}}, {10, 38, 16, 12, 24}};
-    for (const Element& e : plan.elements) {
-        const Card* c = plan.card(e.card);
-        list.rows.push_back({e.id, e.name, e.location, quantityText(e), c ? c->name : e.card});
-    }
-    doc.push_back(std::move(list));
-
-    // Manuale d'uso.
-    doc.push_back(Block{Block::Kind::PageBreak, {}, {}, {}});
-    doc.push_back(heading(Block::Kind::Heading1, "Manuale d'uso"));
-    doc.push_back(para("Per ogni parte dell'impianto: dove si trova, che cosa fa, come si usa correttamente, quali anomalie "
-                       "si possono riconoscere e quali controlli può fare l'utente."));
-    std::string family;
-    for (const Card* c : cards) {
-        if (c->family != family) {
-            family = c->family;
-            if (!family.empty())
-                doc.push_back(heading(Block::Kind::Heading2, family));
-        }
-        doc.push_back(heading(Block::Kind::Heading3, c->name));
-        doc.push_back(para("Collocazione: " + elementCodes(plan, c->id) + "."));
-        if (!c->description.empty())
-            doc.push_back(para("Descrizione. " + c->description));
-        if (!c->use.empty())
-            doc.push_back(para("Modalità d'uso corretto. " + c->use));
-        if (!c->anomalies.empty()) {
-            doc.push_back(para("Anomalie riscontrabili:"));
-            for (const std::string& a : c->anomalies)
-                doc.push_back(bullet(a));
-        }
-        std::vector<Activity> user;
-        for (const Activity& a : c->controls)
-            if (a.who == Who::User)
-                user.push_back(a);
-        if (user.empty()) {
-            doc.push_back(para("Controlli eseguibili dall'utente: nessuno; le anomalie vanno segnalate al manutentore."));
-        } else {
-            doc.push_back(para("Controlli eseguibili dall'utente:"));
-            for (const Activity& a : user)
-                doc.push_back(bullet(a.description + " (" + frequencyText(a.months) + ")"));
-        }
-    }
-
-    // Manuale di manutenzione.
-    doc.push_back(Block{Block::Kind::PageBreak, {}, {}, {}});
-    doc.push_back(heading(Block::Kind::Heading1, "Manuale di manutenzione"));
-    doc.push_back(para("Per ogni parte dell'impianto: collocazione, prestazioni attese, anomalie, controlli e interventi con "
-                       "la frequenza e l'esecutore."));
-    family.clear();
-    for (const Card* c : cards) {
-        if (c->family != family) {
-            family = c->family;
-            if (!family.empty())
-                doc.push_back(heading(Block::Kind::Heading2, family));
-        }
-        doc.push_back(heading(Block::Kind::Heading3, c->name));
-        doc.push_back(para("Collocazione:"));
-        for (const std::string& l : split(elementList(plan, c->id), '\n'))
-            doc.push_back(bullet(l));
-        if (!c->description.empty())
-            doc.push_back(para("Descrizione. " + c->description));
-        if (!c->performance.empty()) {
-            doc.push_back(para("Prestazioni:"));
-            for (const std::string& p : c->performance)
-                doc.push_back(bullet(p));
-        }
-        if (!c->anomalies.empty()) {
-            doc.push_back(para("Anomalie riscontrabili:"));
-            for (const std::string& a : c->anomalies)
-                doc.push_back(bullet(a));
-        }
-        if (!c->controls.empty()) {
-            doc.push_back(para("Controlli:"));
-            activityTable(doc, c->controls);
-        }
-        if (!c->interventions.empty()) {
-            doc.push_back(para("Interventi:"));
-            activityTable(doc, c->interventions);
-        }
-        if (!c->references.empty())
-            doc.push_back(para("Riferimenti: " + c->references));
-    }
-
-    // Programma di manutenzione.
-    doc.push_back(Block{Block::Kind::PageBreak, {}, {}, {}});
-    doc.push_back(heading(Block::Kind::Heading1, "Programma di manutenzione"));
-    doc.push_back(heading(Block::Kind::Heading2, "Sottoprogramma delle prestazioni"));
-    Block perf{Block::Kind::Table, {}, {{"Scheda", "Elementi", "Prestazioni"}}, {28, 17, 55}};
-    for (const Card* c : cards)
-        perf.rows.push_back({c->name, elementCodes(plan, c->id), formatLines(c->performance)});
-    doc.push_back(std::move(perf));
-    const auto program = [&](const char* title, bool controls) {
-        doc.push_back(heading(Block::Kind::Heading2, title));
-        struct Row { int months; std::string card, codes, what, who; };
-        std::vector<Row> rows;
-        for (const Card* c : cards)
-            for (const Activity& a : controls ? c->controls : c->interventions)
-                rows.push_back({a.months, c->name, elementCodes(plan, c->id), a.description, whoName(a.who)});
-        // Prima le frequenze più fitte, "quando serve" in fondo.
-        std::stable_sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) {
-            return (a.months <= 0 ? 100000 : a.months) < (b.months <= 0 ? 100000 : b.months);
-        });
-        Block t{Block::Kind::Table, {}, {{"Frequenza", "Scheda", "Elementi", controls ? "Controllo" : "Intervento", "Esecutore"}},
-                {14, 21, 12, 37, 16}};
-        for (const Row& r : rows)
-            t.rows.push_back({frequencyText(r.months), r.card, r.codes, r.what, r.who});
-        doc.push_back(std::move(t));
-    };
-    program("Sottoprogramma dei controlli", true);
-    program("Sottoprogramma degli interventi", false);
-    doc.push_back(para("Gli esiti dei controlli e gli interventi eseguiti si annotano con la data, l'esecutore e le "
-                       "eventuali anomalie trovate, e si conservano insieme al piano."));
-    return doc;
-}
-
-// ------------------------------------------------------------------ HTML
-
-namespace {
-
-std::string escapeXml(std::string_view s)
-{
-    std::string out;
-    out.reserve(s.size() + 16);
-    for (char ch : s) {
-        const auto c = static_cast<unsigned char>(ch);
-        switch (ch) {
-        case '&': out += "&amp;"; break;
-        case '<': out += "&lt;"; break;
-        case '>': out += "&gt;"; break;
-        case '"': out += "&quot;"; break;
-        default:
-            if (c >= 0x20 || ch == '\t' || ch == '\n')
-                out += ch;   // gli altri caratteri di controllo non sono ammessi nell'XML
-        }
-    }
-    return out;
-}
-
-std::string htmlCell(std::string_view s)
-{
-    std::string out;
-    for (const std::string& l : split(s, '\n'))
-        out += (out.empty() ? "" : "<br>") + escapeXml(l);
-    return out;
-}
-
-} // namespace
-
-std::string documentHtml(const std::vector<Block>& blocks, const std::string& title)
-{
-    std::string h = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>" + escapeXml(title) +
-                    "</title><style>"
-                    "body{font-family:'Segoe UI',Arial,sans-serif;font-size:10pt;color:#000}"
-                    "h1.title{font-size:20pt;margin:0 0 12pt 0}"
-                    "h1{font-size:15pt;margin:16pt 0 6pt 0}"
-                    "h2{font-size:12.5pt;margin:12pt 0 4pt 0}"
-                    "h3{font-size:11pt;margin:10pt 0 3pt 0}"
-                    "p{margin:3pt 0}"
-                    "ul{margin:0 0 3pt 0}"
-                    "table{border-collapse:collapse;margin:4pt 0 8pt 0}"
-                    "th{background:#e6e6e6;text-align:left;font-weight:bold}"
-                    "td,th{border:0.5pt solid #808080;padding:2pt 4pt;vertical-align:top}"
-                    "</style></head><body>";
-    bool breakNext = false, inList = false;
-    for (const Block& b : blocks) {
-        if (inList && b.kind != Block::Kind::Bullet) {
-            h += "</ul>";
-            inList = false;
-        }
-        const std::string brk = breakNext ? " style=\"page-break-before:always\"" : "";
-        if (b.kind != Block::Kind::PageBreak)
-            breakNext = false;
-        switch (b.kind) {
-        case Block::Kind::Title: h += "<h1 class=\"title\"" + brk + ">" + escapeXml(b.text) + "</h1>"; break;
-        case Block::Kind::Heading1: h += "<h1" + brk + ">" + escapeXml(b.text) + "</h1>"; break;
-        case Block::Kind::Heading2: h += "<h2" + brk + ">" + escapeXml(b.text) + "</h2>"; break;
-        case Block::Kind::Heading3: h += "<h3" + brk + ">" + escapeXml(b.text) + "</h3>"; break;
-        case Block::Kind::Paragraph: h += "<p" + brk + ">" + escapeXml(b.text) + "</p>"; break;
-        case Block::Kind::Bullet:
-            if (!inList) {
-                h += "<ul" + brk + ">";
-                inList = true;
-            }
-            h += "<li>" + escapeXml(b.text) + "</li>";
-            break;
-        case Block::Kind::PageBreak: breakNext = true; break;
-        case Block::Kind::Table: {
-            int total = 0;
-            for (int w : b.widths)
-                total += w;
-            // Bordi come attributi: la stampa di Qt (QTextDocument) non legge i bordi delle celle dallo stile.
-            h += std::string("<table width=\"100%\" border=\"0.5\" cellspacing=\"0\" cellpadding=\"3\" style=\"border-collapse:collapse;"
-                             "border-style:solid;border-color:#808080;") +
-                 (brk.empty() ? "" : "page-break-before:always;") + "\">";
-            for (std::size_t r = 0; r < b.rows.size(); ++r) {
-                h += "<tr>";
-                for (std::size_t c = 0; c < b.rows[r].size(); ++c) {
-                    const char* tag = r == 0 ? "th" : "td";
-                    std::string width;
-                    if (r == 0 && c < b.widths.size() && total > 0)
-                        width = " width=\"" + std::to_string(b.widths[c] * 100 / total) + "%\"";
-                    h += std::string("<") + tag + width + ">" + htmlCell(b.rows[r][c]) + "</" + tag + ">";
-                }
-                h += "</tr>";
-            }
-            h += "</table>";
-            break;
-        }
-        }
-    }
-    if (inList)
-        h += "</ul>";
-    return h + "</body></html>";
-}
-
-// ------------------------------------------------------------------ Word (.docx)
-
-namespace {
-
-constexpr int kTextWidth = 9638;   // A4 con margini di 2 cm, in ventesimi di punto
-
-std::string run(std::string_view text, bool bold = false)
-{
-    std::string out;
-    bool first = true;
-    std::size_t start = 0;
-    for (std::size_t i = 0; i <= text.size(); ++i) {
-        if (i < text.size() && text[i] != '\n')
-            continue;   // a differenza di split() gli spazi agli estremi restano
-        const std::string_view l = text.substr(start, i - start);
-        start = i + 1;
-        if (!first)
-            out += "<w:r><w:br/></w:r>";
-        first = false;
-        out += "<w:r>";
-        if (bold)
-            out += "<w:rPr><w:b/></w:rPr>";
-        out += "<w:t xml:space=\"preserve\">" + escapeXml(l) + "</w:t></w:r>";
-    }
-    return out;
-}
-
-std::string paragraph(std::string_view style, std::string_view text, bool pageBreak = false)
-{
-    std::string p = "<w:p><w:pPr>";
-    if (!style.empty())
-        p += "<w:pStyle w:val=\"" + std::string(style) + "\"/>";
-    if (pageBreak)
-        p += "<w:pageBreakBefore/>";
-    p += "</w:pPr>" + run(text) + "</w:p>";
-    return p;
-}
-
-std::string table(const Block& b)
-{
-    int total = 0;
-    for (int w : b.widths)
-        total += w;
-    const std::size_t cols = b.rows.empty() ? 0 : b.rows[0].size();
-    std::vector<int> widths;
-    for (std::size_t c = 0; c < cols; ++c)
-        widths.push_back(total > 0 && c < b.widths.size() ? b.widths[c] * kTextWidth / total : kTextWidth / static_cast<int>(cols));
-    std::string t = "<w:tbl><w:tblPr><w:tblStyle w:val=\"Tabella\"/><w:tblW w:w=\"" + std::to_string(kTextWidth) +
-                    "\" w:type=\"dxa\"/><w:tblLayout w:type=\"fixed\"/></w:tblPr><w:tblGrid>";
-    for (int w : widths)
-        t += "<w:gridCol w:w=\"" + std::to_string(w) + "\"/>";
-    t += "</w:tblGrid>";
-    for (std::size_t r = 0; r < b.rows.size(); ++r) {
-        t += "<w:tr>";
-        if (r == 0)
-            t += "<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>";
-        for (std::size_t c = 0; c < cols; ++c) {
-            t += "<w:tc><w:tcPr><w:tcW w:w=\"" + std::to_string(widths[c]) + "\" w:type=\"dxa\"/>";
-            if (r == 0)
-                t += "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"E6E6E6\"/>";
-            t += "</w:tcPr><w:p><w:pPr><w:pStyle w:val=\"Cella\"/></w:pPr>" +
-                 run(c < b.rows[r].size() ? b.rows[r][c] : std::string(), r == 0) + "</w:p></w:tc>";
-        }
-        t += "</w:tr>";
-    }
-    return t + "</w:tbl><w:p><w:pPr><w:pStyle w:val=\"Spazio\"/></w:pPr></w:p>";
-}
-
-const char* kStyles =
-    "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-    "<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">"
-    "<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\" w:eastAsia=\"Calibri\"/>"
-    "<w:sz w:val=\"20\"/><w:szCs w:val=\"20\"/><w:lang w:val=\"it-IT\"/></w:rPr></w:rPrDefault>"
-    "<w:pPrDefault><w:pPr><w:spacing w:after=\"80\" w:line=\"264\" w:lineRule=\"auto\"/></w:pPr></w:pPrDefault></w:docDefaults>"
-    "<w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/><w:qFormat/></w:style>"
-    "<w:style w:type=\"paragraph\" w:styleId=\"Title\"><w:name w:val=\"Title\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:qFormat/>"
-    "<w:pPr><w:spacing w:after=\"240\"/></w:pPr><w:rPr><w:b/><w:sz w:val=\"40\"/><w:szCs w:val=\"40\"/></w:rPr></w:style>"
-    "<w:style w:type=\"paragraph\" w:styleId=\"Heading1\"><w:name w:val=\"heading 1\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:qFormat/>"
-    "<w:pPr><w:keepNext/><w:spacing w:before=\"360\" w:after=\"120\"/><w:outlineLvl w:val=\"0\"/></w:pPr><w:rPr><w:b/><w:sz w:val=\"30\"/><w:szCs w:val=\"30\"/></w:rPr></w:style>"
-    "<w:style w:type=\"paragraph\" w:styleId=\"Heading2\"><w:name w:val=\"heading 2\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:qFormat/>"
-    "<w:pPr><w:keepNext/><w:spacing w:before=\"240\" w:after=\"80\"/><w:outlineLvl w:val=\"1\"/></w:pPr><w:rPr><w:b/><w:sz w:val=\"25\"/><w:szCs w:val=\"25\"/></w:rPr></w:style>"
-    "<w:style w:type=\"paragraph\" w:styleId=\"Heading3\"><w:name w:val=\"heading 3\"/><w:basedOn w:val=\"Normal\"/><w:next w:val=\"Normal\"/><w:qFormat/>"
-    "<w:pPr><w:keepNext/><w:spacing w:before=\"200\" w:after=\"60\"/><w:outlineLvl w:val=\"2\"/></w:pPr><w:rPr><w:b/><w:sz w:val=\"22\"/><w:szCs w:val=\"22\"/></w:rPr></w:style>"
-    "<w:style w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"Elenco\"><w:name w:val=\"Elenco puntato\"/><w:basedOn w:val=\"Normal\"/>"
-    "<w:pPr><w:tabs><w:tab w:val=\"left\" w:pos=\"567\"/></w:tabs><w:spacing w:after=\"40\"/><w:ind w:left=\"567\" w:hanging=\"283\"/></w:pPr></w:style>"
-    "<w:style w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"Cella\"><w:name w:val=\"Testo della tabella\"/><w:basedOn w:val=\"Normal\"/>"
-    "<w:pPr><w:spacing w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr><w:rPr><w:sz w:val=\"18\"/><w:szCs w:val=\"18\"/></w:rPr></w:style>"
-    "<w:style w:type=\"paragraph\" w:customStyle=\"1\" w:styleId=\"Spazio\"><w:name w:val=\"Spazio dopo la tabella\"/><w:basedOn w:val=\"Normal\"/>"
-    "<w:pPr><w:spacing w:after=\"0\" w:line=\"120\" w:lineRule=\"exact\"/></w:pPr></w:style>"
-    "<w:style w:type=\"paragraph\" w:styleId=\"Footer\"><w:name w:val=\"footer\"/><w:basedOn w:val=\"Normal\"/>"
-    "<w:pPr><w:jc w:val=\"center\"/></w:pPr><w:rPr><w:sz w:val=\"16\"/><w:szCs w:val=\"16\"/></w:rPr></w:style>"
-    "<w:style w:type=\"table\" w:default=\"1\" w:styleId=\"TableNormal\"><w:name w:val=\"Normal Table\"/>"
-    "<w:tblPr><w:tblInd w:w=\"0\" w:type=\"dxa\"/><w:tblCellMar><w:top w:w=\"0\" w:type=\"dxa\"/><w:left w:w=\"108\" w:type=\"dxa\"/>"
-    "<w:bottom w:w=\"0\" w:type=\"dxa\"/><w:right w:w=\"108\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr></w:style>"
-    "<w:style w:type=\"table\" w:customStyle=\"1\" w:styleId=\"Tabella\"><w:name w:val=\"Tabella del piano\"/><w:basedOn w:val=\"TableNormal\"/>"
-    "<w:tblPr><w:tblBorders><w:top w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/><w:left w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/>"
-    "<w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/><w:right w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/>"
-    "<w:insideH w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/><w:insideV w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"808080\"/></w:tblBorders>"
-    "<w:tblCellMar><w:top w:w=\"40\" w:type=\"dxa\"/><w:left w:w=\"80\" w:type=\"dxa\"/><w:bottom w:w=\"40\" w:type=\"dxa\"/><w:right w:w=\"80\" w:type=\"dxa\"/></w:tblCellMar>"
-    "</w:tblPr></w:style>"
-    "</w:styles>";
-
-} // namespace
-
-std::vector<std::pair<std::string, std::string>> documentDocx(const std::vector<Block>& blocks, const std::string& title,
-                                                              const std::string& author)
-{
-    const char* ns = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" "
-                     "xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"";
-    std::string body;
-    bool breakNext = false;
-    for (const Block& b : blocks) {
-        const bool brk = breakNext && b.kind != Block::Kind::PageBreak;
-        if (b.kind != Block::Kind::PageBreak)
-            breakNext = false;
-        switch (b.kind) {
-        case Block::Kind::Title: body += paragraph("Title", b.text, brk); break;
-        case Block::Kind::Heading1: body += paragraph("Heading1", b.text, brk); break;
-        case Block::Kind::Heading2: body += paragraph("Heading2", b.text, brk); break;
-        case Block::Kind::Heading3: body += paragraph("Heading3", b.text, brk); break;
-        case Block::Kind::Paragraph: body += paragraph("", b.text, brk); break;
-        case Block::Kind::Bullet: body += paragraph("Elenco", "\xE2\x80\xA2\t" + b.text, brk); break;   // •
-        case Block::Kind::PageBreak: breakNext = true; break;
-        case Block::Kind::Table:
-            if (brk)
-                body += "<w:p><w:pPr><w:pageBreakBefore/></w:pPr></w:p>";
-            body += table(b);
-            break;
-        }
-    }
-    std::string document = std::string("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document ") + ns +
-                           "><w:body>" + body +
-                           "<w:sectPr><w:footerReference w:type=\"default\" r:id=\"rId2\"/>"
-                           "<w:pgSz w:w=\"11906\" w:h=\"16838\"/>"
-                           "<w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\" w:gutter=\"0\"/>"
-                           "</w:sectPr></w:body></w:document>";
-    std::string footer = std::string("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:ftr ") + ns +
-                         "><w:p><w:pPr><w:pStyle w:val=\"Footer\"/></w:pPr>" + run(title + " - pagina ") +
-                         "<w:r><w:fldChar w:fldCharType=\"begin\"/></w:r><w:r><w:instrText xml:space=\"preserve\"> PAGE </w:instrText></w:r>"
-                         "<w:r><w:fldChar w:fldCharType=\"separate\"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType=\"end\"/></w:r>"
-                         "</w:p></w:ftr>";
-    return {
-        {"[Content_Types].xml",
-         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-         "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">"
-         "<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"
-         "<Default Extension=\"xml\" ContentType=\"application/xml\"/>"
-         "<Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>"
-         "<Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/>"
-         "<Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/>"
-         "<Override PartName=\"/docProps/core.xml\" ContentType=\"application/vnd.openxmlformats-package.core-properties+xml\"/>"
-         "</Types>"},
-        {"_rels/.rels",
-         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-         "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
-         "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>"
-         "<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"docProps/core.xml\"/>"
-         "</Relationships>"},
-        {"docProps/core.xml",
-         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-         "<cp:coreProperties xmlns:cp=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\" "
-         "xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>" +
-             escapeXml(title) + "</dc:title><dc:creator>" + escapeXml(author) + "</dc:creator><dc:language>it-IT</dc:language></cp:coreProperties>"},
-        {"word/_rels/document.xml.rels",
-         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-         "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
-         "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/>"
-         "<Relationship Id=\"rId2\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer1.xml\"/>"
-         "</Relationships>"},
-        {"word/document.xml", std::move(document)},
-        {"word/styles.xml", kStyles},
-        {"word/footer1.xml", std::move(footer)},
-    };
-}
-
-// ------------------------------------------------------------------ CSV
-
-std::string programCsv(const Plan& plan)
-{
-    const auto cell = [](std::string s) {
-        std::replace(s.begin(), s.end(), '\n', ' ');
-        if (s.find_first_of(";\"") == std::string::npos)
-            return s;
-        std::string q = "\"";
-        for (char c : s)
-            q += c == '"' ? std::string("\"\"") : std::string(1, c);
-        return q + "\"";
-    };
-    std::string out = "\xEF\xBB\xBF" "Scheda;Elementi;Tipo;Attività;Frequenza;Mesi;Esecutore\r\n";
-    for (const Card* c : usedCards(plan)) {
-        for (int pass = 0; pass < 2; ++pass)
-            for (const Activity& a : pass == 0 ? c->controls : c->interventions)
-                out += cell(c->name) + ";" + cell(elementCodes(plan, c->id)) + ";" + (pass == 0 ? "controllo" : "intervento") + ";" +
-                       cell(a.description) + ";" + frequencyText(a.months) + ";" + std::to_string(a.months) + ";" + whoName(a.who) + "\r\n";
-    }
-    return out;
 }
 
 } // namespace cartesio::maintenance

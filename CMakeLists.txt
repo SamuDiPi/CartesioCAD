@@ -50,7 +50,10 @@ add_library(cartesio_core STATIC
     src/core/DataExport.cpp
     src/core/Switchboard.cpp
     src/core/Schedule.cpp
+    src/core/Json.cpp
     src/core/Maintenance.cpp
+    src/core/MaintenanceDoc.cpp
+    ${CMAKE_CURRENT_BINARY_DIR}/generated/maintenance_library.inc
     src/core/SwitchboardBlocks.cpp
     src/core/LibraryImport.cpp
     src/core/InputParser.cpp
@@ -69,6 +72,16 @@ add_library(cartesio_core STATIC
     src/core/io/DxfReader.cpp
 )
 target_include_directories(cartesio_core PUBLIC src)
+# Libreria interna del piano di manutenzione (formato aperto, data/manutenzione/README.md) compilata nel nucleo.
+set(cartesio_maintenance_json ${CMAKE_CURRENT_SOURCE_DIR}/data/manutenzione/cartesiocad-impianti-elettrici.json)
+add_custom_command(
+    OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/generated/maintenance_library.inc
+    COMMAND ${CMAKE_COMMAND} -DINPUT=${cartesio_maintenance_json}
+            -DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/generated/maintenance_library.inc -DNAME=kBuiltinLibrary
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFile.cmake
+    DEPENDS ${cartesio_maintenance_json} ${CMAKE_CURRENT_SOURCE_DIR}/cmake/EmbedFile.cmake
+    COMMENT "Libreria interna del piano di manutenzione")
+target_include_directories(cartesio_core PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/generated)
 # zlib (licenza Zlib, già distribuita con Qt): decompressione delle tabelle di stampa .ctb con un tetto.
 find_package(ZLIB REQUIRED)
 target_link_libraries(cartesio_core PRIVATE ZLIB::ZLIB)

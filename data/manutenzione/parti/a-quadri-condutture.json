@@ -1,0 +1,1664 @@
+{
+  "unita": [
+    {
+      "id": "quadri-bt",
+      "nome": "Quadri e apparecchi di bassa tensione",
+      "descrizione": "Comprende i quadri di distribuzione e i centralini con gli apparecchi di protezione, comando, sezionamento, misura e rifasamento installati al loro interno. È la parte dell'impianto che riceve l'energia e la distribuisce ai circuiti, proteggendo le linee e le persone.",
+      "requisiti": [
+        {
+          "nome": "Protezione contro i contatti diretti e indiretti",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le parti in tensione non devono essere accessibili senza attrezzi e le masse devono essere protette contro i guasti verso terra.",
+          "prestazioni": "Involucri chiusi con il grado di protezione di progetto, masse collegate al conduttore di protezione, apparecchi di protezione coordinati con l'impianto di terra; si verifica con controlli a vista e prove strumentali.",
+          "livello_minimo": "Grado di protezione e coordinamento delle protezioni pari ai valori di progetto e alle norme tecniche applicabili."
+        },
+        {
+          "nome": "Identificabilità di circuiti e apparecchi",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Ogni apparecchio deve riportare il circuito che alimenta e il quadro deve avere lo schema aggiornato.",
+          "prestazioni": "Targhe durevoli su ogni apparecchio e schema conservato nel quadro o presso il responsabile dell'impianto, aggiornato dopo ogni modifica.",
+          "livello_minimo": "Corrispondenza completa fra targhe, schema e impianto realizzato."
+        }
+      ]
+    },
+    {
+      "id": "condutture",
+      "nome": "Condutture e vie cavi",
+      "descrizione": "Comprende i cavi e i sistemi che li contengono e li proteggono: tubi, cassette, canali, passerelle, cavidotti interrati, condotti sbarre, torrette a pavimento e le sigillature degli attraversamenti dei muri e dei solai resistenti al fuoco. Porta l'energia e i segnali dai quadri agli utilizzatori.",
+      "requisiti": [
+        {
+          "nome": "Protezione meccanica delle condutture",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I cavi devono essere protetti dagli urti, dagli schiacciamenti e dagli agenti esterni lungo tutto il percorso.",
+          "prestazioni": "Vie cavi integre, chiuse e fissate, con grado di protezione adatto all'ambiente; si verifica con il controllo a vista dei tratti accessibili.",
+          "livello_minimo": "Nessun tratto di cavo esposto dove il progetto prevede una protezione."
+        },
+        {
+          "nome": "Resistenza al fuoco e limitazione della propagazione",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le condutture non devono propagare l'incendio né ridurre la resistenza al fuoco delle strutture che attraversano.",
+          "prestazioni": "Cavi del tipo previsto per l'ambiente e attraversamenti sigillati con sistemi certificati.",
+          "livello_minimo": "Tipo dei cavi e classe di resistenza al fuoco delle sigillature pari a quelli di progetto."
+        }
+      ]
+    },
+    {
+      "id": "utilizzatori",
+      "nome": "Apparecchi terminali",
+      "descrizione": "Comprende gli apparecchi con cui l'utente usa l'impianto: prese a spina civili e industriali, comandi, regolatori di luminosità, rivelatori di presenza e quadretti prese di servizio. Sono le parti più esposte all'uso quotidiano e all'usura.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza nell'uso quotidiano",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli apparecchi devono poter essere usati da chiunque senza rischio di contatto con parti in tensione.",
+          "prestazioni": "Placche, coperchi e involucri integri e fissati; alveoli protetti; circuiti protetti da interruttori differenziali dove previsto.",
+          "livello_minimo": "Nessuna parte in tensione accessibile con l'apparecchio installato."
+        },
+        {
+          "nome": "Grado di protezione adatto all'ambiente",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Gli apparecchi devono resistere alla polvere, all'acqua e agli urti presenti nel luogo di installazione.",
+          "prestazioni": "Apparecchi con grado di protezione e resistenza agli urti scelti in progetto, con coperchi e guarnizioni al loro posto.",
+          "livello_minimo": "Grado di protezione non inferiore a quello di progetto."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "quadro-bt",
+      "nome": "Quadro elettrico di bassa tensione",
+      "unita": "quadri-bt",
+      "descrizione": "Involucro che contiene gli apparecchi di protezione, comando e sezionamento che alimentano e proteggono i circuiti a valle. Comprende la carpenteria, le sbarre e i cablaggi, le morsettiere, le targhe e lo schema.",
+      "uso": "Il quadro va tenuto chiuso; lo aprono e ci lavorano solo persone esperte o avvertite. Le manovre degli apparecchi si fanno dal fronte. Lo spazio davanti al quadro resta libero e asciutto e non si appoggiano oggetti sopra o dentro l'involucro. Ogni modifica va riportata sullo schema conservato nel quadro.",
+      "requisiti": [
+        {
+          "nome": "Grado di protezione dell'involucro",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'involucro deve impedire il contatto con le parti in tensione e l'ingresso di corpi solidi e acqua.",
+          "prestazioni": "Portelle, pannelli, guarnizioni e chiusure integri e al loro posto; passaggi dei cavi sigillati.",
+          "livello_minimo": "Grado di protezione indicato in progetto e sulla targa del quadro."
+        },
+        {
+          "nome": "Temperatura di esercizio",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La temperatura all'interno del quadro deve restare entro i limiti degli apparecchi installati.",
+          "prestazioni": "Carichi entro i valori di progetto, aperture di ventilazione libere, collegamenti serrati; si verifica con la termografia sotto carico.",
+          "livello_minimo": "Temperature entro i limiti delle istruzioni del costruttore, senza punti caldi sui collegamenti."
+        },
+        {
+          "nome": "Serraggio dei collegamenti",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I collegamenti di sbarre, cavi e morsetti devono restare serrati nel tempo.",
+          "prestazioni": "Serraggio con le coppie indicate dal costruttore e controllo periodico.",
+          "livello_minimo": "Coppie di serraggio delle istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Surriscaldamento di morsetti o sbarre", "descrizione": "Collegamenti allentati o sovraccarichi che producono calore, annerimento o deformazione degli isolanti." },
+        { "nome": "Polvere, umidità o condensa all'interno", "descrizione": "Depositi o umidità che riducono l'isolamento e favoriscono scariche e corrosione." },
+        { "nome": "Portelle e serrature danneggiate", "descrizione": "Chiusure che non tengono e lasciano accessibili le parti interne." },
+        { "nome": "Targhe mancanti o illeggibili", "descrizione": "Circuiti non identificabili, con rischio di manovre sbagliate." },
+        { "nome": "Odore di bruciato o rumori anomali", "descrizione": "Segni di scariche, ronzii o componenti in sofferenza." },
+        { "nome": "Schema non aggiornato", "descrizione": "Lo schema non corrisponde più al quadro dopo modifiche non registrate." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dell'involucro",
+          "descrizione": "Guardare che portelle e pannelli siano chiusi e integri, che le spie di segnalazione siano accese come previsto e che non ci siano odori o rumori insoliti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Grado di protezione dell'involucro"],
+          "anomalie": ["Portelle e serrature danneggiate", "Odore di bruciato o rumori anomali"]
+        },
+        {
+          "nome": "Controllo dei serraggi",
+          "descrizione": "A quadro fuori tensione, controllare il serraggio dei collegamenti di sbarre, morsetti e cavi e lo stato degli isolanti.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Serraggio dei collegamenti"],
+          "anomalie": ["Surriscaldamento di morsetti o sbarre"]
+        },
+        {
+          "nome": "Termografia sotto carico",
+          "descrizione": "Riprendere con la termocamera collegamenti e apparecchi con l'impianto a carico, per individuare punti caldi.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Temperatura di esercizio"],
+          "anomalie": ["Surriscaldamento di morsetti o sbarre"]
+        },
+        {
+          "nome": "Prova della continuità dei conduttori di protezione",
+          "descrizione": "Misurare la continuità fra la barra di terra del quadro, le masse della carpenteria e i conduttori di protezione in partenza.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Protezione contro i contatti diretti e indiretti"],
+          "anomalie": []
+        },
+        {
+          "nome": "Controllo di targhe e schema",
+          "descrizione": "Verificare che ogni apparecchio abbia la sua targa e che lo schema corrisponda al quadro.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Identificabilità di circuiti e apparecchi"],
+          "anomalie": ["Targhe mancanti o illeggibili", "Schema non aggiornato"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia interna", "descrizione": "Aspirazione della polvere e pulizia degli isolanti a quadro fuori tensione, senza aria compressa che sposta lo sporco sugli apparecchi.", "frequenza": "ogni anno", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Serraggio e sostituzione dei componenti", "descrizione": "Serraggio dei collegamenti allentati e sostituzione dei componenti danneggiati con altri di caratteristiche uguali.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Aggiornamento di schema e targhe", "descrizione": "Aggiornamento dello schema e delle targhe dopo ogni modifica del quadro.", "frequenza": "quando occorre", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore del quadro; dichiarazione di conformità dell'impianto (D.M. 37/2008); D.Lgs. 81/2008.",
+      "parole": "quadro; centralino; armadio elettrico; qgbt; quadretto; quadro di distribuzion; sottoquadro"
+    },
+    {
+      "id": "interruttore-mt",
+      "nome": "Interruttore automatico magnetotermico",
+      "unita": "quadri-bt",
+      "descrizione": "Apparecchio modulare che apre il circuito in caso di sovraccarico o di cortocircuito e permette di sezionarlo per la manovra. Protegge la linea a valle dal surriscaldamento.",
+      "uso": "Quando interviene si riarma solo dopo aver capito ed eliminato la causa, per esempio staccando l'apparecchio che ha provocato il sovraccarico. Se interviene di nuovo si chiama il manutentore. Non va sostituito con un apparecchio di corrente nominale diversa senza la verifica del progettista.",
+      "requisiti": [
+        {
+          "nome": "Coordinamento con la linea protetta",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Corrente nominale, curva e potere di interruzione devono proteggere la linea a valle.",
+          "prestazioni": "Apparecchio uguale a quello dello schema; si verifica confrontando targa e schema.",
+          "livello_minimo": "Caratteristiche pari ai valori di progetto."
+        },
+        {
+          "nome": "Manovra regolare",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La leva deve aprire e chiudere senza impuntamenti e indicare la posizione.",
+          "prestazioni": "Meccanismo pulito e integro; si verifica con prove di manovra.",
+          "livello_minimo": "Manovra completa e indicazione di posizione corretta."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Interventi ripetuti senza causa evidente", "descrizione": "Aperture frequenti dovute a sovraccarico, guasto sulla linea o apparecchio difettoso." },
+        { "nome": "Leva dura o bloccata", "descrizione": "Il meccanismo non permette la manovra o non resta in posizione." },
+        { "nome": "Riscaldamento o annerimento dei morsetti", "descrizione": "Collegamenti allentati che scaldano l'apparecchio." },
+        { "nome": "Apparecchio diverso da quello di schema", "descrizione": "Sostituzione con corrente o curva non verificate dal progettista." }
+      ],
+      "controlli": [
+        {
+          "nome": "Prova di manovra",
+          "descrizione": "Aprire e richiudere l'interruttore a circuito scarico, controllando che la leva funzioni e indichi la posizione.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Manovra regolare"],
+          "anomalie": ["Leva dura o bloccata"]
+        },
+        {
+          "nome": "Controllo dei morsetti e dei dati di targa",
+          "descrizione": "Controllare serraggio e temperatura dei morsetti e confrontare i dati di targa con lo schema.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Coordinamento con la linea protetta"],
+          "anomalie": ["Riscaldamento o annerimento dei morsetti", "Apparecchio diverso da quello di schema"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Ricerca della causa degli interventi", "descrizione": "Misure sulla linea e sui carichi per trovare sovraccarichi o guasti in caso di interventi ripetuti.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione", "descrizione": "Sostituzione dell'apparecchio guasto con uno di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "magnetotermic; interruttore automatico; automatico; mcb"
+    },
+    {
+      "id": "interruttore-diff",
+      "nome": "Interruttore differenziale",
+      "unita": "quadri-bt",
+      "descrizione": "Apparecchio che apre il circuito quando la corrente che si disperde verso terra supera la soglia di intervento. Protegge le persone dai contatti con parti in tensione e riduce il rischio di incendio; può essere un interruttore unico o un relè con toroide separato.",
+      "uso": "Il tasto di prova va premuto ogni sei mesi: l'apparecchio deve aprire subito, poi si richiude. Se non apre o se interviene spesso si chiama il manutentore. Non si esclude e non si sostituisce con un apparecchio di soglia o tipo diversi.",
+      "requisiti": [
+        {
+          "nome": "Intervento alla prova",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'apparecchio deve aprire quando si preme il tasto di prova.",
+          "prestazioni": "Meccanismo di sgancio efficiente; si verifica con il tasto di prova.",
+          "livello_minimo": "Apertura immediata a ogni prova."
+        },
+        {
+          "nome": "Corrente e tempo di intervento",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'apparecchio deve intervenire entro la corrente e il tempo di targa.",
+          "prestazioni": "Misura con strumento di prova dei differenziali.",
+          "livello_minimo": "Valori entro i limiti delle norme tecniche applicabili e dei dati di targa."
+        },
+        {
+          "nome": "Continuità di servizio",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'apparecchio non deve intervenire senza un guasto reale.",
+          "prestazioni": "Tipo e soglia adatti ai carichi, circuiti senza dispersioni anomale.",
+          "livello_minimo": "Nessun intervento intempestivo in condizioni normali."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Mancato intervento", "descrizione": "L'apparecchio non apre alla prova con il tasto o con lo strumento." },
+        { "nome": "Interventi intempestivi", "descrizione": "Aperture frequenti per dispersioni, umidità o carichi non adatti al tipo di apparecchio." },
+        { "nome": "Leva dura o bloccata", "descrizione": "Il meccanismo non permette la manovra o non resta in posizione." },
+        { "nome": "Toroide scollegato o danneggiato", "descrizione": "Nei relè con toroide separato, collegamento interrotto che impedisce l'intervento." }
+      ],
+      "controlli": [
+        {
+          "nome": "Prova con il tasto di prova",
+          "descrizione": "Premere il tasto di prova e controllare che l'apparecchio apra subito; poi richiuderlo.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Intervento alla prova", "Protezione contro i contatti diretti e indiretti"],
+          "anomalie": ["Mancato intervento", "Leva dura o bloccata"]
+        },
+        {
+          "nome": "Misura della corrente e del tempo di intervento",
+          "descrizione": "Misurare con lo strumento la corrente e il tempo di intervento e annotare i valori.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Corrente e tempo di intervento"],
+          "anomalie": ["Mancato intervento", "Toroide scollegato o danneggiato"]
+        },
+        {
+          "nome": "Controllo degli interventi registrati",
+          "descrizione": "Raccogliere dall'utente le segnalazioni di interventi senza causa e controllare tipo e soglia rispetto ai carichi.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Continuità di servizio"],
+          "anomalie": ["Interventi intempestivi"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Ricerca delle dispersioni", "descrizione": "Misure di isolamento dei circuiti a valle per trovare le dispersioni verso terra in caso di interventi ripetuti.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione", "descrizione": "Sostituzione dell'apparecchio guasto con uno di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 81/2008.",
+      "parole": "differenzial; salvavita; rcd; relè differenzial; toroide; magnetotermico differenzial"
+    },
+    {
+      "id": "interruttore-potenza",
+      "nome": "Interruttore scatolato o aperto",
+      "unita": "quadri-bt",
+      "descrizione": "Interruttore di potenza per l'arrivo e le partenze principali del quadro, con sganciatori regolabili. Può avere accessori come bobine di apertura, contatti ausiliari, motori di manovra e versione estraibile.",
+      "uso": "Le regolazioni degli sganciatori si cambiano solo su indicazione del progettista e vanno annotate. Le manovre si fanno con le protezioni del quadro chiuse. In caso di intervento si chiama il manutentore prima di richiudere.",
+      "requisiti": [
+        {
+          "nome": "Regolazioni di progetto",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le soglie e i tempi degli sganciatori devono garantire la protezione e la selettività previste.",
+          "prestazioni": "Regolazioni annotate nello schema o in una tabella conservata nel quadro; si verificano a confronto con il progetto.",
+          "livello_minimo": "Regolazioni uguali ai valori di progetto."
+        },
+        {
+          "nome": "Manovra e sgancio regolari",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'interruttore deve aprire e chiudere regolarmente, anche con gli accessori di comando e di sgancio.",
+          "prestazioni": "Prove di manovra manuale ed elettrica e di sgancio con bobine e pulsanti di emergenza.",
+          "livello_minimo": "Funzionamento secondo le istruzioni del costruttore."
+        },
+        {
+          "nome": "Stato dei contatti",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Contatti e camere d'arco non devono avere usura eccessiva.",
+          "prestazioni": "Controllo dei contatori di manovra e, dove accessibili, dei contatti e delle camere d'arco.",
+          "livello_minimo": "Usura entro i limiti delle istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Regolazioni diverse da quelle annotate", "descrizione": "Soglie o tempi modificati senza registrazione, con rischio di mancata protezione o di scatti intempestivi." },
+        { "nome": "Manovra difficoltosa", "descrizione": "Meccanismo duro, lento o che non carica le molle." },
+        { "nome": "Riscaldamento dei terminali", "descrizione": "Collegamenti allentati o sovraccarichi che scaldano i terminali." },
+        { "nome": "Accessori non funzionanti", "descrizione": "Bobine, motori o contatti ausiliari che non rispondono ai comandi." },
+        { "nome": "Usura di contatti o camere d'arco", "descrizione": "Consumo o bruciature dovuti a molte manovre o a interruzioni di guasti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle regolazioni",
+          "descrizione": "Leggere le regolazioni degli sganciatori e confrontarle con quelle di progetto.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Regolazioni di progetto"],
+          "anomalie": ["Regolazioni diverse da quelle annotate"]
+        },
+        {
+          "nome": "Prova di manovra e di sgancio",
+          "descrizione": "Aprire e chiudere l'interruttore manualmente e con i comandi elettrici, provando le bobine di apertura e i pulsanti di emergenza collegati.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Manovra e sgancio regolari"],
+          "anomalie": ["Manovra difficoltosa", "Accessori non funzionanti"]
+        },
+        {
+          "nome": "Termografia dei terminali",
+          "descrizione": "Riprendere con la termocamera i terminali sotto carico.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": [],
+          "anomalie": ["Riscaldamento dei terminali"]
+        },
+        {
+          "nome": "Prova degli sganciatori con cassetta di prova",
+          "descrizione": "Dove lo sganciatore lo consente, provare l'intervento con lo strumento di prova del costruttore.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Regolazioni di progetto", "Stato dei contatti"],
+          "anomalie": ["Usura di contatti o camere d'arco"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Revisione del meccanismo", "descrizione": "Pulizia, lubrificazione e controllo dei meccanismi e dei contatti secondo le istruzioni del costruttore.", "frequenza": "5 anni", "esecutore": "manutentore", "ditte": "Tecnico specializzato" },
+        { "nome": "Sostituzione dei componenti usurati", "descrizione": "Sostituzione di contatti, camere d'arco o accessori con ricambi originali.", "frequenza": "quando occorre", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "scatolat; interruttore aperto; interruttore di potenza; mccb; acb; interruttore generale"
+    },
+    {
+      "id": "sezionatore",
+      "nome": "Sezionatore e interruttore di manovra",
+      "unita": "quadri-bt",
+      "descrizione": "Apparecchio che separa un circuito dalla rete per mettere in sicurezza le parti a valle durante i lavori. L'interruttore di manovra può anche aprire il circuito sotto carico.",
+      "uso": "Il sezionatore semplice si manovra solo senza carico. Prima di lavorare a valle si apre l'apparecchio e lo si blocca in posizione aperta con lucchetto o dispositivo simile, segnalando i lavori in corso.",
+      "requisiti": [
+        {
+          "nome": "Sezionamento sicuro",
+          "classe_requisiti": "Sicurezza d'intervento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "In posizione aperta l'apparecchio deve separare con certezza il circuito a valle.",
+          "prestazioni": "Separazione visibile o indicatore di posizione affidabile, possibilità di blocco in aperto.",
+          "livello_minimo": "Apparecchio idoneo al sezionamento secondo le norme tecniche applicabili."
+        },
+        {
+          "nome": "Manovra regolare",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La manovra deve essere completa e senza impuntamenti.",
+          "prestazioni": "Prove di manovra periodiche.",
+          "livello_minimo": "Manovra completa in entrambe le posizioni."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Manovra difficoltosa", "descrizione": "Leva o maniglia dura, bloccata o che non arriva a fine corsa." },
+        { "nome": "Indicatore di posizione non affidabile", "descrizione": "L'indicazione non corrisponde allo stato reale dei contatti." },
+        { "nome": "Riscaldamento dei morsetti", "descrizione": "Collegamenti allentati che scaldano l'apparecchio." },
+        { "nome": "Blocco in aperto inefficace", "descrizione": "Il dispositivo per il lucchetto è rotto o mancante." }
+      ],
+      "controlli": [
+        {
+          "nome": "Prova di manovra",
+          "descrizione": "Manovrare l'apparecchio a vuoto e controllare l'indicatore di posizione e il dispositivo di blocco.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Manovra regolare", "Sezionamento sicuro"],
+          "anomalie": ["Manovra difficoltosa", "Indicatore di posizione non affidabile", "Blocco in aperto inefficace"]
+        },
+        {
+          "nome": "Controllo dei morsetti",
+          "descrizione": "Controllare serraggio e segni di riscaldamento dei morsetti.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": [],
+          "anomalie": ["Riscaldamento dei morsetti"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Sostituzione", "descrizione": "Sostituzione dell'apparecchio guasto con uno di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 81/2008.",
+      "parole": "sezionator; manovra; interruttore di manovra; ims"
+    },
+    {
+      "id": "fusibili",
+      "nome": "Fusibili e portafusibili",
+      "unita": "quadri-bt",
+      "descrizione": "Protezione contro il cortocircuito e il sovraccarico con cartucce sostituibili montate in portafusibili o in basi sezionabili. La cartuccia fonde e apre il circuito quando la corrente supera i limiti.",
+      "uso": "Le cartucce si sostituiscono solo a circuito sezionato, con cartucce dello stesso tipo e della stessa corrente. Non si riparano e non si sostituiscono con conduttori o cartucce di corrente maggiore.",
+      "requisiti": [
+        {
+          "nome": "Cartucce di progetto",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le cartucce devono avere tipo, grandezza e corrente previsti.",
+          "prestazioni": "Confronto delle cartucce montate con lo schema; scorta di ricambi uguali.",
+          "livello_minimo": "Cartucce uguali a quelle di progetto."
+        },
+        {
+          "nome": "Contatti efficienti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "I contatti fra cartuccia e portafusibile devono essere puliti e ben serrati.",
+          "prestazioni": "Controllo a vista e della temperatura dei contatti.",
+          "livello_minimo": "Nessun segno di ossidazione o riscaldamento."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Cartuccia di tipo diverso", "descrizione": "Cartuccia di corrente o caratteristica diversa da quella di progetto." },
+        { "nome": "Contatti ossidati o surriscaldati", "descrizione": "Contatti che scaldano e possono danneggiare il portafusibile." },
+        { "nome": "Portafusibile danneggiato", "descrizione": "Base o coperchio rotti che lasciano accessibili parti in tensione." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle cartucce e dei contatti",
+          "descrizione": "A circuito sezionato, controllare il tipo delle cartucce e lo stato dei contatti e del portafusibile.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Cartucce di progetto", "Contatti efficienti"],
+          "anomalie": ["Cartuccia di tipo diverso", "Contatti ossidati o surriscaldati", "Portafusibile danneggiato"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Sostituzione delle cartucce", "descrizione": "Sostituzione delle cartucce intervenute con altre uguali, dopo aver eliminato la causa.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione del portafusibile", "descrizione": "Sostituzione del portafusibile danneggiato.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "fusibil; portafusibil; valvol"
+    },
+    {
+      "id": "spd",
+      "nome": "Limitatore di sovratensione (SPD)",
+      "unita": "quadri-bt",
+      "descrizione": "Apparecchio che scarica verso terra le sovratensioni di origine atmosferica o di manovra, proteggendo l'impianto e le apparecchiature collegate. Ha di solito cartucce sostituibili e un indicatore di stato.",
+      "uso": "L'indicatore di stato si guarda ogni sei mesi e dopo ogni temporale forte: se segnala la fine della vita si chiama il manutentore. L'apparecchio non va scollegato.",
+      "requisiti": [
+        {
+          "nome": "Efficienza della protezione",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'apparecchio deve essere funzionante e del tipo previsto.",
+          "prestazioni": "Indicatore di stato in posizione di funzionamento; cartucce del tipo di progetto.",
+          "livello_minimo": "Apparecchio funzionante con le caratteristiche di progetto."
+        },
+        {
+          "nome": "Collegamenti corti ed efficienti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "I collegamenti verso la linea e verso terra devono essere corti e serrati.",
+          "prestazioni": "Controllo dei collegamenti e della protezione a monte dell'apparecchio.",
+          "livello_minimo": "Collegamenti secondo le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Indicatore di fine vita", "descrizione": "L'indicatore segnala che l'apparecchio non protegge più." },
+        { "nome": "Cartuccia mancante", "descrizione": "Cartuccia tolta e non rimessa." },
+        { "nome": "Collegamento a terra allentato", "descrizione": "Collegamento verso terra lento o interrotto che rende inefficace la protezione." },
+        { "nome": "Protezione a monte intervenuta", "descrizione": "Fusibile o interruttore di protezione dell'apparecchio aperto." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dell'indicatore di stato",
+          "descrizione": "Guardare l'indicatore di stato di ogni cartuccia, anche dopo un temporale forte.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Efficienza della protezione"],
+          "anomalie": ["Indicatore di fine vita", "Cartuccia mancante"]
+        },
+        {
+          "nome": "Controllo dei collegamenti",
+          "descrizione": "Controllare il serraggio dei collegamenti, il collegamento a terra e lo stato della protezione a monte.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Collegamenti corti ed efficienti"],
+          "anomalie": ["Collegamento a terra allentato", "Protezione a monte intervenuta"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Sostituzione delle cartucce", "descrizione": "Sostituzione delle cartucce a fine vita con altre dello stesso tipo.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "scaricator; spd; sovratension; limitator"
+    },
+    {
+      "id": "strumenti",
+      "nome": "Strumenti di misura, analizzatori e contatori di energia",
+      "unita": "quadri-bt",
+      "descrizione": "Strumenti per la lettura delle grandezze elettriche (tensioni, correnti, potenze, fattore di potenza, energia), con i trasformatori di corrente e gli eventuali collegamenti di comunicazione. Comprende i contatori di energia per la ripartizione dei consumi.",
+      "uso": "Le letture si consultano dal display senza aprire il quadro; quelle anomale si segnalano al manutentore. I trasformatori di corrente non si scollegano mai con il circuito primario in tensione senza aver prima cortocircuitato il secondario.",
+      "requisiti": [
+        {
+          "nome": "Letture attendibili",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Le letture devono corrispondere alle grandezze reali.",
+          "prestazioni": "Confronto con uno strumento portatile; rapporti dei trasformatori di corrente impostati correttamente.",
+          "livello_minimo": "Scostamenti entro la classe di precisione dello strumento."
+        },
+        {
+          "nome": "Display e comunicazione funzionanti",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Il display deve essere leggibile e la trasmissione dei dati, se presente, attiva.",
+          "prestazioni": "Controllo del display e della ricezione dei dati sul sistema di supervisione.",
+          "livello_minimo": "Display leggibile e dati ricevuti senza interruzioni."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Letture assenti o incoerenti", "descrizione": "Valori nulli, negativi o non coerenti con i carichi." },
+        { "nome": "Display spento", "descrizione": "Strumento senza alimentazione o guasto." },
+        { "nome": "Comunicazione interrotta", "descrizione": "I dati non arrivano al sistema di supervisione." },
+        { "nome": "Impostazioni errate", "descrizione": "Rapporto dei trasformatori di corrente o collegamento delle fasi sbagliati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle letture",
+          "descrizione": "Guardare che il display sia acceso e che le letture siano plausibili.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Display e comunicazione funzionanti"],
+          "anomalie": ["Display spento", "Letture assenti o incoerenti"]
+        },
+        {
+          "nome": "Confronto con strumento portatile",
+          "descrizione": "Confrontare le letture con quelle di uno strumento portatile e controllare impostazioni e comunicazione.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Letture attendibili", "Display e comunicazione funzionanti"],
+          "anomalie": ["Impostazioni errate", "Comunicazione interrotta"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Correzione delle impostazioni", "descrizione": "Correzione dei parametri e dei collegamenti errati.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico specializzato" },
+        { "nome": "Sostituzione", "descrizione": "Sostituzione dello strumento guasto.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "strumento; multimetr; analizzator; contator; voltmetr; amperometr; misuratore di energi; trasformatore amperometric"
+    },
+    {
+      "id": "contattori-rele",
+      "nome": "Contattori, relè e apparecchi di comando automatico",
+      "unita": "quadri-bt",
+      "descrizione": "Apparecchi che comandano i circuiti a distanza o in automatico: contattori, relè ausiliari e passo passo, temporizzatori, interruttori crepuscolari e orari. Comandano carichi come illuminazione, motori e ventilazione.",
+      "uso": "Gli orari e le soglie degli apparecchi programmabili si cambiano seguendo le istruzioni del costruttore e si annotano. Se un carico non si accende o non si spegne come previsto si chiama il manutentore. Al cambio dell'ora legale si controlla l'orario degli orologi senza regolazione automatica.",
+      "requisiti": [
+        {
+          "nome": "Comando affidabile",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Gli apparecchi devono chiudere e aprire i circuiti ai comandi previsti.",
+          "prestazioni": "Prove di funzionamento con i comandi reali; bobine e contatti efficienti.",
+          "livello_minimo": "Funzionamento secondo la logica di progetto."
+        },
+        {
+          "nome": "Programmi e soglie corretti",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Orari, tempi e soglie di luminosità devono corrispondere alle esigenze d'uso.",
+          "prestazioni": "Programmi annotati e verificati; sensori crepuscolari puliti e ben orientati.",
+          "livello_minimo": "Impostazioni concordate con il committente."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Mancata chiusura o apertura", "descrizione": "Il contatto non cambia stato al comando per bobina guasta o contatti incollati." },
+        { "nome": "Ronzio o vibrazione", "descrizione": "Nucleo sporco o tensione di comando insufficiente." },
+        { "nome": "Contatti consumati o anneriti", "descrizione": "Usura dovuta a molte manovre o a carichi superiori a quelli previsti." },
+        { "nome": "Orari o soglie errati", "descrizione": "Programmi persi, orario sbagliato o sensore sporco." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo degli orari di accensione",
+          "descrizione": "Guardare che i carichi comandati si accendano e si spengano agli orari e con la luce previsti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Programmi e soglie corretti"],
+          "anomalie": ["Orari o soglie errati"]
+        },
+        {
+          "nome": "Prova di funzionamento",
+          "descrizione": "Comandare gli apparecchi e controllare la chiusura e l'apertura dei contatti, i rumori e lo stato dei contatti accessibili.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Comando affidabile"],
+          "anomalie": ["Mancata chiusura o apertura", "Ronzio o vibrazione", "Contatti consumati o anneriti"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Reimpostazione dei programmi", "descrizione": "Reimpostazione di orari, tempi e soglie e pulizia dei sensori crepuscolari.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione", "descrizione": "Sostituzione dell'apparecchio guasto con uno di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "contattor; teleruttor; relè ausiliar; relè passo; temporizzator; crepuscolar; interruttore orario; orologio programmator"
+    },
+    {
+      "id": "sbarre",
+      "nome": "Sbarre e pettini di collegamento",
+      "unita": "quadri-bt",
+      "descrizione": "Sistemi di distribuzione interni al quadro: sbarre principali e di derivazione con i loro supporti isolanti, pettini di collegamento degli apparecchi modulari e ripartitori. Portano la corrente dall'arrivo agli apparecchi di partenza.",
+      "uso": "Le sbarre sono accessibili solo a quadro aperto e quindi solo a persone esperte o avvertite. Non si collegano nuove partenze alle sbarre o ai pettini senza la verifica del progettista sulla corrente ammessa.",
+      "requisiti": [
+        {
+          "nome": "Portata e tenuta al cortocircuito",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Sbarre e pettini devono portare la corrente di esercizio e resistere alle sollecitazioni del cortocircuito.",
+          "prestazioni": "Sezioni e supporti come da progetto; carichi aggiunti verificati.",
+          "livello_minimo": "Valori di progetto e istruzioni del costruttore."
+        },
+        {
+          "nome": "Isolamento e schermi",
+          "classe_requisiti": "Sicurezza d'intervento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Supporti isolanti e schermi di protezione devono essere integri e montati.",
+          "prestazioni": "Controllo a vista a quadro aperto e fuori tensione.",
+          "livello_minimo": "Nessuna parte in tensione accessibile oltre quanto previsto dal costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Giunzioni allentate o calde", "descrizione": "Bulloni o morsetti allentati che scaldano le giunzioni." },
+        { "nome": "Supporti isolanti incrinati", "descrizione": "Supporti rotti o con tracce di scariche superficiali." },
+        { "nome": "Schermi di protezione mancanti", "descrizione": "Schermi tolti e non rimontati dopo un intervento." },
+        { "nome": "Ossidazione delle superfici di contatto", "descrizione": "Superfici annerite o corrose che aumentano la resistenza di contatto." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle giunzioni e dei supporti",
+          "descrizione": "A quadro fuori tensione, controllare serraggio delle giunzioni, stato dei supporti isolanti e degli schermi.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Isolamento e schermi"],
+          "anomalie": ["Giunzioni allentate o calde", "Supporti isolanti incrinati", "Schermi di protezione mancanti", "Ossidazione delle superfici di contatto"]
+        },
+        {
+          "nome": "Termografia sotto carico",
+          "descrizione": "Riprendere con la termocamera sbarre e pettini con l'impianto a carico.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Portata e tenuta al cortocircuito"],
+          "anomalie": ["Giunzioni allentate o calde"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Serraggio e pulizia", "descrizione": "Serraggio con le coppie del costruttore e pulizia delle superfici di contatto ossidate.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione delle parti danneggiate", "descrizione": "Sostituzione di supporti, schermi o pettini danneggiati con ricambi uguali.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore del quadro.",
+      "parole": "sbarre di distribuzion; sistema di sbarr; pettin; ripartitor; barra di distribuzion"
+    },
+    {
+      "id": "rifasamento",
+      "nome": "Batteria di condensatori di rifasamento",
+      "unita": "quadri-bt",
+      "descrizione": "Quadro o apparecchiatura con condensatori, contattori, eventuali reattanze e regolatore automatico che compensa l'energia reattiva assorbita dai carichi. Mantiene il fattore di potenza al valore di progetto e riduce perdite e penali.",
+      "uso": "Il regolatore deve restare in automatico; gli allarmi del display si segnalano al manutentore. Le aperture di ventilazione restano libere. I condensatori restano carichi per un certo tempo dopo l'apertura: il quadro si apre solo dopo il tempo indicato dal costruttore e da parte di personale esperto.",
+      "requisiti": [
+        {
+          "nome": "Fattore di potenza di progetto",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "L'impianto deve mantenere il fattore di potenza al valore previsto.",
+          "prestazioni": "Regolatore in automatico con gradini efficienti; si verifica con la lettura del regolatore e delle bollette.",
+          "livello_minimo": "Fattore di potenza non inferiore al valore di progetto."
+        },
+        {
+          "nome": "Temperatura e ventilazione",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I condensatori devono lavorare entro la temperatura ammessa.",
+          "prestazioni": "Ventilatori e filtri efficienti, locale non surriscaldato.",
+          "livello_minimo": "Temperature entro le istruzioni del costruttore."
+        },
+        {
+          "nome": "Scarica dei condensatori",
+          "classe_requisiti": "Sicurezza d'intervento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I condensatori devono scaricarsi dopo l'apertura entro il tempo previsto.",
+          "prestazioni": "Resistenze di scarica efficienti; misura della tensione residua prima di ogni intervento.",
+          "livello_minimo": "Tensione residua entro i limiti delle norme tecniche applicabili nel tempo indicato dal costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Fattore di potenza basso", "descrizione": "Gradini fuori servizio, regolatore in manuale o condensatori esauriti." },
+        { "nome": "Condensatori rigonfi o con perdite", "descrizione": "Condensatori deformati o che perdono liquido, a fine vita o surriscaldati." },
+        { "nome": "Allarmi del regolatore", "descrizione": "Segnalazioni di sovratemperatura, armoniche o gradini guasti." },
+        { "nome": "Ventilazione inefficiente", "descrizione": "Ventilatori fermi o filtri intasati." },
+        { "nome": "Contattori dei gradini usurati", "descrizione": "Contatti bruciati per le correnti di inserzione." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del regolatore",
+          "descrizione": "Guardare che il regolatore sia in automatico, senza allarmi, e che il fattore di potenza sia vicino al valore indicato.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Fattore di potenza di progetto"],
+          "anomalie": ["Fattore di potenza basso", "Allarmi del regolatore"]
+        },
+        {
+          "nome": "Misura delle correnti dei gradini",
+          "descrizione": "Misurare la corrente assorbita da ogni gradino e confrontarla con quella nominale per trovare i condensatori esauriti.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Fattore di potenza di progetto"],
+          "anomalie": ["Condensatori rigonfi o con perdite", "Contattori dei gradini usurati"]
+        },
+        {
+          "nome": "Controllo di ventilazione e scarica",
+          "descrizione": "Controllare ventilatori, filtri e temperature, e il funzionamento delle resistenze di scarica.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Temperatura e ventilazione", "Scarica dei condensatori"],
+          "anomalie": ["Ventilazione inefficiente"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia e sostituzione dei filtri", "descrizione": "Pulizia interna e sostituzione dei filtri di ventilazione.", "frequenza": "ogni anno", "esecutore": "manutentore", "ditte": "Tecnico specializzato" },
+        { "nome": "Sostituzione di condensatori e contattori", "descrizione": "Sostituzione dei condensatori esauriti e dei contattori usurati con altri di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Tecnico specializzato" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "rifasament; condensator; cosfi; batteria di rifasament"
+    },
+    {
+      "id": "commutatore-rete",
+      "nome": "Commutatore automatico rete/riserva",
+      "unita": "quadri-bt",
+      "descrizione": "Apparecchiatura che trasferisce automaticamente i carichi dalla rete a una sorgente di riserva, come un gruppo elettrogeno o una seconda fornitura, e li riporta indietro al ritorno della rete. Comprende gli organi di manovra interbloccati e la centralina di controllo.",
+      "uso": "Il commutatore resta in automatico; la posizione manuale si usa solo per prove o lavori e va poi ripristinata. Gli allarmi della centralina si segnalano al manutentore. Le prove di commutazione si annotano nel registro.",
+      "requisiti": [
+        {
+          "nome": "Commutazione nei tempi di progetto",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Alla mancanza di rete i carichi devono passare sulla riserva e tornare alla rete nei tempi previsti.",
+          "prestazioni": "Prove di commutazione simulando la mancanza di rete.",
+          "livello_minimo": "Tempi di commutazione e di ritorno pari ai valori di progetto."
+        },
+        {
+          "nome": "Interblocco delle sorgenti",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le due sorgenti non devono mai essere collegate insieme ai carichi.",
+          "prestazioni": "Interblocco meccanico ed elettrico efficiente; si verifica durante le prove.",
+          "livello_minimo": "Impossibilità di chiusura contemporanea delle due sorgenti."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Mancata commutazione", "descrizione": "Alla mancanza di rete i carichi restano senza alimentazione." },
+        { "nome": "Mancato ritorno alla rete", "descrizione": "Al ritorno della rete i carichi restano sulla riserva." },
+        { "nome": "Commutatore lasciato in manuale", "descrizione": "Il selettore non è in automatico e la commutazione non avviene." },
+        { "nome": "Allarmi della centralina", "descrizione": "Segnalazioni di guasto, tensione anomala o mancata conferma di posizione." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del selettore e delle segnalazioni",
+          "descrizione": "Guardare che il selettore sia in automatico e che non ci siano allarmi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Commutazione nei tempi di progetto"],
+          "anomalie": ["Commutatore lasciato in manuale", "Allarmi della centralina"]
+        },
+        {
+          "nome": "Prova di commutazione",
+          "descrizione": "Simulare la mancanza di rete, controllare il passaggio sulla riserva e il ritorno, misurare i tempi e annotare l'esito.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Commutazione nei tempi di progetto", "Interblocco delle sorgenti"],
+          "anomalie": ["Mancata commutazione", "Mancato ritorno alla rete"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Revisione degli organi di manovra", "descrizione": "Pulizia, lubrificazione e controllo di meccanismi e contatti secondo il costruttore.", "frequenza": "5 anni", "esecutore": "manutentore", "ditte": "Tecnico specializzato" },
+        { "nome": "Riparazione o sostituzione", "descrizione": "Riparazione o sostituzione della centralina o degli organi di manovra guasti.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Tecnico specializzato" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; registro dei controlli.",
+      "parole": "commutator; commutazione automatic; scambio rete; ats; rete riserva"
+    },
+    {
+      "id": "cavi",
+      "nome": "Linee in cavo",
+      "unita": "condutture",
+      "descrizione": "Cavi di alimentazione dei quadri e dei circuiti terminali, posati in tubi, canali, passerelle o interrati. Il tipo di cavo dipende dall'ambiente e dalle prestazioni richieste in caso d'incendio.",
+      "uso": "Le linee non vanno sovraccaricate con utenze non previste. Nelle vie cavi non si aggiungono cavi senza verificare il riempimento e la portata. Non si appendono oggetti ai cavi e non si piegano in modo stretto.",
+      "requisiti": [
+        {
+          "nome": "Isolamento adeguato",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'isolamento verso terra e fra i conduttori deve restare adeguato nel tempo.",
+          "prestazioni": "Misura della resistenza di isolamento.",
+          "livello_minimo": "Valori non inferiori a quelli delle norme tecniche applicabili."
+        },
+        {
+          "nome": "Temperatura di esercizio",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I cavi devono lavorare entro la temperatura ammessa dall'isolante.",
+          "prestazioni": "Carichi entro la portata di progetto; si verifica con misure di corrente o termografia.",
+          "livello_minimo": "Correnti non superiori alla portata di progetto."
+        },
+        {
+          "nome": "Identificazione dei cavi",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Ogni cavo deve essere riconoscibile alle estremità e nei punti di derivazione.",
+          "prestazioni": "Siglatura durevole corrispondente allo schema.",
+          "livello_minimo": "Identificazione di tutte le linee principali."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Guaine danneggiate", "descrizione": "Guaine tagliate, schiacciate o abrase dove i cavi sono accessibili." },
+        { "nome": "Surriscaldamento", "descrizione": "Guaine indurite o deformate per sovraccarico o posa troppo fitta." },
+        { "nome": "Isolamento ridotto", "descrizione": "Resistenza di isolamento bassa per umidità, invecchiamento o danni." },
+        { "nome": "Identificazioni mancanti", "descrizione": "Sigle perse o non corrispondenti allo schema." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista delle guaine",
+          "descrizione": "Controllare lo stato delle guaine e delle siglature nei tratti accessibili e alle estremità.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Identificazione dei cavi", "Protezione meccanica delle condutture"],
+          "anomalie": ["Guaine danneggiate", "Surriscaldamento", "Identificazioni mancanti"]
+        },
+        {
+          "nome": "Misura delle correnti delle linee principali",
+          "descrizione": "Misurare le correnti delle linee principali nelle ore di massimo carico e confrontarle con la portata.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Temperatura di esercizio"],
+          "anomalie": ["Surriscaldamento"]
+        },
+        {
+          "nome": "Misura della resistenza di isolamento",
+          "descrizione": "Misurare la resistenza di isolamento delle linee principali a circuito sezionato.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Isolamento adeguato"],
+          "anomalie": ["Isolamento ridotto"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Ripristino delle siglature", "descrizione": "Rifacimento delle sigle mancanti o illeggibili.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione dei tratti danneggiati", "descrizione": "Sostituzione dei tratti di cavo danneggiati con cavo dello stesso tipo e sezione.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore dei cavi.",
+      "parole": "cavo; cavi; conduttor; fg16; fg18; fg17; fs17; n07; linea in cavo"
+    },
+    {
+      "id": "tubazioni",
+      "nome": "Tubazioni protettive e cassette di derivazione",
+      "unita": "condutture",
+      "descrizione": "Tubi rigidi e flessibili, a vista o incassati, con le cassette di derivazione, i raccordi e i pressacavi. Proteggono i cavi e permettono di sfilarli e sostituirli.",
+      "uso": "Le cassette restano chiuse con i loro coperchi. Nei tubi non si fanno passare cavi di sistemi diversi senza separazione. Prima di forare muri e pavimenti si controlla il percorso delle tubazioni incassate.",
+      "requisiti": [
+        {
+          "nome": "Continuità della protezione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Tubi e raccordi devono proteggere i cavi senza interruzioni.",
+          "prestazioni": "Tubi integri e raccordati alle cassette; si verifica nei tratti a vista.",
+          "livello_minimo": "Nessun tratto di cavo scoperto lungo il percorso protetto."
+        },
+        {
+          "nome": "Grado di protezione delle cassette",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Cassette e raccordi devono mantenere il grado di protezione di progetto.",
+          "prestazioni": "Coperchi, guarnizioni e pressacavi al loro posto.",
+          "livello_minimo": "Grado di protezione di progetto."
+        },
+        {
+          "nome": "Fissaggi stabili",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I tubi a vista devono essere fissati in modo stabile.",
+          "prestazioni": "Collari e supporti alle distanze indicate dal costruttore.",
+          "livello_minimo": "Nessun tratto staccato o cadente."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Tubi rotti o staccati", "descrizione": "Tubi incrinati, schiacciati o staccati dai raccordi." },
+        { "nome": "Coperchi mancanti", "descrizione": "Cassette aperte con morsetti accessibili." },
+        { "nome": "Infiltrazioni d'acqua nelle cassette", "descrizione": "Acqua o condensa dentro le cassette per guarnizioni o pressacavi difettosi." },
+        { "nome": "Collari allentati", "descrizione": "Tubi a vista che si muovono o pendono." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei tratti esposti",
+          "descrizione": "Controllare tubi, raccordi, fissaggi e coperchi delle cassette nei tratti a vista.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Continuità della protezione", "Fissaggi stabili"],
+          "anomalie": ["Tubi rotti o staccati", "Coperchi mancanti", "Collari allentati"]
+        },
+        {
+          "nome": "Controllo interno delle cassette",
+          "descrizione": "Aprire a campione le cassette in ambienti umidi o esterni e controllare umidità, morsetti e guarnizioni.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Grado di protezione delle cassette"],
+          "anomalie": ["Infiltrazioni d'acqua nelle cassette"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Ripristino di tubi e coperchi", "descrizione": "Ripristino dei tratti danneggiati, dei fissaggi e dei coperchi mancanti.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione di guarnizioni e pressacavi", "descrizione": "Sostituzione delle guarnizioni e dei pressacavi che non tengono più l'acqua.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "tubo; tubi; tubazion; corrugat; guaina; cassett; scatola di derivazion"
+    },
+    {
+      "id": "canali",
+      "nome": "Canali e passerelle portacavi",
+      "unita": "condutture",
+      "descrizione": "Canali chiusi e passerelle aperte, metallici o isolanti, con giunti, curve, coperchi, separatori e staffaggi. Sostengono e proteggono i cavi lungo i percorsi principali.",
+      "uso": "Sulle passerelle non si appoggiano carichi e non si cammina. I coperchi dei canali restano montati. Nuovi cavi si aggiungono solo dopo aver verificato il riempimento e la separazione fra sistemi diversi.",
+      "requisiti": [
+        {
+          "nome": "Stabilità degli staffaggi",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Staffe e mensole devono reggere il peso dei cavi senza deformarsi.",
+          "prestazioni": "Staffaggi alle distanze e con i carichi indicati dal costruttore.",
+          "livello_minimo": "Nessuna deformazione permanente o staffa allentata."
+        },
+        {
+          "nome": "Continuità a terra dei tratti metallici",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I canali metallici, dove previsto, devono essere collegati a terra con continuità.",
+          "prestazioni": "Giunti e collegamenti equipotenziali; si verifica con prova di continuità.",
+          "livello_minimo": "Continuità secondo il progetto e le norme tecniche applicabili."
+        },
+        {
+          "nome": "Riempimento e separazione",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I canali devono avere spazio per la dissipazione del calore e separare i sistemi diversi.",
+          "prestazioni": "Riempimento entro i limiti di progetto, separatori al loro posto.",
+          "livello_minimo": "Riempimento e separazioni di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Staffe allentate o deformate", "descrizione": "Staffe che cedono sotto il peso dei cavi o per urti." },
+        { "nome": "Coperchi mancanti", "descrizione": "Coperchi tolti e non rimessi, con cavi esposti." },
+        { "nome": "Corrosione", "descrizione": "Ruggine su canali e staffe metallici, soprattutto all'esterno." },
+        { "nome": "Accumulo di polvere", "descrizione": "Depositi che ostacolano la dissipazione del calore e aumentano il carico d'incendio." },
+        { "nome": "Canali sovraffollati", "descrizione": "Cavi aggiunti oltre il riempimento previsto o senza separazione." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista di staffe e coperchi",
+          "descrizione": "Controllare staffaggi, giunzioni, coperchi, corrosione e riempimento lungo i percorsi accessibili.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Stabilità degli staffaggi", "Riempimento e separazione"],
+          "anomalie": ["Staffe allentate o deformate", "Coperchi mancanti", "Corrosione", "Accumulo di polvere", "Canali sovraffollati"]
+        },
+        {
+          "nome": "Prova di continuità a terra",
+          "descrizione": "Misurare la continuità a terra dei tratti metallici.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Continuità a terra dei tratti metallici"],
+          "anomalie": []
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia", "descrizione": "Rimozione della polvere e dei detriti da canali e passerelle.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Ripristino di staffe e coperchi", "descrizione": "Serraggio o sostituzione delle staffe, rimontaggio dei coperchi e trattamento delle parti corrose.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "canale; canal; passerell; canalin; portacav"
+    },
+    {
+      "id": "cavidotti",
+      "nome": "Cavidotti interrati e pozzetti",
+      "unita": "condutture",
+      "descrizione": "Tubi interrati per i cavi all'esterno, con i pozzetti di ispezione e di derivazione e i loro chiusini. Permettono di posare e sostituire i cavi senza scavi.",
+      "uso": "I chiusini restano chiusi e sopra quelli non carrabili non passano veicoli. Prima di scavare lungo i tracciati si chiede la posizione dei cavidotti. Si segnalano al manutentore chiusini rotti o cedimenti del terreno.",
+      "requisiti": [
+        {
+          "nome": "Pozzetti asciutti e accessibili",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I pozzetti devono essere ispezionabili e non trattenere acqua.",
+          "prestazioni": "Drenaggio del fondo efficiente e accesso libero.",
+          "livello_minimo": "Nessun ristagno d'acqua che sommerga giunzioni o cavi non adatti."
+        },
+        {
+          "nome": "Chiusini integri",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I chiusini devono reggere i carichi del luogo e non essere un pericolo per chi passa.",
+          "prestazioni": "Chiusini della classe di carico di progetto, integri e a filo del piano.",
+          "livello_minimo": "Classe di carico di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Acqua o detriti nei pozzetti", "descrizione": "Ristagni, fango o radici che ostacolano l'ispezione e danneggiano i cavi." },
+        { "nome": "Chiusini rotti o mancanti", "descrizione": "Chiusini spezzati, sollevati o tolti." },
+        { "nome": "Cedimenti del terreno", "descrizione": "Avvallamenti lungo il tracciato che indicano tubi rotti o schiacciati." },
+        { "nome": "Imbocchi dei tubi aperti", "descrizione": "Tubi non sigillati da cui entrano acqua, terra o roditori." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei chiusini",
+          "descrizione": "Guardare che i chiusini siano al loro posto, integri e a filo del piano.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Chiusini integri"],
+          "anomalie": ["Chiusini rotti o mancanti", "Cedimenti del terreno"]
+        },
+        {
+          "nome": "Ispezione dei pozzetti",
+          "descrizione": "Aprire i pozzetti e controllare acqua, detriti, stato dei cavi e sigillatura degli imbocchi.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Pozzetti asciutti e accessibili"],
+          "anomalie": ["Acqua o detriti nei pozzetti", "Imbocchi dei tubi aperti"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia dei pozzetti", "descrizione": "Svuotamento e pulizia dei pozzetti e ripristino del drenaggio.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione dei chiusini", "descrizione": "Sostituzione dei chiusini danneggiati con altri della stessa classe di carico.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Impresa edile" },
+        { "nome": "Sigillatura degli imbocchi", "descrizione": "Chiusura degli imbocchi dei tubi liberi e di quelli con cavi.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "cavidott; pozzett; interrat; chiusin"
+    },
+    {
+      "id": "blindosbarre",
+      "nome": "Condotti sbarre",
+      "unita": "condutture",
+      "descrizione": "Sistemi di distribuzione prefabbricati con sbarre in involucro metallico, per il trasporto di correnti elevate o la distribuzione con cassette di derivazione lungo il percorso. Comprendono elementi rettilinei, giunzioni, curve, testate e staffaggi.",
+      "uso": "Le cassette di derivazione si inseriscono o tolgono solo secondo le istruzioni del costruttore e da parte di personale esperto. Sul condotto non si appoggiano carichi e non si fissano altri impianti. Rumori o odori insoliti si segnalano subito al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Serraggio delle giunzioni",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le giunzioni fra gli elementi devono restare serrate alla coppia prevista.",
+          "prestazioni": "Controllo dei serraggi e termografia sotto carico.",
+          "livello_minimo": "Coppie e temperature secondo le istruzioni del costruttore."
+        },
+        {
+          "nome": "Grado di protezione dell'involucro",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'involucro deve proteggere dai contatti e dall'ingresso di corpi estranei e acqua.",
+          "prestazioni": "Coperture, tappi e guarnizioni al loro posto; prese di derivazione libere chiuse.",
+          "livello_minimo": "Grado di protezione di progetto."
+        },
+        {
+          "nome": "Isolamento delle sbarre",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'isolamento fra le sbarre e verso l'involucro deve restare adeguato.",
+          "prestazioni": "Misura della resistenza di isolamento a condotto sezionato.",
+          "livello_minimo": "Valori secondo le istruzioni del costruttore e le norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Giunzioni calde", "descrizione": "Giunzioni allentate che scaldano e possono danneggiare gli isolanti." },
+        { "nome": "Rumori o vibrazioni", "descrizione": "Ronzii o vibrazioni dovuti a fissaggi allentati o correnti elevate." },
+        { "nome": "Prese di derivazione aperte", "descrizione": "Punti di derivazione senza tappo di chiusura." },
+        { "nome": "Staffaggi allentati", "descrizione": "Supporti che non reggono più bene il condotto." },
+        { "nome": "Isolamento ridotto", "descrizione": "Umidità o polvere conduttiva all'interno che riducono l'isolamento." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista del percorso",
+          "descrizione": "Controllare involucro, staffaggi, tappi delle prese libere e cassette di derivazione lungo il percorso.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Grado di protezione dell'involucro"],
+          "anomalie": ["Prese di derivazione aperte", "Staffaggi allentati", "Rumori o vibrazioni"]
+        },
+        {
+          "nome": "Termografia delle giunzioni",
+          "descrizione": "Riprendere con la termocamera giunzioni, testate e cassette di derivazione sotto carico.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Serraggio delle giunzioni"],
+          "anomalie": ["Giunzioni calde"]
+        },
+        {
+          "nome": "Misura della resistenza di isolamento",
+          "descrizione": "A condotto sezionato, misurare l'isolamento fra le sbarre e verso l'involucro.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Isolamento delle sbarre"],
+          "anomalie": ["Isolamento ridotto"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Serraggio delle giunzioni", "descrizione": "Serraggio delle giunzioni alla coppia del costruttore, a condotto fuori tensione.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Tecnico specializzato" },
+        { "nome": "Sostituzione degli elementi danneggiati", "descrizione": "Sostituzione di giunzioni, elementi o cassette danneggiati con ricambi del costruttore.", "frequenza": "a guasto", "esecutore": "impresa abilitata", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "blindosbarr; condotto sbarr; condotti sbarr; condotto a sbarr"
+    },
+    {
+      "id": "torrette",
+      "nome": "Torrette e scatole a pavimento",
+      "unita": "condutture",
+      "descrizione": "Torrette sporgenti e scatole incassate nel pavimento, anche sopraelevato, che portano prese di energia e di dati vicino alle postazioni di lavoro. Comprendono coperchi, telai e passacavi.",
+      "uso": "I coperchi delle scatole a pavimento restano chiusi quando le prese non si usano, e i cavi escono solo dal passacavo. Durante il lavaggio dei pavimenti non si bagnano torrette e scatole. Le torrette urtate o allentate si segnalano al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Resistenza ai carichi e agli urti",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Torrette e coperchi devono reggere il calpestio e gli urti previsti.",
+          "prestazioni": "Componenti della classe di carico di progetto, ben fissati al pavimento.",
+          "livello_minimo": "Classe di carico e resistenza agli urti di progetto."
+        },
+        {
+          "nome": "Protezione dai liquidi di pulizia",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le prese non devono essere raggiunte dall'acqua del lavaggio dei pavimenti.",
+          "prestazioni": "Coperchi chiusi con guarnizioni integre.",
+          "livello_minimo": "Grado di protezione di progetto con coperchio chiuso."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Coperchi rotti o che non chiudono", "descrizione": "Coperchi danneggiati dal calpestio o dai carrelli." },
+        { "nome": "Torrette allentate", "descrizione": "Torrette che si muovono e sollecitano i collegamenti." },
+        { "nome": "Acqua o sporco all'interno", "descrizione": "Residui del lavaggio o detriti nelle scatole." },
+        { "nome": "Cavi schiacciati", "descrizione": "Cavi di collegamento pizzicati dal coperchio." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista di coperchi e torrette",
+          "descrizione": "Guardare che coperchi e torrette siano integri, fissati e chiusi quando non usati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Resistenza ai carichi e agli urti"],
+          "anomalie": ["Coperchi rotti o che non chiudono", "Torrette allentate", "Cavi schiacciati"]
+        },
+        {
+          "nome": "Controllo interno",
+          "descrizione": "Aprire le scatole e le torrette e controllare pulizia, umidità, fissaggi e prese.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Protezione dai liquidi di pulizia"],
+          "anomalie": ["Acqua o sporco all'interno"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Pulizia e fissaggio", "descrizione": "Pulizia interna e fissaggio delle torrette allentate.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione dei coperchi e delle guarnizioni", "descrizione": "Sostituzione dei coperchi e delle guarnizioni danneggiati.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "torrett; scatola a pavimento; scatole a pavimento; pozzetto a pavimento"
+    },
+    {
+      "id": "compartimentazioni",
+      "nome": "Sigillature tagliafiamma degli attraversamenti",
+      "unita": "condutture",
+      "descrizione": "Sistemi che chiudono i passaggi di cavi, tubi e canali attraverso pareti e solai resistenti al fuoco: sacchetti, malte, schiume, mastici e collari intumescenti, pannelli. Ripristinano la resistenza al fuoco della struttura attraversata.",
+      "uso": "Le sigillature non si forano e non si rimuovono per far passare nuovi cavi: ogni nuovo passaggio va richiuso con un sistema certificato e annotato. Le sigillature danneggiate si segnalano al responsabile della sicurezza antincendio.",
+      "requisiti": [
+        {
+          "nome": "Resistenza al fuoco dell'attraversamento",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'attraversamento deve avere la stessa resistenza al fuoco della struttura che attraversa.",
+          "prestazioni": "Sistema certificato posato secondo le istruzioni del costruttore e documentato con la sua certificazione.",
+          "livello_minimo": "Classe di resistenza al fuoco di progetto."
+        },
+        {
+          "nome": "Integrità e tracciabilità",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Ogni sigillatura deve essere integra e riconoscibile.",
+          "prestazioni": "Etichetta di identificazione vicino a ogni sigillatura e registro delle modifiche.",
+          "livello_minimo": "Tutti gli attraversamenti censiti ed etichettati."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Sigillatura forata o rimossa", "descrizione": "Passaggi aperti per nuovi cavi e non richiusi." },
+        { "nome": "Materiale degradato", "descrizione": "Mastici crepati, sacchetti spostati, schiume sgretolate." },
+        { "nome": "Etichetta mancante", "descrizione": "Sigillatura non identificabile né riconducibile alla certificazione." },
+        { "nome": "Sistema non certificato", "descrizione": "Chiusura eseguita con materiali comuni non adatti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Ispezione a vista delle sigillature",
+          "descrizione": "Controllare tutti gli attraversamenti accessibili: integrità, assenza di nuovi passaggi aperti, presenza delle etichette.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Integrità e tracciabilità", "Resistenza al fuoco e limitazione della propagazione"],
+          "anomalie": ["Sigillatura forata o rimossa", "Materiale degradato", "Etichetta mancante"]
+        },
+        {
+          "nome": "Verifica dopo i lavori",
+          "descrizione": "Dopo ogni lavoro sugli impianti che attraversano le compartimentazioni, verificare il ripristino con sistema certificato e la documentazione.",
+          "tipologia": "Verifica",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico specializzato",
+          "requisiti": ["Resistenza al fuoco dell'attraversamento"],
+          "anomalie": ["Sistema non certificato", "Sigillatura forata o rimossa"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Ripristino della sigillatura", "descrizione": "Ripristino con un sistema certificato per la stessa classe, posato secondo il costruttore, con aggiornamento di etichetta e registro.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Installatore di sistemi antincendio" }
+      ],
+      "riferimenti": "Istruzioni e certificazioni del costruttore; registro dei controlli antincendio; D.Lgs. 81/2008.",
+      "parole": "tagliafiamm; tagliafuoco; sigillatur; compartimentazion; intumescent; attraversamento resistente al fuoco"
+    },
+    {
+      "id": "prese-comandi",
+      "nome": "Prese e apparecchi di comando",
+      "unita": "utilizzatori",
+      "descrizione": "Prese a spina per uso domestico e similare, interruttori, deviatori, invertitori e pulsanti dei circuiti terminali, con le loro scatole, supporti e placche.",
+      "uso": "Le spine si inseriscono e si tolgono tenendo la spina, non il cavo. Non si usano adattatori multipli in cascata né apparecchi di potenza superiore a quella della presa. Le placche rotte e le prese che scaldano si fanno sostituire subito.",
+      "requisiti": [
+        {
+          "nome": "Placche integre",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Placche e supporti devono chiudere completamente la scatola.",
+          "prestazioni": "Placche fissate e senza rotture.",
+          "livello_minimo": "Nessuna parte interna accessibile."
+        },
+        {
+          "nome": "Contatti efficienti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le prese devono trattenere la spina e non scaldare.",
+          "prestazioni": "Alveoli in buono stato e morsetti serrati.",
+          "livello_minimo": "Nessun segno di riscaldamento o annerimento."
+        },
+        {
+          "nome": "Continuità del conduttore di protezione",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il contatto di terra delle prese deve essere collegato all'impianto di terra.",
+          "prestazioni": "Prova di continuità con lo strumento.",
+          "livello_minimo": "Continuità su tutte le prese con contatto di terra."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Placche rotte", "descrizione": "Placche incrinate o mancanti che lasciano accessibili le parti interne." },
+        { "nome": "Prese allentate o annerite", "descrizione": "Prese che non trattengono la spina o con tracce di bruciatura." },
+        { "nome": "Comandi che non rispondono", "descrizione": "Interruttori o pulsanti che non accendono o restano bloccati." },
+        { "nome": "Terra interrotta", "descrizione": "Contatto di terra della presa non collegato." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista di placche e prese",
+          "descrizione": "Guardare che placche e prese siano integre e che non ci siano segni di bruciatura; provare i comandi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Placche integre", "Sicurezza nell'uso quotidiano"],
+          "anomalie": ["Placche rotte", "Prese allentate o annerite", "Comandi che non rispondono"]
+        },
+        {
+          "nome": "Prova di continuità del conduttore di protezione",
+          "descrizione": "Misurare la continuità del contatto di terra delle prese e controllare il serraggio dei morsetti a campione.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Continuità del conduttore di protezione", "Contatti efficienti"],
+          "anomalie": ["Terra interrotta", "Prese allentate o annerite"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Sostituzione di frutti e placche", "descrizione": "Sostituzione dei frutti e delle placche danneggiati con altri di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "presa; prese; deviator; invertitor; pulsant; comando; frutto; interruttore luce; schuko"
+    },
+    {
+      "id": "prese-industriali",
+      "nome": "Prese e spine per uso industriale",
+      "unita": "utilizzatori",
+      "descrizione": "Prese e spine per uso industriale, a parete o su quadretto, spesso con interruttore di blocco che impedisce di inserire o togliere la spina sotto tensione. Hanno grado di protezione e resistenza meccanica adatti agli ambienti di lavoro e all'esterno.",
+      "uso": "La spina si inserisce e si toglie con l'interruttore di blocco aperto. Il coperchio a molla si richiude quando la presa non si usa. Non si usano spine o prolunghe danneggiate e non si forza una spina di tensione o colore diversi.",
+      "requisiti": [
+        {
+          "nome": "Interblocco efficiente",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'interblocco deve impedire di inserire o togliere la spina con la presa in tensione.",
+          "prestazioni": "Prova di funzionamento del blocco meccanico.",
+          "livello_minimo": "Impossibilità di manovra della spina con l'interruttore chiuso."
+        },
+        {
+          "nome": "Tenuta del coperchio",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Coperchio e guarnizioni devono mantenere il grado di protezione.",
+          "prestazioni": "Molla e guarnizione efficienti, coperchio che si chiude da solo.",
+          "livello_minimo": "Grado di protezione di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Interblocco guasto", "descrizione": "La spina si toglie o si inserisce anche con la presa in tensione." },
+        { "nome": "Coperchio rotto o senza molla", "descrizione": "Il coperchio non si richiude e lascia entrare acqua e polvere." },
+        { "nome": "Contatti bruciati", "descrizione": "Alveoli o spinotti anneriti per manovre sotto carico o contatto scarso." },
+        { "nome": "Involucro rotto", "descrizione": "Custodia incrinata da urti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista di prese e coperchi",
+          "descrizione": "Guardare che involucri e coperchi siano integri e che i coperchi si richiudano.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Tenuta del coperchio"],
+          "anomalie": ["Coperchio rotto o senza molla", "Involucro rotto"]
+        },
+        {
+          "nome": "Prova dell'interblocco",
+          "descrizione": "Provare che la spina non si inserisca né si tolga con l'interruttore chiuso; controllare contatti e morsetti.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Interblocco efficiente"],
+          "anomalie": ["Interblocco guasto", "Contatti bruciati"]
+        },
+        {
+          "nome": "Prova di continuità del conduttore di protezione",
+          "descrizione": "Misurare la continuità del contatto di terra delle prese.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Sicurezza nell'uso quotidiano"],
+          "anomalie": []
+        }
+      ],
+      "interventi": [
+        { "nome": "Sostituzione", "descrizione": "Sostituzione delle prese, delle spine o dei coperchi danneggiati con altri di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 81/2008.",
+      "parole": "presa industrial; prese industrial; spina industrial; cee; interbloccat"
+    },
+    {
+      "id": "rivelatori-presenza",
+      "nome": "Rivelatori di presenza e sensori di luminosità",
+      "unita": "utilizzatori",
+      "descrizione": "Sensori che accendono e spengono l'illuminazione o altri carichi in base alla presenza di persone e alla luce naturale. Possono comandare direttamente il carico o far parte di un sistema di automazione.",
+      "uso": "I sensori non si coprono e non si spostano; davanti non si mettono scaffali o pannelli. Se le luci si spengono con persone presenti o restano accese a locale vuoto si segnala al manutentore, che regola tempi e soglie.",
+      "requisiti": [
+        {
+          "nome": "Rilevazione corretta",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il sensore deve rilevare le persone nell'area servita.",
+          "prestazioni": "Posizione e campo di rilevazione di progetto; si verifica con prove di presenza.",
+          "livello_minimo": "Nessuno spegnimento con persone presenti nell'area."
+        },
+        {
+          "nome": "Risparmio energetico",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I carichi devono spegnersi o ridursi quando non servono.",
+          "prestazioni": "Tempi di ritardo e soglie di luminosità regolati secondo l'uso del locale.",
+          "livello_minimo": "Impostazioni di progetto o concordate con il committente."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Spegnimenti con persone presenti", "descrizione": "Campo coperto da ostacoli, sensibilità bassa o tempo troppo breve." },
+        { "nome": "Accensioni senza presenza", "descrizione": "Sensibilità troppo alta o disturbi da correnti d'aria o fonti di calore." },
+        { "nome": "Luci accese con luce naturale sufficiente", "descrizione": "Soglia di luminosità errata o sensore sporco." },
+        { "nome": "Sensore coperto o danneggiato", "descrizione": "Lente sporca, coperta o rotta." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del funzionamento",
+          "descrizione": "Entrare nel locale e verificare che le luci si accendano, e che si spengano dopo l'uscita.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Rilevazione corretta"],
+          "anomalie": ["Spegnimenti con persone presenti", "Accensioni senza presenza", "Sensore coperto o danneggiato"]
+        },
+        {
+          "nome": "Verifica delle regolazioni",
+          "descrizione": "Controllare tempi di ritardo, sensibilità e soglie di luminosità e pulire le lenti.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Risparmio energetico", "Rilevazione corretta"],
+          "anomalie": ["Luci accese con luce naturale sufficiente"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Regolazione", "descrizione": "Regolazione di tempi, sensibilità e soglie secondo l'uso del locale.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione", "descrizione": "Sostituzione del sensore guasto con uno di caratteristiche uguali.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "rivelatore di presenz; rilevatore di presenz; sensore di presenz; sensore di moviment; sensore di luminosit; pir"
+    },
+    {
+      "id": "dimmer",
+      "nome": "Regolatori di luminosità",
+      "unita": "utilizzatori",
+      "descrizione": "Apparecchi che regolano il flusso luminoso degli apparecchi di illuminazione, da incasso, da quadro o a comando remoto. Devono essere adatti al tipo di sorgente e di alimentatore comandati.",
+      "uso": "Al regolatore si collegano solo sorgenti dichiarate regolabili e compatibili. Non si supera la potenza massima indicata. Se le luci sfarfallano, ronzano o il regolatore scalda si segnala al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Regolazione stabile",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La luce deve variare in modo continuo, senza sfarfallio.",
+          "prestazioni": "Regolatore compatibile con le sorgenti; si verifica con prove su tutto il campo di regolazione.",
+          "livello_minimo": "Nessuno sfarfallio visibile nel campo di regolazione."
+        },
+        {
+          "nome": "Carico entro i limiti",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il carico collegato non deve superare la potenza ammessa.",
+          "prestazioni": "Confronto del carico collegato con i dati di targa.",
+          "livello_minimo": "Carico non superiore ai valori delle istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Sfarfallio delle sorgenti", "descrizione": "Luce instabile per incompatibilità o regolazione minima errata." },
+        { "nome": "Ronzio", "descrizione": "Rumore dal regolatore o dalle sorgenti." },
+        { "nome": "Surriscaldamento del regolatore", "descrizione": "Placca o involucro caldi per carico eccessivo o scarsa ventilazione." },
+        { "nome": "Regolazione assente", "descrizione": "Le luci si accendono solo al massimo o non si accendono." }
+      ],
+      "controlli": [
+        {
+          "nome": "Prova di regolazione",
+          "descrizione": "Regolare la luce dal minimo al massimo e controllare che non ci siano sfarfallii o rumori.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Regolazione stabile"],
+          "anomalie": ["Sfarfallio delle sorgenti", "Ronzio", "Regolazione assente"]
+        },
+        {
+          "nome": "Controllo del carico e della temperatura",
+          "descrizione": "Confrontare il carico collegato con la targa e controllare la temperatura del regolatore in funzione.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Carico entro i limiti"],
+          "anomalie": ["Surriscaldamento del regolatore"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Impostazione della regolazione minima", "descrizione": "Impostazione del minimo e del modo di regolazione adatti alle sorgenti, dove il regolatore lo consente.", "frequenza": "quando occorre", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Sostituzione", "descrizione": "Sostituzione del regolatore guasto o non compatibile con uno adatto alle sorgenti.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" }
+      ],
+      "riferimenti": "Istruzioni del costruttore del regolatore e delle sorgenti.",
+      "parole": "dimmer; regolatore di luminosit; variatore di luc; regolatore luc"
+    },
+    {
+      "id": "quadretti-prese",
+      "nome": "Quadretti prese di servizio",
+      "unita": "utilizzatori",
+      "descrizione": "Piccoli quadri con prese protette da interruttori magnetotermici differenziali, fissi o mobili, per alimentare attrezzature in cantiere, all'esterno, in officine o locali tecnici. Hanno involucro con grado di protezione elevato e resistente agli urti.",
+      "uso": "Prima dell'uso si guarda che il quadretto sia integro e si prova il differenziale con il tasto di prova. Le prese non usate restano chiuse con il coperchio. Il quadretto mobile non si trascina per il cavo e non si lascia in pozze d'acqua.",
+      "requisiti": [
+        {
+          "nome": "Protezione differenziale efficiente",
+          "classe_requisiti": "Protezione elettrica",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Ogni presa deve essere protetta da un interruttore differenziale funzionante.",
+          "prestazioni": "Prova con il tasto e misura strumentale dell'intervento.",
+          "livello_minimo": "Intervento a ogni prova entro i valori di targa."
+        },
+        {
+          "nome": "Involucro integro",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "L'involucro deve mantenere il grado di protezione e la resistenza agli urti.",
+          "prestazioni": "Custodia, sportelli, guarnizioni e pressacavo integri.",
+          "livello_minimo": "Grado di protezione di progetto."
+        },
+        {
+          "nome": "Cavo di alimentazione integro",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il cavo di alimentazione dei quadretti mobili deve essere integro e adatto all'uso gravoso.",
+          "prestazioni": "Controllo della guaina e del pressacavo.",
+          "livello_minimo": "Nessun taglio, schiacciamento o giunta di fortuna."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Mancato intervento del differenziale", "descrizione": "Il differenziale non apre alla prova." },
+        { "nome": "Involucro o sportello rotti", "descrizione": "Custodia incrinata o sportello che non chiude." },
+        { "nome": "Cavo danneggiato", "descrizione": "Guaina tagliata o sfilata dal pressacavo." },
+        { "nome": "Prese danneggiate", "descrizione": "Prese con coperchio rotto o alveoli bruciati." },
+        { "nome": "Acqua all'interno", "descrizione": "Ingresso d'acqua per guarnizioni rovinate o sportelli aperti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo prima dell'uso",
+          "descrizione": "Guardare involucro, prese e cavo e premere il tasto di prova dei differenziali.",
+          "tipologia": "Prova",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Protezione differenziale efficiente", "Involucro integro"],
+          "anomalie": ["Mancato intervento del differenziale", "Involucro o sportello rotti", "Cavo danneggiato", "Prese danneggiate"]
+        },
+        {
+          "nome": "Verifica strumentale",
+          "descrizione": "Misurare tempo e corrente di intervento dei differenziali, continuità del conduttore di protezione e isolamento; controllare l'interno.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Protezione differenziale efficiente", "Cavo di alimentazione integro"],
+          "anomalie": ["Mancato intervento del differenziale", "Acqua all'interno"]
+        }
+      ],
+      "interventi": [
+        { "nome": "Riparazione", "descrizione": "Sostituzione di prese, interruttori, guarnizioni o cavo danneggiati con componenti uguali.", "frequenza": "a guasto", "esecutore": "manutentore", "ditte": "Elettricista" },
+        { "nome": "Messa fuori servizio", "descrizione": "Ritiro immediato del quadretto con involucro rotto o differenziale guasto fino alla riparazione.", "frequenza": "a guasto", "esecutore": "utente", "ditte": "" }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 81/2008.",
+      "parole": "quadro prese; quadretto prese; quadro da cantier; quadretto di servizio; quadro di servizio"
+    }
+  ]
+}

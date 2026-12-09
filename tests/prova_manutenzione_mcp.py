@@ -56,6 +56,12 @@ if had_library:
     shutil.copy2(library, library_backup)
     library.unlink()
 library.parent.mkdir(parents=True, exist_ok=True)
+# Cartella delle librerie importate: spostata da parte e rimessa alla fine.
+libdir = library.parent / "librerie-manutenzione"
+libdir_backup = work / "librerie-prima"
+had_libdir = libdir.exists()
+if had_libdir:
+    shutil.move(str(libdir), str(libdir_backup))
 # Libreria personale: una scheda dell'utente per gli apparecchi che le schede interne non conoscono.
 library.write_text(json.dumps({"versione": 1, "schede": [{
     "id": "lama-aria", "nome": "Lama d'aria", "famiglia": "Utilizzatori", "descrizione": "Barriera d'aria sopra l'ingresso.",
@@ -109,7 +115,8 @@ try:
         time.sleep(2)
     check(b is not None, "connettore collegato a CartesioCAD")
     names = [t["name"] for t in b.rpc("tools/list", {})["result"]["tools"]]
-    check(all(n in names for n in ["manutenzione_dati", "manutenzione_schede", "manutenzione_proponi"]), "i 3 strumenti nell'elenco")
+    check(all(n in names for n in ["manutenzione_dati", "manutenzione_schede", "manutenzione_proponi", "manutenzione_librerie",
+                                   "manutenzione_libreria_proponi"]), "i 5 strumenti nell'elenco")
     print("      strumenti:", len(names))
 
     err, text = b.tool("manutenzione_dati")
@@ -134,10 +141,44 @@ try:
     check(len(cards) == 1 and any(c["esecutore"] == "utente" for c in cards[0]["controlli"]), "scheda completa del differenziale")
     err, text = b.tool("manutenzione_schede", {"cerca": "quadro"})
     check(not err and any(c["id"] == "quadro-bt" for c in json.loads(text)["schede"]), "ricerca delle schede")
+    check(not err and any(u["id"] == "quadri-bt" for u in json.loads(text)["unita"]), "unità tecnologiche con le schede")
+
+    # Librerie: elenco, proposta senza licenza (rifiutata), con licenza riservata (rifiutata), personale (salvata).
+    err, text = b.tool("manutenzione_librerie")
+    libs = json.loads(text).get("librerie", []) if not err else []
+    check(len(libs) == 2 and libs[0]["dove"] == "interna" and libs[0]["schede"] >= 90 and libs[1]["dove"] == "personale",
+          "librerie: interna e personale")
+    mine = {"formato": "cartesiocad-manutenzione", "versione": 2, "nome": "Cantieri dello studio", "fonte": "scritte con l'utente",
+            "autore": "Ing. Progettista", "licenza": "",
+            "unita": [{"id": "cantiere", "nome": "Impianti di cantiere", "descrizione": "Impianti provvisori.", "requisiti": []}],
+            "schede": [{"id": "quadro-cantiere", "nome": "Quadro di cantiere ASC", "unita": "cantiere", "descrizione": "Quadro mobile.",
+                        "uso": "Chiuso.", "requisiti": [{"nome": "Grado di protezione", "classe_requisiti": "Protezione elettrica"}],
+                        "anomalie": [{"nome": "Prese rotte"}],
+                        "controlli": [{"nome": "Controllo giornaliero", "tipologia": "Controllo a vista", "frequenza": "ogni giorno",
+                                       "esecutore": "utente", "requisiti": ["Grado di protezione"], "anomalie": ["Prese rotte"]}],
+                        "interventi": [{"nome": "Sostituzione prese", "frequenza": "a guasto", "esecutore": "impresa abilitata"}],
+                        "parole": "quadro di cantier; asc"}]}
+    err, text = b.tool("manutenzione_libreria_proponi", {"descrizione": "prova", "libreria": mine})
+    check(err and "licenza" in text, "libreria senza licenza rifiutata: " + text[:100])
+    mine["licenza"] = "Tutti i diritti riservati"
+    err, text = b.tool("manutenzione_libreria_proponi", {"descrizione": "prova", "libreria": mine})
+    check(err and "non permette" in text, "licenza riservata rifiutata")
+    mine["licenza"] = "personale"
+    mine["schede"][0]["controlli"][0]["anomalie"] = ["Fantasma"]
+    err, text = b.tool("manutenzione_libreria_proponi", {"descrizione": "prova", "libreria": mine})
+    check(err and "Fantasma" in text, "collegamento a un'anomalia inesistente rifiutato")
+    mine["schede"][0]["controlli"][0]["anomalie"] = ["Prese rotte"]
+    err, text = b.tool("manutenzione_libreria_proponi", {"descrizione": "prova", "libreria": mine})
+    check(not err and "importata" in text and (libdir / "cantieri-dello-studio.json").exists(), "libreria salvata: " + text[:160])
+    err, text = b.tool("manutenzione_schede", {"id": "quadro-cantiere"})
+    found = json.loads(text).get("schede", []) if not err else []
+    check(len(found) == 1 and found[0]["origine"] == "Cantieri dello studio", "scheda della libreria importata disponibile")
 
     plan = {"opera": "Scuola - ampliamento", "committente": "Comune di Prova", "redattore": "Ing. Progettista",
+            "comune": "Arese", "provincia": "Milano", "studio": "Studio di prova",
             "elementi": els + [{"id": "E99", "nome": "Gruppo di continuità sala server", "scheda": "ups", "quantita": 1, "unita": "cad",
-                                "ubicazione": "sala server"}],
+                                "ubicazione": "sala server"},
+                               {"id": "E98", "nome": "Quadro di cantiere", "scheda": "quadro-cantiere", "quantita": 2, "unita": "cad"}],
             "schede": [{"id": "quadro-bt", "nome": "Quadro elettrico di bassa tensione", "famiglia": "Quadri e protezioni",
                         "descrizione": "Quadro scritto con l'utente.", "uso": "Chiuso a chiave.", "prestazioni": ["IP 55"],
                         "anomalie": ["Condensa"], "controlli": [{"descrizione": "Termografia", "mesi": 12, "esecutore": "manutentore"}],
@@ -160,15 +201,21 @@ try:
         with zipfile.ZipFile(docx) as z:
             names_in = z.namelist()
             body = z.read("word/document.xml").decode("utf-8")
-        check("word/styles.xml" in names_in and "Manuale di manutenzione" in body and "Comune di Prova" in body, "Word con le tre parti")
+        check("word/styles.xml" in names_in and "word/footer5.xml" in names_in and "Comune di Prova" in body, "Word con le cinque parti")
+        for part in ["MANUALE D'USO", "MANUALE DI MANUTENZIONE", "SOTTOPROGRAMMA DELLE PRESTAZIONI", "SOTTOPROGRAMMA DEI CONTROLLI",
+                     "SOTTOPROGRAMMA DEGLI INTERVENTI"]:
+            check(part in body, "copertina " + part)
+        check("Comune di Arese" in body and "Studio di prova" in body and "Elemento manutenibile: 01." in body, "copertina e codici")
         check("Quadro scritto con l" in body and "Gruppo di continuit" in body, "scheda modificata e UPS nel Word")
         check("Pulizia dei filtri" in body, "scheda personale nel Word")
+        check("Quadro di cantiere ASC" in body and "Impianti di cantiere" in body, "scheda e unità della libreria importata nel Word")
+        check(body.count("PAGEREF") > 5, "indici con i riferimenti alle pagine")
     check(pdf.exists() and pdf.stat().st_size > 5000 and pdf.read_bytes()[:5] == b"%PDF-", "PDF scritto")
     check(csv.exists() and "Termografia" in csv.read_text(encoding="utf-8-sig"), "CSV scritto")
 
     err, text = b.tool("manutenzione_dati")
     saved = json.loads(text).get("piano_salvato") if not err else None
-    check(saved and saved.get("committente") == "Comune di Prova" and len(saved["elementi"]) == len(els) + 1, "piano salvato nel disegno")
+    check(saved and saved.get("committente") == "Comune di Prova" and len(saved["elementi"]) == len(els) + 2, "piano salvato nel disegno")
     if saved:
         origins = {c["id"]: c.get("origine") for c in saved["schede"]}
         check(origins.get("quadro-bt") == "piano" and origins.get("ups") == "CartesioCAD" and origins.get("lama-aria") == "personale",
@@ -189,7 +236,11 @@ finally:
         library.unlink()
     if had_library:
         shutil.copy2(library_backup, library)
-    print("impostazioni e libreria delle schede rimesse")
+    if libdir.exists():
+        shutil.rmtree(libdir)
+    if had_libdir:
+        shutil.move(str(libdir_backup), str(libdir))
+    print("impostazioni e librerie delle schede rimesse")
 
 print("FALLITE: " + ", ".join(failures) if failures else "TUTTE LE PROVE SUPERATE")
 sys.exit(1 if failures else 0)

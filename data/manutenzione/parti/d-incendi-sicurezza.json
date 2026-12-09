@@ -1,0 +1,1777 @@
+{
+  "unita": [
+    {
+      "id": "rivelazione-incendi",
+      "nome": "Rivelazione e segnalazione d'incendio",
+      "descrizione": "Sistema che rivela automaticamente un principio d'incendio, permette di segnalarlo a mano e avvisa gli occupanti, attivando i comandi previsti dal progetto (porte tagliafuoco, serrande, ascensori, impianti di spegnimento). Comprende la centrale di controllo e segnalazione, i rivelatori, i pulsanti, i dispositivi di allarme, i moduli di ingresso e uscita, le linee e l'alimentazione. I controlli si annotano nel registro dei controlli dell'attività.",
+      "requisiti": [
+        {
+          "nome": "Efficienza del sistema di rivelazione",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il sistema deve restare sempre in servizio, capace di rivelare l'incendio, segnalarlo e attivare gli allarmi e i comandi previsti nella zona interessata.",
+          "prestazioni": "Si verifica con la sorveglianza periodica e con i controlli del tecnico manutentore qualificato, provando i componenti e le funzioni secondo il programma di manutenzione e annotando gli esiti nel registro dei controlli.",
+          "livello_minimo": "Tutti i componenti in servizio e tutte le funzioni conformi ai valori di progetto, alle norme tecniche applicabili e alle istruzioni del costruttore."
+        },
+        {
+          "nome": "Registrazione dei controlli antincendio",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Ogni controllo, intervento, guasto e messa fuori servizio del sistema deve essere annotato e rintracciabile.",
+          "prestazioni": "Il registro dei controlli è tenuto aggiornato dal responsabile dell'attività con le registrazioni dei tecnici, secondo il D.M. 1 settembre 2021.",
+          "livello_minimo": "Registro presente, aggiornato e disponibile per le verifiche, con data, esito e firma di chi ha eseguito ciascun controllo."
+        }
+      ]
+    },
+    {
+      "id": "diffusione-sonora",
+      "nome": "Diffusione sonora e sistema di allarme vocale",
+      "descrizione": "Impianto che diffonde messaggi vocali, preregistrati o dal vivo, per l'evacuazione e la gestione dell'emergenza, ed eventualmente annunci e musica di sottofondo. Comprende la centrale con gli amplificatori, le basi microfoniche, le linee e gli altoparlanti. Quando è asservito alla rivelazione d'incendio, i suoi controlli si annotano nel registro dei controlli.",
+      "requisiti": [
+        {
+          "nome": "Intelligibilità dei messaggi",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I messaggi di emergenza devono essere udibili e comprensibili in tutte le aree servite, anche con il rumore di fondo normale dell'attività.",
+          "prestazioni": "Si ottiene con la disposizione e la regolazione degli altoparlanti di progetto e si verifica con prove di ascolto ed eventuali misure strumentali di intelligibilità.",
+          "livello_minimo": "Livello sonoro e intelligibilità non inferiori ai valori di progetto e a quelli delle norme tecniche applicabili."
+        },
+        {
+          "nome": "Priorità dei messaggi di emergenza",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I messaggi di emergenza devono prevalere su qualunque altro annuncio o sorgente musicale e raggiungere anche le zone con il volume abbassato.",
+          "prestazioni": "La centrale esclude le sorgenti di servizio e i regolatori locali di volume all'avvio dell'emergenza; si verifica con prove di attivazione.",
+          "livello_minimo": "Messaggio di emergenza diffuso a piena potenza in tutte le zone previste dal progetto."
+        }
+      ]
+    },
+    {
+      "id": "antintrusione",
+      "nome": "Antintrusione",
+      "descrizione": "Impianto che rivela l'ingresso non autorizzato nei locali o nelle aree protette e lo segnala sul posto e a distanza. Comprende la centrale, i rivelatori volumetrici e perimetrali, i contatti sulle aperture, le sirene, le tastiere e gli inseritori e il comunicatore verso i destinatari degli allarmi.",
+      "requisiti": [
+        {
+          "nome": "Affidabilità della protezione antintrusione",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto deve rivelare le intrusioni nelle zone inserite senza generare allarmi impropri.",
+          "prestazioni": "Si ottiene con componenti del grado di sicurezza di progetto, correttamente posizionati e regolati; si verifica con le prove periodiche di ogni zona.",
+          "livello_minimo": "Tutte le zone funzionanti e prive di falsi allarmi ripetuti, secondo i valori di progetto e le istruzioni del costruttore."
+        },
+        {
+          "nome": "Protezione contro la manomissione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'apertura dei contenitori, il taglio delle linee e l'accecamento dei rivelatori devono essere segnalati.",
+          "prestazioni": "Contatti di autoprotezione e supervisione delle linee attivi; si verifica aprendo i contenitori e simulando le manomissioni durante le prove.",
+          "livello_minimo": "Segnalazione di manomissione presente su tutti i componenti che la prevedono."
+        }
+      ]
+    },
+    {
+      "id": "controllo-accessi",
+      "nome": "Controllo degli accessi",
+      "descrizione": "Impianto che consente il passaggio attraverso porte, varchi e cancelli solo alle persone autorizzate, nelle fasce orarie stabilite, registrando i transiti. Comprende i lettori e le tastiere, le serrature elettriche, le unità di controllo con il programma di gestione, i tornelli e le sbarre.",
+      "requisiti": [
+        {
+          "nome": "Esodo libero in emergenza",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le porte e i varchi lungo le vie d'esodo devono potersi aprire sempre dall'interno, anche senza alimentazione e in caso di allarme incendio.",
+          "prestazioni": "Si ottiene con dispositivi di sblocco di emergenza, comandi di apertura asserviti alla rivelazione d'incendio e serrature che si sbloccano in mancanza di tensione dove previsto; si verifica con prove di sblocco.",
+          "livello_minimo": "Apertura immediata di tutte le porte e i varchi sulle vie d'esodo secondo il progetto e le norme tecniche applicabili."
+        },
+        {
+          "nome": "Riservatezza dei dati dei transiti",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I dati delle persone abilitate e dei transiti devono essere trattati in modo sicuro e conservati solo per il tempo stabilito.",
+          "prestazioni": "Accesso al programma di gestione protetto da credenziali, tempi di conservazione impostati secondo le regole dell'organizzazione sulla protezione dei dati, copie di sicurezza.",
+          "livello_minimo": "Archivio protetto, tempi di conservazione impostati e abilitazioni aggiornate."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "centrale-incendi",
+      "nome": "Centrale di controllo e segnalazione incendi",
+      "unita": "rivelazione-incendi",
+      "descrizione": "Apparecchiatura che alimenta e sorveglia i rivelatori e i pulsanti, riconosce gli allarmi e i guasti, li segnala con indicazioni ottiche e acustiche e attiva gli avvisatori e i comandi previsti. Conserva la memoria degli eventi e può trasmettere gli allarmi a distanza.",
+      "uso": "La centrale va guardata ogni giorno: deve indicare il funzionamento normale, senza guasti, esclusioni o allarmi in corso. Le esclusioni di zone o componenti si fanno solo per il tempo necessario e si annotano nel registro dei controlli. In caso di allarme si seguono le procedure di emergenza dell'attività; tacitazione e ripristino sono riservati al personale incaricato.",
+      "requisiti": [
+        {
+          "nome": "Segnalazione di allarmi e guasti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La centrale deve riconoscere e segnalare in modo chiaro ogni allarme, guasto ed esclusione, indicando la zona interessata.",
+          "prestazioni": "Si verifica provocando allarmi e guasti di prova e controllando le indicazioni, la memoria eventi e le uscite verso gli avvisatori e la trasmissione a distanza.",
+          "livello_minimo": "Tutte le segnalazioni corrette e le uscite attivate secondo la logica di progetto."
+        },
+        {
+          "nome": "Programmazione conforme al progetto",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Zone, ritardi, logiche di attivazione e comandi devono corrispondere a quanto previsto dal progetto e dalla gestione dell'emergenza.",
+          "prestazioni": "La programmazione è documentata e se ne conserva una copia aggiornata; si confronta con il progetto a ogni modifica e durante i controlli periodici.",
+          "livello_minimo": "Programmazione uguale a quella documentata, con le modifiche annotate."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Segnalazione di guasto in centrale", "descrizione": "La centrale indica un guasto di linea, di alimentazione o di un componente." },
+        { "nome": "Zone o componenti esclusi", "descrizione": "Parti dell'impianto restano escluse oltre il tempo necessario, lasciando aree senza protezione." },
+        { "nome": "Display o indicatori non funzionanti", "descrizione": "Indicazioni luminose, display o cicalino della centrale non funzionano." },
+        { "nome": "Mancata trasmissione dell'allarme", "descrizione": "L'allarme non raggiunge gli avvisatori, i comandi o la stazione di ricezione a distanza." },
+        { "nome": "Programmazione non aggiornata", "descrizione": "La programmazione non corrisponde più alla disposizione dei locali o al progetto." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dello stato della centrale",
+          "descrizione": "Controllo che la centrale indichi il funzionamento normale, senza allarmi, guasti o esclusioni, e annotazione delle anomalie nel registro dei controlli.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 giorno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Segnalazione di allarmi e guasti"],
+          "anomalie": ["Segnalazione di guasto in centrale", "Zone o componenti esclusi", "Display o indicatori non funzionanti"]
+        },
+        {
+          "nome": "Sorveglianza dell'impianto",
+          "descrizione": "Controllo che non ci siano esclusioni dimenticate, che la memoria eventi non riporti guasti non risolti e che il registro dei controlli sia aggiornato.",
+          "tipologia": "Controllo",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Registrazione dei controlli antincendio"],
+          "anomalie": ["Zone o componenti esclusi", "Segnalazione di guasto in centrale"]
+        },
+        {
+          "nome": "Controllo periodico della centrale",
+          "descrizione": "Prova delle segnalazioni ottiche e acustiche, delle uscite di allarme e di comando, della trasmissione a distanza e della memoria eventi, con verifica della programmazione rispetto al progetto.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Segnalazione di allarmi e guasti", "Programmazione conforme al progetto", "Efficienza del sistema di rivelazione"],
+          "anomalie": ["Mancata trasmissione dell'allarme", "Display o indicatori non funzionanti", "Programmazione non aggiornata"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino dopo guasto o allarme",
+          "descrizione": "Ricerca ed eliminazione della causa del guasto o dell'allarme e ripristino della centrale, con annotazione nel registro dei controlli.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Aggiornamento della programmazione",
+          "descrizione": "Modifica della programmazione dopo variazioni dei locali o dell'impianto, con salvataggio della copia aggiornata e prova delle funzioni interessate.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        },
+        {
+          "nome": "Sostituzione di schede e componenti",
+          "descrizione": "Sostituzione delle schede o dei componenti guasti con ricambi compatibili indicati dal costruttore.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; D.M. 1 settembre 2021; norme tecniche applicabili.",
+      "parole": "centrale incendi; centrale antincendio; centrale di rivelazione; centrale rivelazione incendi; centrale di controllo e segnalazione; cie; pannello di controllo incendi"
+    },
+    {
+      "id": "rivelatori-incendio",
+      "nome": "Rivelatori puntiformi di fumo e calore",
+      "unita": "rivelazione-incendi",
+      "descrizione": "Rivelatori automatici installati a soffitto o nei controsoffitti e sottopavimenti, che rivelano il fumo, l'aumento di temperatura o una combinazione di più grandezze e lo segnalano alla centrale. Possono avere un indicatore luminoso ripetuto all'esterno dei locali o dei vani nascosti.",
+      "uso": "I rivelatori non vanno coperti, verniciati né schermati da arredi, scaffalature o teli; durante lavori che producono polvere o fumo si avverte il responsabile, che fa escludere la zona solo per il tempo necessario. Non si cambia la destinazione dei locali senza verificare che il tipo di rivelatore resti adatto.",
+      "requisiti": [
+        {
+          "nome": "Sensibilità del rivelatore",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il rivelatore deve intervenire per il fenomeno previsto (fumo, calore o entrambi) con la sensibilità stabilita, senza allarmi impropri.",
+          "prestazioni": "Si verifica con prove funzionali con fumo o calore di prova e, dove disponibile, con la lettura del livello di sporcamento dalla centrale.",
+          "livello_minimo": "Intervento alla prova di ogni rivelatore, con sensibilità entro i limiti indicati dal costruttore."
+        },
+        {
+          "nome": "Copertura dell'area sorvegliata",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La disposizione dei rivelatori deve coprire l'intera area prevista dal progetto, senza ostacoli fra il rivelatore e il possibile focolaio.",
+          "prestazioni": "Si controlla a vista che non ci siano nuove pareti, scaffalature o controsoffitti che alterano la copertura.",
+          "livello_minimo": "Disposizione e distanze conformi al progetto e alle norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Rivelatore sporco o impolverato", "descrizione": "Polvere, insetti o depositi riducono la sensibilità o provocano falsi allarmi." },
+        { "nome": "Rivelatore coperto o ostruito", "descrizione": "Il rivelatore è coperto, verniciato o schermato da arredi e materiali." },
+        { "nome": "Falsi allarmi", "descrizione": "Allarmi senza incendio dovuti a polvere, vapore, correnti d'aria o rivelatore non adatto all'ambiente." },
+        { "nome": "Mancato intervento alla prova", "descrizione": "Il rivelatore non segnala l'allarme con il fumo o il calore di prova." },
+        { "nome": "Base o indicatore danneggiati", "descrizione": "Base, testina o indicatore luminoso rotti, staccati o non funzionanti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei rivelatori",
+          "descrizione": "Controllo che i rivelatori siano integri, al loro posto, non coperti né ostacolati da arredi o lavori recenti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Copertura dell'area sorvegliata"],
+          "anomalie": ["Rivelatore coperto o ostruito", "Base o indicatore danneggiati"]
+        },
+        {
+          "nome": "Prova funzionale dei rivelatori",
+          "descrizione": "Prova di ogni rivelatore con fumo o calore di prova, con verifica della segnalazione in centrale e dell'indicatore luminoso; i rivelatori si provano a rotazione in modo che tutti siano provati almeno una volta l'anno.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Sensibilità del rivelatore", "Efficienza del sistema di rivelazione"],
+          "anomalie": ["Mancato intervento alla prova", "Rivelatore sporco o impolverato", "Base o indicatore danneggiati"]
+        },
+        {
+          "nome": "Analisi dei falsi allarmi",
+          "descrizione": "Esame della memoria eventi della centrale per individuare i rivelatori con allarmi impropri o livello di sporcamento elevato.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Sensibilità del rivelatore"],
+          "anomalie": ["Falsi allarmi", "Rivelatore sporco o impolverato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia o sostituzione della testina",
+          "descrizione": "Pulizia dei rivelatori sporchi secondo il costruttore o loro sostituzione con altri dello stesso tipo, con prova dopo l'intervento.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione a fine vita",
+          "descrizione": "Sostituzione dei rivelatori giunti al termine della vita indicata dal costruttore o non più affidabili.",
+          "frequenza": "10 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "rivelatore di fumo; rivelatori di fumo; rivelatore ottico; rivelatore termic; rivelatore di calore; rivelatore termovelocimetric; rivelatore multicriteri; rivelatore puntiform; sensore di fumo"
+    },
+    {
+      "id": "rivelatori-lineari",
+      "nome": "Rivelatori lineari e ad aspirazione",
+      "unita": "rivelazione-incendi",
+      "descrizione": "Rivelatori per ambienti alti, ampi o particolari: barriere ottiche che rivelano il fumo lungo un fascio fra trasmettitore e riflettore o ricevitore, sistemi che aspirano l'aria da una rete di tubi con fori di campionamento e la analizzano in un'unità centrale, cavi sensibili al calore.",
+      "uso": "Il percorso del fascio delle barriere va lasciato sgombro: non si installano carriponte, insegne, teli o scaffalature che lo interrompano. La rete di tubi di aspirazione e i fori di campionamento non vanno spostati, forati né chiusi. I movimenti delle strutture di supporto vanno segnalati al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Allineamento delle barriere",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Trasmettitore e riflettore o ricevitore devono restare allineati, con un segnale sufficiente per la rivelazione.",
+          "prestazioni": "Si verifica con la lettura del livello del segnale e con la prova di oscuramento con filtri di prova.",
+          "livello_minimo": "Livello del segnale e soglia di intervento entro i valori indicati dal costruttore."
+        },
+        {
+          "nome": "Flusso d'aria nella rete di aspirazione",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La rete di tubi deve aspirare l'aria da tutti i fori di campionamento con il flusso previsto.",
+          "prestazioni": "Si verifica con la lettura del flusso nell'unità di aspirazione e con la prova del tempo di trasporto dal foro più lontano.",
+          "livello_minimo": "Flusso e tempo di trasporto entro i valori di progetto e del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Disallineamento del fascio", "descrizione": "Il movimento delle strutture sposta trasmettitore o riflettore e il segnale si riduce." },
+        { "nome": "Ottiche sporche", "descrizione": "Polvere e depositi sulle ottiche riducono il segnale e provocano guasti o allarmi." },
+        { "nome": "Fascio interrotto da ostacoli", "descrizione": "Oggetti o macchinari interrompono il percorso del fascio." },
+        { "nome": "Fori di campionamento ostruiti", "descrizione": "Polvere o interventi edili chiudono i fori e riducono il flusso d'aria." },
+        { "nome": "Tubi di aspirazione danneggiati", "descrizione": "Tubi staccati, rotti o forati alterano il flusso e il campionamento." },
+        { "nome": "Filtro dell'unità di aspirazione intasato", "descrizione": "Il filtro dell'unità di analisi è saturo e il flusso cala." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista del percorso e della rete",
+          "descrizione": "Controllo che il fascio delle barriere sia libero da ostacoli e che i tubi di aspirazione siano integri e fissati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Efficienza del sistema di rivelazione"],
+          "anomalie": ["Fascio interrotto da ostacoli", "Tubi di aspirazione danneggiati"]
+        },
+        {
+          "nome": "Prova delle barriere lineari",
+          "descrizione": "Lettura del segnale, pulizia delle ottiche se necessario e prova di oscuramento con filtro di prova, con verifica della segnalazione in centrale.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Allineamento delle barriere"],
+          "anomalie": ["Disallineamento del fascio", "Ottiche sporche"]
+        },
+        {
+          "nome": "Prova del sistema ad aspirazione",
+          "descrizione": "Lettura del flusso, controllo del filtro e prova con fumo di prova al foro più lontano, misurando il tempo di trasporto.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Flusso d'aria nella rete di aspirazione"],
+          "anomalie": ["Fori di campionamento ostruiti", "Filtro dell'unità di aspirazione intasato", "Tubi di aspirazione danneggiati"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Riallineamento e pulizia delle barriere",
+          "descrizione": "Pulizia delle ottiche e riallineamento di trasmettitore e riflettore secondo il costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Pulizia della rete e sostituzione del filtro",
+          "descrizione": "Soffiatura della rete di tubi, pulizia dei fori e sostituzione del filtro dell'unità di aspirazione.",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "rivelatore lineare; rivelatori lineari; barriera lineare di fumo; barriera ottica di fumo; rivelatore a barriera; rivelatore ad aspirazione; sistema ad aspirazione; rivelazione ad aspirazione; cavo termosensibil"
+    },
+    {
+      "id": "pulsanti-incendio",
+      "nome": "Punti di segnalazione manuale d'incendio",
+      "unita": "rivelazione-incendi",
+      "descrizione": "Pulsanti installati lungo le vie d'esodo e vicino alle uscite, con elemento frangibile o deformabile protetto da coperchio, che permettono a chiunque di dare l'allarme incendio alla centrale.",
+      "uso": "Il pulsante si aziona solo in caso di incendio. Va lasciato visibile, raggiungibile e segnalato: non si coprono né si bloccano con arredi, merci o porte aperte. Dopo un azionamento il ripristino è fatto dal personale incaricato con la chiave apposita.",
+      "requisiti": [
+        {
+          "nome": "Accessibilità e visibilità dei pulsanti",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "I pulsanti devono essere facilmente individuabili e raggiungibili lungo i percorsi d'esodo.",
+          "prestazioni": "Altezza di installazione, cartello di segnalazione e spazio libero davanti al pulsante come da progetto; si controlla a vista.",
+          "livello_minimo": "Ogni pulsante visibile, segnalato e raggiungibile senza ostacoli."
+        },
+        {
+          "nome": "Invio dell'allarme manuale",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'azionamento del pulsante deve generare subito l'allarme in centrale con l'indicazione della posizione.",
+          "prestazioni": "Si verifica azionando il pulsante con la chiave di prova e controllando la segnalazione in centrale.",
+          "livello_minimo": "Allarme immediato e identificazione corretta di ogni pulsante."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Pulsante nascosto o ostruito", "descrizione": "Arredi, merci o porte impediscono di vedere o raggiungere il pulsante." },
+        { "nome": "Elemento frangibile rotto o mancante", "descrizione": "Il vetro o l'elemento deformabile è rotto, mancante o sostituito con materiale non adatto." },
+        { "nome": "Coperchio di protezione danneggiato", "descrizione": "Il coperchio trasparente che evita azionamenti accidentali è rotto o assente." },
+        { "nome": "Mancata segnalazione in centrale", "descrizione": "L'azionamento non genera l'allarme o lo attribuisce a un punto sbagliato." },
+        { "nome": "Cartello di segnalazione assente", "descrizione": "Manca il cartello che indica la posizione del pulsante." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei pulsanti",
+          "descrizione": "Controllo che ogni pulsante sia integro, visibile, segnalato e non ostruito.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Accessibilità e visibilità dei pulsanti"],
+          "anomalie": ["Pulsante nascosto o ostruito", "Elemento frangibile rotto o mancante", "Coperchio di protezione danneggiato", "Cartello di segnalazione assente"]
+        },
+        {
+          "nome": "Prova dei pulsanti",
+          "descrizione": "Azionamento di ogni pulsante con la chiave di prova e verifica della segnalazione in centrale e dell'attivazione degli allarmi previsti; tutti i pulsanti si provano almeno una volta l'anno.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Invio dell'allarme manuale", "Efficienza del sistema di rivelazione"],
+          "anomalie": ["Mancata segnalazione in centrale"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dell'elemento frangibile",
+          "descrizione": "Sostituzione del vetro o dell'elemento deformabile con il ricambio del costruttore e ripristino del pulsante.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione del pulsante",
+          "descrizione": "Sostituzione del pulsante guasto o danneggiato con uno compatibile con il sistema, con prova finale.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "pulsante incendio; pulsanti incendio; pulsante antincendio; pulsante di allarme incendio; pulsante manuale di allarme; punto di segnalazione manual; pulsante a rottura di vetro; pulsante a rottura vetro"
+    },
+    {
+      "id": "avvisatori-incendio",
+      "nome": "Dispositivi di allarme ottici e acustici",
+      "unita": "rivelazione-incendi",
+      "descrizione": "Dispositivi che avvisano gli occupanti dell'allarme incendio: sirene, avvisatori acustici, lampeggiatori, pannelli e targhe ottico acustiche con scritte, installati negli ambienti e lungo le vie d'esodo.",
+      "uso": "Gli avvisatori non vanno coperti, spostati né schermati; i pannelli luminosi devono restare leggibili. Chi usa i locali deve conoscere il significato del segnale di allarme e le procedure di evacuazione. Eventuali difficoltà di udire o vedere il segnale in alcune zone vanno segnalate al responsabile.",
+      "requisiti": [
+        {
+          "nome": "Udibilità e visibilità dell'allarme",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il segnale di allarme deve essere udito o visto in tutte le aree occupate, anche con il rumore di fondo normale.",
+          "prestazioni": "Si verifica con prove di attivazione, ascolto e, dove serve, misure del livello sonoro nelle zone più sfavorite.",
+          "livello_minimo": "Livello sonoro e visibilità non inferiori ai valori di progetto e delle norme tecniche applicabili."
+        },
+        {
+          "nome": "Attivazione degli avvisatori",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Gli avvisatori devono attivarsi secondo la logica di allarme del progetto, per zona o generale.",
+          "prestazioni": "Si verifica con prove di allarme da centrale e da rivelatore o pulsante.",
+          "livello_minimo": "Attivazione di tutti gli avvisatori previsti nei tempi di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Avvisatore muto o spento", "descrizione": "Il dispositivo non emette suono o luce all'attivazione." },
+        { "nome": "Livello sonoro insufficiente", "descrizione": "Il segnale non si sente in alcune zone per rumore di fondo, nuove pareti o volume ridotto." },
+        { "nome": "Pannello luminoso illeggibile", "descrizione": "Scritta sbiadita, schermo rotto o lampade interne spente." },
+        { "nome": "Dispositivo coperto o danneggiato", "descrizione": "L'avvisatore è coperto, staccato o rotto da urti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista degli avvisatori",
+          "descrizione": "Controllo che avvisatori e pannelli siano integri, al loro posto e non coperti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Udibilità e visibilità dell'allarme"],
+          "anomalie": ["Dispositivo coperto o danneggiato", "Pannello luminoso illeggibile"]
+        },
+        {
+          "nome": "Prova di attivazione degli avvisatori",
+          "descrizione": "Attivazione degli allarmi da centrale per tutte le zone, con verifica del funzionamento di ogni avvisatore e dell'udibilità nelle zone più sfavorite.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Attivazione degli avvisatori", "Udibilità e visibilità dell'allarme", "Efficienza del sistema di rivelazione"],
+          "anomalie": ["Avvisatore muto o spento", "Livello sonoro insufficiente"]
+        },
+        {
+          "nome": "Misura del livello sonoro",
+          "descrizione": "Misura con fonometro del livello del segnale di allarme nei punti più sfavoriti, dopo modifiche dei locali o in caso di dubbio.",
+          "tipologia": "Misura",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Udibilità e visibilità dell'allarme"],
+          "anomalie": ["Livello sonoro insufficiente"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione degli avvisatori guasti",
+          "descrizione": "Sostituzione dei dispositivi guasti o danneggiati con altri compatibili e di prestazioni uguali.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        },
+        {
+          "nome": "Integrazione degli avvisatori",
+          "descrizione": "Aggiunta di avvisatori dove le prove mostrano un segnale insufficiente, su indicazione del progettista.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "pannello ottico acustic; targa ottico acustic; avvisatore ottico acustic; segnalatore ottico acustic; avvisatore acustico incendi; avvisatore incendi; sirena incendi; sirena antincendio; lampeggiatore incendi; pannello allarme incendi"
+    },
+    {
+      "id": "moduli-incendio",
+      "nome": "Moduli di ingresso e uscita e comandi asserviti",
+      "unita": "rivelazione-incendi",
+      "descrizione": "Moduli collegati alle linee di rivelazione che acquisiscono segnali esterni (flussostati, impianti di spegnimento, contatti) e comandano gli apparecchi asserviti: fermi elettromagnetici delle porte tagliafuoco, serrande tagliafuoco, richiamo degli ascensori, arresto della ventilazione, evacuatori di fumo. Comprendono gli isolatori di linea.",
+      "uso": "Le porte tagliafuoco tenute aperte dai fermi elettromagnetici non vanno bloccate con cunei od oggetti e lo spazio di chiusura resta libero. Non si scollegano né si escludono i comandi verso ventilazione, ascensori o serrande senza avvertire il responsabile e annotarlo nel registro dei controlli.",
+      "requisiti": [
+        {
+          "nome": "Esecuzione dei comandi di emergenza",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "In caso di allarme i moduli devono attivare tutti i comandi previsti dal progetto: chiusura delle porte e delle serrande, richiamo degli ascensori, arresto o avvio delle macchine.",
+          "prestazioni": "Si verifica con prove di allarme per zona, controllando sul posto l'effettiva esecuzione di ogni comando.",
+          "livello_minimo": "Tutti i comandi eseguiti secondo la matrice causa effetto di progetto."
+        },
+        {
+          "nome": "Acquisizione dei segnali esterni",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "I moduli di ingresso devono trasmettere alla centrale lo stato dei dispositivi collegati.",
+          "prestazioni": "Si verifica simulando il cambio di stato del dispositivo collegato e controllando la segnalazione in centrale.",
+          "livello_minimo": "Segnalazione corretta di ogni ingresso."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Comando non eseguito", "descrizione": "In allarme la porta, la serranda o l'apparecchio comandato non si muove." },
+        { "nome": "Porta tagliafuoco bloccata aperta", "descrizione": "La porta è trattenuta da oggetti o il fermo non la rilascia." },
+        { "nome": "Modulo guasto o non raggiungibile", "descrizione": "La centrale segnala il modulo come guasto o assente." },
+        { "nome": "Isolatore di linea intervenuto", "descrizione": "Un isolatore ha separato un tratto di linea per un cortocircuito." },
+        { "nome": "Comando escluso", "descrizione": "Il comando è stato scollegato o escluso e non è più attivo." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle porte tagliafuoco con fermo",
+          "descrizione": "Controllo che le porte trattenute dai fermi non siano bloccate da oggetti e che la zona di chiusura sia libera.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Esecuzione dei comandi di emergenza"],
+          "anomalie": ["Porta tagliafuoco bloccata aperta"]
+        },
+        {
+          "nome": "Prova dei comandi asserviti",
+          "descrizione": "Prova di allarme per zona con verifica sul posto del rilascio delle porte, della chiusura delle serrande, del richiamo degli ascensori e degli altri comandi previsti.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Esecuzione dei comandi di emergenza", "Efficienza del sistema di rivelazione"],
+          "anomalie": ["Comando non eseguito", "Porta tagliafuoco bloccata aperta", "Comando escluso"]
+        },
+        {
+          "nome": "Prova degli ingressi e degli isolatori",
+          "descrizione": "Simulazione del cambio di stato degli ingressi e prova degli isolatori di linea con cortocircuito simulato.",
+          "tipologia": "Prova",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Acquisizione dei segnali esterni"],
+          "anomalie": ["Modulo guasto o non raggiungibile", "Isolatore di linea intervenuto"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei moduli guasti",
+          "descrizione": "Sostituzione del modulo con uno compatibile, riprogrammazione dell'indirizzo e prova del comando.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        },
+        {
+          "nome": "Ripristino dei fermi elettromagnetici",
+          "descrizione": "Regolazione o sostituzione dei fermi delle porte tagliafuoco che non trattengono o non rilasciano la porta.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto con la matrice causa effetto; norme tecniche applicabili.",
+      "parole": "modulo di ingresso; modulo di uscita; modulo ingresso uscita; modulo di comando incendi; modulo incendi; isolatore di linea; fermo elettromagnetic; elettromagnete porta tagliafuoco; comando serranda tagliafuoco; richiamo ascensor"
+    },
+    {
+      "id": "alimentazione-incendi",
+      "nome": "Alimentatori e batterie del sistema di rivelazione",
+      "unita": "rivelazione-incendi",
+      "descrizione": "Alimentazione principale da rete con linea dedicata e protetta, e alimentazione di riserva con batterie nella centrale e negli alimentatori supplementari, che mantiene il sistema in servizio e in allarme per il tempo previsto anche senza rete.",
+      "uso": "L'interruttore della linea dedicata alla centrale non va aperto e deve essere segnalato con apposita targa. Una segnalazione di guasto rete o batteria in centrale va comunicata subito al manutentore e annotata nel registro dei controlli.",
+      "requisiti": [
+        {
+          "nome": "Autonomia di riserva",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "In mancanza di rete le batterie devono alimentare il sistema in sorveglianza e poi in allarme per i tempi stabiliti dal progetto.",
+          "prestazioni": "Si verifica con la misura della tensione e della corrente delle batterie, con prove di scarica o con il controllo di capacità.",
+          "livello_minimo": "Autonomia non inferiore ai valori di progetto e alle norme tecniche applicabili."
+        },
+        {
+          "nome": "Commutazione automatica sulla riserva",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il passaggio da rete a batteria e il ritorno devono avvenire senza interrompere il funzionamento e con segnalazione del guasto rete.",
+          "prestazioni": "Si verifica togliendo l'alimentazione di rete e controllando il funzionamento e le segnalazioni.",
+          "livello_minimo": "Nessuna interruzione del servizio e segnalazione corretta."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Batterie esaurite o rigonfie", "descrizione": "Le batterie non mantengono la carica, sono deformate o perdono elettrolita." },
+        { "nome": "Guasto del caricabatterie", "descrizione": "La tensione di carica è fuori dai limiti o assente." },
+        { "nome": "Mancanza della rete", "descrizione": "La linea dedicata è aperta o interrotta e il sistema funziona in batteria." },
+        { "nome": "Collegamenti ossidati o allentati", "descrizione": "Morsetti delle batterie corrosi o non serrati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle segnalazioni di alimentazione",
+          "descrizione": "Controllo in centrale delle indicazioni di rete presente e di assenza di guasti di batteria o di alimentatore.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Commutazione automatica sulla riserva"],
+          "anomalie": ["Mancanza della rete", "Guasto del caricabatterie"]
+        },
+        {
+          "nome": "Misura di batterie e caricabatterie",
+          "descrizione": "Misura della tensione di carica e delle batterie, controllo dei morsetti e prova di funzionamento senza rete.",
+          "tipologia": "Misura",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Autonomia di riserva", "Commutazione automatica sulla riserva"],
+          "anomalie": ["Batterie esaurite o rigonfie", "Guasto del caricabatterie", "Collegamenti ossidati o allentati"]
+        },
+        {
+          "nome": "Prova di autonomia",
+          "descrizione": "Prova di capacità delle batterie con carico o strumento dedicato, confrontando il risultato con l'autonomia richiesta.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Autonomia di riserva"],
+          "anomalie": ["Batterie esaurite o rigonfie"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione delle batterie",
+          "descrizione": "Sostituzione delle batterie con altre di tipo e capacità uguali, annotando la data sulle batterie e nel registro dei controlli; comunque alla fine della vita indicata dal costruttore.",
+          "frequenza": "4 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Riparazione dell'alimentatore",
+          "descrizione": "Sostituzione dell'alimentatore o del caricabatterie guasto con uno compatibile.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico antincendio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; calcolo dell'autonomia di progetto; norme tecniche applicabili.",
+      "parole": "alimentatore incendi; alimentatore antincendio; alimentatore supplementare incendi; batteria centrale incendi; batterie centrale incendi; batterie rivelazione incendi"
+    },
+    {
+      "id": "centrale-evac",
+      "nome": "Centrale di diffusione sonora e amplificatori",
+      "unita": "diffusione-sonora",
+      "descrizione": "Apparecchiatura che gestisce le sorgenti audio, i messaggi preregistrati di allerta ed evacuazione, le zone e le priorità, e amplifica il segnale verso le linee degli altoparlanti. Sorveglia i propri componenti e le linee, segnala i guasti e riceve i comandi dalla centrale di rivelazione incendi.",
+      "uso": "La centrale va controllata ogni giorno: deve indicare il funzionamento normale senza guasti. Volumi, zone e messaggi di emergenza non si modificano senza l'incaricato. L'armadio resta chiuso e ventilato; non si appoggiano oggetti sulle prese d'aria degli amplificatori.",
+      "requisiti": [
+        {
+          "nome": "Diffusione automatica dei messaggi",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Alla ricezione dell'allarme la centrale deve diffondere i messaggi previsti nelle zone stabilite, senza intervento manuale.",
+          "prestazioni": "Si verifica con prove di attivazione dalla centrale incendi e controllo dei messaggi zona per zona.",
+          "livello_minimo": "Messaggi corretti in tutte le zone, secondo la logica di progetto."
+        },
+        {
+          "nome": "Riserva degli amplificatori",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il guasto di un amplificatore non deve lasciare zone senza diffusione dove il progetto prevede la riserva.",
+          "prestazioni": "Si verifica simulando il guasto di un amplificatore e controllando la commutazione sulla riserva.",
+          "livello_minimo": "Commutazione automatica e segnalazione del guasto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Guasto segnalato in centrale", "descrizione": "La centrale indica un guasto di amplificatore, linea, alimentazione o processore." },
+        { "nome": "Surriscaldamento degli amplificatori", "descrizione": "Ventilazione insufficiente o ventole ferme fanno scaldare gli amplificatori." },
+        { "nome": "Messaggio preregistrato errato o assente", "descrizione": "Il messaggio non è quello previsto o non viene riprodotto." },
+        { "nome": "Mancata attivazione da allarme incendio", "descrizione": "La centrale non riceve o non esegue il comando dalla rivelazione d'incendio." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dello stato della centrale",
+          "descrizione": "Controllo che la centrale indichi il funzionamento normale e annotazione dei guasti segnalati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 giorno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Diffusione automatica dei messaggi"],
+          "anomalie": ["Guasto segnalato in centrale"]
+        },
+        {
+          "nome": "Prova del sistema di allarme vocale",
+          "descrizione": "Attivazione dei messaggi di emergenza dalla centrale e da allarme incendio, con verifica in ogni zona, delle priorità e della commutazione sulla riserva.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Diffusione automatica dei messaggi", "Riserva degli amplificatori", "Priorità dei messaggi di emergenza"],
+          "anomalie": ["Messaggio preregistrato errato o assente", "Mancata attivazione da allarme incendio"]
+        },
+        {
+          "nome": "Controllo degli amplificatori e della ventilazione",
+          "descrizione": "Controllo della temperatura, delle ventole, dei collegamenti e della pulizia dell'armadio.",
+          "tipologia": "Controllo",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio",
+          "requisiti": ["Riserva degli amplificatori"],
+          "anomalie": ["Surriscaldamento degli amplificatori"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dell'armadio e delle ventole",
+          "descrizione": "Aspirazione della polvere e pulizia dei filtri e delle ventole, ad apparecchi spenti secondo il costruttore.",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio"
+        },
+        {
+          "nome": "Riparazione o sostituzione dei componenti",
+          "descrizione": "Sostituzione di amplificatori, schede o unità guaste con componenti compatibili e prova finale.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico audio"
+        },
+        {
+          "nome": "Aggiornamento dei messaggi e delle zone",
+          "descrizione": "Modifica dei messaggi preregistrati e delle zone dopo variazioni dei locali o delle procedure di emergenza.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; piano di emergenza; norme tecniche applicabili.",
+      "parole": "evac; centrale evac; sistema di allarme vocale; allarme vocale; centrale di diffusione sonora; diffusione sonora; amplificator; matrice audio"
+    },
+    {
+      "id": "altoparlanti",
+      "nome": "Altoparlanti e diffusori",
+      "unita": "diffusione-sonora",
+      "descrizione": "Diffusori da incasso, da parete, a proiettore o a tromba che riproducono i messaggi e gli annunci nelle zone servite; quelli per l'emergenza hanno parti resistenti al calore e morsettiere che mantengono la linea anche se il diffusore si guasta.",
+      "uso": "I diffusori non vanno coperti, spostati né orientati diversamente; nei controsoffitti non si appoggiano pannelli o materiali sopra di essi. I regolatori di volume locali si usano solo per gli annunci di servizio: l'emergenza li scavalca.",
+      "requisiti": [
+        {
+          "nome": "Resa sonora dei diffusori",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Ogni diffusore deve riprodurre il segnale senza distorsioni, vibrazioni o ronzii, con la potenza impostata.",
+          "prestazioni": "Si verifica con prove di ascolto zona per zona ed eventuali misure.",
+          "livello_minimo": "Tutti i diffusori funzionanti con la presa di potenza di progetto."
+        },
+        {
+          "nome": "Fissaggio sicuro",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I diffusori devono essere fissati in modo da non cadere, anche in caso di incendio.",
+          "prestazioni": "Si controllano a vista i fissaggi e le staffe.",
+          "livello_minimo": "Fissaggi integri secondo le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Diffusore muto", "descrizione": "Il diffusore non emette suono per guasto o collegamento interrotto." },
+        { "nome": "Suono distorto o gracchiante", "descrizione": "Membrana o trasformatore danneggiati alterano il suono." },
+        { "nome": "Diffusore coperto o spostato", "descrizione": "Il diffusore è schermato da arredi o orientato in modo diverso dal progetto." },
+        { "nome": "Fissaggio allentato", "descrizione": "Staffe o molle di fissaggio allentate o rotte." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei diffusori",
+          "descrizione": "Controllo che i diffusori siano integri, fissati e non coperti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Fissaggio sicuro"],
+          "anomalie": ["Diffusore coperto o spostato", "Fissaggio allentato"]
+        },
+        {
+          "nome": "Prova di ascolto",
+          "descrizione": "Diffusione di un messaggio di prova in ogni zona e ascolto di ciascun diffusore, valutando livello e intelligibilità.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Resa sonora dei diffusori", "Intelligibilità dei messaggi"],
+          "anomalie": ["Diffusore muto", "Suono distorto o gracchiante"]
+        },
+        {
+          "nome": "Misura dell'intelligibilità",
+          "descrizione": "Misura strumentale dell'intelligibilità e del livello sonoro nelle zone campione, dopo modifiche degli ambienti o in caso di dubbio.",
+          "tipologia": "Misura",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio",
+          "requisiti": ["Intelligibilità dei messaggi"],
+          "anomalie": ["Suono distorto o gracchiante", "Diffusore coperto o spostato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei diffusori guasti",
+          "descrizione": "Sostituzione con diffusori di caratteristiche uguali e regolazione della stessa presa di potenza.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio"
+        },
+        {
+          "nome": "Ripristino dei fissaggi",
+          "descrizione": "Serraggio o sostituzione di staffe e molle di fissaggio.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "altoparlant; diffusore acustic; diffusori acustic; diffusore sonor; proiettore di suono; proiettore acustic; tromba esponenzial; cassa acustic"
+    },
+    {
+      "id": "microfoni",
+      "nome": "Basi microfoniche e postazioni di emergenza",
+      "unita": "diffusione-sonora",
+      "descrizione": "Basi microfoniche per gli annunci di servizio e postazioni microfoniche di emergenza, con selezione delle zone, tasti per i messaggi preregistrati e indicazioni di stato, che permettono al personale incaricato di dare istruzioni vocali durante l'evacuazione.",
+      "uso": "La postazione di emergenza è usata solo dal personale incaricato e addestrato, secondo il piano di emergenza. Va tenuta pulita, libera e protetta dagli usi impropri. Si parla a breve distanza dal microfono, con frasi semplici, dopo aver scelto le zone.",
+      "requisiti": [
+        {
+          "nome": "Disponibilità della postazione di emergenza",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "La postazione deve essere accessibile al personale incaricato e funzionante in ogni momento.",
+          "prestazioni": "Si verifica con prove di annuncio e con il controllo delle segnalazioni di guasto del microfono e del collegamento.",
+          "livello_minimo": "Annuncio possibile in tutte le zone, con priorità sugli annunci di servizio."
+        },
+        {
+          "nome": "Qualità della ripresa microfonica",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La voce deve essere ripresa senza rumori, fruscii o interruzioni.",
+          "prestazioni": "Si verifica con annunci di prova e ascolto nelle zone.",
+          "livello_minimo": "Voce chiara e comprensibile."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Microfono muto o con fruscii", "descrizione": "Capsula o cavo danneggiati impediscono una ripresa chiara." },
+        { "nome": "Tasti o indicatori non funzionanti", "descrizione": "I tasti delle zone o le spie non rispondono." },
+        { "nome": "Collegamento interrotto", "descrizione": "La postazione non comunica con la centrale e la centrale segnala il guasto." },
+        { "nome": "Postazione non accessibile", "descrizione": "La postazione è chiusa, ostruita o in un locale non raggiungibile in emergenza." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della postazione",
+          "descrizione": "Controllo che la postazione sia accessibile, integra e senza segnalazioni di guasto.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Disponibilità della postazione di emergenza"],
+          "anomalie": ["Postazione non accessibile", "Tasti o indicatori non funzionanti"]
+        },
+        {
+          "nome": "Prova di annuncio",
+          "descrizione": "Annuncio di prova in ogni zona, verifica della priorità sugli annunci di servizio e dei messaggi preregistrati richiamabili dalla postazione.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Qualità della ripresa microfonica", "Priorità dei messaggi di emergenza"],
+          "anomalie": ["Microfono muto o con fruscii", "Collegamento interrotto"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione del microfono o della postazione",
+          "descrizione": "Sostituzione della capsula, del cavo o della postazione guasta con componenti compatibili.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio"
+        },
+        {
+          "nome": "Pulizia della postazione",
+          "descrizione": "Pulizia della griglia del microfono e dei tasti con prodotti non aggressivi.",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; piano di emergenza; norme tecniche applicabili.",
+      "parole": "microfon; base microfonic; basi microfonic; postazione microfonic; microfono di emergenza; consolle microfonic"
+    },
+    {
+      "id": "linee-diffusori",
+      "nome": "Linee degli altoparlanti e loro supervisione",
+      "unita": "diffusione-sonora",
+      "descrizione": "Linee che collegano gli amplificatori ai diffusori, realizzate con cavi resistenti al fuoco dove servono all'emergenza, eventualmente in doppia linea alternata per zona, con dispositivi di fine linea o di misura dell'impedenza per la supervisione.",
+      "uso": "Sulle linee degli altoparlanti non si aggiungono diffusori o derivazioni senza verificare la potenza degli amplificatori e la supervisione. Le linee non si interrompono durante i lavori senza avvertire il responsabile.",
+      "requisiti": [
+        {
+          "nome": "Supervisione delle linee",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Interruzioni, cortocircuiti e dispersioni verso terra delle linee devono essere segnalati dalla centrale.",
+          "prestazioni": "Si verifica simulando l'interruzione e il cortocircuito e controllando la segnalazione; si confronta l'impedenza misurata con quella di riferimento.",
+          "livello_minimo": "Segnalazione di ogni guasto di linea; impedenza entro le tolleranze stabilite."
+        },
+        {
+          "nome": "Integrità delle linee in caso d'incendio",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le linee di emergenza devono mantenere il servizio per il tempo previsto anche se esposte al fuoco.",
+          "prestazioni": "Cavi, fissaggi e giunzioni del tipo resistente al fuoco previsto dal progetto; si controllano a vista nei tratti accessibili.",
+          "livello_minimo": "Cavi, fissaggi e giunzioni conformi al progetto e alle norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Linea interrotta", "descrizione": "Un tratto di linea è interrotto e i diffusori a valle sono muti." },
+        { "nome": "Cortocircuito o dispersione verso terra", "descrizione": "La linea è in cortocircuito o isolata male verso terra." },
+        { "nome": "Impedenza variata", "descrizione": "L'impedenza della linea differisce da quella di riferimento per diffusori aggiunti, tolti o guasti." },
+        { "nome": "Fissaggi o giunzioni non resistenti al fuoco", "descrizione": "Tratti modificati con fascette, cassette o morsetti non adatti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Prova della supervisione",
+          "descrizione": "Simulazione di interruzione e cortocircuito sulle linee e verifica delle segnalazioni in centrale.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": ["Supervisione delle linee"],
+          "anomalie": ["Linea interrotta", "Cortocircuito o dispersione verso terra"]
+        },
+        {
+          "nome": "Misura di impedenza e isolamento",
+          "descrizione": "Misura dell'impedenza di ogni linea e della resistenza di isolamento verso terra, con confronto dei valori di riferimento.",
+          "tipologia": "Misura",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio",
+          "requisiti": ["Supervisione delle linee"],
+          "anomalie": ["Impedenza variata", "Cortocircuito o dispersione verso terra"]
+        },
+        {
+          "nome": "Controllo a vista delle linee",
+          "descrizione": "Controllo nei tratti accessibili di cavi, fissaggi e cassette di giunzione.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Elettricista",
+          "requisiti": ["Integrità delle linee in caso d'incendio"],
+          "anomalie": ["Fissaggi o giunzioni non resistenti al fuoco"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Riparazione delle linee",
+          "descrizione": "Ricerca del guasto e ripristino della linea con cavi, giunzioni e fissaggi dello stesso tipo resistente al fuoco.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Elettricista"
+        },
+        {
+          "nome": "Aggiornamento dei valori di riferimento",
+          "descrizione": "Nuova taratura della supervisione dopo modifiche delle linee o dei diffusori.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico audio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "linea altoparlant; linee altoparlant; linea dei diffusori; linee dei diffusori; linea di diffusione sonora; linee di diffusione sonora; fine linea evac"
+    },
+    {
+      "id": "centrale-antintrusione",
+      "nome": "Centrale antintrusione",
+      "unita": "antintrusione",
+      "descrizione": "Apparecchiatura che alimenta e sorveglia i rivelatori, gestisce le aree e le zone, riconosce allarmi, manomissioni e guasti, attiva le sirene e il comunicatore e registra gli eventi. È alloggiata in un contenitore protetto contro l'apertura e lo strappo.",
+      "uso": "La centrale si gestisce dalle tastiere e dagli inseritori; il contenitore resta chiuso. Codici e chiavi sono personali e non si cedono; quando una persona non è più autorizzata il suo codice va cancellato. Le esclusioni di zone si fanno solo quando servono e si annullano appena possibile.",
+      "requisiti": [
+        {
+          "nome": "Gestione corretta di allarmi e guasti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La centrale deve riconoscere allarmi, manomissioni e guasti di ogni zona e attivare le uscite previste.",
+          "prestazioni": "Si verifica con prove di allarme e manomissione zona per zona e con la lettura della memoria eventi.",
+          "livello_minimo": "Tutte le zone e le uscite funzionanti secondo la programmazione di progetto."
+        },
+        {
+          "nome": "Riservatezza dei codici",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I codici di utente e di installatore devono essere personali, non banali e aggiornati.",
+          "prestazioni": "Si cambiano i codici predefiniti all'avvio e si cancellano quelli delle persone non più autorizzate.",
+          "livello_minimo": "Nessun codice predefinito attivo e nessun codice di persone non autorizzate."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Segnalazione di guasto o manomissione", "descrizione": "La centrale indica guasti di linea, alimentazione o manomissione di un componente." },
+        { "nome": "Zone escluse dimenticate", "descrizione": "Zone escluse e mai reinserite lasciano aree senza protezione." },
+        { "nome": "Batteria della centrale esaurita", "descrizione": "La batteria non garantisce il funzionamento in mancanza di rete." },
+        { "nome": "Codici non aggiornati", "descrizione": "Restano attivi codici predefiniti o di persone non più autorizzate." },
+        { "nome": "Orologio e memoria eventi errati", "descrizione": "Data e ora sbagliate rendono inutilizzabile la memoria eventi." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle segnalazioni in tastiera",
+          "descrizione": "Controllo ad ogni inserimento che non ci siano guasti, manomissioni o zone escluse segnalati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Gestione corretta di allarmi e guasti"],
+          "anomalie": ["Segnalazione di guasto o manomissione", "Zone escluse dimenticate"]
+        },
+        {
+          "nome": "Verifica periodica della centrale",
+          "descrizione": "Prova di allarme e manomissione di ogni zona, controllo delle uscite, della memoria eventi, dell'orologio e dell'alimentazione con misura della batteria.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Gestione corretta di allarmi e guasti", "Affidabilità della protezione antintrusione", "Protezione contro la manomissione"],
+          "anomalie": ["Batteria della centrale esaurita", "Orologio e memoria eventi errati", "Segnalazione di guasto o manomissione"]
+        },
+        {
+          "nome": "Revisione dei codici",
+          "descrizione": "Controllo dell'elenco dei codici e delle chiavi attivi con il responsabile, cancellando quelli non più necessari.",
+          "tipologia": "Controllo",
+          "frequenza": "1 anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Riservatezza dei codici"],
+          "anomalie": ["Codici non aggiornati"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione della batteria",
+          "descrizione": "Sostituzione della batteria della centrale con una di tipo e capacità uguali, annotando la data.",
+          "frequenza": "4 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Riprogrammazione e aggiornamento",
+          "descrizione": "Modifica della programmazione dopo variazioni dei locali e aggiornamento del programma interno quando il costruttore lo rende disponibile per correggere difetti di sicurezza.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Riparazione della centrale",
+          "descrizione": "Sostituzione di schede o componenti guasti con ricambi compatibili.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "centrale antintrusion; centrale antifurto; centrale d'allarme; centrale di allarme intrusion; antintrusion; antifurto"
+    },
+    {
+      "id": "rivelatori-intrusione",
+      "nome": "Rivelatori volumetrici e perimetrali",
+      "unita": "antintrusione",
+      "descrizione": "Rivelatori che segnalano la presenza o il passaggio di persone: volumetrici a infrarossi passivi, a microonde o a doppia tecnologia all'interno, barriere a infrarossi attive e rivelatori per esterno lungo il perimetro, rivelatori di rottura vetri e di vibrazione.",
+      "uso": "Davanti ai rivelatori non si collocano arredi, tende, scaffali o oggetti che ne limitino la visuale; non si spostano né si orientano diversamente. Fonti di calore, ventilatori e animali nell'area protetta possono causare falsi allarmi: le variazioni vanno segnalate al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Portata e copertura di rivelazione",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni rivelatore deve coprire l'area prevista e segnalare il passaggio di una persona in tutto il campo.",
+          "prestazioni": "Si verifica con la prova di camminata in modalità di prova, controllando l'intervento ai limiti del campo.",
+          "livello_minimo": "Intervento in tutta l'area di progetto, secondo le istruzioni del costruttore."
+        },
+        {
+          "nome": "Immunità ai falsi allarmi",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I rivelatori non devono intervenire per cause diverse dall'intrusione.",
+          "prestazioni": "Si ottiene con la scelta del tipo adatto all'ambiente e la regolazione della sensibilità; si verifica dalla memoria eventi.",
+          "livello_minimo": "Nessun falso allarme ripetuto dallo stesso rivelatore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Campo di rivelazione ostruito", "descrizione": "Arredi o oggetti limitano la visuale del rivelatore." },
+        { "nome": "Falsi allarmi ripetuti", "descrizione": "Allarmi senza intrusione dovuti a calore, correnti d'aria, animali, vegetazione o insetti." },
+        { "nome": "Rivelatore disorientato o staccato", "descrizione": "Il rivelatore è stato urtato, spostato o la staffa si è allentata." },
+        { "nome": "Mancata rivelazione", "descrizione": "Il rivelatore non interviene alla prova di camminata." },
+        { "nome": "Ottiche sporche o accecate", "descrizione": "Lenti o finestre coperte da polvere, ragnatele o materiali estranei." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei rivelatori",
+          "descrizione": "Controllo che i rivelatori siano integri, orientati come prima e non ostacolati da arredi o oggetti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Portata e copertura di rivelazione"],
+          "anomalie": ["Campo di rivelazione ostruito", "Rivelatore disorientato o staccato"]
+        },
+        {
+          "nome": "Prova di camminata",
+          "descrizione": "Prova di ogni rivelatore in modalità di prova attraversando l'area protetta, con controllo della segnalazione in centrale e della funzione di antiaccecamento dove presente.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Portata e copertura di rivelazione", "Affidabilità della protezione antintrusione", "Protezione contro la manomissione"],
+          "anomalie": ["Mancata rivelazione", "Ottiche sporche o accecate"]
+        },
+        {
+          "nome": "Analisi degli allarmi impropri",
+          "descrizione": "Esame della memoria eventi per individuare i rivelatori con falsi allarmi e le loro cause.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Immunità ai falsi allarmi"],
+          "anomalie": ["Falsi allarmi ripetuti"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e riorientamento",
+          "descrizione": "Pulizia delle ottiche, riorientamento e regolazione della sensibilità secondo il costruttore; taglio della vegetazione davanti ai rivelatori esterni.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Sostituzione dei rivelatori",
+          "descrizione": "Sostituzione dei rivelatori guasti o non adatti con altri di grado di sicurezza uguale o superiore.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili.",
+      "parole": "rivelatore volumetric; rivelatori volumetric; rivelatore infrarossi; rivelatore a infrarossi; doppia tecnologia; rivelatore a doppia tecnologia; barriera a infrarossi; barriera perimetral; rivelatore perimetral; rivelatore di vibrazion; rivelatore rottura vetri; pir"
+    },
+    {
+      "id": "contatti-magnetici",
+      "nome": "Contatti magnetici e sensori sulle aperture",
+      "unita": "antintrusione",
+      "descrizione": "Contatti formati da un magnete e da un elemento sensibile montati su porte, finestre, portoni e tapparelle, che segnalano l'apertura; comprendono i contatti per tapparelle e a fune e quelli per montaggio a pavimento sui portoni.",
+      "uso": "Porte e finestre protette vanno chiuse bene prima dell'inserimento; la centrale segnala quelle rimaste aperte. Non si urtano né si staccano magnete e contatto; dopo lavori agli infissi va chiesta la verifica del manutentore.",
+      "requisiti": [
+        {
+          "nome": "Segnalazione dell'apertura",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Ogni apertura protetta deve essere segnalata appena l'anta si scosta dalla posizione di chiusura.",
+          "prestazioni": "Si verifica aprendo ogni anta e controllando la segnalazione in centrale.",
+          "livello_minimo": "Segnalazione di tutte le aperture con lo scostamento previsto dal costruttore."
+        },
+        {
+          "nome": "Allineamento fra magnete e contatto",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Magnete e contatto devono restare allineati e alla distanza corretta nel tempo.",
+          "prestazioni": "Si controllano a vista fissaggi e allineamento e si regolano dopo gli assestamenti degli infissi.",
+          "livello_minimo": "Distanza entro i limiti indicati dal costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Contatto staccato o disallineato", "descrizione": "Magnete o contatto si sono staccati o spostati e l'apertura risulta sempre aperta o sempre chiusa." },
+        { "nome": "Apertura non segnalata", "descrizione": "L'anta si apre senza che la centrale lo rilevi." },
+        { "nome": "Cavo di collegamento danneggiato", "descrizione": "Il cavo nel tratto fra infisso e muro è schiacciato o tagliato." },
+        { "nome": "Contatto aggirato con un magnete esterno", "descrizione": "Il contatto può essere ingannato con un magnete perché non è del tipo protetto previsto." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle aperture prima dell'inserimento",
+          "descrizione": "Controllo in tastiera che nessuna apertura risulti aperta e che le ante chiudano bene.",
+          "tipologia": "Controllo",
+          "frequenza": "1 settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Segnalazione dell'apertura"],
+          "anomalie": ["Contatto staccato o disallineato"]
+        },
+        {
+          "nome": "Prova dei contatti",
+          "descrizione": "Apertura di ogni anta protetta con verifica della segnalazione e controllo dei fissaggi, dei cavi e dell'allineamento.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Segnalazione dell'apertura", "Allineamento fra magnete e contatto", "Protezione contro la manomissione"],
+          "anomalie": ["Apertura non segnalata", "Cavo di collegamento danneggiato", "Contatto aggirato con un magnete esterno"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Riallineamento dei contatti",
+          "descrizione": "Riposizionamento e fissaggio di magnete e contatto dopo assestamenti o lavori sugli infissi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Sostituzione dei contatti guasti",
+          "descrizione": "Sostituzione con contatti dello stesso grado di sicurezza e prova finale.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "contatto magnetic; contatti magnetic; contatto reed; contatto per tapparell; contatto tapparell; contatto a fune; contatto a pavimento"
+    },
+    {
+      "id": "sirene",
+      "nome": "Sirene interne ed esterne",
+      "unita": "antintrusione",
+      "descrizione": "Dispositivi acustici e luminosi che segnalano l'allarme antintrusione: sirene interne e sirene esterne autoalimentate, con batteria propria, lampeggiante e protezione contro l'apertura, la rimozione e la schiumatura.",
+      "uso": "Le sirene esterne non vanno coperte né raggiunte da rami, insegne o ponteggi; durante i lavori in facciata si avverte il manutentore. Una sirena che suona senza motivo va segnalata: non si interrompe staccando l'alimentazione.",
+      "requisiti": [
+        {
+          "nome": "Segnalazione acustica e luminosa",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La sirena deve attivarsi in allarme con il livello sonoro e il lampeggio previsti, per il tempo programmato.",
+          "prestazioni": "Si verifica con prove di attivazione da centrale.",
+          "livello_minimo": "Attivazione corretta, durata entro i limiti di programmazione e delle regole locali sui rumori."
+        },
+        {
+          "nome": "Autonomia della sirena esterna",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La sirena esterna deve suonare anche se il collegamento con la centrale viene tagliato.",
+          "prestazioni": "Si verifica simulando il taglio del collegamento e misurando la batteria interna.",
+          "livello_minimo": "Attivazione al taglio della linea con batteria efficiente."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Sirena muta", "descrizione": "La sirena non suona per guasto o batteria esaurita." },
+        { "nome": "Batteria della sirena esaurita", "descrizione": "La batteria interna non garantisce l'autonomia." },
+        { "nome": "Involucro danneggiato o infiltrazioni", "descrizione": "Coperchio rotto, guarnizioni rovinate o acqua all'interno." },
+        { "nome": "Lampeggiante non funzionante", "descrizione": "La luce di segnalazione non si accende." },
+        { "nome": "Attivazioni senza causa", "descrizione": "La sirena suona senza allarme per guasto o manomissione." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista delle sirene",
+          "descrizione": "Controllo che le sirene siano integre, al loro posto e non coperte.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Segnalazione acustica e luminosa"],
+          "anomalie": ["Involucro danneggiato o infiltrazioni"]
+        },
+        {
+          "nome": "Prova delle sirene",
+          "descrizione": "Attivazione delle sirene da centrale, prova del lampeggiante, simulazione del taglio della linea e misura della batteria interna.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Segnalazione acustica e luminosa", "Autonomia della sirena esterna", "Protezione contro la manomissione"],
+          "anomalie": ["Sirena muta", "Batteria della sirena esaurita", "Lampeggiante non funzionante", "Attivazioni senza causa"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione della batteria della sirena",
+          "descrizione": "Sostituzione della batteria interna con una di tipo uguale, annotando la data.",
+          "frequenza": "4 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Riparazione o sostituzione della sirena",
+          "descrizione": "Ripristino delle guarnizioni e dell'involucro o sostituzione della sirena guasta.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "sirena; sirene; sirena esterna; sirena interna; sirena autoalimentat; sirena antintrusion; lampeggiante antintrusion"
+    },
+    {
+      "id": "organi-comando",
+      "nome": "Tastiere, lettori e inseritori",
+      "unita": "antintrusione",
+      "descrizione": "Dispositivi con cui gli utenti inseriscono e disinseriscono l'impianto e ne leggono lo stato: tastiere con display, lettori di chiavi elettroniche o di prossimità, inseritori, telecomandi e applicazioni di comando a distanza.",
+      "uso": "Si inserisce e si disinserisce solo con il proprio codice o la propria chiave; codici, chiavi e telecomandi smarriti vanno segnalati subito perché siano cancellati. Prima di uscire si legge il display per controllare che tutte le zone siano chiuse. Le tastiere si puliscono con un panno appena umido.",
+      "requisiti": [
+        {
+          "nome": "Comando affidabile dell'impianto",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Gli organi di comando devono permettere l'inserimento e il disinserimento delle aree previste e mostrare chiaramente lo stato dell'impianto.",
+          "prestazioni": "Si verifica con prove di inserimento e disinserimento da ogni organo di comando.",
+          "livello_minimo": "Comando e indicazioni funzionanti su tutti i dispositivi."
+        },
+        {
+          "nome": "Protezione contro l'uso non autorizzato",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli organi di comando devono respingere codici e chiavi non validi e bloccarsi dopo tentativi ripetuti.",
+          "prestazioni": "Si verifica inserendo codici errati e chiavi non abilitate.",
+          "livello_minimo": "Rifiuto e segnalazione dei tentativi non validi secondo le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Tasti o display non funzionanti", "descrizione": "Tasti consumati, display illeggibile o retroilluminazione spenta." },
+        { "nome": "Chiave o tessera non riconosciuta", "descrizione": "Il lettore non legge chiavi o tessere valide." },
+        { "nome": "Chiavi o telecomandi smarriti non cancellati", "descrizione": "Dispositivi persi restano abilitati." },
+        { "nome": "Batteria del telecomando scarica", "descrizione": "Il telecomando non funziona o funziona solo da vicino." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del funzionamento delle tastiere",
+          "descrizione": "Controllo durante l'uso quotidiano che tasti, display e lettori rispondano correttamente; le anomalie si segnalano al manutentore.",
+          "tipologia": "Controllo",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Comando affidabile dell'impianto"],
+          "anomalie": ["Tasti o display non funzionanti", "Chiave o tessera non riconosciuta", "Batteria del telecomando scarica"]
+        },
+        {
+          "nome": "Prova degli organi di comando",
+          "descrizione": "Prova di inserimento e disinserimento da ogni dispositivo, prova con codici e chiavi non validi e controllo dell'elenco delle chiavi abilitate.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Comando affidabile dell'impianto", "Protezione contro l'uso non autorizzato", "Protezione contro la manomissione"],
+          "anomalie": ["Chiavi o telecomandi smarriti non cancellati", "Chiave o tessera non riconosciuta"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione delle batterie dei telecomandi",
+          "descrizione": "Sostituzione delle pile dei telecomandi con altre dello stesso tipo.",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione di tastiere e lettori",
+          "descrizione": "Sostituzione dei dispositivi guasti con altri compatibili e riprogrammazione.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; manuale d'uso dell'impianto.",
+      "parole": "tastiera antintrusion; tastiera allarme; tastiera dell'allarme; inseritor; chiave elettronica; lettore di chiavi; telecomando antintrusion"
+    },
+    {
+      "id": "combinatore",
+      "nome": "Comunicatore e combinatore telefonico",
+      "unita": "antintrusione",
+      "descrizione": "Dispositivo che trasmette allarmi, manomissioni e guasti ai numeri programmati o a una centrale di ricezione, con messaggi vocali, testuali o digitali, sulla rete telefonica mobile, fissa o dati; può avere più vie di trasmissione con controllo reciproco.",
+      "uso": "I numeri e i destinatari degli avvisi vanno tenuti aggiornati. Se si usa una scheda telefonica prepagata va controllato il credito e la scadenza. Gli avvisi di guasto della comunicazione vanno segnalati subito al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Trasmissione degli allarmi a distanza",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Ogni allarme deve raggiungere i destinatari programmati entro tempi brevi, anche se una via di trasmissione è fuori servizio.",
+          "prestazioni": "Si verifica con chiamate e trasmissioni di prova su ogni via e con i test periodici automatici verso il destinatario.",
+          "livello_minimo": "Ricezione degli avvisi di prova da tutti i destinatari e su tutte le vie previste."
+        },
+        {
+          "nome": "Sicurezza della comunicazione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il collegamento verso l'esterno non deve permettere accessi non autorizzati all'impianto.",
+          "prestazioni": "Password predefinite cambiate, accessi remoti limitati e programma interno aggiornato quando il costruttore corregge difetti di sicurezza.",
+          "livello_minimo": "Nessuna credenziale predefinita e nessuna vulnerabilità nota non corretta."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Mancata trasmissione", "descrizione": "L'allarme non arriva ai destinatari per guasto, mancanza di copertura o di linea." },
+        { "nome": "Numeri non aggiornati", "descrizione": "I destinatari programmati non sono più corretti." },
+        { "nome": "Scheda telefonica scaduta o senza credito", "descrizione": "La via mobile non è più disponibile." },
+        { "nome": "Antenna danneggiata o segnale debole", "descrizione": "Il segnale ricevuto è insufficiente per una trasmissione affidabile." },
+        { "nome": "Credenziali o programma non aggiornati", "descrizione": "Restano password predefinite o versioni con difetti di sicurezza noti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Chiamata di prova",
+          "descrizione": "Invio di un avviso di prova e conferma della ricezione da parte dei destinatari, controllando anche credito e scadenza della scheda.",
+          "tipologia": "Prova",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Trasmissione degli allarmi a distanza"],
+          "anomalie": ["Mancata trasmissione", "Numeri non aggiornati", "Scheda telefonica scaduta o senza credito"]
+        },
+        {
+          "nome": "Verifica del comunicatore",
+          "descrizione": "Prova di trasmissione su tutte le vie, misura del livello del segnale, controllo dei destinatari, delle credenziali e della versione del programma interno.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Trasmissione degli allarmi a distanza", "Sicurezza della comunicazione"],
+          "anomalie": ["Antenna danneggiata o segnale debole", "Credenziali o programma non aggiornati", "Mancata trasmissione"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Aggiornamento dei destinatari",
+          "descrizione": "Modifica dei numeri e dei destinatari degli avvisi su richiesta del responsabile.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Aggiornamento del programma interno",
+          "descrizione": "Installazione degli aggiornamenti di sicurezza resi disponibili dal costruttore, con prova di trasmissione finale.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Sostituzione del comunicatore o dell'antenna",
+          "descrizione": "Sostituzione dei componenti guasti o riposizionamento dell'antenna per migliorare il segnale.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; contratto con l'eventuale centrale di ricezione.",
+      "parole": "combinator; combinatore telefonic; comunicatore di allarme; comunicatore antintrusion; comunicatore ip; trasmettitore di allarm"
+    },
+    {
+      "id": "lettori-accessi",
+      "nome": "Lettori di badge e tastiere di accesso",
+      "unita": "controllo-accessi",
+      "descrizione": "Dispositivi installati presso porte e varchi che leggono tessere, chiavi di prossimità, codici o caratteristiche biometriche e trasmettono la richiesta di passaggio all'unità di controllo; segnalano con luci e suoni l'esito.",
+      "uso": "Si avvicina la tessera al lettore o si digita il proprio codice e si passa solo dopo il segnale di consenso, senza far passare altre persone con la propria tessera. Tessere smarrite vanno segnalate subito perché siano disabilitate. I lettori non vanno colpiti né puliti con prodotti aggressivi.",
+      "requisiti": [
+        {
+          "nome": "Lettura affidabile delle credenziali",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il lettore deve riconoscere al primo tentativo le credenziali valide e respingere quelle non valide.",
+          "prestazioni": "Si verifica con prove di lettura con tessere abilitate e non abilitate.",
+          "livello_minimo": "Lettura corretta entro la distanza indicata dal costruttore."
+        },
+        {
+          "nome": "Resistenza agli agenti esterni e agli urti",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I lettori installati all'esterno o in zone di passaggio devono resistere a pioggia, polvere e urti.",
+          "prestazioni": "Grado di protezione e resistenza meccanica di progetto; si controllano a vista involucro e guarnizioni.",
+          "livello_minimo": "Involucro integro con il grado di protezione di progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Tessera valida non letta", "descrizione": "Il lettore non riconosce tessere o codici abilitati." },
+        { "nome": "Lettore danneggiato o manomesso", "descrizione": "Involucro rotto, segni di scasso o dispositivi estranei applicati." },
+        { "nome": "Segnalazioni luminose o acustiche assenti", "descrizione": "Il lettore non indica l'esito della lettura." },
+        { "nome": "Infiltrazioni d'acqua", "descrizione": "Acqua o condensa all'interno del lettore esterno." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei lettori",
+          "descrizione": "Controllo che i lettori siano integri, senza segni di manomissione, e segnalazione delle difficoltà di lettura.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Resistenza agli agenti esterni e agli urti"],
+          "anomalie": ["Lettore danneggiato o manomesso", "Segnalazioni luminose o acustiche assenti"]
+        },
+        {
+          "nome": "Prova dei lettori",
+          "descrizione": "Prova di lettura con tessere abilitate e non abilitate, controllo delle segnalazioni, della comunicazione con l'unità di controllo e delle guarnizioni.",
+          "tipologia": "Prova",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Lettura affidabile delle credenziali", "Resistenza agli agenti esterni e agli urti"],
+          "anomalie": ["Tessera valida non letta", "Infiltrazioni d'acqua"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei lettori",
+          "descrizione": "Pulizia della superficie dei lettori e delle tastiere con panno umido e detergente neutro.",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione dei lettori guasti",
+          "descrizione": "Sostituzione con lettori compatibili con le credenziali in uso e prova finale.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "lettore di badge; lettore badge; lettore di prossimita; lettore rfid; lettore biometric; tastiera di accesso; tastiera controllo accessi; lettore controllo accessi"
+    },
+    {
+      "id": "elettroserrature",
+      "nome": "Serrature elettriche, elettromagneti e incontri elettrici",
+      "unita": "controllo-accessi",
+      "descrizione": "Dispositivi che bloccano e sbloccano porte e cancelli su comando dell'unità di controllo: serrature elettriche e motorizzate, incontri elettrici, elettromagneti di blocco, con eventuali contatti di stato porta e pulsanti di uscita e di sblocco di emergenza.",
+      "uso": "Le porte si aprono solo dopo il consenso e si richiudono dopo il passaggio; non si bloccano aperte con oggetti né si forzano. Il pulsante di sblocco di emergenza si usa solo in emergenza e va lasciato visibile e libero. Porte che restano aperte o non si sbloccano vanno segnalate subito.",
+      "requisiti": [
+        {
+          "nome": "Blocco e sblocco regolari",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il dispositivo deve bloccare la porta con la forza prevista e sbloccarla subito al comando.",
+          "prestazioni": "Si verifica con prove di apertura e chiusura e controllando l'allineamento con l'anta.",
+          "livello_minimo": "Funzionamento regolare con le caratteristiche indicate dal costruttore."
+        },
+        {
+          "nome": "Sblocco di emergenza",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Sulle vie d'esodo la porta deve sbloccarsi con il dispositivo di emergenza, in mancanza di alimentazione e su comando dalla rivelazione d'incendio, come previsto dal progetto.",
+          "prestazioni": "Si verifica azionando lo sblocco di emergenza, togliendo tensione e simulando l'allarme incendio.",
+          "livello_minimo": "Sblocco immediato in tutte le condizioni previste dal progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Porta non si sblocca", "descrizione": "Al comando o in emergenza la serratura resta bloccata." },
+        { "nome": "Porta non si blocca", "descrizione": "La serratura non trattiene la porta per guasto o disallineamento." },
+        { "nome": "Disallineamento fra serratura e anta", "descrizione": "Assestamenti dell'infisso impediscono il corretto aggancio." },
+        { "nome": "Pulsante di sblocco di emergenza danneggiato o coperto", "descrizione": "Il dispositivo di emergenza non è visibile, accessibile o funzionante." },
+        { "nome": "Contatto di stato porta guasto", "descrizione": "La porta risulta aperta o chiusa in modo errato." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle porte comandate",
+          "descrizione": "Controllo che le porte si blocchino e si sblocchino regolarmente e che i pulsanti di sblocco di emergenza siano visibili e liberi.",
+          "tipologia": "Controllo",
+          "frequenza": "1 mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Blocco e sblocco regolari"],
+          "anomalie": ["Porta non si blocca", "Pulsante di sblocco di emergenza danneggiato o coperto"]
+        },
+        {
+          "nome": "Prova dello sblocco di emergenza",
+          "descrizione": "Prova del pulsante di sblocco, dello sblocco in mancanza di tensione e su allarme incendio per ogni porta sulle vie d'esodo.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Sblocco di emergenza", "Esodo libero in emergenza"],
+          "anomalie": ["Porta non si sblocca", "Pulsante di sblocco di emergenza danneggiato o coperto"]
+        },
+        {
+          "nome": "Controllo meccanico ed elettrico",
+          "descrizione": "Controllo dell'allineamento, dei fissaggi, della tensione di alimentazione e del contatto di stato porta.",
+          "tipologia": "Verifica",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Blocco e sblocco regolari"],
+          "anomalie": ["Disallineamento fra serratura e anta", "Contatto di stato porta guasto"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Regolazione e lubrificazione",
+          "descrizione": "Riallineamento di serratura e anta, serraggio dei fissaggi e lubrificazione delle parti mobili secondo il costruttore.",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Sostituzione del dispositivo",
+          "descrizione": "Sostituzione della serratura, dell'incontro o dell'elettromagnete guasto con uno di caratteristiche uguali, con prova dello sblocco di emergenza.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; norme tecniche applicabili ai dispositivi per le vie d'esodo.",
+      "parole": "elettroserratur; serratura elettric; serrature elettric; incontro elettric; incontri elettric; elettromagnete di blocco; elettromagnete per port; ventosa elettromagnetic; serratura motorizzat; pulsante di sblocco"
+    },
+    {
+      "id": "unita-accessi",
+      "nome": "Unità di controllo e programma di gestione degli accessi",
+      "unita": "controllo-accessi",
+      "descrizione": "Unità elettroniche che ricevono le richieste dai lettori, decidono il consenso secondo le abilitazioni e le fasce orarie, comandano serrature e varchi e registrano i transiti; il programma di gestione permette di amministrare utenti, tessere, orari e rapporti.",
+      "uso": "Le abilitazioni si gestiscono solo dalle persone incaricate con credenziali personali. Le tessere delle persone che lasciano l'organizzazione si disabilitano subito. I dati dei transiti si consultano solo per gli scopi stabiliti e si conservano per il tempo previsto.",
+      "requisiti": [
+        {
+          "nome": "Funzionamento anche senza collegamento",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le unità di controllo devono continuare a gestire i passaggi anche se il collegamento con il programma di gestione si interrompe, e conservare gli eventi.",
+          "prestazioni": "Si verifica interrompendo il collegamento e provando i passaggi, poi controllando lo scarico degli eventi al ripristino.",
+          "livello_minimo": "Passaggi gestiti e nessun evento perso."
+        },
+        {
+          "nome": "Abilitazioni aggiornate",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Le abilitazioni devono corrispondere alle persone effettivamente autorizzate.",
+          "prestazioni": "Revisione periodica dell'elenco con il responsabile e disabilitazione delle tessere non più necessarie.",
+          "livello_minimo": "Nessuna tessera abilitata per persone non autorizzate."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Unità non in comunicazione", "descrizione": "L'unità di controllo non comunica con il programma di gestione." },
+        { "nome": "Abilitazioni non aggiornate", "descrizione": "Restano attive tessere di persone non più autorizzate." },
+        { "nome": "Batteria tampone esaurita", "descrizione": "L'unità non funziona o perde data e ora in mancanza di rete." },
+        { "nome": "Copie di sicurezza mancanti", "descrizione": "Il database del programma non viene salvato." },
+        { "nome": "Programma non aggiornato", "descrizione": "Il programma o il sistema che lo ospita hanno difetti di sicurezza noti non corretti." }
+      ],
+      "controlli": [
+        {
+          "nome": "Revisione delle abilitazioni",
+          "descrizione": "Controllo con il responsabile dell'elenco delle tessere attive e disabilitazione di quelle non più necessarie.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Abilitazioni aggiornate", "Riservatezza dei dati dei transiti"],
+          "anomalie": ["Abilitazioni non aggiornate"]
+        },
+        {
+          "nome": "Verifica delle unità di controllo",
+          "descrizione": "Controllo della comunicazione, delle segnalazioni di guasto, della batteria tampone, della data e ora e prova di funzionamento senza collegamento.",
+          "tipologia": "Verifica",
+          "frequenza": "1 anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Funzionamento anche senza collegamento"],
+          "anomalie": ["Unità non in comunicazione", "Batteria tampone esaurita"]
+        },
+        {
+          "nome": "Controllo del programma di gestione",
+          "descrizione": "Controllo delle copie di sicurezza, dei tempi di conservazione dei dati, degli accessi degli operatori e degli aggiornamenti di sicurezza disponibili.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Riservatezza dei dati dei transiti"],
+          "anomalie": ["Copie di sicurezza mancanti", "Programma non aggiornato"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Aggiornamento del programma e delle unità",
+          "descrizione": "Installazione degli aggiornamenti di sicurezza del programma e del programma interno delle unità, previa copia di sicurezza.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Sostituzione della batteria tampone",
+          "descrizione": "Sostituzione della batteria delle unità di controllo con una di tipo uguale.",
+          "frequenza": "4 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Riparazione delle unità",
+          "descrizione": "Sostituzione delle unità o delle schede guaste e ricaricamento della configurazione.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; regole dell'organizzazione sulla protezione dei dati personali.",
+      "parole": "controllo accessi; controllo degli accessi; unita di controllo accessi; centrale controllo accessi; controller accessi; programma di gestione accessi; software controllo accessi"
+    },
+    {
+      "id": "tornelli",
+      "nome": "Tornelli, varchi e sbarre motorizzate",
+      "unita": "controllo-accessi",
+      "descrizione": "Dispositivi motorizzati che regolano il passaggio di persone o veicoli dopo il consenso del controllo accessi: tornelli a tripode e a tutta altezza, varchi a battente o scorrevoli, porte girevoli di sicurezza e sbarre per veicoli, con sensori di presenza e dispositivi di sicurezza contro lo schiacciamento.",
+      "uso": "Si passa una persona alla volta, dopo il consenso, senza spingere né forzare le ante o i bracci; bambini e oggetti ingombranti passano dal varco dedicato. Sotto le sbarre si transita solo con la sbarra completamente alzata. In emergenza si usano i varchi di esodo o lo sblocco previsto.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza contro urti e schiacciamenti",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le parti in movimento non devono urtare o schiacciare persone e veicoli presenti nel varco.",
+          "prestazioni": "Sensori di presenza, limitazione della forza e arresto o inversione del moto; si verificano con prove di intervento ed eventuali misure della forza.",
+          "livello_minimo": "Intervento dei dispositivi di sicurezza secondo le istruzioni del costruttore e le norme tecniche applicabili."
+        },
+        {
+          "nome": "Apertura in emergenza",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I varchi sulle vie d'esodo devono lasciarsi attraversare liberamente in mancanza di alimentazione e su allarme incendio.",
+          "prestazioni": "Sblocco o apertura automatica; si verifica togliendo tensione e simulando l'allarme.",
+          "livello_minimo": "Passaggio libero in tutte le condizioni previste dal progetto."
+        }
+      ],
+      "anomalie": [
+        { "nome": "Movimento irregolare o rumoroso", "descrizione": "Bracci, ante o sbarre si muovono a scatti, lentamente o con rumori anomali." },
+        { "nome": "Sensori di sicurezza non funzionanti", "descrizione": "Il dispositivo non si ferma in presenza di persone o veicoli." },
+        { "nome": "Mancato sblocco in emergenza", "descrizione": "Il varco resta chiuso senza tensione o con allarme incendio." },
+        { "nome": "Parti danneggiate o allentate", "descrizione": "Bracci, ante, coperture o fissaggi rotti o allentati." },
+        { "nome": "Passaggi senza consenso", "descrizione": "Il varco permette passaggi multipli o non autorizzati." }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei varchi",
+          "descrizione": "Controllo che i varchi siano integri, si muovano regolarmente e che i varchi di esodo siano liberi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": ["Apertura in emergenza"],
+          "anomalie": ["Parti danneggiate o allentate", "Movimento irregolare o rumoroso"]
+        },
+        {
+          "nome": "Prova dei dispositivi di sicurezza",
+          "descrizione": "Prova dei sensori di presenza, dell'arresto e dell'inversione del moto e, dove richiesto, misura della forza d'impatto.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Sicurezza contro urti e schiacciamenti"],
+          "anomalie": ["Sensori di sicurezza non funzionanti"]
+        },
+        {
+          "nome": "Prova di apertura in emergenza",
+          "descrizione": "Prova dello sblocco senza tensione e su allarme incendio e controllo della logica di passaggio.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza",
+          "requisiti": ["Apertura in emergenza", "Esodo libero in emergenza"],
+          "anomalie": ["Mancato sblocco in emergenza", "Passaggi senza consenso"]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Manutenzione della meccanica",
+          "descrizione": "Pulizia, lubrificazione, regolazione dei finecorsa e serraggio dei fissaggi secondo il costruttore.",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico di sicurezza"
+        },
+        {
+          "nome": "Sostituzione di parti usurate",
+          "descrizione": "Sostituzione di motori, sensori, bracci o ante danneggiati con ricambi originali o equivalenti, con prova dei dispositivi di sicurezza.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico di sicurezza"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; registro di manutenzione della macchina; norme tecniche applicabili.",
+      "parole": "tornell; tripode; varco motorizzat; varco a battent; varco scorrevol; porta girevole di sicurezza; sbarra motorizzat; sbarra automatic; barriera stradale automatic"
+    }
+  ]
+}
