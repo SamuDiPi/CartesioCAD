@@ -703,6 +703,15 @@ void Reader::process(const Record& r, const std::string& section)
             }
             flush();
         }
+        // Cronoprogramma dei lavori: i pezzi (1) dello stato JSON.
+        if (r.type == "XRECORD" && dictionaryNames_.count(r.text(5).value_or(""))
+            && dictionaryNames_[r.text(5).value_or("")] == "CARTESIO_CRONOPROGRAMMA") {
+            std::string json;
+            for (const auto& [code, value] : r.values)
+                if (code == 1 || code == 3)   // 3: come lo riscrive LibreDWG dopo il DWG
+                    json += value;
+            doc_.setSchedule(std::move(json));
+        }
         if (r.type == "XRECORD" && dictionaryNames_.count(r.text(5).value_or(""))
             && dictionaryNames_[r.text(5).value_or("")] == "CARTESIO_LAYOUTGROUPS") {
             for (const auto& [code, value] : r.values) {

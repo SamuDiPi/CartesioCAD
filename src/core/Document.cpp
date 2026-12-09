@@ -771,7 +771,7 @@ Document::TableState Document::currentTables() const
 {
     return {layers_,         currentLayer_,       blocks_,      textStyles_,     currentTextStyle_, dimStyles_,
             currentDimStyle_, mleaderStyles_, currentMLeaderStyle_, annoScales_, annotationScale_, annoAllVisible_,
-            canaloTrays_};
+            canaloTrays_, schedule_};
 }
 
 void Document::restoreTables(const TableState& state)
@@ -792,6 +792,7 @@ void Document::restoreTables(const TableState& state)
     annotationScale_ = state.annotationScale;
     annoAllVisible_ = state.annoAllVisible;
     canaloTrays_ = state.canaloTrays;
+    schedule_ = state.schedule;
     ++revision_;
 }
 

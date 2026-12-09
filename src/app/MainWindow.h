@@ -325,6 +325,8 @@ private:
     bool handleCanaloTool(const QString& tool, const QJsonObject& args, DrawingWidget* d, ClaudeLink::Reply& reply);
     // Strumenti fronte_quadro_* (fronte quadro dallo schema unifilare): true se "tool" è uno di questi.
     bool handleSwitchboardTool(const QString& tool, const QJsonObject& args, ClaudeLink::Reply& reply);
+    // Strumenti cronoprogramma_* (cronoprogramma dei lavori, MainWindowSchedule.cpp): true se "tool" è uno di questi.
+    bool handleScheduleTool(const QString& tool, const QJsonObject& args, DrawingWidget* d, ClaudeLink::Reply& reply);
     QString configureClaudeDesktop();
     static QString claudeCodeCommand();
     void showClaudeDialog();

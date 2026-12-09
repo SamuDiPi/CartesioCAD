@@ -1454,7 +1454,46 @@ void Writer2000::objects()
     const unsigned canaloRecord = doc_.canaloTrays().empty() && doc_.canaloTabProject().empty() ? 0 : next();
     if (canaloRecord)
         rootEntries.emplace_back("CARTESIO_CANALO", canaloRecord);
+    // Cronoprogramma dei lavori: lo stato JSON in pezzi da 250 caratteri (1).
+    const unsigned scheduleRecord = doc_.schedule().empty() ? 0 : next();
+    if (scheduleRecord)
+        rootEntries.emplace_back("CARTESIO_CRONOPROGRAMMA", scheduleRecord);
     dictionary(kRootDict, 0, rootEntries);
+    // Testo lungo (JSON su una riga) in pezzi di caratteri interi lunghi al massimo 250 una volta scritti (un
+    // carattere non ASCII diventa \U+XXXX, 7 caratteri): le righe dei DXF non superano i 255.
+    const auto chunks = [this](std::string json) {
+        std::replace(json.begin(), json.end(), '\n', ' ');
+        std::replace(json.begin(), json.end(), '\r', ' ');
+        std::size_t i = 0;
+        while (i < json.size()) {
+            std::size_t n = 0, written = 0;
+            while (i + n < json.size()) {
+                std::size_t len = 1;
+                const auto lead = static_cast<unsigned char>(json[i + n]);
+                if (lead >= 0xC0)
+                    while (i + n + len < json.size() && (static_cast<unsigned char>(json[i + n + len]) & 0xC0) == 0x80)
+                        ++len;
+                const std::size_t cost = lead < 0x80 ? 1 : 7;
+                if (written + cost > 250)
+                    break;
+                written += cost;
+                n += len;
+            }
+            text(1, json.substr(i, n));
+            i += n;
+        }
+    };
+    if (scheduleRecord) {
+        pair(0, "XRECORD");
+        pair(5, hex(scheduleRecord));
+        pair(102, "{ACAD_REACTORS");
+        pair(330, hex(kRootDict));
+        pair(102, "}");
+        pair(330, hex(kRootDict));
+        pair(100, "AcDbXrecord");
+        pair(280, 1);
+        chunks(doc_.schedule());
+    }
     if (canaloRecord) {
         pair(0, "XRECORD");
         pair(5, hex(canaloRecord));
@@ -1471,30 +1510,8 @@ void Writer2000::objects()
         if (!doc_.canaloTabProject().empty())
             records.emplace_back(Document::kCanaloTabProject, &doc_.canaloTabProject());
         for (const auto& [id, jsonPtr] : records) {
-            std::string json = *jsonPtr;
-            std::replace(json.begin(), json.end(), '\n', ' ');
-            std::replace(json.begin(), json.end(), '\r', ' ');
             text(2, id);
-            // Pezzi di caratteri interi lunghi al massimo 250 una volta scritti (un carattere non ASCII diventa
-            // \U+XXXX, 7 caratteri): le righe dei DXF non superano i 255.
-            std::size_t i = 0;
-            while (i < json.size()) {
-                std::size_t n = 0, written = 0;
-                while (i + n < json.size()) {
-                    std::size_t len = 1;
-                    const auto lead = static_cast<unsigned char>(json[i + n]);
-                    if (lead >= 0xC0)
-                        while (i + n + len < json.size() && (static_cast<unsigned char>(json[i + n + len]) & 0xC0) == 0x80)
-                            ++len;
-                    const std::size_t cost = lead < 0x80 ? 1 : 7;
-                    if (written + cost > 250)
-                        break;
-                    written += cost;
-                    n += len;
-                }
-                text(1, json.substr(i, n));
-                i += n;
-            }
+            chunks(*jsonPtr);
         }
     }
     if (plantRecord) {

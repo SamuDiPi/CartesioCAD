@@ -375,6 +375,16 @@ public:
             ++revision_;
         }
     }
+    // Cronoprogramma dei lavori legato al disegno (JSON, vedi app/MainWindowSchedule.cpp). Nel DXF/DWG va nel
+    // dizionario CARTESIO_CRONOPROGRAMMA; si annulla con il disegno (dopo il cambio, checkpoint()).
+    const std::string& schedule() const { return schedule_; }
+    void setSchedule(std::string json)
+    {
+        if (json != schedule_) {
+            schedule_ = std::move(json);
+            ++revision_;
+        }
+    }
     // Prossimo codice libero ("CN1", "CN2"...).
     std::string nextCanaloTrayId() const
     {
@@ -493,6 +503,7 @@ private:
         std::string annotationScale;
         bool annoAllVisible = true;
         std::map<std::string, std::string> canaloTrays;
+        std::string schedule;
         // Stili e scale uguali (i layer e i blocchi si confrontano a parte).
         bool sameStyles(const TableState& o) const
         {
@@ -500,7 +511,7 @@ private:
                    && currentDimStyle == o.currentDimStyle && mleaderStyles == o.mleaderStyles
                    && currentMLeaderStyle == o.currentMLeaderStyle && annoScales == o.annoScales
                    && annotationScale == o.annotationScale && annoAllVisible == o.annoAllVisible
-                   && canaloTrays == o.canaloTrays;
+                   && canaloTrays == o.canaloTrays && schedule == o.schedule;
         }
     };
     struct Step {
@@ -564,6 +575,7 @@ private:
     double plantMetersPerUnit_ = 0.0;
     std::map<std::string, std::string> canaloTrays_;
     std::string canaloTabProject_;
+    std::string schedule_;
     // Ingombri delle entità, ricalcolati quando cambia la revisione.
     // Ingombri degli oggetti, allineati a entities_, con il serial dell'oggetto di cui sono l'ingombro.
     struct CachedBounds {

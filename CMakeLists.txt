@@ -49,6 +49,7 @@ add_library(cartesio_core STATIC
     src/core/QuickSelect.cpp
     src/core/DataExport.cpp
     src/core/Switchboard.cpp
+    src/core/Schedule.cpp
     src/core/SwitchboardBlocks.cpp
     src/core/LibraryImport.cpp
     src/core/InputParser.cpp
@@ -138,6 +139,7 @@ if(CARTESIO_BUILD_APP)
         src/app/MainWindowSwitchboard.cpp
         src/app/MainWindowLibraryImport.cpp
         src/app/MainWindowClaudeSwitchboard.cpp
+        src/app/MainWindowSchedule.cpp
         src/app/ConvertFile.h
         src/app/MainWindowDiag.cpp
         src/app/MainWindowConvert.cpp
@@ -426,6 +428,9 @@ if(CARTESIO_BUILD_TESTS)
     target_link_libraries(cartesio_core_tests PRIVATE cartesio_core ZLIB::ZLIB)
     target_compile_definitions(cartesio_core_tests PRIVATE CARTESIO_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
     add_test(NAME core_tests COMMAND cartesio_core_tests)
+    add_executable(cartesio_schedule_tests tests/schedule_tests.cpp)
+    target_link_libraries(cartesio_schedule_tests PRIVATE cartesio_core)
+    add_test(NAME schedule_tests COMMAND cartesio_schedule_tests)
 
     # Motore di CanaloCAD: tavola DXF identica a quella della pagina (tests/canalo_dxf).
     if(TARGET cartesio_canalo_engine)

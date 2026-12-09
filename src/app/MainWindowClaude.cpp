@@ -1155,6 +1155,8 @@ void MainWindow::handleClaudeTool(const QString& tool, const QJsonObject& args, 
         return;
     if (handleSwitchboardTool(tool, args, reply))   // fronte_quadro_*: non serve un disegno aperto
         return;
+    if (handleScheduleTool(tool, args, d, reply))   // cronoprogramma_*: il disegno serve solo ad alcuni
+        return;
     if (!d) {
         reply(false, tr("In CartesioCAD non c'è nessun disegno aperto."));
         return;

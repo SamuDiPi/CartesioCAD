@@ -7912,6 +7912,122 @@ Insert: the layers keep their name and merge with those of the drawing with the 
         <source> - fronti quadri</source>
         <translation> - switchboard fronts</translation>
     </message>
+    <message>
+        <source>costo_orario: costo della manodopera in euro all&apos;ora, da 5 a 500.</source>
+        <translation>costo_orario: labour cost in euros per hour, from 5 to 500.</translation>
+    </message>
+    <message>
+        <source>Impianto: %1</source>
+        <translation>Installation: %1</translation>
+    </message>
+    <message>
+        <source>Il disegno non ha un progetto dell&apos;impianto aperto (tavolozza Impianto): le quantità delle vie cavi e dei cavi non si possono contare; usare i blocchi contati e le quantità dell&apos;utente.</source>
+        <translation>The drawing has no installation project open (Installation palette): the quantities of cable routes and cables cannot be counted; use the counted blocks and the user&apos;s quantities.</translation>
+    </message>
+    <message>
+        <source>Le lavorazioni proposte hanno solo le quantità del disegno: le ore per unità vengono dall&apos;archivio personale (cronoprogramma_rese), dal prezzario (cronoprogramma_prezzario) o dall&apos;utente; una stima va dichiarata con origine &apos;stima&apos;. Vanno aggiunte le lavorazioni che il disegno non conta: allestimento del cantiere, forniture con i tempi di consegna (quadri), posa e cablaggio dei quadri, punti di utilizzo, collegamenti, prove e collaudi, traguardi.</source>
+        <translation>The proposed activities only have the quantities of the drawing: the hours per unit come from the personal archive (cronoprogramma_rese), from the price list (cronoprogramma_prezzario) or from the user; an estimate must be declared with origin &apos;stima&apos;. Add the activities the drawing does not count: site setup, supplies with their delivery times (switchboards), switchboard installation and wiring, outlets and points, connections, tests and commissioning, milestones.</translation>
+    </message>
+    <message>
+        <source>Nessun piano: indicare piano, oppure aprire un disegno con un cronoprogramma salvato.</source>
+        <translation>No plan: give piano, or open a drawing with a saved schedule.</translation>
+    </message>
+    <message>
+        <source>Piano non valido: %1.</source>
+        <translation>Invalid plan: %1.</translation>
+    </message>
+    <message>
+        <source> - cronoprogramma</source>
+        <translation> - schedule</translation>
+    </message>
+    <message>
+        <source>Cronoprogramma proposto dall&apos;assistente IA</source>
+        <translation>Schedule proposed by the AI assistant</translation>
+    </message>
+    <message>
+        <source>Cronoprogramma</source>
+        <translation>Schedule</translation>
+    </message>
+    <message>
+        <source>disegno non disponibile</source>
+        <translation>drawing not available</translation>
+    </message>
+    <message>
+        <source>impossibile scrivere %1</source>
+        <translation>cannot write %1</translation>
+    </message>
+    <message>
+        <source>PDF non scritto: %1</source>
+        <translation>PDF not written: %1</translation>
+    </message>
+    <message>
+        <source>archivio delle rese non scritto</source>
+        <translation>productivity archive not written</translation>
+    </message>
+    <message>
+        <source>L&apos;utente ha applicato la proposta: cronoprogramma salvato nel disegno e diagramma disegnato %1 (Ctrl+Z annulla); fine dei lavori %2, %3 giorni lavorativi</source>
+        <translation>The user applied the proposal: schedule saved in the drawing and chart drawn %1 (Ctrl+Z undoes it); end of works %2, %3 working days</translation>
+    </message>
+    <message>
+        <source>; %1 rese salvate nell&apos;archivio personale</source>
+        <translation>; %1 productivity rates saved in the personal archive</translation>
+    </message>
+    <message>
+        <source>. Problemi: %1</source>
+        <translation>. Problems: %1</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 (traguardo)</source>
+        <translation>%1 %2: %3 (milestone)</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 - %4, %5 giorni naturali%6%7</source>
+        <translation>%1 %2: %3 - %4, %5 calendar days%6%7</translation>
+    </message>
+    <message>
+        <source>%1 %2: %3 - %4, %5 gg lav.%6%7</source>
+        <translation>%1 %2: %3 - %4, %5 working days%6%7</translation>
+    </message>
+    <message>
+        <source>, %1 uomini-giorno</source>
+        <translation>, %1 man-days</translation>
+    </message>
+    <message>
+        <source>, critica</source>
+        <translation>, critical</translation>
+    </message>
+    <message>
+        <source>avviso: %1</source>
+        <translation>warning: %1</translation>
+    </message>
+    <message>
+        <source>resa per l&apos;archivio personale: %1 = %2 h/%3 (%4)</source>
+        <translation>rate for the personal archive: %1 = %2 h/%3 (%4)</translation>
+    </message>
+    <message>
+        <source>il CSV</source>
+        <translation>the CSV</translation>
+    </message>
+    <message>
+        <source>il PDF</source>
+        <translation>the PDF</translation>
+    </message>
+    <message>
+        <source>Inizio %1, fine %2: %3 giorni lavorativi, %4 giorni naturali e consecutivi, %5 uomini-giorno, picco di %6 operai. Con OK il cronoprogramma si salva nel disegno e il diagramma si disegna %7%8%9. Durate dalle quantità e dalle rese indicate: da verificare a cura del redattore. Si annulla con Ctrl+Z.</source>
+        <translation>Start %1, end %2: %3 working days, %4 calendar days, %5 man-days, peak of %6 workers. With OK the schedule is saved in the drawing and the chart is drawn %7%8%9. Durations from the quantities and rates given: to be checked by the author. Ctrl+Z undoes it.</translation>
+    </message>
+    <message>
+        <source>nel disegno aperto (sostituisce il diagramma già disegnato)</source>
+        <translation>in the open drawing (replacing the chart already drawn)</translation>
+    </message>
+    <message>
+        <source>; si scrivono accanto al disegno %1</source>
+        <translation>; %1 are written next to the drawing</translation>
+    </message>
+    <message>
+        <source>; le date diventano il riferimento</source>
+        <translation>; the dates become the baseline</translation>
+    </message>
 </context>
 <context>
     <name>OptionsDialog</name>
@@ -11896,6 +12012,178 @@ Exit code: 0 success, 1 error, 2 invalid arguments, 3 converted but with differe
     <message>
         <source>impossibile scrivere %1</source>
         <translation>cannot write %1</translation>
+    </message>
+    <message>
+        <source>Nessun prezzario: indicare file (percorso completo del prezzario in CSV) e costo_orario.</source>
+        <translation>No price list: give file (full path of the price list in CSV) and costo_orario.</translation>
+    </message>
+    <message>
+        <source>file: percorso completo di un prezzario .csv (esportato dal foglio di calcolo).</source>
+        <translation>file: full path of a .csv price list (exported from the spreadsheet).</translation>
+    </message>
+    <message>
+        <source>Il file %1 non esiste.</source>
+        <translation>The file %1 does not exist.</translation>
+    </message>
+    <message>
+        <source>Il prezzario supera 100 MB.</source>
+        <translation>The price list is larger than 100 MB.</translation>
+    </message>
+    <message>
+        <source>Prezzario %1: %2.</source>
+        <translation>Price list %1: %2.</translation>
+    </message>
+    <message>
+        <source>%1: %2 non è una data (AAAA-MM-GG oppure GG/MM/AAAA).</source>
+        <translation>%1: %2 is not a date (YYYY-MM-DD or DD/MM/YYYY).</translation>
+    </message>
+    <message>
+        <source>piano</source>
+        <translation>piano</translation>
+    </message>
+    <message>
+        <source>piano: manca inizio (data di inizio dei lavori, AAAA-MM-GG).</source>
+        <translation>piano: inizio is missing (start date of the works, YYYY-MM-DD).</translation>
+    </message>
+    <message>
+        <source>calendario.ore_giorno: da 1 a 24.</source>
+        <translation>calendario.ore_giorno: from 1 to 24.</translation>
+    </message>
+    <message>
+        <source>calendario.patrono: giorno e mese come GG/MM (es. 07/12).</source>
+        <translation>calendario.patrono: day and month as DD/MM (e.g. 07/12).</translation>
+    </message>
+    <message>
+        <source>calendario.chiusure</source>
+        <translation>calendario.chiusure</translation>
+    </message>
+    <message>
+        <source>calendario.chiusure: dal e al (al non prima di dal, al massimo un anno).</source>
+        <translation>calendario.chiusure: dal and al (al not before dal, one year at most).</translation>
+    </message>
+    <message>
+        <source>calendario.maltempo_percento: 12 valori, da gennaio a dicembre.</source>
+        <translation>calendario.maltempo_percento: 12 values, from January to December.</translation>
+    </message>
+    <message>
+        <source>calendario.maltempo_percento: valori da 0 a 90.</source>
+        <translation>calendario.maltempo_percento: values from 0 to 90.</translation>
+    </message>
+    <message>
+        <source>imprese.squadre: da 1 a 50.</source>
+        <translation>imprese.squadre: from 1 to 50.</translation>
+    </message>
+    <message>
+        <source>piano: da 1 a %1 lavorazioni.</source>
+        <translation>piano: from 1 to %1 activities.</translation>
+    </message>
+    <message>
+        <source>lavorazione %1</source>
+        <translation>activity %1</translation>
+    </message>
+    <message>
+        <source>lavorazioni: ogni lavorazione vuole un id (A1, A2...).</source>
+        <translation>lavorazioni: every activity needs an id (A1, A2...).</translation>
+    </message>
+    <message>
+        <source>: tipo lavoro, fornitura o traguardo.</source>
+        <translation>: tipo lavoro, fornitura or traguardo.</translation>
+    </message>
+    <message>
+        <source>: operai da 1 a 100, squadre da 1 a 50.</source>
+        <translation>: operai from 1 to 100, squadre from 1 to 50.</translation>
+    </message>
+    <message>
+        <source>: giorni da 0 a 3650.</source>
+        <translation>: giorni from 0 to 3650.</translation>
+    </message>
+    <message>
+        <source>: origine_giorni cantiere, prezzario, stima o manuale.</source>
+        <translation>: origine_giorni cantiere, prezzario, stima or manuale.</translation>
+    </message>
+    <message>
+        <source>: al massimo %1 voci.</source>
+        <translation>: %1 items at most.</translation>
+    </message>
+    <message>
+        <source>: origine delle voci cantiere, prezzario, stima o manuale.</source>
+        <translation>: origine of the items cantiere, prezzario, stima or manuale.</translation>
+    </message>
+    <message>
+        <source>: quantita da 0 a 10 000 000, ore_unita da 0 a 1000.</source>
+        <translation>: quantita from 0 to 10,000,000, ore_unita from 0 to 1000.</translation>
+    </message>
+    <message>
+        <source>: voce &quot;%1&quot; con ore_unita ma senza origine (cantiere, prezzario, stima o manuale).</source>
+        <translation>: item &quot;%1&quot; has ore_unita but no origine (cantiere, prezzario, stima or manuale).</translation>
+    </message>
+    <message>
+        <source>: al massimo 50 precedenze.</source>
+        <translation>: 50 predecessors at most.</translation>
+    </message>
+    <message>
+        <source>: tipo della precedenza FS (fine-inizio), SS (inizio-inizio) o FF (fine-fine).</source>
+        <translation>: predecessor tipo FS (finish-start), SS (start-start) or FF (finish-finish).</translation>
+    </message>
+    <message>
+        <source>: ritardo da -365 a 365 giorni lavorativi.</source>
+        <translation>: ritardo from -365 to 365 working days.</translation>
+    </message>
+    <message>
+        <source>: fine_effettiva prima di inizio_effettivo.</source>
+        <translation>: fine_effettiva before inizio_effettivo.</translation>
+    </message>
+    <message>
+        <source>: avanzamento_percento da 0 a 100.</source>
+        <translation>: avanzamento_percento from 0 to 100.</translation>
+    </message>
+    <message>
+        <source>riferimento</source>
+        <translation>riferimento</translation>
+    </message>
+    <message>
+        <source>avanzamento</source>
+        <translation>avanzamento</translation>
+    </message>
+    <message>
+        <source>avanzamento: nessuna lavorazione %1 nel piano.</source>
+        <translation>avanzamento: no activity %1 in the plan.</translation>
+    </message>
+    <message>
+        <source>avanzamento %1</source>
+        <translation>avanzamento %1</translation>
+    </message>
+    <message>
+        <source>avanzamento: con lavorazioni in corso serve la data dell&apos;avanzamento.</source>
+        <translation>avanzamento: activities in progress need the progress date (data).</translation>
+    </message>
+    <message>
+        <source>Posa di tubazioni, cassette e accessori</source>
+        <translation>Installation of conduits, boxes and fittings</translation>
+    </message>
+    <message>
+        <source>Vie cavi</source>
+        <translation>Cable routes</translation>
+    </message>
+    <message>
+        <source>Posa di canali e passerelle con staffaggi</source>
+        <translation>Installation of trunking and cable trays with supports</translation>
+    </message>
+    <message>
+        <source>Scavi, posa di cavidotti interrati e rinterri</source>
+        <translation>Excavation, buried ducts and backfilling</translation>
+    </message>
+    <message>
+        <source>Infilaggio e posa dei cavi</source>
+        <translation>Cable pulling and laying</translation>
+    </message>
+    <message>
+        <source>Cavi</source>
+        <translation>Cables</translation>
+    </message>
+    <message>
+        <source>archivio personale (%1 campioni)</source>
+        <translation>personal archive (%1 samples)</translation>
     </message>
 </context>
 <context>
