@@ -1493,6 +1493,29 @@ std::unique_ptr<Entity> Reader::readHatch(const Record& r)
     }
     if (!hatch->gradient.empty() && r.integer(450, 0) == 0)
         hatch->gradient.clear();   // 450 = 0: tratteggio normale
+    // Sfumatura nei nostri dati (DXF 2000 scritti da CartesioCAD): righe "codice|valore" dopo "SFUMATURA".
+    if (hatch->gradient.empty()) {
+        bool ours = false, inGradient = false;
+        std::vector<std::pair<int, std::string>> saved;
+        for (const auto& [code, value] : r.values) {
+            if (code == 1001) {
+                ours = value == "CARTESIOCAD";
+                inGradient = false;
+            } else if (ours && code == 1000) {
+                if (value == "SFUMATURA") {
+                    inGradient = true;
+                } else if (inGradient) {
+                    const auto bar = value.find('|');
+                    int c = 0;
+                    if (bar != std::string::npos && bar > 0
+                        && std::from_chars(value.data(), value.data() + bar, c).ec == std::errc{})
+                        saved.emplace_back(c, value.substr(bar + 1));
+                }
+            }
+        }
+        if (!saved.empty() && saved.front().first == 450 && saved.front().second != "0")
+            hatch->gradient = std::move(saved);
+    }
 
     return hatch->loops.empty() ? nullptr : std::move(hatch);
 }

@@ -1,0 +1,25 @@
+CartesioCAD, 2026-12-10: encode the abbreviated name ("*U", "*D", ...) of anonymous blocks in
+the BLOCK_HEADER, as DWG files made by other CAD programs do (the full name stays in the BLOCK
+entity). With the full name other CAD programs report "Invalid anonymous name" when auditing.
+
+--- a/src/encode.c
++++ b/src/encode.c
+@@ -6783,6 +6783,18 @@
+       error = dwg_encode_BLOCK_CONTROL (dat, obj);
+       break;
+     case DWG_TYPE_BLOCK_HEADER:
++      /* CartesioCAD, 2026-12-10: as other CAD programs do, store the short name
++         of anonymous blocks ("*U", "*D", ...) in the BLOCK_HEADER; the full
++         name stays in the BLOCK entity. With "*D30" in the header other CAD
++         programs report "Invalid anonymous name" when auditing. */
++      {
++        Dwg_Object_BLOCK_HEADER *_bh = obj->tio.object->tio.BLOCK_HEADER;
++        if (_bh && _bh->anonymous && dat->version >= R_13b1
++            && dat->version < R_2007 && dat->from_version < R_2007
++            && _bh->name && _bh->name[0] == '*' && _bh->name[1]
++            && _bh->name[2])
++          _bh->name[2] = '\0';
++      }
+       error = dwg_encode_BLOCK_HEADER (dat, obj);
+       break;
+     case DWG_TYPE_LAYER_CONTROL:

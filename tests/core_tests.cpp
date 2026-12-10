@@ -1324,7 +1324,9 @@ void testDxf2000RoundTrip()
     auto spline = std::make_unique<SplineEntity>();
     spline->fit = {{0, 20}, {5, 25}, {10, 20}, {15, 25}};
     doc.add(std::move(spline));
-    doc.add(std::make_unique<MTextEntity>(Vec2{0, 40}, 2.5, "Prima riga\\PSeconda città", 50.0));
+    // La "è" cade a cavallo dei 250 caratteri dei pezzi del testo (codici 3 e 1): non va spezzata.
+    const std::string longLine = std::string(236, 'x') + "è Seconda città";
+    doc.add(std::make_unique<MTextEntity>(Vec2{0, 40}, 2.5, "Prima riga\\P" + longLine, 50.0));
 
     const auto path = std::filesystem::temp_directory_path() / "cartesio_2000.dxf";
     std::string error;
@@ -1347,7 +1349,7 @@ void testDxf2000RoundTrip()
     CHECK(!pts.empty() && approx(pts.front(), {0, 20}, 1e-9) && approx(pts.back(), {15, 25}, 1e-9));
     const auto& m = static_cast<const MTextEntity&>(*loaded.entities()[3]);
     const auto lines = m.lines();
-    CHECK(lines.size() == 2 && lines[1] == "Seconda città");
+    CHECK(lines.size() >= 2 && m.text == "Prima riga\\P" + longLine);
 }
 
 void testAttributesAndLayouts()
@@ -2064,6 +2066,14 @@ void testHatchPatternsPreserved()
 
     const auto path = std::filesystem::temp_directory_path() / "cartesio_hatch_patterns.dxf";
     CHECK(writeDxf(doc, path, nullptr, nullptr, DxfVersion::R2000));
+    {
+        // Il DXF 2000 non prevede la sfumatura: niente codici 450 nel file (gli altri CAD lo rifiuterebbero),
+        // i dati restano nei nostri XDATA.
+        std::ifstream in(path, std::ios::binary);
+        std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        text.erase(std::remove(text.begin(), text.end(), '\r'), text.end());
+        CHECK(text.find("\n450\n") == std::string::npos && text.find("SFUMATURA") != std::string::npos);
+    }
     Document loaded;
     const auto result = readDxf(path, loaded);
     std::filesystem::remove(path);

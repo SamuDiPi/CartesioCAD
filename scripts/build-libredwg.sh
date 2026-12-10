@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Compila i convertitori DWG di GNU LibreDWG (GPL-3.0-or-later) per Windows dai sorgenti ufficiali, con le
-# modifiche di patches/libredwg/ (sicurezza e layer non stampabili), e li mette in third_party/libredwg-<versione>, da dove CMake li
+# modifiche di patches/libredwg/ (sicurezza e correttezza dei DWG salvati), e li mette in third_party/libredwg-<versione>, da dove CMake li
 # copia accanto a CartesioCAD.exe. Gli eseguibili sono del tutto statici (anche libiconv): partono da soli, senza
 # DLL accanto e senza MSYS2 nel PATH. Lo script lo controlla con objdump.
 #

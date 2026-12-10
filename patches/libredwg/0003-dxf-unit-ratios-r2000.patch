@@ -1,0 +1,15 @@
+CartesioCAD, 2026-12-10: DXF import, default unit conversion ratios and names also for R2000-R2004.
+They were set only for R13/R14, so a DXF 2000 gave a DWG with all four ratios at 0
+(other CAD programs report UXAREA, UXDWG, UXLENI, UXLENO as invalid when auditing).
+
+--- a/src/in_dxf.c
++++ b/src/in_dxf.c
+@@ -1920,7 +1920,7 @@
+   if (_obj->DIMALTF == 0.0)
+     _obj->DIMALTF = 25.4;
+ 
+-  VERSIONS (R_13, R_14)
++  VERSIONS (R_13, R_2004)
+   {
+     _obj->unit1_ratio = 412148564080.0; // m to ??
+     _obj->unit2_ratio = 6.162483e-14;

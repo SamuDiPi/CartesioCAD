@@ -290,6 +290,12 @@ void Writer2000::tables()
     pair(50, 0.0); pair(51, 0.0);
     pair(71, 0); pair(72, 1000); pair(73, 1); pair(74, 3); pair(75, 0); pair(76, 0); pair(77, 0); pair(78, 0);
     pair(281, 0); pair(65, 1);
+    // UCS della vista: senza questi codici LibreDWG scrive assi nulli e gli altri CAD avvisano all'apertura.
+    pair(110, 0.0); pair(120, 0.0); pair(130, 0.0);
+    pair(111, 1.0); pair(121, 0.0); pair(131, 0.0);
+    pair(112, 0.0); pair(122, 1.0); pair(132, 0.0);
+    pair(79, 0);
+    pair(146, 0.0);
     pair(0, "ENDTAB");
 
     // ByBlock, ByLayer e Continuous ci sono sempre; poi i tipi di linea del disegno.
@@ -353,7 +359,9 @@ void Writer2000::tables()
         text(3, s.font.empty() && s.family.empty() ? std::string("arial.ttf") : s.font);
         text(4, s.bigFont);
         // Famiglia TrueType e stile del carattere, come si scrivono nei DXF.
-        if (!s.family.empty()) {
+        // Nel DXF per dxf2dwg no: LibreDWG ricava già questi dati dal file del carattere, e due gruppi ACAD
+        // sullo stesso stile sono un errore per gli altri CAD.
+        if (!s.family.empty() && !forLibreDwg) {
             pair(1001, "ACAD");
             text(1000, s.family);
             pair(1071, 34 | (s.italic ? 0x01000000 : 0) | (s.bold ? 0x02000000 : 0));
@@ -447,6 +455,52 @@ void Writer2000::tables()
         pair(77, 1);               // DIMTAD
         pair(78, 8);               // DIMZIN
         pair(271, s.decimals);     // DIMDEC
+        // Il resto con i valori metrici normali: se mancano, LibreDWG li mette a zero e gli altri CAD
+        // segnalano lo stile come non valido (per esempio DIMALTF = 0).
+        pair(45, 0.0);             // DIMRND
+        pair(46, 0.0);             // DIMDLE
+        pair(47, 0.0);             // DIMTP
+        pair(48, 0.0);             // DIMTM
+        pair(143, 0.0393700787401575);   // DIMALTF
+        pair(145, 0.0);            // DIMTVP
+        pair(146, 1.0);            // DIMTFAC
+        pair(148, 0.0);            // DIMALTRND
+        pair(71, 0);               // DIMTOL
+        pair(72, 0);               // DIMLIM
+        pair(73, 0);               // DIMTIH
+        pair(74, 0);               // DIMTOH
+        pair(75, 0);               // DIMSE1
+        pair(76, 0);               // DIMSE2
+        pair(79, 0);               // DIMAZIN
+        pair(170, 0);              // DIMALT
+        pair(171, 3);              // DIMALTD
+        pair(172, 1);              // DIMTOFL
+        pair(173, 0);              // DIMSAH
+        pair(174, 0);              // DIMTIX
+        pair(175, 0);              // DIMSOXD
+        pair(176, 0);              // DIMCLRD
+        pair(177, 0);              // DIMCLRE
+        pair(178, 0);              // DIMCLRT
+        pair(179, 0);              // DIMADEC
+        pair(272, 2);              // DIMTDEC
+        pair(273, 2);              // DIMALTU
+        pair(274, 3);              // DIMALTTD
+        pair(275, 0);              // DIMAUNIT
+        pair(276, 0);              // DIMFRAC
+        pair(277, 2);              // DIMLUNIT
+        pair(278, 44);             // DIMDSEP
+        pair(279, 0);              // DIMTMOVE
+        pair(280, 0);              // DIMJUST
+        pair(281, 0);              // DIMSD1
+        pair(282, 0);              // DIMSD2
+        pair(283, 1);              // DIMTOLJ
+        pair(284, 8);              // DIMTZIN
+        pair(285, 0);              // DIMALTZ
+        pair(286, 0);              // DIMALTTZ
+        pair(288, 0);              // DIMUPT
+        pair(289, 3);              // DIMATFIT
+        pair(371, -2);             // DIMLWD
+        pair(372, -2);             // DIMLWE
         if (s.annotative) {
             pair(1001, "CARTESIOCAD");
             pair(1000, "ANNOTATIVE");
@@ -462,6 +516,10 @@ void Writer2000::tables()
         pair(100, "AcDbSymbolTableRecord");
         pair(100, "AcDbBlockTableRecord");
         text(2, r.name);
+        // dxf2dwg prende il segno di blocco anonimo solo da qui (non dal 70 del BLOCK): senza, i blocchi *U e *D
+        // arrivano nel DWG come blocchi normali con nome anonimo e gli altri CAD li segnalano come non validi.
+        if (forLibreDwg && r.name.size() > 1 && r.name[0] == '*' && std::string_view("UDTXudtx").find(r.name[1]) != std::string_view::npos)
+            pair(70, 1);
         pair(340, hex(r.layoutHandle));
         // Stato di un blocco dinamico: il collegamento al blocco dinamico, perché gli altri CAD lo riconoscano.
         if (r.block && !r.block->dynamicName.empty())
@@ -703,8 +761,13 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
         const std::string content = escapeNonAscii(m.text);
         std::size_t pos = 0;
         while (content.size() - pos > 250) {
-            pair(3, content.substr(pos, 250));
-            pos += 250;
+            // Mai a metà di una lettera accentata scritta come \U+00E8: diventerebbe testo ("rel\U+00E8").
+            std::size_t cut = 250;
+            const std::size_t escape = content.rfind("\\U+", pos + cut - 1);
+            if (escape != std::string::npos && escape >= pos && escape + 7 > pos + cut && escape > pos)
+                cut = escape - pos;
+            pair(3, content.substr(pos, cut));
+            pos += cut;
         }
         pair(1, content.substr(pos));
         text(7, doc_.findTextStyle(m.style) ? m.style : std::string("Standard"));
@@ -712,7 +775,8 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
         pair(73, 1);
         pair(44, m.lineSpacing);
         if (m.backgroundFill) {   // maschera con il colore dello sfondo
-            pair(90, 2);
+            // 3 = maschera attiva (1) con il colore della finestra (2): il solo 2 fa rifiutare il file agli altri CAD.
+            pair(90, 3);
             pair(63, 256);
             pair(45, m.fillScale);
             pair(441, 0);
@@ -785,9 +849,15 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
             }
         }
         pair(98, 0);
-        // Sfumatura: riscritta com'era nel disegno originale.
-        for (const auto& [code, value] : h.gradient)
-            text(code, value);
+        // Sfumatura: il DXF 2000 non la prevede (codici 450-470 dal 2004) e gli altri CAD rifiutano il file intero.
+        // Per loro resta un tratteggio pieno; i codici originali vanno nei nostri dati, uno per riga "codice|valore",
+        // e CartesioCAD la rilegge uguale.
+        if (!h.gradient.empty()) {
+            pair(1001, "CARTESIOCAD");
+            pair(1000, "SFUMATURA");
+            for (const auto& [code, value] : h.gradient)
+                text(1000, std::to_string(code) + '|' + value);
+        }
         break;
     }
     case EntityType::Insert: {
@@ -1955,13 +2025,73 @@ void Writer2000::header()
         var("$DIMASZ");      h << "40\n" << ds.arrowSize << '\n';
         var("$DIMTXT");      h << "40\n" << ds.textHeight << '\n';
         var("$DIMDEC");      h << "70\n" << ds.decimals << '\n';
+        var("$DIMEXO");      h << "40\n" << ds.extOffset << '\n';
+        var("$DIMEXE");      h << "40\n" << ds.extExtension << '\n';
+        var("$DIMGAP");      h << "40\n" << ds.textGap << '\n';
+        var("$DIMLFAC");     h << "40\n" << ds.linearFactor << '\n';
+        var("$DIMTSZ");      h << "40\n" << ds.tickSize << '\n';
     }
+    // Le variabili che CartesioCAD non gestisce vanno scritte comunque con i valori normali (metrici): se mancano,
+    // LibreDWG le mette a zero nel DWG e gli altri CAD segnalano errori all'apertura (assi dell'UCS nulli,
+    // segmenti delle spline, numero di finestre, variabili di quota fuori intervallo).
+    var("$DIMTXSTY");    h << "7\nStandard\n";
+    var("$DIMDLI");      h << "40\n3.75\n";
+    var("$DIMCEN");      h << "40\n2.5\n";
+    var("$DIMTFAC");     h << "40\n1.0\n";
+    var("$DIMALTF");     h << "40\n0.0393700787401575\n";
+    var("$DIMALTD");     h << "70\n3\n";
+    var("$DIMALTTD");    h << "70\n3\n";
+    var("$DIMALTU");     h << "70\n2\n";
+    var("$DIMASO");      h << "70\n1\n";
+    var("$DIMSHO");      h << "70\n1\n";
+    var("$DIMATFIT");    h << "70\n3\n";
+    var("$DIMDSEP");     h << "70\n44\n";
+    var("$DIMLUNIT");    h << "70\n2\n";
+    var("$DIMLWD");      h << "70\n-2\n";
+    var("$DIMLWE");      h << "70\n-2\n";
+    var("$DIMTAD");      h << "70\n1\n";
+    var("$DIMTDEC");     h << "70\n2\n";
+    var("$DIMTOFL");     h << "70\n1\n";
+    var("$DIMTIH");      h << "70\n0\n";
+    var("$DIMTOH");      h << "70\n0\n";
+    var("$DIMTZIN");     h << "70\n8\n";
+    var("$DIMZIN");      h << "70\n8\n";
     var("$LUNITS");      h << "70\n2\n";
     var("$LUPREC");      h << "70\n4\n";
     var("$AUNITS");      h << "70\n0\n";
     var("$AUPREC");      h << "70\n2\n";
     var("$INSUNITS");    h << "70\n" << (doc_.insUnits() > 0 ? doc_.insUnits() : 4) << '\n';
     var("$MEASUREMENT"); h << "70\n1\n";
+    var("$UCSNAME");     h << "2\n\n";
+    var("$UCSORG");      h << "10\n0.0\n20\n0.0\n30\n0.0\n";
+    var("$UCSXDIR");     h << "10\n1.0\n20\n0.0\n30\n0.0\n";
+    var("$UCSYDIR");     h << "10\n0.0\n20\n1.0\n30\n0.0\n";
+    var("$PUCSNAME");    h << "2\n\n";
+    var("$PUCSORG");     h << "10\n0.0\n20\n0.0\n30\n0.0\n";
+    var("$PUCSXDIR");    h << "10\n1.0\n20\n0.0\n30\n0.0\n";
+    var("$PUCSYDIR");    h << "10\n0.0\n20\n1.0\n30\n0.0\n";
+    var("$WORLDVIEW");   h << "70\n1\n";
+    var("$REGENMODE");   h << "70\n1\n";
+    var("$VISRETAIN");   h << "70\n1\n";
+    var("$XEDIT");       h << "290\n1\n";
+    var("$PSLTSCALE");   h << "70\n1\n";
+    var("$PROXYGRAPHICS"); h << "70\n1\n";
+    var("$MAXACTVP");    h << "70\n64\n";
+    var("$TREEDEPTH");   h << "70\n3020\n";
+    var("$SPLINETYPE");  h << "70\n6\n";
+    var("$SPLINESEGS");  h << "70\n8\n";
+    var("$SURFTAB1");    h << "70\n6\n";
+    var("$SURFTAB2");    h << "70\n6\n";
+    var("$SURFTYPE");    h << "70\n6\n";
+    var("$SURFU");       h << "70\n6\n";
+    var("$SURFV");       h << "70\n6\n";
+    var("$SHADEDGE");    h << "70\n3\n";
+    var("$SHADEDIF");    h << "70\n70\n";
+    var("$SKETCHINC");   h << "40\n1.0\n";
+    var("$TRACEWID");    h << "40\n1.0\n";
+    var("$CMLSCALE");    h << "40\n20.0\n";
+    var("$CMLSTYLE");    h << "2\nStandard\n";
+    var("$MENU");        h << "1\n.\n";
     var("$TILEMODE");    h << "70\n1\n";
     var("$PSTYLEMODE");  h << "290\n1\n";
     var("$HANDSEED");    h << "5\n" << hex(handle_ + 1) << '\n';
