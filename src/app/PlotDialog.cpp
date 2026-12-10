@@ -288,6 +288,7 @@ void PlotDialog::fillDevices()
     deviceCombo_->clear();
     deviceCombo_->addItem(tr("Nessuno"), QString::fromLatin1(kNoDevice));
     deviceCombo_->addItem(tr("PDF (CartesioCAD)"), QString::fromLatin1(kPdfDevice));
+    deviceCombo_->addItem(tr("SVG (CartesioCAD)"), QString::fromLatin1(kSvgDevice));
     if (!appOptions().hideSystemPrinters)
         for (const QString& name : QPrinterInfo::availablePrinterNames())
             deviceCombo_->addItem(name, name);
@@ -300,7 +301,7 @@ void PlotDialog::fillPapers()
     paperCombo_->clear();
     printerPapers_.clear();
     const QString device = deviceCombo_->currentData().toString();
-    if (!isPdfDevice(device) && !isNoDevice(device)) {
+    if (!isPdfDevice(device) && !isSvgDevice(device) && !isNoDevice(device)) {
         printerPapers_ = printerPapers(device);
         for (std::size_t i = 0; i < printerPapers_.size(); ++i) {
             const PrinterPaper& p = printerPapers_[i];
@@ -560,12 +561,16 @@ void PlotDialog::updateUi()
 {
     const PlotSettings s = settings();
     const QString device = deviceCombo_->currentData().toString();
-    const bool pdf = isPdfDevice(device), none = isNoDevice(device);
+    const bool svg = isSvgDevice(device);
+    const bool pdf = isPdfDevice(device) || svg, none = isNoDevice(device);
 
     // Stampante.
     QString info;
     if (none)
         info = tr("Nessuna stampante: le impostazioni si possono salvare ma non stampare.");
+    else if (svg)
+        info = tr("<b>Plotter:</b> SVG vettoriale di CartesioCAD<br><b>Dove:</b> file<br><b>Descrizione:</b> "
+                  "il foglio alla misura esatta, per pagine web e programmi di grafica");
     else if (pdf)
         info = tr("<b>Plotter:</b> PDF vettoriale di CartesioCAD<br><b>Dove:</b> file<br><b>Descrizione:</b> "
                   "un foglio per pagina, alla misura esatta");
@@ -656,7 +661,7 @@ void PlotDialog::onDeviceChanged()
 {
     deviceInfo_->setProperty("note", QString());
     const QString device = deviceCombo_->currentData().toString();
-    if (isPdfDevice(device) || isNoDevice(device)) {
+    if (isPdfDevice(device) || isSvgDevice(device) || isNoDevice(device)) {
         // Margini del PDF: quelli del disegno, oppure 10 mm se venivano da una stampante.
         if (base_.marginLeft == 0 && base_.marginTop == 0 && base_.marginRight == 0 && base_.marginBottom == 0)
             base_.marginLeft = base_.marginBottom = base_.marginRight = base_.marginTop = 10.0;
@@ -770,7 +775,7 @@ void PlotDialog::deviceProperties()
     const QString device = deviceCombo_->currentData().toString();
     if (isNoDevice(device))
         return;
-    if (isPdfDevice(device)) {
+    if (isPdfDevice(device) || isSvgDevice(device)) {
         // Come l'editor dei .pc3: l'area stampabile del formato.
         const PlotSettings s = settings();
         double values[4] = {s.marginTop, s.marginBottom, s.marginLeft, s.marginRight};

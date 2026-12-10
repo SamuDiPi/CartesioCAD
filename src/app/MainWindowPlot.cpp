@@ -133,6 +133,20 @@ void MainWindow::runPlot(DrawingWidget* d, const PlotDialogState& state)
         print(warning);
     const QString device = QString::fromStdString(job.settings.device);
     QString error;
+    if (isSvgDevice(device)) {
+        const QString suffix = job.space != 0 ? spaceName(*d, job.space) : QString();
+        const QString path = QFileDialog::getSaveFileName(this, tr("Stampa su SVG"), suggestedPath(*d, suffix, QStringLiteral(".svg")),
+                                                          tr("Immagine vettoriale SVG (*.svg)"));
+        if (path.isEmpty())
+            return;
+        if (!plotJobToSvg(*d, path, job, false, &error)) {
+            QMessageBox::critical(this, tr("Stampa"), error);
+            return;
+        }
+        print(tr("SVG salvato: %1").arg(QDir::toNativeSeparators(path)));
+        openPlotted(path);
+        return;
+    }
     if (isPdfDevice(device)) {
         const QString suffix = job.space != 0 ? spaceName(*d, job.space) : QString();
         const QString path = QFileDialog::getSaveFileName(this, tr("Stampa su PDF"), suggestedPath(*d, suffix, QStringLiteral(".pdf")),
@@ -283,7 +297,7 @@ bool MainWindow::plotFromOptions(DrawingWidget* d, const QString& line, QString*
 
     PlotSettings& s = job.settings;
     QString file, printer;
-    bool save = false;
+    bool save = false, textAsPaths = false;
     for (const auto& [key, value] : options) {
         const QString v = value.toUpper();
         if (key == QLatin1String("SPAZIO") || key == QLatin1String("SPACE") || key == QLatin1String("LAYOUT")
@@ -375,13 +389,22 @@ bool MainWindow::plotFromOptions(DrawingWidget* d, const QString& line, QString*
             file = value;
         } else if (key == QLatin1String("SALVA") || key == QLatin1String("SAVE")) {
             save = parseYes(value);
+        } else if (key == QLatin1String("TESTICONTORNI") || key == QLatin1String("TEXTPATHS")) {
+            textAsPaths = parseYes(value);   // solo SVG: testi come contorni
         } else {
             return fail(tr("opzione \"%1\" sconosciuta.").arg(key));
         }
     }
     if (printer.isEmpty() && file.isEmpty())
         return fail(tr("manca FILE=uscita.pdf (oppure STAMPANTE=nome)."));
-    s.device = printer.isEmpty() ? std::string(kPdfDevice) : printer.toStdString();
+    // FILE=disegno.svg (o STAMPANTE=SVG): il foglio in SVG invece che in PDF.
+    const bool svg = isSvgDevice(printer) || (printer.isEmpty() && file.endsWith(QLatin1String(".svg"), Qt::CaseInsensitive));
+    if (svg) {
+        if (file.isEmpty())
+            return fail(tr("manca FILE=uscita.svg."));
+        printer.clear();
+    }
+    s.device = svg ? std::string(kSvgDevice) : printer.isEmpty() ? std::string(kPdfDevice) : printer.toStdString();
     if (save) {
         if (space == 0)
             d->document().setModelPlot(s);
@@ -394,12 +417,14 @@ bool MainWindow::plotFromOptions(DrawingWidget* d, const QString& line, QString*
     for (const QString& warning : plotWarnings({job}))
         print(warning);
     QString message;
-    const bool ok = printer.isEmpty() ? plotJobsToPdf(*d, file, {job}, &message)
-                                      : plotJobsToPrinter(*d, printer, file, {job}, &message);
+    const bool ok = svg                ? plotJobToSvg(*d, file, job, textAsPaths, &message)
+                    : printer.isEmpty() ? plotJobsToPdf(*d, file, {job}, &message)
+                                        : plotJobsToPrinter(*d, printer, file, {job}, &message);
     if (!ok)
         return fail(message);
-    print(printer.isEmpty() ? tr("PDF salvato: %1").arg(QDir::toNativeSeparators(file))
-                            : tr("Inviato alla stampante %1.").arg(printer));
+    print(svg                ? tr("SVG salvato: %1").arg(QDir::toNativeSeparators(file))
+          : printer.isEmpty() ? tr("PDF salvato: %1").arg(QDir::toNativeSeparators(file))
+                              : tr("Inviato alla stampante %1.").arg(printer));
     return true;
 }
 

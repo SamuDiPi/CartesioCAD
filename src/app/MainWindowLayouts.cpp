@@ -1813,6 +1813,30 @@ bool MainWindow::runScript(const QString& path)
                     print(tr("-PLOT: %1").arg(error));
                 continue;
             }
+            // Disegno da PDF ed esportazione SVG: chiave=valore fino a fine riga, FILE= relativo allo script.
+            if (d && (word == QLatin1String("-IMPORTAPDF") || word == QLatin1String("-ESPORTASVG"))) {
+                QString line;
+                if (i > 0 && text[i - 1] != '\n') {
+                    qsizetype end = text.indexOf('\n', i);
+                    if (end < 0)
+                        end = n;
+                    line = text.mid(i, end - i).trimmed();
+                    i = end + 1;
+                }
+                static const QRegularExpression fileValue(QStringLiteral("(FILE=)(\"[^\"]*\"|\\S+)"),
+                                                          QRegularExpression::CaseInsensitiveOption);
+                const auto m = fileValue.match(line);
+                if (m.hasMatch()) {
+                    QString value = m.captured(2);
+                    value.remove('"');
+                    line.replace(m.capturedStart(2), m.capturedLength(2), QLatin1Char('"') + resolve(value) + QLatin1Char('"'));
+                }
+                QString error;
+                const bool pdf = word == QLatin1String("-IMPORTAPDF");
+                if (!(pdf ? importPdfFromOptions(d, line, &error) : exportSvgFromOptions(d, line, &error)))
+                    print(QStringLiteral("%1: %2").arg(word, error));
+                continue;
+            }
             // Diagnosi (non documentato): scrive una tabella stili in un file .ctb.
             if (word == QLatin1String("-CTBEXPORT")) {
                 const QString name = nextToken();
@@ -2363,6 +2387,14 @@ bool MainWindow::runScript(const QString& path)
                 } else if (which == QLatin1String("IMPORTALIBRERIA")) {
                     FormDialog::grabNext(target);
                     showLibraryImport();
+                    continue;
+                } else if (which == QLatin1String("IMPORTAPDF")) {
+                    FormDialog::grabNext(target);
+                    importPdfDialog();
+                    continue;
+                } else if (which == QLatin1String("ESPORTASVG")) {
+                    FormDialog::grabNext(target);
+                    exportSvgDialog();
                     continue;
                 } else if (which == QLatin1String("MOTIVI")) {
                     FormDialog::grabNext(target);

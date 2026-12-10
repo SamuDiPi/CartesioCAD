@@ -24,6 +24,9 @@ class DrawingWidget;
 inline constexpr const char* kPdfDevice = "DWG To PDF.pc3";
 inline constexpr const char* kNoDevice = "none_device";
 bool isPdfDevice(const QString& device);
+// Dispositivo SVG interno: il foglio diventa un file SVG (app/SvgExport).
+inline constexpr const char* kSvgDevice = "SVG CartesioCAD";
+bool isSvgDevice(const QString& device);
 bool isNoDevice(const QString& device);
 // Nome mostrato per un dispositivo.
 QString deviceDisplayName(const QString& device);
@@ -72,6 +75,8 @@ bool plotJobsToPdf(DrawingWidget& d, const QString& path, const std::vector<Plot
 // `outputFile` non vuoto: stampa su file con il driver della stampante.
 bool plotJobsToPrinter(DrawingWidget& d, const QString& printer, const QString& outputFile,
                        const std::vector<PlotJob>& jobs, QString* error);
+// Un foglio in un file SVG; `textAsPaths`: testi TrueType come contorni invece che come testo.
+bool plotJobToSvg(DrawingWidget& d, const QString& path, const PlotJob& job, bool textAsPaths, QString* error);
 // Immagine del foglio intero; `dotsPerMm` dà la risoluzione.
 QImage renderPlotPreview(DrawingWidget& d, const PlotJob& job, double dotsPerMm, QString* error = nullptr);
 

@@ -63,6 +63,10 @@ add_library(cartesio_core STATIC
     ${CMAKE_CURRENT_BINARY_DIR}/generated/maintenance_library.inc
     src/core/SwitchboardBlocks.cpp
     src/core/LibraryImport.cpp
+    src/core/PdfImport.h
+    src/core/PdfImport.cpp
+    src/core/Svg.h
+    src/core/Svg.cpp
     src/core/InputParser.cpp
     src/core/Expression.cpp
     src/core/TextTools.cpp
@@ -80,6 +84,8 @@ add_library(cartesio_core STATIC
     src/core/commands/ExtraCommands.cpp
     src/core/commands/TextToolCommands.cpp
     src/core/commands/ToolCommands.cpp
+    src/core/commands/PlaceCommand.h
+    src/core/commands/PlaceCommand.cpp
     src/core/io/DxfWriter.cpp
     src/core/io/DxfWriter2000.cpp
     src/core/io/DxfReader.cpp
@@ -108,6 +114,23 @@ if(POPPLER_CPP_FOUND)
     message(STATUS "Lettura PDF: Poppler ${POPPLER_CPP_VERSION}")
 else()
     message(STATUS "Lettura PDF non inclusa: manca poppler-cpp (pacman -S mingw-w64-ucrt-x86_64-poppler)")
+endif()
+# Disegni da PDF (IMPORTAPDF): le classi interne di Poppler (libpoppler, stessa licenza GPL-2.0-or-later), che danno
+# i tracciati della pagina. Si usano solo se il pacchetto ne installa le intestazioni (MSYS2 sì; Poppler compilato a
+# mano solo con -DENABLE_UNSTABLE_API_ABI_HEADERS=ON).
+if(PKG_CONFIG_FOUND AND POPPLER_CPP_FOUND)
+    pkg_check_modules(POPPLER_CORE IMPORTED_TARGET poppler)
+    if(POPPLER_CORE_FOUND)
+        find_path(CARTESIO_POPPLER_OUTPUTDEV OutputDev.h HINTS ${POPPLER_CORE_INCLUDE_DIRS} NO_DEFAULT_PATH)
+        if(NOT CARTESIO_POPPLER_OUTPUTDEV)
+            set(POPPLER_CORE_FOUND FALSE)
+        endif()
+    endif()
+endif()
+if(POPPLER_CORE_FOUND)
+    message(STATUS "Disegni da PDF: Poppler ${POPPLER_CORE_VERSION}")
+else()
+    message(STATUS "Disegni da PDF non inclusi: mancano le intestazioni interne di Poppler")
 endif()
 
 # --- Applicazione desktop Qt ---
@@ -146,6 +169,11 @@ if(CARTESIO_BUILD_APP)
         src/app/PlotDialog.h
         src/app/PlotDialog.cpp
         src/app/MainWindowPlot.cpp
+        src/app/MainWindowPdfSvg.cpp
+        src/app/PdfGeometry.h
+        src/app/PdfGeometry.cpp
+        src/app/SvgExport.h
+        src/app/SvgExport.cpp
         src/app/AppOptions.h
         src/app/AppOptions.cpp
         src/app/OptionsDialog.h
@@ -282,6 +310,10 @@ if(CARTESIO_BUILD_APP)
     if(POPPLER_CPP_FOUND)
         target_link_libraries(CartesioCAD PRIVATE PkgConfig::POPPLER_CPP)
         target_compile_definitions(CartesioCAD PRIVATE CARTESIO_HAS_POPPLER)
+    endif()
+    if(POPPLER_CORE_FOUND)
+        target_link_libraries(CartesioCAD PRIVATE PkgConfig::POPPLER_CORE)
+        target_compile_definitions(CartesioCAD PRIVATE CARTESIO_HAS_POPPLER_CORE)
     endif()
     # Scheda CanaloCAD su Linux: Qt WebEngine (nel pacchetto Flatpak dal BaseApp io.qt.qtwebengine.BaseApp di
     # Flathub). Senza, CanaloCAD si apre nel browser. Su Windows la scheda usa WebView2.
@@ -482,6 +514,18 @@ if(CARTESIO_BUILD_TESTS)
     add_executable(cartesio_menu_tests tests/menu_tests.cpp)
     target_link_libraries(cartesio_menu_tests PRIVATE cartesio_core)
     add_test(NAME menu_tests COMMAND cartesio_menu_tests)
+    # Disegni da PDF e SVG: conversione della geometria, scrittura SVG e (con Poppler) lettura di PDF fatti a mano.
+    add_executable(cartesio_pdf_tests tests/pdf_tests.cpp src/app/PdfGeometry.cpp)
+    target_link_libraries(cartesio_pdf_tests PRIVATE cartesio_core)
+    if(POPPLER_CORE_FOUND)
+        target_link_libraries(cartesio_pdf_tests PRIVATE PkgConfig::POPPLER_CORE)
+        target_compile_definitions(cartesio_pdf_tests PRIVATE CARTESIO_HAS_POPPLER_CORE)
+        # Prova con PDF guasti (non in ctest): cartesio_pdf_fuzz <cartella con PDF> [giri]
+        add_executable(cartesio_pdf_fuzz tests/pdf_fuzz.cpp src/app/PdfGeometry.cpp)
+        target_link_libraries(cartesio_pdf_fuzz PRIVATE cartesio_core PkgConfig::POPPLER_CORE)
+        target_compile_definitions(cartesio_pdf_fuzz PRIVATE CARTESIO_HAS_POPPLER_CORE)
+    endif()
+    add_test(NAME pdf_tests COMMAND cartesio_pdf_tests)
 
     # Motore di CanaloCAD: tavola DXF identica a quella della pagina (tests/canalo_dxf).
     if(TARGET cartesio_canalo_engine)

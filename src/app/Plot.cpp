@@ -4,6 +4,7 @@
 #include "app/CadView.h"
 #include "app/DrawingWidget.h"
 #include "app/AppOptions.h"
+#include "app/SvgExport.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -17,6 +18,7 @@
 #include <QPdfWriter>
 #include <QPrinter>
 #include <QPrinterInfo>
+#include <QSaveFile>
 #include <QSettings>
 #include <QStandardPaths>
 
@@ -153,10 +155,18 @@ bool isNoDevice(const QString& device)
            || device.compare(QLatin1String("None"), Qt::CaseInsensitive) == 0;
 }
 
+bool isSvgDevice(const QString& device)
+{
+    return device.compare(QLatin1String(kSvgDevice), Qt::CaseInsensitive) == 0
+           || device.compare(QLatin1String("SVG"), Qt::CaseInsensitive) == 0;
+}
+
 QString deviceDisplayName(const QString& device)
 {
     if (isNoDevice(device))
         return QObject::tr("Nessuno");
+    if (isSvgDevice(device))
+        return QObject::tr("SVG (CartesioCAD)");
     if (isPdfDevice(device))
         return QObject::tr("PDF (CartesioCAD)");
     return device;
@@ -505,6 +515,45 @@ bool plotJobsToPrinter(DrawingWidget& d, const QString& printerName, const QStri
     if (!renderPlotJobs(d, printer, jobs, error))
         return false;
     logPlot(d, jobs, printerName, outputFile);
+    return true;
+}
+
+bool plotJobToSvg(DrawingWidget& d, const QString& path, const PlotJob& job, bool textAsPaths, QString* error)
+{
+    if (!checkPlotJobs(d, {job}, error))
+        return false;
+    const auto area = plotArea(d, job.settings, job.space, error);
+    if (!area)
+        return false;
+    const PlotFrame frame = computePlotFrame(job.settings, *area);
+    // Un chilometro di foglio basta per qualunque disegno; oltre, le coordinate dell'SVG perderebbero precisione.
+    if (!frame.valid || frame.sheet.width > 1e6 || frame.sheet.height > 1e6) {
+        if (error)
+            *error = QObject::tr("Impossibile disporre il disegno sul foglio (area o foglio non validi).");
+        return false;
+    }
+    // Coordinate dell'SVG in decimi di millimetro del foglio.
+    constexpr double kDotsPerMm = 10.0;
+    SvgPaintDevice device(frame.sheet.width, frame.sheet.height, kDotsPerMm, textAsPaths);
+    QPainter painter;
+    if (!painter.begin(&device)) {
+        if (error)
+            *error = QObject::tr("Impossibile preparare il disegno SVG.");
+        return false;
+    }
+    const bool ok = paintJob(painter, d, job, kDotsPerMm, error);
+    painter.end();
+    if (!ok)
+        return false;
+    const std::string svg = device.writer().finish(d.displayName().toStdString());
+    QSaveFile file(path);
+    if (!file.open(QIODevice::WriteOnly) || file.write(svg.data(), static_cast<qint64>(svg.size())) != static_cast<qint64>(svg.size())
+        || !file.commit()) {
+        if (error)
+            *error = QObject::tr("Impossibile scrivere %1.").arg(QDir::toNativeSeparators(path));
+        return false;
+    }
+    logPlot(d, {job}, QString::fromLatin1(kSvgDevice), path);
     return true;
 }
 

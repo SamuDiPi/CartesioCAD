@@ -247,6 +247,13 @@ private:
     bool exportPdfTo(DrawingWidget* drawing, const QString& path, QString* error);
     // -PLOT negli script: opzioni chiave=valore su una riga.
     bool plotFromOptions(DrawingWidget* drawing, const QString& line, QString* error);
+    // Disegno da PDF (IMPORTAPDF): dialogo, oggetti nel disegno, poi calibrazione e punto di inserimento.
+    void importPdfDialog();
+    // -IMPORTAPDF negli script: opzioni chiave=valore su una riga.
+    bool importPdfFromOptions(DrawingWidget* drawing, const QString& line, QString* error);
+    // Esportazione SVG della vista, delle estensioni o del layout (ESPORTASVG); -ESPORTASVG negli script.
+    void exportSvgDialog();
+    bool exportSvgFromOptions(DrawingWidget* drawing, const QString& line, QString* error);
     // Esegue la stampa scelta (PDF, stampante o file) e salva le preferenze.
     void runPlot(DrawingWidget* drawing, const PlotDialogState& state);
     void runScriptDialog();

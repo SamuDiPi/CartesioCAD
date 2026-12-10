@@ -46,6 +46,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     QAction* attach = cmd(tr("Allega"), icon(Icon::ReferenceIcon), "XATTACH");
     refPanel->addLargeButton(withMenu(attach, {cmd(tr("Riferimento DWG/DXF (XATTACH)..."), icon(Icon::BlockInsert), "XATTACH"),
                                                cmd(tr("Immagine raster (IMAGEATTACH)..."), icon(Icon::BlockInsert), "IMAGEATTACH")}));
+    refPanel->addLargeButton(cmd(tr("Disegno\nda PDF"), icon(Icon::ImportIcon), "IMPORTAPDF"));
     refPanel->addLargeButton(cmd(tr("Ritaglia"), icon(Icon::Trim), "XCLIP"));
     // Cornici delle coperture (WIPEOUTFRAME): nascoste, visibili e stampate, visibili e non stampate.
     auto* frameMenu = new QMenu(this);
@@ -320,6 +321,7 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     plotPanel->addSmallColumn({pageSetupAct_, plotLog, plotters});
     RibbonPanel* exportPanel = ribbon->addPanel(tr("Stampa e PDF"), tr("PDF"));
     exportPanel->addLargeButton(pdfAct_);
+    exportPanel->addLargeButton(cmd(tr("Esporta\nSVG"), icon(Icon::Pdf), "ESPORTASVG"));
 
     // ================================================================ Layout (contestuale)
     RibbonPanel* layoutPanel = ribbon->addPanel(tr("Tavola"), tr("Layout"));

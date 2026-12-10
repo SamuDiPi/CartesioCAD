@@ -169,6 +169,8 @@ const QStringList kUiCommands = {
     QStringLiteral("PS"), QStringLiteral("SALVATUTTO"), QStringLiteral("SALVATUTTI"), QStringLiteral("CHIUDITUTTO"),
     QStringLiteral("CHIUDITUTTI"),
     QStringLiteral("TEXTEDIT"), QStringLiteral("DDEDIT"), QStringLiteral("ED"), QStringLiteral("MODTESTO"),
+    QStringLiteral("IMPORTAPDF"), QStringLiteral("PDFDISEGNO"), QStringLiteral("ESPORTASVG"),
+    QStringLiteral("SVG"), QStringLiteral("-IMPORTAPDF"), QStringLiteral("-ESPORTASVG"),
 };
 
 } // namespace
@@ -2324,6 +2326,13 @@ bool MainWindow::handleUiCommand(const QString& word)
         later([this] { plotPreview(); });
     else if (is({"PUBLISH", "PUBBLICA"}))
         later([this] { publish(); });
+    else if (is({"IMPORTAPDF", "PDFDISEGNO"}))
+        later([this] { importPdfDialog(); });
+    else if (is({"ESPORTASVG", "SVG"}))
+        later([this] { exportSvgDialog(); });
+    else if (is({"-IMPORTAPDF", "-ESPORTASVG"}))
+        print(tr("Negli script, su una riga: -IMPORTAPDF FILE=pianta.pdf PAGINA=1 SCALA=1:100 PUNTO=0,0 oppure "
+                 "-ESPORTASVG FILE=uscita.svg AREA=ESTENSIONI SCALA=1:1"));
     else if (is({"-PLOT", "-STAMPA"}))
         print(tr("-PLOT si usa negli script, su una riga: -PLOT AREA=ESTENSIONI SCALA=1:100 FOGLIO=A3 "
                  "STILI=Nero.ctb FILE=uscita.pdf"));
