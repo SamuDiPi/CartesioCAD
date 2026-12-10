@@ -362,7 +362,7 @@ Fatto (dalle prime versioni a oggi): disegno e modifica 2D completi, testi, quot
 
 Prossimi passi:
 - [x] Qt 6.12.1 (correzioni di sicurezza) su Windows
-- [ ] OpenSSL 4.1.1 (correzioni di sicurezza) appena disponibile in MSYS2
+- [x] OpenSSL 4.1.1 (correzioni di sicurezza) dal pacchetto ufficiale di MSYS2
 - [ ] Traduzione inglese completa (richieste dei comandi, manuale, CanaloCAD)
 - [ ] Salvataggio DWG più veloce e senza perdite (nuova versione stabile di LibreDWG)
 - [ ] Importazione SVG come blocco
