@@ -87,3 +87,18 @@ Nuova altezza per tutti i testi scelti, oppure **Fattore** (2 = il doppio dell'a
 ## Giustificazione di più testi (`GIUSTIFICATESTI`, `GIUSTTESTI`)
 
 Cambia la giustificazione senza spostare i testi: si sposta solo il punto di inserimento. Sigle: S, C, D (sinistra, centro, destra sulla linea di base), M (mezzo), e AS, AC, AD, MS, MC, MD, BS, BC, BD (Alto, Mezzo, Basso + Sinistra, Centro, Destra). Nei testi multilinea S, C e D cambiano solo la colonna del punto di attacco.
+
+## Campi nei testi (`INSERISCICAMPO`, `CAMPO`; `AGGIORNACAMPI`, `AGGCAMPI`)
+
+Un campo è un pezzo di testo che si aggiorna da solo. `INSERISCICAMPO` chiede il tipo:
+- **Data**: data (e ora) di oggi con un formato: d o dd giorno, dddd nome del giorno, M o MM mese, MMMM nome del mese, yy o yyyy anno, HH ore, mm minuti; il testo fra apici resta com'è (es. `'Data:' dd/MM/yyyy`).
+- **NomeFile** (con o senza estensione), **Percorso** (cartella del disegno).
+- **Foglio** (nome del layout in cui sta il testo), **NUmerofogli** (quanti layout ha il disegno).
+- **Scala**: scala di una finestra del layout scelta con un clic; con Invio quella sotto il testo (o la più grande del layout).
+- **Area** e **Lunghezza** di un oggetto scelto (polilinea chiusa, cerchio, ellisse, tratteggio; linea, arco, polilinea, spline), con un fattore di conversione (es. 0,000001 da mm² a m²) e i decimali. Se l'oggetto viene cancellato il campo mostra ####.
+
+Poi un clic su un testo esistente aggiunge il campo in fondo; un clic altrove crea un testo nuovo con il campo.
+
+I campi si aggiornano all'apertura, al salvataggio, alla stampa e con `AGGIORNACAMPI` (che si annulla con un passo). Se un testo con campi si cambia a mano, i campi si tolgono e resta il testo scritto.
+
+**Nel file:** il testo contiene sempre il valore calcolato, così qualunque programma lo mostra giusto; i codici dei campi sono nei dati di CartesioCAD dell'oggetto. I campi creati da altri programmi si vedono con il valore che avevano; il loro codice si conserva ma non si aggiorna. Il pulsante *Campo dati* dell'editor di testo scrive il valore del momento, non un campo che si aggiorna.

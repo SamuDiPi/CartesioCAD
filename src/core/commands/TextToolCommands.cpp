@@ -1,9 +1,10 @@
 // Strumenti per i testi: NUMERATESTI (numerazione progressiva di testi e attributi), ALLINEATESTI, UNISCITESTI,
-// ALTEZZATESTI, GIUSTIFICATESTI.
-// La logica è in core/TextTools; qui solo le domande della riga di comando. Ogni comando cambia il
+// ALTEZZATESTI, GIUSTIFICATESTI; campi nei testi: INSERISCICAMPO e AGGIORNACAMPI.
+// La logica è in core/TextTools e core/TextFields; qui solo le domande della riga di comando. Ogni comando cambia il
 // disegno con un solo commit: un Annulla torna indietro di tutto.
 #include "core/commands/CommandManager.h"
 
+#include "core/TextFields.h"
 #include "core/TextTools.h"
 
 #include <algorithm>
@@ -635,6 +636,202 @@ private:
     std::vector<EntityId> ids_;
 };
 
+// ------------------------------------------------------------------ INSERISCICAMPO
+
+// Aggiunge un campo a un testo esistente o crea un testo nuovo con il campo.
+class InsertFieldCommand final : public Command {
+public:
+    std::string prompt() const override
+    {
+        switch (stage_) {
+        case Stage::Kind:
+            return "Campo [Data/NomeFile/Percorso/Foglio/NUmerofogli/Scala/Area/Lunghezza] <Data>:";
+        case Stage::DateFormat: return "Formato (d giorno, M mese, yyyy anno, H ore, mm minuti...) <dd/MM/yyyy>:";
+        case Stage::Extension: return "Con l'estensione [Si/No] <Si>:";
+        case Stage::Viewport: return "Finestra del layout (Invio = quella sotto il testo):";
+        case Stage::Object: return kind_ == "AREA" ? "Oggetto di cui mostrare l'area:" : "Oggetto di cui mostrare la lunghezza:";
+        case Stage::Factor: return "Fattore di conversione (es. 0,000001 da mm² a m²) <1>:";
+        case Stage::Decimals: return "Decimali <2>:";
+        case Stage::Target: return "Testo a cui aggiungere il campo, o punto per un testo nuovo:";
+        }
+        return {};
+    }
+
+    bool wantsText() const override { return stage_ == Stage::DateFormat; }
+
+    CommandStatus onText(CommandContext&, const std::string& text) override
+    {
+        const std::string format = trimmedText(text);
+        code_ = "%<DATA " + (format.empty() ? std::string("dd/MM/yyyy") : format) + ">%";
+        stage_ = Stage::Target;
+        return CommandStatus::Continue;
+    }
+
+    CommandStatus onKeyword(CommandContext& ctx, const std::string& word) override
+    {
+        if (stage_ == Stage::Kind)
+            return chooseKind(ctx, word);
+        if (stage_ == Stage::Extension) {
+            if (word == "S" || word == "SI")
+                code_ = "%<NOMEFILE>%";
+            else if (word == "N" || word == "NO")
+                code_ = "%<NOMEFILE S>%";
+            else
+                return Command::onKeyword(ctx, word);
+            stage_ = Stage::Target;
+            return CommandStatus::Continue;
+        }
+        return Command::onKeyword(ctx, word);
+    }
+
+    CommandStatus onEnter(CommandContext& ctx) override
+    {
+        switch (stage_) {
+        case Stage::Kind: return chooseKind(ctx, "DATA");
+        case Stage::DateFormat: return onText(ctx, {});
+        case Stage::Extension: return onKeyword(ctx, "SI");
+        case Stage::Viewport:
+            code_ = "%<SCALA>%";
+            stage_ = Stage::Target;
+            return CommandStatus::Continue;
+        case Stage::Factor: return onValue(ctx, 1.0);
+        case Stage::Decimals: return onValue(ctx, 2.0);
+        default: return CommandStatus::Finished;
+        }
+    }
+
+    CommandStatus onValue(CommandContext& ctx, double v) override
+    {
+        if (stage_ == Stage::Factor) {
+            if (!(v > 0.0) || !std::isfinite(v)) {
+                ctx.message("Il fattore deve essere maggiore di zero.");
+                return CommandStatus::Continue;
+            }
+            factor_ = v;
+            stage_ = Stage::Decimals;
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Decimals) {
+            if (v < 0 || v > 8) {
+                ctx.message("Da 0 a 8 decimali.");
+                return CommandStatus::Continue;
+            }
+            code_ = "%<" + kind_ + " " + std::to_string(object_) + " " + numberText(factor_) + " "
+                    + std::to_string(static_cast<int>(std::lround(v))) + ">%";
+            stage_ = Stage::Target;
+            return CommandStatus::Continue;
+        }
+        return Command::onValue(ctx, v);
+    }
+
+    CommandStatus onPoint(CommandContext& ctx, Vec2 p) override
+    {
+        Document& doc = ctx.document;
+        if (stage_ == Stage::Viewport) {
+            for (const Entity* e : doc.pickAll(p, ctx.pickTolerance))
+                if (e->type() == EntityType::Viewport) {
+                    code_ = "%<SCALA " + std::to_string(e->id()) + ">%";
+                    stage_ = Stage::Target;
+                    return CommandStatus::Continue;
+                }
+            ctx.message("Nessuna finestra in quel punto.");
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Object) {
+            const Entity* e = doc.pick(p, ctx.pickTolerance);
+            double value = 0.0;
+            const bool ok = e && (kind_ == "AREA" ? entityArea(*e, value) : entityLength(*e, value));
+            if (!ok) {
+                ctx.message(kind_ == "AREA" ? "Serve un oggetto chiuso (polilinea chiusa, cerchio, ellisse, tratteggio)."
+                                            : "Serve una linea, un arco, un cerchio, una polilinea, un'ellisse o una spline.");
+                return CommandStatus::Continue;
+            }
+            object_ = e->id();
+            stage_ = Stage::Factor;
+            return CommandStatus::Continue;
+        }
+        if (stage_ != Stage::Target)
+            return Command::onPoint(ctx, p);
+
+        const FieldContext fields = currentFieldContext(doc);
+        for (const Entity* e : doc.pickAll(p, ctx.pickTolerance)) {
+            if (!isText(e))
+                continue;
+            auto copy = e->clone();
+            appendField(*copy, code_, doc, fields);
+            const EntityId id = e->id();
+            std::vector<std::unique_ptr<Entity>> changed;
+            changed.push_back(std::move(copy));
+            doc.commit(std::move(changed), {id});
+            ctx.message("Campo aggiunto al testo.");
+            return CommandStatus::Finished;
+        }
+        auto text = std::make_unique<TextEntity>(p, textSizeSetting(), std::string());
+        text->style = doc.currentTextStyle();
+        text->setSpace(doc.activeSpace());
+        appendField(*text, code_, doc, fields);
+        ctx.message("Testo con il campo: " + text->text);
+        doc.add(std::move(text));
+        return CommandStatus::Finished;
+    }
+
+private:
+    enum class Stage { Kind, DateFormat, Extension, Viewport, Object, Factor, Decimals, Target };
+
+    CommandStatus chooseKind(CommandContext& ctx, const std::string& word)
+    {
+        if (word == "D" || word == "DATA") {
+            stage_ = Stage::DateFormat;
+        } else if (word == "N" || word == "NOMEFILE") {
+            stage_ = Stage::Extension;
+        } else if (word == "P" || word == "PERCORSO") {
+            code_ = "%<PERCORSO>%";
+            stage_ = Stage::Target;
+        } else if (word == "F" || word == "FOGLIO") {
+            code_ = "%<FOGLIO>%";
+            stage_ = Stage::Target;
+        } else if (word == "NU" || word == "NUMEROFOGLI" || word == "NUMFOGLI") {
+            code_ = "%<NUMFOGLI>%";
+            stage_ = Stage::Target;
+        } else if (word == "S" || word == "SCALA") {
+            stage_ = Stage::Viewport;
+        } else if (word == "A" || word == "AREA") {
+            kind_ = "AREA";
+            stage_ = Stage::Object;
+        } else if (word == "L" || word == "LUNGHEZZA") {
+            kind_ = "LUNGHEZZA";
+            stage_ = Stage::Object;
+        } else {
+            return Command::onKeyword(ctx, word);
+        }
+        return CommandStatus::Continue;
+    }
+
+    Stage stage_ = Stage::Kind;
+    std::string code_;
+    std::string kind_;
+    EntityId object_ = 0;
+    double factor_ = 1.0;
+};
+
+// ------------------------------------------------------------------ AGGIORNACAMPI
+
+class UpdateFieldsCommand final : public Command {
+public:
+    std::string prompt() const override { return {}; }
+    CommandStatus start(CommandContext& ctx) override
+    {
+        const FieldUpdate r = updateFields(ctx.document, currentFieldContext(ctx.document), true);
+        if (r.texts == 0)
+            ctx.message("Nessun testo con campi nel disegno.");
+        else
+            ctx.message("Campi aggiornati: " + std::to_string(r.changed) + " testi cambiati su " + std::to_string(r.texts)
+                        + (r.detached > 0 ? "; " + std::to_string(r.detached)
+                                                + " testi modificati a mano non hanno più i campi." : std::string(".")));
+        return CommandStatus::Finished;
+    }
+};
+
 } // namespace
 
 void registerTextToolCommands(CommandManager& manager)
@@ -644,6 +841,8 @@ void registerTextToolCommands(CommandManager& manager)
     manager.add("UNISCITESTI", {"UNISCITESTO"}, [] { return std::make_unique<MergeTextsCommand>(); });
     manager.add("ALTEZZATESTI", {"ALTTESTI"}, [] { return std::make_unique<TextHeightCommand>(); });
     manager.add("GIUSTIFICATESTI", {"GIUSTTESTI"}, [] { return std::make_unique<JustifyTextsCommand>(); });
+    manager.add("INSERISCICAMPO", {"CAMPO"}, [] { return std::make_unique<InsertFieldCommand>(); });
+    manager.add("AGGIORNACAMPI", {"AGGCAMPI"}, [] { return std::make_unique<UpdateFieldsCommand>(); });
 }
 
 } // namespace cartesio

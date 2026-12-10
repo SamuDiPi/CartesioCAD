@@ -1,11 +1,16 @@
-// Prove degli strumenti per i testi (core/TextTools): numerazione, allineamento, unione, altezza e giustificazione, e i
-// comandi dalla riga di comando.
+// Prove degli strumenti per i testi (core/TextTools) e dei campi (core/TextFields): numerazione, allineamento, unione,
+// altezza e giustificazione, formati di data e misure, aggiornamento dei campi, salvataggio e lettura DXF (collegamenti
+// agli oggetti, campi di altri programmi conservati, file senza i nostri dati) e i comandi dalla riga di comando.
 #include "core/Document.h"
+#include "core/TextFields.h"
 #include "core/TextTools.h"
 #include "core/commands/CommandManager.h"
+#include "core/io/Dxf.h"
 
 #include <cmath>
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
 #include <string>
 
 using namespace cartesio;
@@ -24,6 +29,11 @@ int failures = 0;
 
 bool near(Vec2 a, Vec2 b, double tol = 1e-9) { return distance(a, b) <= tol; }
 
+std::filesystem::path tempFile(const char* name)
+{
+    return std::filesystem::temp_directory_path() / name;
+}
+
 const TextEntity* textOf(const Document& doc, EntityId id)
 {
     const Entity* e = doc.find(id);
@@ -34,6 +44,19 @@ const MTextEntity* mtextOf(const Document& doc, EntityId id)
 {
     const Entity* e = doc.find(id);
     return e && e->type() == EntityType::MText ? static_cast<const MTextEntity*>(e) : nullptr;
+}
+
+std::tm someDay()
+{
+    std::tm t{};
+    t.tm_year = 2026 - 1900;
+    t.tm_mon = 2;    // marzo
+    t.tm_mday = 5;
+    t.tm_wday = 4;   // giovedì
+    t.tm_hour = 9;
+    t.tm_min = 7;
+    t.tm_sec = 3;
+    return t;
 }
 
 // ------------------------------------------------------------------ numerazione
@@ -144,6 +167,201 @@ void testTextTools()
     CHECK(merged->height == 3.0 && merged->style == "ISO" && merged->layer() == 2 && merged->attachment == 1);
     CHECK(near(merged->position, t1.box()[3]));
     CHECK(mergeTexts({}) == nullptr);
+}
+
+// ------------------------------------------------------------------ campi
+
+void testFieldFormats()
+{
+    const std::tm d = someDay();
+    CHECK(formatFieldDate(d, "dd/MM/yyyy") == "05/03/2026");
+    CHECK(formatFieldDate(d, "d MMMM yyyy") == "5 marzo 2026");
+    CHECK(formatFieldDate(d, "dddd d MMM yy") == "giovedì 5 mar 26");
+    CHECK(formatFieldDate(d, "HH:mm:ss") == "09:07:03");
+    CHECK(formatFieldDate(d, "'ore' H") == "ore 9");
+    CHECK(formatFieldMeasure(2000000.0, 1e-6, 2) == "2,00");
+    CHECK(formatFieldMeasure(12.3456, 1.0, 0) == "12");
+    CHECK(formatFieldMeasure(-0.001, 1.0, 2) == "0,00");
+
+    const auto tokens = parseFieldTokens("A %<DATA d/M>% B %<SCONOSCIUTO>% %<AREA 7 1 2>%");
+    CHECK(tokens.size() == 2 && tokens[0].name == "DATA" && tokens[0].args == "d/M" && tokens[1].name == "AREA");
+    CHECK((fieldReferences("%<AREA 7 1 2>% %<LUNGHEZZA 9>% %<SCALA>%") == std::vector<EntityId>{7, 9}));
+    CHECK(remapFieldReferences("x %<AREA 7 0,5 1>% %<LUNGHEZZA 3>%", {{7, 70}}) == "x %<AREA 70 0,5 1>% %<LUNGHEZZA 0>%");
+}
+
+void testFieldEvaluation()
+{
+    Document doc;
+    auto square = std::make_unique<PolylineEntity>(
+        std::vector<PolyVertex>{{{0, 0}}, {{1000, 0}}, {{1000, 2000}}, {{0, 2000}}}, true);
+    const EntityId squareId = doc.add(std::move(square));
+    const EntityId lineId = doc.add(std::make_unique<LineEntity>(Vec2{0, 0}, Vec2{3000, 4000}));
+    const int layout = doc.addLayout("Tavola 1");
+    auto vp = std::make_unique<ViewportEntity>(Vec2{100, 100}, 100, 80);
+    vp->setScale(0.01);
+    vp->setSpace(layout);
+    doc.add(std::move(vp));
+
+    FieldContext ctx;
+    ctx.filePath = "C:/progetti/impianto/piano terra.dxf";
+    ctx.now = someDay();
+
+    auto text = std::make_unique<TextEntity>(Vec2{100, 100}, 2.5, "Area: ");
+    text->setSpace(layout);
+    CHECK(appendField(*text, "%<AREA " + std::to_string(squareId) + " 0,000001 2>% m² - %<FOGLIO>% %<SCALA>%", doc, ctx));
+    CHECK(text->text == "Area: 2,00 m² - Tavola 1 1:100");
+    CHECK(text->fieldTemplate.find("Area: %<AREA") == 0 && text->fieldValue == text->text);
+    const EntityId textId = doc.add(std::move(text));
+
+    auto m = std::make_unique<MTextEntity>(Vec2{0, -10}, 2.5, "{\\H2;File: }", 0.0);
+    CHECK(appendField(*m, "%<NOMEFILE S>% %<LUNGHEZZA " + std::to_string(lineId) + " 0,001 1>% %<NUMFOGLI>%", doc, ctx));
+    CHECK(m->text == "{\\H2;File: }piano terra 5,0 2");   // "Layout1" del disegno nuovo e "Tavola 1"
+    const EntityId mId = doc.add(std::move(m));
+
+    auto path = std::make_unique<MTextEntity>(Vec2{0, -20}, 2.5, "", 0.0);
+    appendField(*path, "%<PERCORSO>%", doc, ctx);
+#ifdef _WIN32
+    CHECK(path->text == "C:\\\\progetti\\\\impianto");   // nel testo multilinea le barre rovesciate sono protette
+#endif
+    doc.add(std::move(path));
+
+    // Aggiornamento: il quadrato cresce, il valore segue; un solo passo da annullare.
+    auto bigger = doc.find(squareId)->clone();
+    static_cast<PolylineEntity&>(*bigger).vertices[2].point = {1000, 4000};
+    static_cast<PolylineEntity&>(*bigger).vertices[3].point = {0, 4000};
+    std::vector<std::unique_ptr<Entity>> list;
+    list.push_back(std::move(bigger));
+    doc.commit(std::move(list), {squareId});
+    FieldUpdate r = updateFields(doc, ctx, true);
+    CHECK(r.texts == 3 && r.changed == 1 && r.detached == 0);
+    CHECK(textOf(doc, textId)->text == "Area: 4,00 m² - Tavola 1 1:100");
+    CHECK(doc.undo() && textOf(doc, textId)->text == "Area: 2,00 m² - Tavola 1 1:100");
+    CHECK(doc.redo());
+
+    // Oggetto cancellato: ####.
+    doc.erase({lineId});
+    updateFields(doc, ctx, true);
+    CHECK(mtextOf(doc, mId)->text.find("####") != std::string::npos);
+
+    // Testo cambiato a mano: i campi si tolgono, il testo resta quello scritto.
+    auto edited = doc.find(textId)->clone();
+    static_cast<TextEntity&>(*edited).text = "scritto a mano";
+    list.clear();
+    list.push_back(std::move(edited));
+    doc.commit(std::move(list), {textId});
+    r = updateFields(doc, ctx, false);
+    CHECK(r.detached == 1);
+    CHECK(textOf(doc, textId)->text == "scritto a mano" && textOf(doc, textId)->fieldTemplate.empty());
+}
+
+// Salvataggio e lettura: modelli, valori e collegamenti agli oggetti (anche scritti dopo il testo) si ritrovano.
+void testFieldsDxf()
+{
+    Document doc;
+    doc.setFilePath("C:/lavori/quadro.dxf");
+    const EntityId circleId = doc.add(std::make_unique<CircleEntity>(Vec2{0, 0}, 10.0));
+    const EntityId lineId = doc.add(std::make_unique<LineEntity>(Vec2{0, 0}, Vec2{30, 40}));
+    const FieldContext ctx = currentFieldContext(doc);
+    auto t = std::make_unique<TextEntity>(Vec2{50, 0}, 2.5, "Cerchio ");
+    appendField(*t, "%<AREA " + std::to_string(circleId) + " 1 3>% / %<LUNGHEZZA " + std::to_string(lineId) + ">% "
+                        + "%<NOMEFILE>% àèé " + std::string(300, 'x'), doc, ctx);
+    const std::string expected = t->text;
+    const std::string tpl = t->fieldTemplate;
+    doc.add(std::move(t));
+    doc.reorder({circleId}, Document::DrawOrder::Front);   // il cerchio si scrive dopo il testo
+    const int layout = doc.addLayout("Foglio A");
+    auto m = std::make_unique<MTextEntity>(Vec2{0, 0}, 2.5, "Tav. ", 0.0);
+    m->setSpace(layout);
+    appendField(*m, "%<FOGLIO>%", doc, ctx);
+    CHECK(m->text == "Tav. Foglio A");
+    doc.add(std::move(m));
+
+    const auto path = tempFile("cartesio_testi_campi.dxf");
+    std::string error;
+    CHECK(writeDxf(doc, path, &error, nullptr, DxfVersion::R2000));
+    Document back;
+    CHECK(readDxf(path, back).ok);
+    const TextEntity* text = nullptr;
+    const MTextEntity* sheet = nullptr;
+    EntityId newCircle = 0, newLine = 0;
+    for (const auto& e : back.entities()) {
+        if (e->type() == EntityType::Text)
+            text = static_cast<const TextEntity*>(e.get());
+        if (e->type() == EntityType::MText)
+            sheet = static_cast<const MTextEntity*>(e.get());
+        if (e->type() == EntityType::Circle)
+            newCircle = e->id();
+        if (e->type() == EntityType::Line)
+            newLine = e->id();
+    }
+    CHECK(text && text->text == expected && text->fieldValue == expected);
+    CHECK(text && text->fieldTemplate == remapFieldReferences(tpl, {{circleId, newCircle}, {lineId, newLine}}));
+    CHECK(sheet && sheet->fieldTemplate == "Tav. %<FOGLIO>%" && sheet->text == "Tav. Foglio A");
+    // Riaperto e aggiornato con lo stesso file: niente cambia (i collegamenti puntano agli oggetti giusti).
+    back.setFilePath("C:/lavori/quadro.dxf");
+    FieldUpdate r = updateFields(back, currentFieldContext(back), false);
+    CHECK(r.texts == 2 && r.changed == 0 && r.detached == 0);
+
+    // Disegno senza i nostri dati: nessun campo, niente cambia.
+    Document plain;
+    plain.add(std::make_unique<TextEntity>(Vec2{0, 0}, 2.5, "%<DATA>% testo normale"));
+    plain.add(std::make_unique<MTextEntity>(Vec2{0, 5}, 2.5, "{\\H2;C-3}", 0.0));
+    const auto plainPath = tempFile("cartesio_testi_semplice.dxf");
+    CHECK(writeDxf(plain, plainPath, &error, nullptr, DxfVersion::R2000));
+    Document plainBack;
+    CHECK(readDxf(plainPath, plainBack).ok);
+    for (const auto& e : plainBack.entities())
+        CHECK(!hasFields(*e));
+    const auto revision = plainBack.revision();
+    r = updateFields(plainBack, currentFieldContext(plainBack), false);
+    CHECK(r.texts == 0 && plainBack.revision() == revision);
+    {
+        std::ifstream in(plainPath);
+        const std::string content((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        CHECK(content.find("1001\nCARTESIOCAD_CAMPI") == std::string::npos);
+    }
+    std::filesystem::remove(path);
+    std::filesystem::remove(plainPath);
+}
+
+// Campo di un altro programma (testo -> dizionario esteso -> ACAD_FIELD -> FIELD con un campo figlio): il testo resta
+// com'è, il codice si conserva e sopravvive a un nostro salvataggio.
+void testForeignFields()
+{
+    const auto path = tempFile("cartesio_testi_esterno.dxf");
+    {
+        std::ofstream out(path);
+        out << "0\nSECTION\n2\nENTITIES\n"
+               "0\nTEXT\n5\n100\n102\n{ACAD_XDICTIONARY\n360\n200\n102\n}\n8\n0\n10\n0\n20\n0\n30\n0\n40\n2.5\n"
+               "1\n05/03/2026\n"
+               "0\nENDSEC\n0\nSECTION\n2\nOBJECTS\n"
+               "0\nDICTIONARY\n5\n200\n330\n100\n3\nACAD_FIELD\n360\n201\n"
+               "0\nDICTIONARY\n5\n201\n330\n200\n3\nTEXT\n360\n202\n"
+               "0\nFIELD\n5\n202\n330\n201\n1\n_text\n2\n%<\\_FldIdx 0>%\n90\n1\n360\n203\n97\n0\n"
+               "0\nFIELD\n5\n203\n330\n202\n1\nProva\n2\n\\CampoProva Data \\f \"dd/MM/yyyy\"\n90\n0\n97\n0\n"
+               "0\nENDSEC\n0\nEOF\n";
+    }
+    Document doc;
+    CHECK(readDxf(path, doc).ok);
+    const TextEntity* t = nullptr;
+    for (const auto& e : doc.entities())
+        if (e->type() == EntityType::Text)
+            t = static_cast<const TextEntity*>(e.get());
+    CHECK(t && t->text == "05/03/2026" && t->fieldTemplate.empty());
+    CHECK(t && t->foreignField == "%<\\CampoProva Data \\f \"dd/MM/yyyy\">%");
+    CHECK(updateFields(doc, currentFieldContext(doc), false).texts == 0);
+
+    const auto again = tempFile("cartesio_testi_esterno2.dxf");
+    CHECK(writeDxf(doc, again, nullptr, nullptr, DxfVersion::R2000));
+    Document back;
+    CHECK(readDxf(again, back).ok);
+    const TextEntity* t2 = nullptr;
+    for (const auto& e : back.entities())
+        if (e->type() == EntityType::Text)
+            t2 = static_cast<const TextEntity*>(e.get());
+    CHECK(t2 && t && t2->foreignField == t->foreignField && t2->text == "05/03/2026");
+    std::filesystem::remove(path);
+    std::filesystem::remove(again);
 }
 
 // ------------------------------------------------------------------ comandi
@@ -267,6 +485,37 @@ void testCommands()
         CHECK(mtextOf(s.doc, b)->attachment == 5);
         CHECK(near(textOf(s.doc, a)->box()[0], boxA[0], 1e-9) && near(mtextOf(s.doc, b)->box()[0], boxB[0], 1e-9));
     }
+    {   // INSERISCICAMPO: lunghezza di una linea in un testo nuovo, poi la linea cambia e AGGIORNACAMPI.
+        Session s;
+        const EntityId line = s.doc.add(std::make_unique<LineEntity>(Vec2{0, 0}, Vec2{1000, 0}));
+        s.manager.execute("CAMPO", s.ctx);
+        s.manager.keyword(s.ctx, "L");
+        s.manager.point(s.ctx, {500, 0});
+        s.manager.value(s.ctx, 0.001);
+        s.manager.value(s.ctx, 1);
+        s.manager.point(s.ctx, {0, 50});
+        CHECK(!s.manager.isActive());
+        const TextEntity* t = nullptr;
+        for (const auto& e : s.doc.entities())
+            if (e->type() == EntityType::Text)
+                t = static_cast<const TextEntity*>(e.get());
+        CHECK(t && t->text == "1,0");
+        const EntityId textId = t ? t->id() : 0;
+        // Data aggiunta allo stesso testo.
+        s.manager.execute("INSERISCICAMPO", s.ctx);
+        s.manager.keyword(s.ctx, "D");
+        s.manager.text(s.ctx, "'anno' yyyy");
+        s.manager.point(s.ctx, {0.5, 50.5});
+        CHECK(textOf(s.doc, textId)->text.rfind("1,0anno 20", 0) == 0);
+        auto longer = s.doc.find(line)->clone();
+        static_cast<LineEntity&>(*longer).end = {2500, 0};
+        std::vector<std::unique_ptr<Entity>> list;
+        list.push_back(std::move(longer));
+        s.doc.commit(std::move(list), {line});
+        s.manager.execute("AGGCAMPI", s.ctx);
+        CHECK(textOf(s.doc, textId)->text.rfind("2,5anno 20", 0) == 0);
+        CHECK(s.doc.undo() && textOf(s.doc, textId)->text.rfind("1,0anno", 0) == 0);
+    }
 }
 
 } // namespace
@@ -275,6 +524,10 @@ int main()
 {
     testNumbering();
     testTextTools();
+    testFieldFormats();
+    testFieldEvaluation();
+    testFieldsDxf();
+    testForeignFields();
     testCommands();
     if (failures == 0)
         std::printf("Prove dei testi: tutto bene.\n");

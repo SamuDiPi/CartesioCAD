@@ -85,7 +85,8 @@ void registerEditCommands(CommandManager& manager);
 void setClipboard(const Document& source, const std::vector<EntityId>& ids, Vec2 base);
 // Altri comandi: POLYGON, REVCLOUD, XLINE, RAY, DIVIDE, MEASURE, LENGTHEN, ALIGN, OVERKILL, PURGE, SELECTSIMILAR.
 void registerExtraCommands(CommandManager& manager);
-// Strumenti per i testi (NUMERATESTI, ALLINEATESTI, UNISCITESTI, ALTEZZATESTI, GIUSTIFICATESTI).
+// Strumenti per i testi (NUMERATESTI, ALLINEATESTI, UNISCITESTI, ALTEZZATESTI, GIUSTIFICATESTI) e campi
+// (INSERISCICAMPO, AGGIORNACAMPI).
 void registerTextToolCommands(CommandManager& manager);
 // Comando che sposta la maniglia `gripIndex` (indice in snapPoints()) dell'entità.
 std::unique_ptr<Command> makeGripEditCommand(EntityId id, std::size_t gripIndex, Vec2 from);

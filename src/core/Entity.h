@@ -338,6 +338,11 @@ public:
     int hAlign = Left;
     int vAlign = Baseline;
     std::string text;
+    // Campi (core/TextFields.h): modello con i codici %<...>% e testo scritto dall'ultimo aggiornamento. Vuoti =
+    // nessun campo. `foreignField`: codice di un campo letto da un file di un altro programma, conservato com'è.
+    std::string fieldTemplate;
+    std::string fieldValue;
+    std::string foreignField;
 };
 
 // Testo multilinea (MTEXT).
@@ -378,6 +383,10 @@ public:
     int columns = 1;
     double columnGutter = 0.0;
     double gutter() const { return columnGutter > 0.0 ? columnGutter : height * 1.25; }
+    // Campi, come in TextEntity.
+    std::string fieldTemplate;
+    std::string fieldValue;
+    std::string foreignField;
 };
 
 // Area piena con 3 o 4 vertici (SOLID), nell'ordine di disegno.

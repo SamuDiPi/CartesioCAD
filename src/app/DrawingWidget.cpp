@@ -8,6 +8,7 @@
 #include "app/ImageLibrary.h"
 #include "core/Import.h"
 #include "core/InputParser.h"
+#include "core/TextFields.h"
 #include "core/io/Dxf.h"
 
 #include <QDir>
@@ -495,6 +496,7 @@ void DrawingWidget::adopt(Document&& document, const QString& path, const DxfRea
     filePath_ = path;
     doc_.setFilePath(QFileInfo(path).absoluteFilePath().toStdString());
     fromDwg_ = isDwgPath(path);
+    refreshFields();   // prima del riferimento per "modificato": aprire non rende il disegno da salvare
     doc_.resetCheckpoint();
     savedRevision_ = doc_.revision();
 
@@ -557,6 +559,7 @@ bool DrawingWidget::saveTo(const QString& path, QString* error, DxfVersion versi
     const DxfVersion written = isDwgPath(path) ? DxfVersion::R2000ForDwg : version;
     if (!isDwgPath(path))
         makeBackup(path);
+    refreshFields(path);
     if (!writeDxf(doc_, toFsPath(dxfPath), &failure, &warnings, written))
         return fail(QString::fromStdString(failure));
 
@@ -591,6 +594,16 @@ bool DrawingWidget::saveTo(const QString& path, QString* error, DxfVersion versi
 } // namespace cartesio
 
 namespace cartesio {
+
+void DrawingWidget::refreshFields(const QString& path)
+{
+    FieldContext context = currentFieldContext(doc_);
+    if (!path.isEmpty())
+        context.filePath = QFileInfo(path).absoluteFilePath().toStdString();
+    const FieldUpdate result = updateFields(doc_, context, false);
+    if (result.changed > 0 || result.detached > 0)
+        emit changed();
+}
 
 // Clic sull'inchiostro: con gli spessori di linea a schermo una linea grossa si prende per tutto lo spessore.
 void DrawingWidget::installPickInk()

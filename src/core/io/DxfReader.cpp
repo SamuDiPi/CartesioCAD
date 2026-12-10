@@ -2,6 +2,7 @@
 
 #include "core/Geometry.h"
 #include "core/HatchBoundary.h"
+#include "core/TextFields.h"
 
 #include <algorithm>
 #include <cctype>
@@ -287,6 +288,20 @@ private:
     // Ritaglio dei blocchi (XCLIP): inserimento -> dizionario esteso; dizionari -> voci; filtri spaziali.
     std::vector<std::pair<InsertEntity*, std::string>> pendingXClips_;
     std::map<std::string, std::map<std::string, std::string>> dictEntries_;
+    // Campi dei testi. Nostri: testi con il modello (CARTESIOCAD_CAMPI) e oggetti citati con il loro vecchio id
+    // (CARTESIOCAD_RIF), per rifare i collegamenti con gli id nuovi. Di altri programmi: testo -> dizionario esteso
+    // -> ACAD_FIELD -> oggetti FIELD (codice e campi figli), di cui si conserva il codice.
+    std::vector<Entity*> fieldTexts_;
+    std::map<EntityId, Entity*> fieldKeys_;
+    std::vector<std::pair<Entity*, std::string>> fieldXdicts_;
+    struct FieldObject {
+        std::string code;
+        std::vector<std::string> children;
+    };
+    std::map<std::string, FieldObject> fieldObjects_;
+    void readFieldData(Entity& e, const Record& r);
+    std::string foreignFieldCode(const std::string& handle, int depth) const;
+    void resolveFields();
     struct SpatialFilter {
         std::vector<Vec2> points;
         std::vector<double> numbers40;
@@ -480,6 +495,8 @@ void Reader::add(std::unique_ptr<Entity> e, const Record& r, bool ocs)
             }
         }
     }
+    if (!block_ || paperBlock_)
+        readFieldData(*e, r);
     if (e->type() == EntityType::MText)
         if (const auto handle = r.text(5); handle)
             mtextHandles_[*handle] = static_cast<MTextEntity*>(e.get());
@@ -759,6 +776,19 @@ void Reader::process(const Record& r, const std::string& section)
                     dictEntries_[self][name] = value;
                 }
             }
+        }
+        if (r.type == "FIELD") {   // campo di un altro programma: codice (2, seguito da 3) e campi figli (360)
+            FieldObject f;
+            bool codeDone = false;
+            for (const auto& [code, value] : r.values) {
+                if (code == 90)
+                    codeDone = true;
+                else if ((code == 2 || code == 3) && !codeDone && f.code.size() < 64 * 1024)
+                    f.code += value;
+                else if (code == 360 && f.children.size() < 256)
+                    f.children.push_back(value);
+            }
+            fieldObjects_[r.text(5).value_or("")] = std::move(f);
         }
         if (r.type == "SPATIAL_FILTER") {   // contorno di XCLIP
             SpatialFilter f;
@@ -2156,6 +2186,117 @@ void Reader::finish()
             list = std::move(sorted);
             block->invalidateBounds();
         }
+    }
+    resolveFields();
+}
+
+// Dati dei campi di un oggetto: modello e ultimo valore dei nostri campi, id di un oggetto citato, dizionario esteso
+// di un testo (dove un altro programma può aver messo i suoi campi).
+void Reader::readFieldData(Entity& e, const Record& r)
+{
+    const bool isText = e.type() == EntityType::Text || e.type() == EntityType::MText;
+    std::string app, tpl, value, foreign;
+    bool hasTemplate = false, hasValue = false, xdict = false;
+    constexpr std::size_t kMaxField = 64 * 1024;   // file costruito apposta: niente testi enormi
+    for (const auto& [code, raw] : r.values) {
+        if (code == 1001) {
+            app = raw;
+            continue;
+        }
+        if (isText && code == 102) {
+            xdict = raw == "{ACAD_XDICTIONARY";
+            continue;
+        }
+        if (isText && xdict && code == 360) {
+            fieldXdicts_.emplace_back(&e, raw);
+            xdict = false;
+            continue;
+        }
+        if (code != 1000)
+            continue;
+        if (app == "CARTESIOCAD_RIF") {
+            if (!raw.empty() && raw.size() < 20 && std::all_of(raw.begin(), raw.end(), [](char c) { return c >= '0' && c <= '9'; }))
+                fieldKeys_[static_cast<EntityId>(std::stoull(raw))] = &e;
+        } else if (app == "CARTESIOCAD_CAMPI" && isText && raw.size() >= 3 && raw[1] == '|' && raw.back() == '|') {
+            const std::string piece = decodeUnicodeEscapes(raw.substr(2, raw.size() - 3));
+            std::string* target = raw[0] == 'M' ? &tpl : raw[0] == 'V' ? &value : raw[0] == 'E' ? &foreign : nullptr;
+            if (target && target->size() + piece.size() <= kMaxField)
+                *target += piece;
+            hasTemplate = hasTemplate || raw[0] == 'M';
+            hasValue = hasValue || raw[0] == 'V';
+        }
+    }
+    if (!isText)
+        return;
+    std::string& text = e.type() == EntityType::Text ? static_cast<TextEntity&>(e).text : static_cast<MTextEntity&>(e).text;
+    auto& fieldTemplate = e.type() == EntityType::Text ? static_cast<TextEntity&>(e).fieldTemplate
+                                                       : static_cast<MTextEntity&>(e).fieldTemplate;
+    auto& fieldValue = e.type() == EntityType::Text ? static_cast<TextEntity&>(e).fieldValue
+                                                    : static_cast<MTextEntity&>(e).fieldValue;
+    auto& foreignField = e.type() == EntityType::Text ? static_cast<TextEntity&>(e).foreignField
+                                                      : static_cast<MTextEntity&>(e).foreignField;
+    if (hasTemplate && !tpl.empty()) {
+        fieldTemplate = tpl;
+        // Senza il valore salvato si prende il testo com'è (nessun segno di modifiche a mano).
+        fieldValue = hasValue ? value : text;
+        fieldTexts_.push_back(&e);
+    }
+    foreignField = foreign;
+}
+
+// Codice di un oggetto FIELD con i campi figli al posto dei loro segnaposto (\_FldIdx n).
+std::string Reader::foreignFieldCode(const std::string& handle, int depth) const
+{
+    const auto it = fieldObjects_.find(handle);
+    if (it == fieldObjects_.end() || depth > 8)
+        return {};
+    std::string code = it->second.code;
+    for (std::size_t i = 0; i < it->second.children.size() && code.size() < 64 * 1024; ++i) {
+        const std::string marker = "\\_FldIdx " + std::to_string(i);
+        const auto at = code.find(marker);
+        const std::string child = foreignFieldCode(it->second.children[i], depth + 1);
+        if (at != std::string::npos)
+            code.replace(at, marker.size(), child);
+        else if (code.empty())
+            code = child;
+    }
+    return code;
+}
+
+void Reader::resolveFields()
+{
+    // Nostri campi: gli id salvati diventano quelli nuovi.
+    if (!fieldTexts_.empty()) {
+        std::map<EntityId, EntityId> remap;
+        for (const auto& [old, e] : fieldKeys_)
+            if (!erased(e) && e->id() != 0)
+                remap[old] = e->id();
+        for (Entity* e : fieldTexts_) {
+            if (erased(e))
+                continue;
+            auto& tpl = e->type() == EntityType::Text ? static_cast<TextEntity*>(e)->fieldTemplate
+                                                      : static_cast<MTextEntity*>(e)->fieldTemplate;
+            tpl = remapFieldReferences(tpl, remap);
+        }
+    }
+    // Campi di altri programmi: il codice si conserva (il testo ha già il valore calcolato da loro).
+    for (const auto& [e, xdict] : fieldXdicts_) {
+        if (erased(e))
+            continue;
+        const auto a = dictEntries_.find(xdict);
+        if (a == dictEntries_.end() || !a->second.count("ACAD_FIELD"))
+            continue;
+        const auto b = dictEntries_.find(a->second.at("ACAD_FIELD"));
+        if (b == dictEntries_.end() || b->second.empty())
+            continue;
+        const std::string top = b->second.count("TEXT") ? b->second.at("TEXT") : b->second.begin()->second;
+        const std::string code = foreignFieldCode(top, 0);
+        if (code.empty())
+            continue;
+        if (e->type() == EntityType::Text)
+            static_cast<TextEntity*>(e)->foreignField = code;
+        else
+            static_cast<MTextEntity*>(e)->foreignField = code;
     }
 }
 

@@ -3,6 +3,8 @@
 // dizionari di sistema, layout con finestre, blocchi con attributi.
 #include "core/io/DxfWriter2000.h"
 
+#include "core/TextFields.h"
+
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -165,6 +167,13 @@ private:
     std::map<const DimensionEntity*, std::string> dimBlocks_;
     std::map<const TableEntity*, std::string> tableBlocks_;
     std::map<EntityId, unsigned> entityHandles_;   // per i gruppi
+    // Oggetti citati dai campi dei testi (area, lunghezza, scala): ricevono il loro id nei dati estesi, così alla
+    // lettura i campi ritrovano l'oggetto anche se gli id cambiano.
+    std::set<EntityId> fieldTargets_;
+    void fieldData(const Entity& e);
+    // Testo lungo nei dati estesi (1000, al massimo 255 caratteri): pezzi "<sigla>|...|"; le barre verticali
+    // proteggono gli spazi in testa e in coda, che la lettura toglie.
+    void xdataChunks(char tag, const std::string& s);
     std::map<std::string, unsigned> imageDefs_;    // file delle immagini raster -> handle di IMAGEDEF
     std::map<std::string, Vec2> imageSizes_;
     unsigned imageDef(const std::string& path, Vec2 size)
@@ -376,7 +385,7 @@ void Writer2000::tables()
     tableHeader("UCS", kUcsTable, 0);
     pair(0, "ENDTAB");
 
-    tableHeader("APPID", kAppidTable, 6);
+    tableHeader("APPID", kAppidTable, 8);
     tableRecord("APPID", kAppidTable, "AcDbRegAppTableRecord");
     pair(2, "ACAD");
     pair(70, 0);
@@ -394,6 +403,12 @@ void Writer2000::tables()
     pair(70, 0);
     tableRecord("APPID", kAppidTable, "AcDbRegAppTableRecord");
     pair(2, "CARTESIOCAD_CANALO");   // oggetti delle canaline portacavi: codice della canalina
+    pair(70, 0);
+    tableRecord("APPID", kAppidTable, "AcDbRegAppTableRecord");
+    pair(2, "CARTESIOCAD_CAMPI");   // campi dei testi: modello e ultimo valore
+    pair(70, 0);
+    tableRecord("APPID", kAppidTable, "AcDbRegAppTableRecord");
+    pair(2, "CARTESIOCAD_RIF");     // oggetti citati dai campi: il loro id
     pair(70, 0);
     pair(0, "ENDTAB");
 
@@ -1101,6 +1116,8 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
         pair(1001, "CARTESIOCAD_CANALO");
         text(1000, e.canaloTray());
     }
+    if (handle != 0)
+        fieldData(e);
     // Multidirettrice: ogni freccia in più è un LEADER senza testo dalla sua punta al punto d'attacco (gli altri
     // programmi la vedono così), con i dati di CartesioCAD che la legano alla direttrice principale.
     if (handle != 0 && e.type() == EntityType::Leader) {
@@ -1131,6 +1148,52 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
         }
     }
     return handle;
+}
+
+void Writer2000::xdataChunks(char tag, const std::string& s)
+{
+    // Pezzi da 200 byte, senza spezzare i caratteri UTF-8 (diventano \U+XXXX, più lunghi: restano sotto 255).
+    std::size_t pos = 0;
+    do {
+        std::size_t len = std::min<std::size_t>(200, s.size() - pos);
+        while (len > 0 && pos + len < s.size() && (static_cast<unsigned char>(s[pos + len]) & 0xC0) == 0x80)
+            --len;
+        std::string piece = escapeNonAscii(s.substr(pos, len));
+        if (piece.size() > 240)   // tanti caratteri non ASCII: pezzo più corto
+            piece = escapeNonAscii(s.substr(pos, len = std::min<std::size_t>(len, 40)));
+        pair(1000, std::string(1, tag) + "|" + piece + "|");
+        pos += len;
+    } while (pos < s.size());
+}
+
+// Campi dei testi (CARTESIOCAD_CAMPI): M = modello con i codici, V = testo scritto dall'ultimo aggiornamento,
+// E = codice di un campo letto da un altro programma. Oggetti citati dai campi (CARTESIOCAD_RIF): il loro id.
+// Il testo vero (codice 1) ha già il valore calcolato: chi non conosce questi dati vede comunque il testo giusto.
+void Writer2000::fieldData(const Entity& e)
+{
+    const std::string* tpl = nullptr;
+    const std::string* value = nullptr;
+    const std::string* foreign = nullptr;
+    if (e.type() == EntityType::Text) {
+        const auto& t = static_cast<const TextEntity&>(e);
+        tpl = &t.fieldTemplate, value = &t.fieldValue, foreign = &t.foreignField;
+    } else if (e.type() == EntityType::MText) {
+        const auto& m = static_cast<const MTextEntity&>(e);
+        tpl = &m.fieldTemplate, value = &m.fieldValue, foreign = &m.foreignField;
+    }
+    if (tpl && (!tpl->empty() || !foreign->empty())) {
+        pair(1001, "CARTESIOCAD_CAMPI");
+        if (!tpl->empty()) {
+            xdataChunks('M', *tpl);
+            xdataChunks('V', *value);
+        }
+        if (!foreign->empty())
+            xdataChunks('E', *foreign);
+    }
+    if (e.id() != 0 && fieldTargets_.count(e.id())) {
+        pair(1001, "CARTESIOCAD_RIF");
+        pair(1000, std::to_string(e.id()));
+    }
 }
 
 // Freccia della singola direttrice: modifiche allo stile (DIMASZ e DIMSCALE) nei dati estesi ACAD.
@@ -1205,6 +1268,8 @@ void Writer2000::viewport(const ViewportEntity* vp, const Layout& layout, unsign
     pair(112, 0.0); pair(122, 1.0); pair(132, 0.0);
     pair(79, 0);
     pair(146, 0.0);
+    if (vp)
+        fieldData(*vp);   // finestra citata da un campo SCALA
 
     // Contorno della finestra non rettangolare: una polilinea chiusa legata alla finestra.
     if (clipped) {
@@ -1835,6 +1900,11 @@ void Writer2000::header()
 
 void Writer2000::write()
 {
+    for (const auto& e : doc_.entities())
+        if (const std::string* tpl = fieldTemplateOf(*e); tpl && !tpl->empty())
+            for (EntityId id : fieldReferences(*tpl))
+                fieldTargets_.insert(id);
+
     // Layout: "Model" più i layout del disegno; il primo layout è quello attivo (*Paper_Space).
     mlineStyle_ = next();
     modelSpace_ = next();

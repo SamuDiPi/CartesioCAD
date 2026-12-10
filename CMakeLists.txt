@@ -59,6 +59,7 @@ add_library(cartesio_core STATIC
     src/core/InputParser.cpp
     src/core/Expression.cpp
     src/core/TextTools.cpp
+    src/core/TextFields.cpp
     src/core/commands/CommandManager.cpp
     src/core/commands/Selection.cpp
     src/core/commands/BuiltinCommands.cpp

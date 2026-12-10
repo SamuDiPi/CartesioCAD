@@ -115,6 +115,9 @@ public:
     bool saveTo(const QString& path, QString* error, DxfVersion version);
     bool saveTo(const QString& path, QString* error) { return saveTo(path, error, dxfVersion_); }
     DxfVersion dxfVersion() const { return dxfVersion_; }
+    // Ricalcola i campi dei testi (data, nome del file, scala...) senza passo di annullamento: all'apertura, al
+    // salvataggio e alla stampa. `path` = file che si sta scrivendo (vuoto = quello del disegno).
+    void refreshFields(const QString& path = {});
 
 signals:
     // Una vista nuova (finestre affiancate): la finestra principale le collega i suoi gestori.

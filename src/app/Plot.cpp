@@ -467,6 +467,7 @@ static void logPlot(const DrawingWidget& d, const std::vector<PlotJob>& jobs, co
 bool plotJobsToPdf(DrawingWidget& d, const QString& path, const std::vector<PlotJob>& jobs, QString* error)
 {
     QString message;
+    d.refreshFields();   // campi dei testi (data, scala...) aggiornati sulla carta
     // Prima si controlla che tutto si possa stampare: QPdfWriter crea il file appena si inizia.
     if (!checkPlotJobs(d, jobs, error))
         return false;
@@ -486,6 +487,7 @@ bool plotJobsToPdf(DrawingWidget& d, const QString& path, const std::vector<Plot
 bool plotJobsToPrinter(DrawingWidget& d, const QString& printerName, const QString& outputFile,
                        const std::vector<PlotJob>& jobs, QString* error)
 {
+    d.refreshFields();   // campi dei testi (data, scala...) aggiornati sulla carta
     if (!checkPlotJobs(d, jobs, error))
         return false;
     QPrinter printer(QPrinter::HighResolution);
