@@ -1279,6 +1279,17 @@ public:
 
     bool wantsSelection() const override { return !target_ || joining_; }
 
+    // Con una sola polilinea già selezionata (es. il doppio clic) si passa subito alle opzioni.
+    CommandStatus start(CommandContext& ctx) override
+    {
+        if (ctx.selection.size() == 1)
+            if (const Entity* e = ctx.document.find(ctx.selection.front()); e && e->type() == EntityType::Polyline) {
+                doc_ = &ctx.document;
+                target_ = e->id();
+            }
+        return CommandStatus::Continue;
+    }
+
     CommandStatus onPoint(CommandContext& ctx, Vec2 p) override
     {
         doc_ = &ctx.document;

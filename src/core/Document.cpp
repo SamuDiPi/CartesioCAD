@@ -278,11 +278,13 @@ std::vector<EntityId> Document::selectInPolygon(const std::vector<Vec2>& polygon
     BBox area;
     for (Vec2 v : polygon)
         area.expand(v);
-    for (const auto& e : entities_) {
-        if (spaceOf(*e) != activeSpace_ || !isSelectable(*e))
-            continue;
-        const BBox b = e->bounds();
+    ensureBounds();   // ingombri già pronti: si esaminano davvero solo gli oggetti che toccano il lazo
+    for (std::size_t k = 0; k < entities_.size(); ++k) {
+        const auto& e = entities_[k];
+        const BBox& b = boundsCache_[k].box;
         if (!b.isValid() || b.max.x < area.min.x || b.min.x > area.max.x || b.max.y < area.min.y || b.min.y > area.max.y)
+            continue;
+        if (spaceOf(*e) != activeSpace_ || !isSelectable(*e))
             continue;
         if (!crossing && !containsBox(area, b))
             continue;

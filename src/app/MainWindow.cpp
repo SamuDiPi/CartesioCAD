@@ -1435,6 +1435,15 @@ void MainWindow::setupView(DrawingWidget* drawing, CadView* view)
             editTextInPlace(*drawing, id, at);
             return;
         }
+        // Polilinee e tratteggi: il loro comando di modifica, con l'oggetto già scelto.
+        if (const Entity* e = drawing->document().find(id); e && e->type() == EntityType::Polyline) {
+            runCommand(QStringLiteral("PEDIT"));
+            return;
+        }
+        if (const Entity* e = drawing->document().find(id); e && e->type() == EntityType::Hatch) {
+            runCommand(QStringLiteral("HATCHEDIT"));
+            return;
+        }
         showPanel(MainView::Properties);
     });
     connect(view, &CadView::contextMenuRequested, this, [this, drawing](QPoint pos) { showDrawingMenu(drawing, pos); });

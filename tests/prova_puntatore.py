@@ -34,6 +34,8 @@ def dxf_text(short):
     line(1000, 0, 1000, short)   # 5: corta, con il punto medio vicino alla fine comune con A
     line(0, -200, 1000, -200)    # cornice sotto e sopra: tiene ferma l'estensione
     line(0, 500, 1000, 500)
+    e.extend(["0", "LWPOLYLINE", "8", "0", "90", "3", "70", "0", "10", "100", "20", "380", "10", "250", "20", "380",
+              "10", "250", "20", "450"])                                                              # 8: polilinea
     return "\n".join(["0", "SECTION", "2", "ENTITIES"] + e + ["0", "ENDSEC", "0", "EOF"]) + "\n"
 
 
@@ -96,6 +98,14 @@ try:
         ("maniglia-vicina", f"-HOVER {pt(0, 0, 6, 5)}"),
         ("maniglia-lontana", f"-HOVER {pt(0, 0, 10, 0)}"),
         ("", "-ESC"),
+        # 9b. finestra aperta con un clic nel vuoto: muovendo il mouse si evidenzia quello che prenderebbe
+        ("", f"-CLICK {pt(440, 100)}"),
+        ("anteprima-finestra", f"-HOVER {pt(570, 210)}"),
+        ("anteprima-intersezione", f"-HOVER {pt(200, -50)}"),   # da destra a sinistra: tocca la linea A e basta
+        ("", "-ESC"),
+        # 9c. doppio clic su una polilinea: parte la modifica della polilinea con l'oggetto già scelto
+        ("doppio-clic-polilinea", f"-DBLCLICK {pt(180, 380)}"),
+        ("", "-ESC"),
         # 10. snap durante LINEA: priorità, tenuta e Tab
         ("", "OSMODE"), ("", "3"), ("", "ORTHOMODE"), ("", "0"), ("", "SNAPMODE"), ("", "0"),
         ("", "LINE"), ("", f"{pt(800, 150)}"),
@@ -137,6 +147,9 @@ try:
     check(has("testo-riquadro", "selezione: 3;"), "testo sopra una linea: nel riquadro vince il testo")
     check(has("maniglia-vicina", "maniglia sotto il mouse"), "maniglia presa a 6 pixel")
     check(has("maniglia-lontana", absent=["maniglia sotto il mouse"]), "maniglia non presa a 10 pixel")
+    check(has("anteprima-finestra", "anteprima della finestra: 1 oggetti"), "anteprima della finestra: il cerchio")
+    check(has("anteprima-intersezione", "anteprima della finestra: 1 oggetti"), "anteprima dell'intersezione: la linea toccata")
+    check(has("doppio-clic-polilinea", "comando attivo: Opzione [Chiudi"), "doppio clic su una polilinea: modifica polilinea")
     check(has("snap-pari", "snap: Punto finale"), "snap quasi alla stessa distanza: vince Fine")
     check(has("snap-medio", "snap: Punto medio"), "snap sul punto medio")
     check(has("snap-tenuto", "snap: Punto medio"), "snap tenuto: resta Medio finché Fine non è nettamente più vicino")

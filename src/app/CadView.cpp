@@ -54,6 +54,7 @@ QColor layoutBackground()
 }
 
 constexpr double kPolarRadiusPx = 10.0;
+constexpr std::size_t kWindowPreviewLimit = 1500;   // oggetti evidenziati al massimo mentre si apre una finestra
 constexpr double kSnapTiePx = 2.0;    // snap quasi alla stessa distanza: vince il tipo più preciso
 constexpr double kSnapHoldPx = 5.0;   // lo snap mostrato resta finché un altro non è più vicino di così
 constexpr double kMinScale = 1e-6;
@@ -306,6 +307,29 @@ void CadView::updateCursor(QPointF screenPos)
         cycleIndex_ = 0;
         overlapBadge_ = false;
     }
+    // Finestra o lazo di selezione aperti: gli oggetti che verrebbero presi si evidenziano mentre il mouse si muove.
+    windowPreview_.clear();
+    if (selecting)
+        if (const auto corner = selectionCorner()) {
+            if (lassoDragging_ && lassoPath_.size() >= 2) {
+                std::vector<Vec2> polygon = lassoPath_;
+                polygon.push_back(rawCursor_);
+                double area = 0.0;
+                for (std::size_t i = 0; i < polygon.size(); ++i) {
+                    const Vec2 a = polygon[i], b = polygon[(i + 1) % polygon.size()];
+                    area += a.x * b.y - b.x * a.y;
+                }
+                windowPreview_ = doc_.selectInPolygon(polygon, area > 0.0);
+            } else {
+                BBox box;
+                box.expand(*corner);
+                box.expand(rawCursor_);
+                windowPreview_ = doc_.selectInRect(box, rawCursor_.x < corner->x);
+            }
+            // Troppi oggetti: ridisegnarli a ogni movimento rallenterebbe il mouse, e a quel punto si vede dalla finestra.
+            if (windowPreview_.size() > kWindowPreviewLimit)
+                windowPreview_.clear();
+        }
     const bool measuring = command && command->quickMeasure();
 
     // Snap ad oggetto: solo mentre un comando chiede un punto.
@@ -932,6 +956,20 @@ void CadView::drawOverlays(QPainter& p)
             paintEntity(p, *e, style);
             p.restore();
         }
+    }
+
+    if (!windowPreview_.empty()) {
+        p.save();
+        p.setTransform(worldTransform(), true);
+        for (EntityId id : windowPreview_)
+            if (const Entity* e = doc_.find(id)) {
+                Style style;
+                const int aci = doc_.displayColor(*e);
+                style.override = shownSpace_ != 0 && aci == 7 ? QColor(60, 60, 60) : theme::aciColor(aci).lighter(115);
+                style.width = 2.0;
+                paintEntity(p, *e, style);
+            }
+        p.restore();
     }
 
     // Bordo evidenziato della finestra di layout attiva.

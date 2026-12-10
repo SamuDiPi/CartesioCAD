@@ -177,6 +177,7 @@ public:
     // Ciclo di selezione: con più oggetti sovrapposti sotto il mirino, Maiusc+Spazio evidenzia il successivo.
     void cycleHover();
     void cycleSnap();
+    std::size_t windowPreviewCount() const { return windowPreview_.size(); }
     QString snapLabel() const;   // diagnosi: snap mostrato ("Fine 10,0 (2 nell'apertura)"), vuoto senza snap
     int hotGripIndex() const { return hotGrip_ ? static_cast<int>(hotGrip_->index) : -1; }
     const DraftSettings& draftSettings() const { return settings_; }
@@ -426,6 +427,7 @@ private:
     ViewTextEditor* textEditor_ = nullptr;
     // Oggetti sotto il mirino (il primo è quello che vince da solo) e posizione nel ciclo di selezione.
     std::vector<EntityId> hoverCandidates_;
+    std::vector<EntityId> windowPreview_;   // oggetti che la finestra o il lazo aperti prenderebbero
     std::size_t cycleIndex_ = 0;
     bool overlapBadge_ = false;   // oggetti davvero sovrapposti sotto il mirino: piccola icona accanto
     void drawCycleBadge(QPainter& p) const;

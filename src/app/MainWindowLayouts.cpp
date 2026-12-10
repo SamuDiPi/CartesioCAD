@@ -1028,6 +1028,8 @@ bool MainWindow::runScript(const QString& path)
                           .arg(quickPropertiesVisible() ? tr(", proprietà rapide (%1 righe)").arg(quickPropertiesRows()) : QString()));
                 if (!v->snapLabel().isEmpty())
                     print(QStringLiteral("  snap: %1").arg(v->snapLabel()));
+                if (v->selectionCornerOpen())
+                    print(QStringLiteral("  anteprima della finestra: %1 oggetti").arg(v->windowPreviewCount()));
                 if (v->hotGripIndex() >= 0)
                     print(QStringLiteral("  maniglia sotto il mouse: %1").arg(v->hotGripIndex()));
                 continue;
@@ -1072,6 +1074,8 @@ bool MainWindow::runScript(const QString& path)
                 } else {
                     print(tr("-DBLCLICK: nessuna modifica del testo, %1 selezionati").arg(d->selection().size()));
                 }
+                if (d->commands().active())
+                    print(QStringLiteral("  comando attivo: %1").arg(d->prompt()));
                 continue;
             }
             // Diagnosi (non documentato): -TEXTINPLACE 1 fa scrivere a TEXT e MTEXT il testo nel disegno anche negli
