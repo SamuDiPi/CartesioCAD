@@ -192,6 +192,8 @@ public:
     Q_INVOKABLE void requestClose(int index) { emit tabCloseRequested(index); }
     Q_INVOKABLE void requestMenu(int index, int globalX, int globalY) { emit menuRequested(index, QPoint(globalX, globalY)); }
     Q_INVOKABLE void requestNew() { emit newRequested(); }
+    // Elenco di tutti i disegni aperti (pulsante "▾" quando le schede non ci stanno).
+    Q_INVOKABLE void requestList(int globalX, int globalY) { emit listRequested(QPoint(globalX, globalY)); }
 
 signals:
     void shownChanged();
@@ -200,6 +202,7 @@ signals:
     void tabCloseRequested(int index);
     void menuRequested(int index, QPoint globalPos);
     void newRequested();
+    void listRequested(QPoint globalPos);
     void tabsChanged();
 
 private:

@@ -865,6 +865,18 @@ QWidget* MainWindow::buildCentralArea()
     // Schede dei file (QML).
     fileTabs_ = new TabsModel(this);
     fileTabs_->setShown(appOptions().showFileTabs);
+    // Pulsante "▾" delle schede: tutti i disegni aperti, per raggiungere quelli che non stanno nella barra.
+    connect(fileTabs_, &TabsModel::listRequested, this, [this](QPoint pos) {
+        QMenu menu(this);
+        for (int i = 0; i < fileTabs_->count(); ++i) {
+            QAction* action = menu.addAction(fileTabs_->tabText(i));
+            action->setCheckable(true);
+            action->setChecked(i == fileTabs_->currentIndex());
+            action->setData(i);
+        }
+        if (QAction* chosen = menu.exec(pos))
+            fileTabs_->select(chosen->data().toInt());
+    });
     if (qmlRootUi()) {
         // Scena unica: qui solo i modelli e i contenitori nascosti dei disegni.
         connect(fileTabs_, &TabsModel::newRequested, this, &MainWindow::newDrawing);
