@@ -31,6 +31,12 @@ Apre uno o più DWG o DXF. Durante la lettura compare l'avanzamento. All'apertur
 
 Chiudi chiude il disegno corrente (Ctrl+F4, o la × della scheda), Esci chiude CartesioCAD (Ctrl+Q). Per i disegni modificati chiede se salvare.
 
+## Salva tutto (`SALVATUTTO`, `SALVATUTTI`) e Chiudi tutto (`CHIUDITUTTO`, `CHIUDITUTTI`)
+
+**Dove:** pulsante dell'applicazione.
+
+`SALVATUTTO` salva tutti i disegni aperti che hanno modifiche (per quelli nuovi chiede il nome). `CHIUDITUTTO` chiude tutti i disegni, chiedendo per ognuno di quelli modificati come `CHIUDI`; con Annulla ci si ferma. Negli script non ci sono domande: `SALVATUTTO` salva i disegni modificati che hanno già un file, `CHIUDITUTTO S` li salva prima di chiuderli, `CHIUDITUTTO N` chiude senza salvare.
+
 ## Inserisci da file (`INSERTFILE`)
 
 **Dove:** Inserimenti > File collegati > Inserisci da file.

@@ -114,6 +114,23 @@ public:
     int currentLayer() const { return currentLayer_; }
     void setCurrentLayer(int index);
 
+    // Scorrimento dei layer (SCORRILAYER): finché è attivo si vedono solo i layer indicati, anche se spenti o
+    // congelati. Vale per la sessione: le proprietà dei layer non cambiano, il disegno non risulta modificato e non
+    // ci sono passi da annullare; alla fine si torna a vedere com'era.
+    void setLayerWalk(std::vector<int> shown);
+    void clearLayerWalk();
+    bool layerWalkActive() const { return layerWalk_.has_value(); }
+    // Cresce quando cambia lo scorrimento: le viste rifanno la scena.
+    std::uint64_t layerWalkRevision() const { return layerWalkRevision_; }
+
+    // Un passo annullabile che cambia insieme oggetti, layer e blocchi, anche togliendo layer (UNISCILAYER,
+    // ELIMINALAYER): `changed` sono copie modificate (stesso id) di oggetti esistenti, `removed` gli oggetti da
+    // togliere; layer, layer corrente e blocchi sono quelli nuovi, con gli indici dei layer già riportati ai nuovi
+    // negli oggetti e nei blocchi. Gli altri passi della cronologia restano con i loro indici: ognuno ritrova le
+    // tabelle del suo momento.
+    void commitWithTables(std::vector<std::unique_ptr<Entity>> changed, const std::vector<EntityId>& removed,
+                          std::vector<Layer> layers, int currentLayer, std::vector<std::shared_ptr<BlockDef>> blocks);
+
     // Colore assegnato ai nuovi oggetti (kColorByLayer per default).
     int currentColor() const { return currentColor_; }
     void setCurrentColor(int color) { currentColor_ = color; }
@@ -590,6 +607,8 @@ private:
     std::string currentLinetype_ = "ByLayer";
     std::unordered_set<EntityId> hidden_;
     std::uint64_t visibilityRevision_ = 0;
+    std::optional<std::unordered_set<int>> layerWalk_;   // SCORRILAYER: layer mostrati
+    std::uint64_t layerWalkRevision_ = 0;
     int currentLineweight_ = kLineweightByLayer;
     double ltscale_ = 1.0;
     std::vector<Step> undo_;

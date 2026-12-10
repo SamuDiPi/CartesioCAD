@@ -1944,7 +1944,15 @@ std::unique_ptr<Entity> Reader::readTableXdata(const Record& r)
     for (int k = 0; k < t->rows; ++k)
         t->rowHeights.push_back(number());
     for (int k = 0; k < t->rows * t->columns; ++k)
-        t->cells.push_back(i < xdata.size() ? xdata[i++].second : std::string());
+        t->cells.push_back(i < xdata.size() ? decodeUnicodeEscapes(xdata[i++].second) : std::string());   // es. "à"
+    // Tabella del conteggio dei blocchi: come contare (si aggiorna all'apertura).
+    std::string app;
+    for (const auto& [code, value] : r.values) {
+        if (code == 1001)
+            app = value;
+        else if (app == "CARTESIOCAD_CONTEGGIO" && code == 1000)
+            t->countLink = value.substr(0, 250);
+    }
     tableBlocks_.insert(r.text(2).value_or(""));   // il blocco con la grafica non serve più
     return t;
 }

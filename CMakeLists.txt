@@ -54,6 +54,9 @@ add_library(cartesio_core STATIC
     src/core/Json.cpp
     src/core/Maintenance.cpp
     src/core/MaintenanceDoc.cpp
+    src/core/LayerTools.cpp
+    src/core/BlockCount.cpp
+    src/core/DrawingTools.cpp
     ${CMAKE_CURRENT_BINARY_DIR}/generated/maintenance_library.inc
     src/core/SwitchboardBlocks.cpp
     src/core/LibraryImport.cpp
@@ -72,6 +75,7 @@ add_library(cartesio_core STATIC
     src/core/commands/EditCommands.cpp
     src/core/commands/ExtraCommands.cpp
     src/core/commands/TextToolCommands.cpp
+    src/core/commands/ToolCommands.cpp
     src/core/io/DxfWriter.cpp
     src/core/io/DxfWriter2000.cpp
     src/core/io/DxfReader.cpp
@@ -160,6 +164,7 @@ if(CARTESIO_BUILD_APP)
         src/app/MainWindowClaudeSwitchboard.cpp
         src/app/MainWindowSchedule.cpp
         src/app/MainWindowMaintenance.cpp
+        src/app/MainWindowTools.cpp
         src/app/ConvertFile.h
         src/app/MainWindowDiag.cpp
         src/app/MainWindowConvert.cpp
@@ -463,6 +468,9 @@ if(CARTESIO_BUILD_TESTS)
     add_executable(cartesio_disegno_tests tests/disegno_tests.cpp)
     target_link_libraries(cartesio_disegno_tests PRIVATE cartesio_core)
     add_test(NAME disegno_tests COMMAND cartesio_disegno_tests)
+    add_executable(cartesio_blocchi_tests tests/blocchi_tests.cpp)
+    target_link_libraries(cartesio_blocchi_tests PRIVATE cartesio_core)
+    add_test(NAME blocchi_tests COMMAND cartesio_blocchi_tests)
 
     # Motore di CanaloCAD: tavola DXF identica a quella della pagina (tests/canalo_dxf).
     if(TARGET cartesio_canalo_engine)

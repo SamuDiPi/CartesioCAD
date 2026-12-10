@@ -6,6 +6,7 @@
 #include "app/DwgConverter.h"
 #include "app/ExternalRefs.h"
 #include "app/ImageLibrary.h"
+#include "core/BlockCount.h"
 #include "core/Import.h"
 #include "core/InputParser.h"
 #include "core/TextFields.h"
@@ -60,6 +61,7 @@ DrawingWidget::DrawingWidget(const DraftSettings& settings, const QString& untit
     ctx_.zoomPrevious = [this] { return view_->zoomPrevious(); };
     ctx_.visibleArea = [this] { return view_->visibleArea(); };
     ctx_.shownSpace = [this] { return view_->shownSpace(); };
+    ctx_.activeViewport = [this] { return inViewport() ? view_->activeViewport() : EntityId{0}; };
     setTextInPlaceAllowed([] { return true; });
 
     connectView(view_);
@@ -384,6 +386,14 @@ void DrawingWidget::notifyChanged()
     afterStep();
 }
 
+void DrawingWidget::refreshBlockCounts()
+{
+    if (const int n = refreshBlockCountTables(doc_, true); n > 0) {
+        emit message(tr("Tabelle del conteggio dei blocchi aggiornate: %1.").arg(n));
+        afterStep();
+    }
+}
+
 // ------------------------------------------------------------------ tavolozze
 
 void DrawingWidget::modifyEntities(const std::vector<EntityId>& ids, const std::function<void(Entity&)>& change)
@@ -497,6 +507,10 @@ void DrawingWidget::adopt(Document&& document, const QString& path, const DxfRea
     doc_.setFilePath(QFileInfo(path).absoluteFilePath().toStdString());
     fromDwg_ = isDwgPath(path);
     refreshFields();   // prima del riferimento per "modificato": aprire non rende il disegno da salvare
+    // Tabelle del conteggio dei blocchi aggiornate all'apertura, senza passi da annullare: il disegno risulta
+    // com'era salvato.
+    if (const int counts = refreshBlockCountTables(doc_, false); counts > 0 && notes)
+        *notes << tr("Tabelle del conteggio dei blocchi aggiornate: %1.").arg(counts);
     doc_.resetCheckpoint();
     savedRevision_ = doc_.revision();
 
@@ -538,6 +552,8 @@ bool DrawingWidget::saveTo(const QString& path, QString* error, DxfVersion versi
             *error = message;
         return false;
     };
+
+    refreshBlockCounts();   // tabelle del conteggio dei blocchi con i valori di adesso
 
     // Per il DWG si scrive un DXF temporaneo che il convertitore trasforma.
     QTemporaryDir temp;

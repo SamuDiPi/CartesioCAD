@@ -166,7 +166,8 @@ const QStringList kUiCommands = {
     QStringLiteral("XREF"), QStringLiteral("XR"), QStringLiteral("EXTERNALREFERENCES"), QStringLiteral("ER"),
     QStringLiteral("RIFERIMENTI"), QStringLiteral("IMAGEATTACH"), QStringLiteral("IAT"), QStringLiteral("IMMAGINE"),
     QStringLiteral("-BENCH"), QStringLiteral("PERSONALIZZA"), QStringLiteral("CERCACOMANDO"),
-    QStringLiteral("PS"),
+    QStringLiteral("PS"), QStringLiteral("SALVATUTTO"), QStringLiteral("SALVATUTTI"), QStringLiteral("CHIUDITUTTO"),
+    QStringLiteral("CHIUDITUTTI"),
 };
 
 } // namespace
@@ -512,6 +513,7 @@ QWidget* MainWindow::buildTopArea()
     appMenu->addAction(openAct_);
     appMenu->addAction(saveAct_);
     appMenu->addAction(saveAsAct_);
+    appMenu->addAction(tr("Salva tutto (SALVATUTTO)"), this, [this] { saveAllDrawings(); });
     QMenu* drawingUtilities = appMenu->addMenu(tr("Utilità disegno"));
     drawingUtilities->addAction(tr("Controlla (AUDIT)"), this, [this] { runCommand(QStringLiteral("AUDIT")); });
     drawingUtilities->addAction(tr("Recupera un file danneggiato (RECOVER)..."), this, [this] { recoverFile(); });
@@ -536,6 +538,7 @@ QWidget* MainWindow::buildTopArea()
     appMenu->addAction(tr("Informazioni su CartesioCAD..."), this, [this] { showAbout(); });
     appMenu->addSeparator();
     appMenu->addAction(closeAct_);
+    appMenu->addAction(tr("Chiudi tutto (CHIUDITUTTO)"), this, [this] { closeAllDrawings(); });
     appMenu->addAction(exitAct_);
     auto* appAct = new QAction(icon(Icon::AppMark), tr("CartesioCAD"), this);
     appAct->setMenu(appMenu);
@@ -630,8 +633,15 @@ QWidget* MainWindow::buildTopArea()
     // Strumenti layer su due file sotto l'elenco.
     layerPanel->addComboColumn({layerCombo_}, {{layOff, layIso, layFrz, layLck, layerFromObjectAct_},
                                                {layerAllOnAct_, layUniso, layThw, layUlk, layMatch}});
+    // Strumenti che toccano gli oggetti dei layer (core/LayerTools).
+    QAction* layWalk = makeCommand(tr("Scorri layer"), icon(Icon::LayerIsolate), QStringLiteral("SCORRILAYER"));
+    QAction* layMerge = makeCommand(tr("Unisci layer"), icon(Icon::LayerMakeCurrent), QStringLiteral("UNISCILAYER"));
+    QAction* layDelete = makeCommand(tr("Elimina layer e oggetti"), icon(Icon::LayerDelete), QStringLiteral("ELIMINALAYER"));
+    QAction* layCopy = makeCommand(tr("Copia su un layer"), icon(Icon::MatchProp), QStringLiteral("COPIASULAYER"));
+    QAction* byLayer = makeCommand(tr("Proprietà DaLayer"), icon(Icon::LayerAllOn), QStringLiteral("IMPOSTADALAYER"));
     layerPanel->addSmallColumn({makeCommand(tr("Rendi corrente"), icon(Icon::LayerMakeCurrent), QStringLiteral("LAYMCUR")),
-                                makeCommand(tr("Uguaglia layer"), icon(Icon::MatchProp), QStringLiteral("LAYMATCH"))});
+                                makeCommand(tr("Uguaglia layer"), icon(Icon::MatchProp), QStringLiteral("LAYMATCH")),
+                                withMenu(layWalk, {layWalk, layMerge, layDelete, layCopy, byLayer})});
 
     // Gruppi: crea, separa, selezione dei gruppi attiva/disattiva (PICKSTYLE).
     RibbonPanel* groupsPanel = ribbon->addPanel(tr("Disegno"), tr("Gruppi"));
@@ -687,6 +697,9 @@ QWidget* MainWindow::buildTopArea()
     homeBlock->addLargeButton(libraryAct_);
     homeBlock->addSmallColumn({blockAct_, makeCommand(tr("Modifica"), icon(Icon::BlockCreate), QStringLiteral("BEDIT")),
                                makeCommand(tr("Edita attributi"), icon(Icon::AttributeDef), QStringLiteral("EATTEDIT"))});
+    homeBlock->addSmallColumn({makeCommand(tr("Conta blocchi"), icon(Icon::TableIcon), QStringLiteral("CONTABLOCCHI")),
+                               makeCommand(tr("Blocco su file"), icon(Icon::BlockInsert), QStringLiteral("BLOCCOSUFILE")),
+                               makeCommand(tr("Sposta fra spazi"), icon(Icon::Move), QStringLiteral("SPOSTASPAZIO"))});
 
     RibbonPanel* propsPanel = ribbon->addPanel(tr("Disegno"), tr("Proprietà"));
     propsPanel->setPriority(5);
@@ -1366,6 +1379,10 @@ DrawingWidget* MainWindow::createDrawing(const QString& name)
     // HATCH, opzione Motivo: anteprime dei motivi (negli script resta la riga di comando).
     drawing->setHatchPatternChooser([this] { return !scriptRunning_ && chooseHatchPattern(this); });
     drawing->setTextInPlaceAllowed([this] { return !scriptRunning_ || textInPlaceInScripts_; });
+    // BLOCCOSUFILE: il disegno nuovo si scrive come un salvataggio normale.
+    drawing->setDocumentSaver([this](Document& doc, const std::string& path) {
+        return saveExtractedDrawing(doc, QString::fromStdString(path)).toStdString();
+    });
     drawing->setVariableHandlers(
         [this](const std::string& name) { return systemVariable(QString::fromStdString(name)).toStdString(); },
         [this](const std::string& name, const std::string& value) {
@@ -2235,6 +2252,10 @@ bool MainWindow::handleUiCommand(const QString& word)
         later([this] { saveAs(); });
     else if (is({"CLOSE", "CHIUDI"}))
         later([this] { closeDrawingAt(fileTabs_->currentIndex()); });
+    else if (is({"SALVATUTTO", "SALVATUTTI"}))
+        later([this] { saveAllDrawings(); });
+    else if (is({"CHIUDITUTTO", "CHIUDITUTTI"}))
+        later([this] { closeAllDrawings(); });
     else if (is({"DWGCONVERT", "CONVERTI", "CONVERSIONE"}))
         later([this] { showBatchConvert(); });
     else if (is({"ESTRAIDATI", "ESPORTADATI", "DATICSV"}))
@@ -2508,7 +2529,9 @@ void MainWindow::showHelp()
     print(tr("          MEASUREGEOM (MEA, misura rapida)  COPYBASE (Ctrl+Maiusc+C)  ADDSELECTED"));
     print(tr("Stili:    STYLE (ST)  MLEADERSTYLE (MLS)  DIMSTYLE   Quote: DIMTEDIT  DIMEDIT   Disegno: SPLINE (SPL)"));
     print(tr("File:     AUDIT  RECOVER  ETRANSMIT (archivio da inviare)  AGGIORNAMENTI  VERSIONEPRECEDENTE  ASSISTENTE"));
-    print(tr("          ESTRAIDATI (dati in CSV)  DWGCONVERT (conversione in serie)"));
+    print(tr("          ESTRAIDATI (dati in CSV)  DWGCONVERT (conversione in serie)  SALVATUTTO  CHIUDITUTTO"));
+    print(tr("Strumenti: CONTABLOCCHI  AGGIORNACONTEGGI  BLOCCOSUFILE  SPOSTASPAZIO  SCORRILAYER  UNISCILAYER  "
+             "ELIMINALAYER  COPIASULAYER  IMPOSTADALAYER"));
     print(tr("Impianto: CIRCUITI  IMPIANTO  TRATTA  VERIFICAIMPIANTO  FRONTEQUADRO (FQ, fronte quadri dallo schema)  CRONOPROGRAMMA (CRONO, cronoprogramma dei lavori)  PIANOMANUTENZIONE (MANUTENZIONE, piano di manutenzione)  IMPORTALIBRERIA (libreria del costruttore installata)"));
     print(tr("Selezione: Maiusc+Spazio oggetto sovrapposto successivo  trascinando = lazo  SELECTPREVIOUS"));
     print(tr("          Tutto/Ultimo/Precedente/Rimuovi nelle richieste  ISOLATEOBJECTS  HIDEOBJECTS  UNISOLATEOBJECTS"));

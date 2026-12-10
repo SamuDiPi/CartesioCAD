@@ -31,6 +31,20 @@ Salva con un nome la situazione di tutti i layer (accensione, congelamento, bloc
 | `LAYMCUR` | | Rende corrente il layer dell'oggetto selezionato |
 | `LAYMATCH` | `LAYCORRISP` | Porta gli oggetti selezionati sul layer di un altro oggetto |
 
+## Strumenti che toccano gli oggetti dei layer
+
+**Dove:** Disegno > Layer > Scorri layer (con il menu della freccia).
+
+| Comando | Alias | Cosa fa |
+|---|---|---|
+| `SCORRILAYER` | `SCORRILA`, `GIROLAYER` | Mostra un layer alla volta (anche spento o congelato): `Successivo` (Invio), `Precedente`, `Nomi` per vederne alcuni insieme, oppure il nome di un layer; con `Esci` o Esc si torna a vedere tutto com'era. Non cambia i layer, non segna il disegno come modificato e non lascia passi da annullare |
+| `UNISCILAYER` | `UNISCILA`, `FONDILAYER` | Sposta gli oggetti dei layer indicati su un layer di destinazione (esistente) ed elimina i layer di origine; a richiesta anche gli oggetti dentro i blocchi (senza, i layer usati nei blocchi restano) |
+| `ELIMINALAYER` | `ELIMINALA`, `CANCELLALAYER` | Elimina i layer indicati con i loro oggetti (a richiesta anche dentro i blocchi) dopo aver detto quanti oggetti se ne vanno e chiesto conferma; il layer 0 resta |
+| `COPIASULAYER` | `COPIALA`, `COPIALAYER` | Copia gli oggetti selezionati su un altro layer (nome, anche nuovo, o clic su un oggetto); gli originali restano |
+| `IMPOSTADALAYER` | `PROPDALAYER`, `TUTTODALAYER` | Colore, tipo e spessore di linea degli oggetti selezionati (e dei loro attributi) a DaLayer; a richiesta anche gli oggetti dentro i blocchi |
+
+I nomi dei layer si scrivono separati da virgole, con `*` e `?`. Ogni comando si annulla con un solo `U`, anche quando elimina dei layer.
+
 ## Tavolozza Proprietà (`PROPERTIES`, `PR`, `PROPRIETA`)
 
 **Dove:** Disegno > Proprietà; Schermo > Pannelli > Proprietà; Ctrl+1; doppio clic su un oggetto che non è un testo.

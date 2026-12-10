@@ -64,6 +64,26 @@ Elenco delle definizioni di attributo di un blocco: etichetta, richiesta, valore
 
 Mostra solo una parte di un blocco o di un riferimento esterno: contorno rettangolare o poligonale; `ON`/`OFF` per accendere e spegnere il ritaglio, `Elimina` per toglierlo. Il ritaglio segue il blocco se si sposta o ruota.
 
+## Conteggio dei blocchi (`CONTABLOCCHI`, `CONTEGGIOBLOCCHI`, `CONTAB`; `AGGIORNACONTEGGI`, `AGGCONTEGGI`)
+
+**Dove:** Disegno > Blocchi > Conta blocchi.
+
+Conta gli inserimenti di ogni blocco dello spazio in cui si lavora (modello o layout) e scrive l'elenco nella riga di comando con il totale. Se ci sono oggetti già selezionati conta solo quelli. Opzioni:
+- `Tutto` (Invio), `Finestra` (solo i blocchi con il punto d'inserimento dentro), `Selezione`;
+- `perLAyer`: una riga per blocco e layer; `ANnidati`: anche i blocchi dentro i blocchi; `Nomi`: solo i blocchi con questi nomi (separati da virgole, `*` e `?` ammessi).
+
+Non contano i blocchi anonimi (tabelle, quote, tratteggi) e i riferimenti esterni; dei blocchi dinamici vale il nome del blocco dinamico. Dopo l'elenco:
+- `Evidenzia`: si scrive il nome di un blocco e tutti i suoi inserimenti contati restano selezionati;
+- `Tabella`: una tabella con Blocco, (Layer), Quantità e il totale, nel punto indicato.
+
+La tabella ricorda come è stata contata e si aggiorna da sola all'apertura del disegno, al salvataggio e alla stampa; `AGGIORNACONTEGGI` la aggiorna subito (si annulla con `U`). Le celle hanno sempre i valori scritti: chi apre il file con un altro programma vede la tabella con i numeri. Una tabella fatta da una selezione resta fissa.
+
+## Blocco o oggetti in un file (`BLOCCOSUFILE`, `ESPORTABLOCCO`, `BSUFILE`)
+
+**Dove:** Disegno > Blocchi > Blocco su file.
+
+Salva un blocco, oppure degli oggetti scelti con un punto base, in un disegno a parte (DXF o DWG, come Salva). Si scrive il nome del blocco, o Invio per scegliere gli oggetti; poi il punto base (Invio = 0,0) e il file (Invio = finestra dei file). Il punto base del blocco, o quello indicato, va nell'origine del disegno nuovo, che contiene i layer, i tipi di linea, gli stili e i blocchi annidati che servono. Gli oggetti del disegno di partenza non cambiano. Non si può scrivere sopra un disegno aperto.
+
 ## Blocchi dinamici
 
 Lo stato salvato nel file si disegna così com'è, e il blocco mostra il nome del blocco dinamico (Proprietà, `QSELECT`). Non si può cambiare stato (visibilità, ribaltamento, stiramento).

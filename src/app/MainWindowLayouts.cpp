@@ -1751,6 +1751,20 @@ bool MainWindow::runScript(const QString& path)
                 onTabChanged(fileTabs_->currentIndex());
                 continue;
             }
+            // Tutti i disegni aperti, senza domande: SALVATUTTO; CHIUDITUTTO [S|N] (S = salva prima i modificati).
+            if (word == QLatin1String("SALVATUTTO") || word == QLatin1String("SALVATUTTI")) {
+                saveAllInScript();
+                continue;
+            }
+            if (word == QLatin1String("CHIUDITUTTO") || word == QLatin1String("CHIUDITUTTI")) {
+                const qsizetype save = i;
+                const QString answer = nextToken().toUpper();
+                const bool yes = answer == QLatin1String("S") || answer == QLatin1String("Y");
+                if (!yes && answer != QLatin1String("N"))
+                    i = save;
+                closeAllInScript(yes);
+                continue;
+            }
             if (d && (word == QLatin1String("CLOSE") || word == QLatin1String("CHIUDI"))) {
                 if (d->isModified()) {   // eventuale risposta S/N alla domanda di salvataggio
                     const qsizetype save = i;

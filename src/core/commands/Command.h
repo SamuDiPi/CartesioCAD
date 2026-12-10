@@ -49,6 +49,11 @@ struct CommandContext {
     // Restituisce false se non può (script, senza schermo): allora il testo resta al comando, che lo chiede
     // nella riga di comando. Se restituisce true ha preso l'oggetto.
     std::function<bool(std::unique_ptr<Entity>&)> addTextInPlace;
+    // Finestra del layout attraverso cui si lavora sul modello (MSPACE), 0 se nessuna.
+    std::function<EntityId()> activeViewport;
+    // BLOCCOSUFILE: l'interfaccia salva il disegno nuovo nel file indicato (DXF o DWG come il salvataggio normale;
+    // vuoto = lo chiede con la finestra dei file). Restituisce il messaggio da mostrare.
+    std::function<std::string(Document&, const std::string&)> saveDocument;
 
     std::string variable(const std::string& name) const { return getVar ? getVar(name) : std::string{}; }
 

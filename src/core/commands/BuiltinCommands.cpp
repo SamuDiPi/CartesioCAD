@@ -1021,6 +1021,7 @@ void registerBuiltinCommands(CommandManager& manager)
     registerEditCommands(manager);
     registerExtraCommands(manager);
     registerTextToolCommands(manager);
+    registerToolCommands(manager);
 }
 
 } // namespace cartesio

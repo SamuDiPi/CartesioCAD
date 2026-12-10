@@ -54,6 +54,12 @@ Ritaglia una finestra su un poligono o su un oggetto chiuso; `E` toglie il ritag
 
 `MSPACE` lavora nel modello attraverso la finestra scelta; `PSPACE` torna alla carta. `TILEMODE` 1 = scheda Modello, 0 = layout (negli script).
 
+## Spostare oggetti fra layout e modello (`SPOSTASPAZIO`, `CAMBIASPAZIO`, `SPAZIOOGG`)
+
+**Dove:** Disegno > Blocchi > Sposta fra spazi.
+
+Dal foglio: gli oggetti selezionati passano nel modello attraverso la finestra del layout (se ce n'è più di una si indica con un clic), ingranditi con la scala della finestra, così sul foglio appaiono uguali. Dal modello, lavorando dentro una finestra (`MSPACE` o doppio clic), gli oggetti passano sul foglio rimpiccioliti con la stessa scala. Anche la scala del tipo di linea degli oggetti si adatta. Si annulla con `U`.
+
 ## Cartiglio (`CARTIGLIO`, `CART`, `TITLEBLOCK`; `AGGCARTIGLIO`, `AGGIORNACARTIGLIO`, `UPDATEFIELD`)
 
 **Dove:** Tavola > Cartiglio.

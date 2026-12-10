@@ -658,6 +658,9 @@ public:
     std::vector<double> rowHeights;
     std::vector<std::string> cells;   // riga per riga
     double textHeight = 2.5;
+    // Tabella del conteggio dei blocchi (CONTABLOCCHI): come contare, per aggiornarla (core/BlockCount.h); vuoto =
+    // tabella normale. Le celle hanno sempre i valori scritti: gli altri programmi li vedono così.
+    std::string countLink;
 };
 
 // Direttrice (LEADER/MLEADER): freccia sul primo punto, spezzata fino all'ultimo, testo accanto all'ultimo.

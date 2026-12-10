@@ -59,6 +59,11 @@ public:
         ctx_.setVar = std::move(set);
     }
 
+    // BLOCCOSUFILE: salva un disegno nuovo in un file (vuoto = da chiedere); restituisce il messaggio.
+    void setDocumentSaver(std::function<std::string(Document&, const std::string&)> save) { ctx_.saveDocument = std::move(save); }
+    // Tabelle del conteggio dei blocchi (CONTABLOCCHI) aggiornate prima di salvare o stampare (un passo da annullare).
+    void refreshBlockCounts();
+
     // HATCH, opzione Motivo: finestra con le anteprime (restituisce false per tornare alla riga di comando).
     void setHatchPatternChooser(std::function<bool()> choose) { ctx_.chooseHatchPattern = std::move(choose); }
     // TEXT e MTEXT scrivono il testo nuovo direttamente nel disegno se `allowed` dice di sì (non negli script).

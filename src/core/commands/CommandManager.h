@@ -88,6 +88,9 @@ void registerExtraCommands(CommandManager& manager);
 // Strumenti per i testi (NUMERATESTI, ALLINEATESTI, UNISCITESTI, ALTEZZATESTI, GIUSTIFICATESTI) e campi
 // (INSERISCICAMPO, AGGIORNACAMPI).
 void registerTextToolCommands(CommandManager& manager);
+// Strumenti su blocchi, layer, file e spazi: CONTABLOCCHI, SCORRILAYER, UNISCILAYER, ELIMINALAYER, COPIASULAYER,
+// IMPOSTADALAYER, BLOCCOSUFILE, SPOSTASPAZIO, AGGIORNACONTEGGI.
+void registerToolCommands(CommandManager& manager);
 // Comando che sposta la maniglia `gripIndex` (indice in snapPoints()) dell'entità.
 std::unique_ptr<Command> makeGripEditCommand(EntityId id, std::size_t gripIndex, Vec2 from);
 // Azione del menu di una maniglia multifunzione (valore di GripAction): chiede il punto se serve.

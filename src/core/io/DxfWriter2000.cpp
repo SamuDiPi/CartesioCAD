@@ -385,7 +385,7 @@ void Writer2000::tables()
     tableHeader("UCS", kUcsTable, 0);
     pair(0, "ENDTAB");
 
-    tableHeader("APPID", kAppidTable, 8);
+    tableHeader("APPID", kAppidTable, 9);
     tableRecord("APPID", kAppidTable, "AcDbRegAppTableRecord");
     pair(2, "ACAD");
     pair(70, 0);
@@ -409,6 +409,9 @@ void Writer2000::tables()
     pair(70, 0);
     tableRecord("APPID", kAppidTable, "AcDbRegAppTableRecord");
     pair(2, "CARTESIOCAD_RIF");     // oggetti citati dai campi: il loro id
+    pair(70, 0);
+    tableRecord("APPID", kAppidTable, "AcDbRegAppTableRecord");
+    pair(2, "CARTESIOCAD_CONTEGGIO");   // tabelle del conteggio dei blocchi: come contare
     pair(70, 0);
     pair(0, "ENDTAB");
 
@@ -1049,6 +1052,11 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
             pair(1040, h);
         for (const std::string& c : t.cells)
             text(1000, c.substr(0, 250));
+        // Tabella del conteggio dei blocchi: come contare, per aggiornarla alla riapertura.
+        if (!t.countLink.empty()) {
+            pair(1001, "CARTESIOCAD_CONTEGGIO");
+            text(1000, t.countLink.substr(0, 250));
+        }
         break;
     }
     case EntityType::XLine: {

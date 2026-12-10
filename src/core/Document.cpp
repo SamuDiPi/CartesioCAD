@@ -467,6 +467,8 @@ bool Document::isLayerVisible(int index) const
 {
     if (index < 0 || index >= static_cast<int>(layers_.size()))
         return true;
+    if (layerWalk_)   // SCORRILAYER: contano solo i layer scelti
+        return layerWalk_->count(index) > 0;
     const Layer& l = layers_[static_cast<std::size_t>(index)];
     return l.visible && !l.frozen;
 }

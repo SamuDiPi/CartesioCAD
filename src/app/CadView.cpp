@@ -801,6 +801,7 @@ std::uint64_t CadView::tableKey() const
         h ^= v + 0x9e3779b97f4a7c15ull + (h << 6) + (h >> 2);
     };
     mix(doc_.tableRevision());
+    mix(doc_.layerWalkRevision() + 0x3bu);   // SCORRILAYER: cambiano i layer visibili senza toccare il disegno
     // Niente visibilityRevision: gli oggetti nascosti (isolamento, testo in modifica) escono dall'elenco degli
     // oggetti e si ricostruisce solo il loro blocco.
     mix(reinterpret_cast<std::uintptr_t>(&doc_));

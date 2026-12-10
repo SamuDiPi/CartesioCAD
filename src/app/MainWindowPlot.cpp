@@ -116,6 +116,7 @@ void MainWindow::runPlot(DrawingWidget* d, const PlotDialogState& state)
     prefs.stampSettings = state.job.stampSettings;
     prefs.save();
 
+    d->refreshBlockCounts();   // tabelle del conteggio dei blocchi aggiornate prima di stampare
     const PlotJob& job = state.job;
     if (state.saveChanges) {
         Document& doc = d->document();
@@ -209,6 +210,7 @@ void MainWindow::publish()
     DrawingWidget* d = current();
     if (!d)
         return;
+    d->refreshBlockCounts();
     std::vector<PlotJob> jobs;
     for (const Layout& l : d->document().layouts())
         jobs.push_back(plotJobFor(*d, l.id));
@@ -234,6 +236,7 @@ void MainWindow::publish()
 
 bool MainWindow::exportPdfTo(DrawingWidget* d, const QString& path, QString* error)
 {
+    d->refreshBlockCounts();
     const PlotJob job = plotJobFor(*d, d->shownSpace());
     for (const QString& warning : plotWarnings({job}))
         print(warning);
@@ -250,6 +253,7 @@ bool MainWindow::plotFromOptions(DrawingWidget* d, const QString& line, QString*
             *error = message;
         return false;
     };
+    d->refreshBlockCounts();
     const auto options = splitOptions(line);
     // Prima lo spazio e l'impostazione di pagina: le altre opzioni li modificano.
     int space = d->shownSpace();

@@ -185,6 +185,14 @@ private:
     void verifySavedDwg(const QString& path, const QString& summaryOwner);
     bool maybeSave(DrawingWidget* drawing);
     bool closeDrawingAt(int tabIndex);
+    // SALVATUTTO e CHIUDITUTTO (MainWindowTools.cpp): tutti i disegni aperti, chiedendo come Salva e Chiudi; negli
+    // script senza domande (CHIUDITUTTO S salva prima i modificati, N no).
+    void saveAllDrawings();
+    bool closeAllDrawings();
+    void saveAllInScript();
+    void closeAllInScript(bool saveModified);
+    // BLOCCOSUFILE: scrive il disegno nuovo in DXF o DWG (vuoto = lo si sceglie); restituisce il messaggio.
+    QString saveExtractedDrawing(Document& doc, QString path);
     void onTabChanged(int index);
 
     // --- riga di comando
