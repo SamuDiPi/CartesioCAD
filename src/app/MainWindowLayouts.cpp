@@ -1904,6 +1904,87 @@ bool MainWindow::runScript(const QString& path)
                 print(id.isEmpty() ? tr("-TRATTA: %1").arg(error) : tr("-TRATTA: %1").arg(id));
                 continue;
             }
+            // Diagnosi del menu del tasto destro: -MENUVOCI x,y scrive le voci che il menu mostrerebbe in quel punto;
+            // -MENUVOCE x,y COMANDO sceglie la voce di quel comando (come un clic: impara e avvia); -MENUTASTI x,y n
+            // apre il menu vero con un clic destro, scende di n voci con la freccia e preme Invio (ESC: lo chiude).
+            if (d && (word == QLatin1String("-MENUVOCI") || word == QLatin1String("-MENUVOCE"))) {
+                const QStringList xy = nextToken().split(QLatin1Char(','));
+                const QString wanted = word == QLatin1String("-MENUVOCE") ? nextToken().toUpper() : QString();
+                if (xy.size() != 2)
+                    continue;
+                const CursorMenuChoice choice = cursorMenuItems(d, {xy[0].toDouble(), xy[1].toDouble()});
+                if (word == QLatin1String("-MENUVOCE")) {
+                    const auto it = std::find_if(choice.items.begin(), choice.items.end(), [&](const cursormenu::MenuItem& m) {
+                        return QString::fromStdString(m.command) == wanted && m.section != "ripeti";
+                    });
+                    if (it == choice.items.end()) {
+                        print(tr("-MENUVOCE %1: nessuna voce per %2").arg(xy.join(QLatin1Char(',')), wanted));
+                        continue;
+                    }
+                    print(tr("-MENUVOCE %1: %2").arg(xy.join(QLatin1Char(',')), QString::fromStdString(it->label)));
+                    runCursorMenuItem(d, *it, choice);
+                    continue;
+                }
+                print(tr("-MENUVOCI %1: tipo \"%2\", %3 oggetti, %4 voci")
+                          .arg(xy.join(QLatin1Char(',')), QString::fromStdString(choice.type))
+                          .arg(choice.targets.size())
+                          .arg(choice.items.size()));
+                for (const cursormenu::MenuItem& m : choice.items) {
+                    QString command = QString::fromStdString(m.command);
+                    for (const std::string& a : m.answers)
+                        command += QLatin1Char(' ') + QString::fromStdString(a);
+                    print(QStringLiteral("  %1: %2 [%3]").arg(QString::fromStdString(m.section), QString::fromStdString(m.label), command));
+                }
+                continue;
+            }
+            if (d && word == QLatin1String("-MENUTASTI")) {
+                const QStringList xy = nextToken().split(QLatin1Char(','));
+                const QString keys = nextToken().toUpper();
+                if (xy.size() != 2)
+                    continue;
+                CadView* v = d->view();
+                const QPointF s = v->screenPoint({xy[0].toDouble(), xy[1].toDouble()});
+                const QPointF g = v->mapToGlobal(s);
+                // Il menu è modale: le frecce e Invio arrivano da un timer mentre è aperto.
+                QString seen = tr("nessun menu aperto");
+                QTimer press;
+                press.setSingleShot(true);
+                connect(&press, &QTimer::timeout, this, [&seen, keys] {
+                    auto* popup = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+                    if (!popup)
+                        return;
+                    QStringList labels;
+                    for (QAction* a : popup->actions())
+                        if (!a->isSeparator())
+                            labels << a->text();
+                    const auto key = [popup](int k) {
+                        QKeyEvent down(QEvent::KeyPress, k, Qt::NoModifier);
+                        QCoreApplication::sendEvent(popup, &down);
+                    };
+                    if (keys == QLatin1String("ESC")) {
+                        key(Qt::Key_Escape);
+                        seen = tr("chiuso con Esc (%1 voci: %2)").arg(labels.size()).arg(labels.join(QStringLiteral(" | ")));
+                        return;
+                    }
+                    for (int i = 0; i < keys.toInt(); ++i)
+                        key(Qt::Key_Down);
+                    const QString chosen = popup->activeAction() ? popup->activeAction()->text() : QString();
+                    key(Qt::Key_Return);
+                    seen = tr("scelto \"%1\" (%2 voci: %3)").arg(chosen).arg(labels.size()).arg(labels.join(QStringLiteral(" | ")));
+                });
+                press.start(300);
+                QMouseEvent move(QEvent::MouseMove, s, g, Qt::NoButton, Qt::NoButton, Qt::NoModifier);
+                QCoreApplication::sendEvent(v, &move);
+                QMouseEvent right(QEvent::MouseButtonPress, s, g, Qt::RightButton, Qt::RightButton, Qt::NoModifier);
+                QCoreApplication::sendEvent(v, &right);
+                QMouseEvent release(QEvent::MouseButtonRelease, s, g, Qt::RightButton, Qt::NoButton, Qt::NoModifier);
+                QCoreApplication::sendEvent(v, &release);
+                press.stop();
+                QCoreApplication::processEvents();
+                print(tr("-MENUTASTI %1: %2%3").arg(xy.join(QLatin1Char(',')), seen,
+                                                     d->commands().active() ? tr("; comando attivo: %1").arg(d->prompt()) : QString()));
+                continue;
+            }
             if (d && word == QLatin1String("-SELEZIONAULTIMI")) {   // diagnosi: seleziona gli ultimi n oggetti disegnati
                 const int n = std::max(1, nextToken().toInt());
                 const auto& all = d->document().entities();

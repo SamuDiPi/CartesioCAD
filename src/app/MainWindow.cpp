@@ -168,6 +168,7 @@ const QStringList kUiCommands = {
     QStringLiteral("-BENCH"), QStringLiteral("PERSONALIZZA"), QStringLiteral("CERCACOMANDO"),
     QStringLiteral("PS"), QStringLiteral("SALVATUTTO"), QStringLiteral("SALVATUTTI"), QStringLiteral("CHIUDITUTTO"),
     QStringLiteral("CHIUDITUTTI"),
+    QStringLiteral("TEXTEDIT"), QStringLiteral("DDEDIT"), QStringLiteral("ED"), QStringLiteral("MODTESTO"),
 };
 
 } // namespace
@@ -2668,107 +2669,6 @@ QStringList MainWindow::recentCommands(int max) const
             result << word;
     }
     return result;
-}
-
-// Menu del tasto destro senza comando attivo, con le stesse voci e lo stesso ordine.
-void MainWindow::showDrawingMenu(DrawingWidget* drawing, QPoint pos)
-{
-    QMenu menu(this);
-    const bool selected = !drawing->selection().empty();
-    const auto run = [this](const char* command) { return [this, command] { runCommand(QString::fromLatin1(command)); }; };
-
-    const QString last = QString::fromStdString(drawing->commands().lastCommand());
-    if (!last.isEmpty())
-        menu.addAction(tr("Ripeti %1").arg(last), this, [this, last] { runCommand(last); });
-    QMenu* recent = menu.addMenu(tr("Input recente"));
-    for (const QString& word : recentCommands(10))
-        recent->addAction(word, this, [this, word] { runCommand(word); });
-    recent->setEnabled(!recent->isEmpty());
-    menu.addSeparator();
-
-    QMenu* clip = menu.addMenu(tr("Appunti"));
-    QAction* cut = clip->addAction(tr("Taglia"), this, run("CUTCLIP"));
-    cut->setShortcut(QKeySequence::Cut);
-    cut->setEnabled(selected);
-    QAction* copy = clip->addAction(icon(Icon::Copy), tr("Copia"), this, run("COPYCLIP"));
-    copy->setShortcut(QKeySequence::Copy);
-    copy->setEnabled(selected);
-    QAction* copyBase = clip->addAction(tr("Copia con punto base"), this, run("COPYBASE"));
-    copyBase->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_C));
-    copyBase->setEnabled(selected);
-    QAction* paste = clip->addAction(icon(Icon::Paste), tr("Incolla"), this, run("PASTECLIP"));
-    paste->setShortcut(QKeySequence::Paste);
-    QAction* pasteBlock = clip->addAction(tr("Incolla come blocco"), this, run("PASTEBLOCK"));
-    pasteBlock->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_V));
-    clip->addAction(tr("Incolla sulle coordinate originali"), this, run("PASTEORIG"));
-
-    QMenu* isolate = menu.addMenu(tr("Isola"));
-    isolate->addAction(tr("Isola oggetti"), this, run("ISOLATEOBJECTS"))->setEnabled(selected);
-    isolate->addAction(tr("Nascondi oggetti"), this, run("HIDEOBJECTS"))->setEnabled(selected);
-    isolate->addAction(tr("Termina isolamento oggetti"), this, run("UNISOLATEOBJECTS"))
-        ->setEnabled(drawing->document().hiddenCount() > 0);
-    menu.addSeparator();
-
-    if (!selected) {
-        menu.addAction(undoAct_);
-        menu.addAction(redoAct_);
-        menu.addAction(panAct_);
-        menu.addAction(zoomExtentsAct_);
-        menu.addSeparator();
-        menu.addAction(tr("Selezione rapida..."), this, [this] { showQuickSelect(); });
-        menu.addAction(tr("Trova..."), this, [this] { showFind(); });
-        menu.addAction(tr("Opzioni..."), this, [this] { showOptions(); });
-        menu.exec(pos);
-        return;
-    }
-
-    menu.addAction(icon(Icon::Erase), tr("Cancella"), this, run("ERASE"));
-    menu.addAction(icon(Icon::Move), tr("Sposta"), this, run("MOVE"));
-    menu.addAction(icon(Icon::Copy), tr("Copia selezione"), this, run("COPY"));
-    menu.addAction(icon(Icon::ScaleIcon), tr("Scala"), this, run("SCALE"));
-    menu.addAction(icon(Icon::Rotate), tr("Ruota"), this, run("ROTATE"));
-    // Ordine di visualizzazione degli oggetti selezionati (DRAWORDER).
-    QMenu* order = menu.addMenu(tr("Ordine di visualizzazione"));
-    const auto reorder = [drawing](Document::DrawOrder where) {
-        drawing->document().reorder(drawing->selection(), where);
-        drawing->notifyChanged();
-    };
-    order->addAction(tr("Porta in primo piano"), this, [reorder] { reorder(Document::DrawOrder::Front); });
-    order->addAction(tr("Porta dietro"), this, [reorder] { reorder(Document::DrawOrder::Back); });
-    order->addAction(tr("Sopra oggetti..."), this, run("DRAWORDER"));
-    order->addSeparator();
-    order->addAction(tr("Testi e quote in primo piano"), this, run("TEXTTOFRONT"));
-    order->addAction(tr("Tratteggi dietro"), this, run("HATCHTOBACK"));
-    menu.addSeparator();
-    QMenu* group = menu.addMenu(tr("Gruppo"));
-    group->addAction(icon(Icon::GroupIcon), tr("Raggruppa"), this, run("GROUP"));
-    group->addAction(icon(Icon::UngroupIcon), tr("Separa"), this, run("UNGROUP"));
-    menu.addSeparator();
-    // Blocchi: valori degli attributi ed editor blocchi.
-    if (drawing->selection().size() == 1)
-        if (const Entity* e = drawing->document().find(drawing->selection().front()); e && e->type() == EntityType::Insert) {
-            const auto& insert = static_cast<const InsertEntity&>(*e);
-            const EntityId id = e->id();
-            if (!insert.attributes.empty())
-                menu.addAction(tr("Modifica attributi..."), this, [this, id] { editAttributes(id); });
-            const QString block = QString::fromStdString(insert.blockName);
-            if (!block.startsWith(QLatin1Char('*')))
-                menu.addAction(tr("Editor blocchi"), this, [this, drawing, block] { editBlock(drawing, block); });
-            menu.addSeparator();
-        }
-    menu.addAction(tr("Aggiungi selezione"), this, run("ADDSELECTED"))->setEnabled(drawing->selection().size() == 1);
-    menu.addAction(icon(Icon::MatchProp), tr("Seleziona simile"), this, run("SELECTSIMILAR"));
-    menu.addAction(tr("Deseleziona tutto"), this, [drawing] { drawing->setSelection({}); });
-    menu.addSeparator();
-    menu.addAction(tr("Selezione rapida..."), this, [this] { showQuickSelect(); });
-    menu.addAction(tr("Trova..."), this, [this] { showFind(); });
-    menu.addAction(propertiesAct_);
-    menu.addAction(tr("Proprietà rapide"), this, [this] {
-        quickPropsForced_ = true;
-        quickPropsFor_.clear();   // si riposiziona accanto al cursore
-        updateQuickProperties();
-    });
-    menu.exec(pos);
 }
 
 // Menu del tasto destro durante un comando: Invio, Annulla, le opzioni della richiesta, Pan e Zoom.

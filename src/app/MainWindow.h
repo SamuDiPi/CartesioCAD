@@ -4,6 +4,7 @@
 #include "app/ClaudeLink.h"
 #include "app/CommandSearch.h"
 #include "app/DraftSettings.h"
+#include "core/CursorMenu.h"
 #include "core/DataExport.h"
 #include "core/Switchboard.h"
 #include "app/PlotDialog.h"
@@ -550,7 +551,18 @@ private:
     void showDrawingMenu(DrawingWidget* drawing, QPoint pos);
     void showCommandMenu(DrawingWidget* drawing, QPoint pos);
     QStringList recentCommands(int max) const;
+    // Menu di scelta rapida (MainWindowCursorMenu.cpp): le voci per l'oggetto sotto il punto (o la selezione),
+    // gli oggetti a cui si riferiscono e la chiave del loro tipo; la scelta di una voce (impara l'uso per tipo).
+    struct CursorMenuChoice {
+        std::vector<cursormenu::MenuItem> items;
+        std::vector<EntityId> targets;
+        std::string type;
+    };
+    CursorMenuChoice cursorMenuItems(DrawingWidget* drawing, Vec2 point) const;
+    void runCursorMenuItem(DrawingWidget* drawing, const cursormenu::MenuItem& item, const CursorMenuChoice& choice);
 public:
+    // Azzera quanto imparato dal menu di scelta rapida (dalle Opzioni).
+    static void resetCursorMenuUsage();
     // Diagnosi: Proprietà rapide visibili e quante righe mostrano.
     bool quickPropertiesVisible() const { return quickPropsWindow_ && quickPropsWindow_->isVisible(); }
     int quickPropertiesRows() const;

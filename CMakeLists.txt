@@ -49,6 +49,8 @@ add_library(cartesio_core STATIC
     src/core/FindReplace.cpp
     src/core/QuickSelect.h
     src/core/QuickSelect.cpp
+    src/core/CursorMenu.h
+    src/core/CursorMenu.cpp
     src/core/DataExport.cpp
     src/core/Switchboard.cpp
     src/core/Schedule.cpp
@@ -160,6 +162,7 @@ if(CARTESIO_BUILD_APP)
         src/app/MainWindowAttributes.cpp
         src/app/MainWindowFind.cpp
         src/app/MainWindowQuickSelect.cpp
+        src/app/MainWindowCursorMenu.cpp
         src/app/CommandLineTool.cpp
         src/app/MainWindowSwitchboard.cpp
         src/app/MainWindowLibraryImport.cpp
@@ -476,6 +479,9 @@ if(CARTESIO_BUILD_TESTS)
     add_executable(cartesio_quote_tests tests/quote_tests.cpp)
     target_link_libraries(cartesio_quote_tests PRIVATE cartesio_core)
     add_test(NAME quote_tests COMMAND cartesio_quote_tests)
+    add_executable(cartesio_menu_tests tests/menu_tests.cpp)
+    target_link_libraries(cartesio_menu_tests PRIVATE cartesio_core)
+    add_test(NAME menu_tests COMMAND cartesio_menu_tests)
 
     # Motore di CanaloCAD: tavola DXF identica a quella della pagina (tests/canalo_dxf).
     if(TARGET cartesio_canalo_engine)

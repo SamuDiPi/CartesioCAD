@@ -3,12 +3,14 @@
 #include "app/CanaloPlugin.h"
 #include "app/DwgConverter.h"
 #include "app/ExternalRefs.h"
+#include "app/MainWindow.h"
 #include "app/PlotDialog.h"
 #include "app/PlotEngine.h"
 #include "app/StartPage.h"
 #include "app/TextRender.h"
 
 #include <QDir>
+#include <QMessageBox>
 #include <QPrinterInfo>
 
 namespace cartesio {
@@ -235,6 +237,12 @@ void OptionsDialog::userTab()
     check(tr("Modifica mediante doppio clic (apre le Proprietà dell'oggetto)"), options_.doubleClickEdit);
     check(tr("Menu di scelta rapida nell'area di disegno (senza comando attivo; durante un comando il tasto destro è Invio)"),
           options_.rightClickMenu);
+    note(tr("Il menu mostra prima le azioni per l'oggetto sotto il cursore e porta in cima quelle che scegli più spesso "
+            "per quel tipo di oggetto."));
+    buttonsRow({{tr("Dimentica le voci più usate del menu"), [this] {
+                     MainWindow::resetCursorMenuUsage();
+                     QMessageBox::information(this, windowTitle(), tr("Il menu di scelta rapida torna all'ordine iniziale."));
+                 }}});
 
     group(tr("Scala di inserimento"));
     note(tr("Impostazioni di default per le unità impostate su Senza unità:"));

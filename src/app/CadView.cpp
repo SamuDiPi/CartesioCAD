@@ -2399,8 +2399,10 @@ void CadView::mousePressEvent(QMouseEvent* event)
         const Command* command = commands_.active();
         if (!appOptions().rightClickMenu)
             emit enterRequested();
-        else if (!command)
+        else if (!command) {
+            menuPoint_ = toWorld(pos);
             emit contextMenuRequested(global);
+        }
         else if (!command->wantsSelection() && commands_.prompt().find('[') != std::string::npos)
             emit commandMenuRequested(global);
         else

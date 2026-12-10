@@ -188,6 +188,8 @@ public:
     // Diagnosi: oggetti sovrapposti sotto il mirino e menu della maniglia calda.
     std::size_t hoverCandidateCount() const { return hoverCandidates_.size(); }
     EntityId hoveredEntity() const { return hover_; }
+    // Punto del disegno dell'ultimo clic destro (il menu di scelta rapida guarda cosa c'è lì sotto).
+    Vec2 menuPoint() const { return menuPoint_; }
     int fastViewMoves() const { return fastViewMoves_; }   // prove: quante volte la texture pronta è stata spostata
     bool gripMenuOpen() const { return gripMenuOpen_ && hotGrip_.has_value(); }
     void openGripMenuNow();
@@ -395,6 +397,7 @@ private:
 
     Vec2 cursor_;
     Vec2 rawCursor_;
+    Vec2 menuPoint_;
     QPointF mouseScreen_;
     bool mouseInside_ = false;
     // Mirino come cursore di Windows: lo muove il sistema operativo (stessa velocità e DPI del puntatore, nessun
