@@ -1,5 +1,5 @@
 // Prove dei comandi di disegno e di modifica (core/DrawTools e i comandi che lo usano): cerchi e archi con le
-// opzioni, ritaglio di tratteggi e di tutto il disegno con un contorno.
+// opzioni, taglio dei tratteggi, ritaglio di tutto il disegno con un contorno.
 #include "core/Document.h"
 #include "core/DrawTools.h"
 #include "core/Geometry.h"
@@ -325,6 +325,45 @@ void testArcCommand()
     CHECK(a && near(a->center, {5, -9}) && near(a->radius, 1));
 }
 
+void testTrimHatch()
+{
+    Fixture f;
+    f.ctx.pickTolerance = 0.5;
+    const EntityId hatch = f.doc.add(squareHatch(0, 0, 10, 10));
+    f.doc.add(std::make_unique<LineEntity>(Vec2{4, -2}, Vec2{4, 12}));
+    f.commands.execute("TR", f.ctx);
+    f.commands.point(f.ctx, {2, 5});   // dentro il tratteggio, a sinistra della linea
+    f.commands.enter(f.ctx);
+    const auto* h = dynamic_cast<const HatchEntity*>(f.doc.find(hatch));
+    CHECK(h && near(evenOddArea(h->tessellatedLoops()), 60.0, 0.5) && h->bounds().min.x > 3.9);
+    f.commands.execute("U", f.ctx);
+    h = dynamic_cast<const HatchEntity*>(f.doc.find(hatch));
+    CHECK(h && near(evenOddArea(h->tessellatedLoops()), 100.0, 0.5));
+
+    // Con il contorno del tratteggio disegnato (polilinea chiusa uguale) e un cerchio dentro: si buca col cerchio.
+    Fixture g;
+    g.ctx.pickTolerance = 0.3;
+    const EntityId h2 = g.doc.add(squareHatch(0, 0, 10, 10));
+    g.doc.add(square(0, 0, 10, 10));
+    g.doc.add(std::make_unique<CircleEntity>(Vec2{5, 5}, 2));
+    g.commands.execute("TRIM", g.ctx);
+    g.commands.point(g.ctx, {5.5, 5});
+    g.commands.enter(g.ctx);
+    h = dynamic_cast<const HatchEntity*>(g.doc.find(h2));
+    CHECK(h && h->loops.size() == 2 && !insideLoops(h->tessellatedLoops(), {5.5, 5}));
+
+    // Solo un arco attraversa il tratteggio: non si taglia, resta com'è e lo dice.
+    Fixture k;
+    k.ctx.pickTolerance = 0.3;
+    const EntityId h3 = k.doc.add(squareHatch(0, 0, 10, 10));
+    k.doc.add(std::make_unique<ArcEntity>(Vec2{0, 0}, 5.0, 0.0, kPi / 2));
+    k.commands.execute("TRIM", k.ctx);
+    k.commands.point(k.ctx, {1, 1});
+    k.commands.enter(k.ctx);
+    h = dynamic_cast<const HatchEntity*>(k.doc.find(h3));
+    CHECK(h && h->loops[0].size() == 4 && !k.messages.empty() && k.messages.back().find("linea dritta") != std::string::npos);
+}
+
 void testBoundaryTrimCommand()
 {
     Fixture f;
@@ -358,6 +397,7 @@ int main()
     testSplitAndBoundary();
     testCircleCommand();
     testArcCommand();
+    testTrimHatch();
     testBoundaryTrimCommand();
     if (failures == 0)
         std::printf("Prove di disegno: tutto bene.\n");

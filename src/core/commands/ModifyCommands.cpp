@@ -1,6 +1,6 @@
 #include <cctype>
 #include <optional>
-// Comandi di modifica: ERASE, MOVE, COPY, OFFSET, TRIM, RITAGLIACONTORNO.
+// Comandi di modifica: ERASE, MOVE, COPY, OFFSET, TRIM (anche dei tratteggi), RITAGLIACONTORNO.
 #include "core/commands/CommandManager.h"
 
 #include "core/DrawTools.h"
@@ -293,6 +293,8 @@ public:
             ctx.message("Nessun oggetto trovato.");
             return CommandStatus::Continue;
         }
+        if (target->type() == EntityType::Hatch)
+            return trimHatch(ctx, static_cast<const HatchEntity&>(*target), p);
 
         std::vector<Vec2> cuts;
         for (const auto& other : ctx.document.entities()) {
@@ -315,6 +317,83 @@ public:
 
     bool wantsSelection() const override { return true; }
 
+private:
+    // Tratteggio: si toglie la parte dal lato cliccato del bordo di taglio. Il bordo è il più vicino al punto fra le
+    // linee (e linee di costruzione) che attraversano il tratteggio e i contorni chiusi che lo toccano o ci stanno
+    // dentro; quelli che non lo dividono (es. il suo stesso contorno) si saltano.
+    CommandStatus trimHatch(CommandContext& ctx, const HatchEntity& hatch, Vec2 p)
+    {
+        const auto region = hatch.tessellatedLoops();
+        const BBox hb = hatch.bounds();
+        struct Candidate {
+            const Entity* entity;
+            double distance;
+            Loop outline;   // vuoto = linea
+        };
+        std::vector<Candidate> candidates;
+        bool otherEdges = false;
+        for (const auto& other : ctx.document.entities()) {
+            if (other->id() == hatch.id() || other->space() != hatch.space() || !ctx.document.isShown(*other)
+                || other->type() == EntityType::Hatch)
+                continue;
+            const BBox ob = other->bounds();
+            if (!ob.isValid() || ob.max.x < hb.min.x || ob.min.x > hb.max.x || ob.max.y < hb.min.y || ob.min.y > hb.max.y)
+                continue;
+            const bool crosses = !intersections(hatch, *other).empty();
+            const bool line = other->type() == EntityType::Line || other->type() == EntityType::XLine;
+            Loop outline = line ? Loop{} : outlinePolygon(*other);
+            if (line ? crosses : (!outline.empty() && (crosses || insideLoops(region, outline.front()))))
+                candidates.push_back({other.get(), other->distanceTo(p), std::move(outline)});
+            else if (crosses)
+                otherEdges = true;
+        }
+        std::sort(candidates.begin(), candidates.end(),
+                  [](const Candidate& a, const Candidate& b) { return a.distance < b.distance; });
+        if (candidates.size() > 12)
+            candidates.resize(12);
+
+        for (const Candidate& c : candidates) {
+            HatchClip clip;
+            if (c.outline.empty()) {
+                Vec2 a, b;
+                if (c.entity->type() == EntityType::Line) {
+                    a = static_cast<const LineEntity&>(*c.entity).start;
+                    b = static_cast<const LineEntity&>(*c.entity).end;
+                } else {
+                    const auto& x = static_cast<const XLineEntity&>(*c.entity);
+                    a = x.base;
+                    b = x.base + x.direction;
+                }
+                const Vec2 d = b - a;
+                const bool pickLeft = cross(d, p - a) > 0.0;
+                clip = clipHatch(hatch, [a, d, pickLeft](Vec2 x) { return (cross(d, x - a) > 0.0) != pickLeft; },
+                                 {lineAcross(a, b, hb)});
+            } else {
+                const std::vector<Loop> area{c.outline};
+                const bool pickInside = insideLoops(area, p);
+                clip = clipHatch(hatch, [area, pickInside](Vec2 x) { return insideLoops(area, x) != pickInside; },
+                                 loopEdges(c.outline));
+            }
+            if (!clip.error.empty()) {
+                ctx.message("Impossibile tagliare il tratteggio: " + clip.error + ".");
+                return CommandStatus::Continue;
+            }
+            if (!clip.hatch)
+                continue;   // questo bordo non lo divide: si prova il successivo
+            const EntityId id = hatch.id();
+            std::vector<std::unique_ptr<Entity>> added;
+            added.push_back(std::move(clip.hatch));
+            ctx.document.commit(std::move(added), {id});
+            if (clip.approximated)
+                ctx.message("Tratteggio tagliato: i suoi contorni curvi ora sono spezzate.");
+            return CommandStatus::Continue;
+        }
+        ctx.message(otherEdges && candidates.empty()
+                        ? "Il tratteggio si taglia solo con una linea dritta o con un contorno chiuso (polilinea chiusa, "
+                          "cerchio, ellisse, spline chiusa): archi e polilinee aperte non bastano."
+                        : "Nessun bordo di taglio divide il tratteggio in questo punto.");
+        return CommandStatus::Continue;
+    }
 };
 
 // ------------------------------------------------------- RITAGLIACONTORNO

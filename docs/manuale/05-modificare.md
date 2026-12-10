@@ -58,6 +58,8 @@ Copie disposte in modo regolare: `[Rettangolare/Polare]`. Rettangolare: righe, c
 
 Taglio rapido: si clicca la parte di oggetto da togliere, che viene tagliata alle intersezioni con gli altri oggetti (anche polilinee). Invio per finire.
 
+**Tratteggi:** cliccando dentro un tratteggio si toglie la parte che sta dal lato cliccato del bordo di taglio più vicino: una linea dritta (o linea di costruzione) che lo attraversa, oppure un contorno chiuso (polilinea chiusa, cerchio, ellisse, spline chiusa) che lo attraversa o ci sta dentro (così si fa anche un buco). Il contorno del tratteggio diventa quello della parte che resta. Archi e polilinee aperte non bastano come bordo per un tratteggio: il programma lo dice e il tratteggio resta com'è. Se il tratteggio aveva contorni curvi, dopo il taglio sono spezzate di segmenti.
+
 ## Ritaglia con un contorno (`RITAGLIACONTORNO`, `RITCONT`, `TAGLIACONTORNO`)
 
 **Dove:** Disegno > Modifica > menu di Taglia > Ritaglia con contorno.
