@@ -58,6 +58,7 @@ add_library(cartesio_core STATIC
     src/core/LibraryImport.cpp
     src/core/InputParser.cpp
     src/core/Expression.cpp
+    src/core/TextTools.cpp
     src/core/commands/CommandManager.cpp
     src/core/commands/Selection.cpp
     src/core/commands/BuiltinCommands.cpp
@@ -68,6 +69,7 @@ add_library(cartesio_core STATIC
     src/core/commands/SystemCommands.cpp
     src/core/commands/EditCommands.cpp
     src/core/commands/ExtraCommands.cpp
+    src/core/commands/TextToolCommands.cpp
     src/core/io/DxfWriter.cpp
     src/core/io/DxfWriter2000.cpp
     src/core/io/DxfReader.cpp
@@ -453,6 +455,9 @@ if(CARTESIO_BUILD_TESTS)
     add_executable(cartesio_calcoli_tests tests/calcoli_tests.cpp)
     target_link_libraries(cartesio_calcoli_tests PRIVATE cartesio_core)
     add_test(NAME calcoli_tests COMMAND cartesio_calcoli_tests)
+    add_executable(cartesio_testi_tests tests/testi_tests.cpp)
+    target_link_libraries(cartesio_testi_tests PRIVATE cartesio_core)
+    add_test(NAME testi_tests COMMAND cartesio_testi_tests)
 
     # Motore di CanaloCAD: tavola DXF identica a quella della pagina (tests/canalo_dxf).
     if(TARGET cartesio_canalo_engine)

@@ -61,3 +61,29 @@ Cerca (e sostituisce) in testi, testi multilinea, attributi, quote e direttrici:
 ## Perché un testo non si vede (`TESTINASCOSTI`, `HIDDENTEXT`)
 
 Per i testi nella vista corrente dice perché non si vedono: troppo piccoli, layer spento o congelato, colore uguale allo sfondo, font non trovato... Sullo schermo un colore uguale allo sfondo si mostra come il colore 7 (bianco o nero); in stampa resta il colore vero.
+
+## Numerare i testi (`NUMERATESTI`, `NUMTESTI`)
+
+Numerazione progressiva di sigle di circuiti, morsetti, punti luce. Si scelgono testi, testi multilinea o blocchi con attributi; se ci sono blocchi si indica l'etichetta dell'attributo da numerare. Poi:
+1. Primo numero e passo (anche negativo).
+2. Cifre minime: 2 dà 01, 02... (0 = nessuno zero davanti).
+3. Ordine: **X** (da sinistra a destra), **Y** (dall'alto in basso), **Selezione** (nell'ordine in cui si sono scelti). Testi distanti meno di mezza altezza contano come allineati.
+4. Modo: **Sostituisci** (il testo diventa il numero), **Prima** o **Dopo** il testo che c'è, **Numero** (cambia solo l'ultimo numero già presente: "QE C-3" diventa "QE C-1", "QE C-2"...; "C-03" tiene le due cifre). Con Sostituisci, Prima e Dopo si possono aggiungere un testo prima e uno dopo il numero.
+
+Le risposte restano proposte per la volta dopo. Un solo Annulla torna indietro di tutta la numerazione.
+
+## Allineare i testi (`ALLINEATESTI`, `ALLTESTI`)
+
+Sposta i testi scelti (il loro punto di inserimento): **X** uguale o **Y** uguale a un testo di riferimento (clic sul testo) o a un punto; **Linea**: sulla retta di una linea scelta o di due punti; **Distribuisci**: in fila fra due punti, a distanze uguali, nell'ordine in cui stanno.
+
+## Unire i testi (`UNISCITESTI`, `UNISCITESTO`)
+
+Più testi su una riga diventano un testo multilinea, una riga per testo, dall'alto in basso (a pari altezza da sinistra a destra). Stile, altezza, layer e colore sono quelli del primo testo in alto; il riquadro parte dal suo angolo in alto a sinistra.
+
+## Altezza di più testi (`ALTEZZATESTI`, `ALTTESTI`)
+
+Nuova altezza per tutti i testi scelti, oppure **Fattore** (2 = il doppio dell'altezza di ognuno). Ogni testo resta sul suo punto di inserimento.
+
+## Giustificazione di più testi (`GIUSTIFICATESTI`, `GIUSTTESTI`)
+
+Cambia la giustificazione senza spostare i testi: si sposta solo il punto di inserimento. Sigle: S, C, D (sinistra, centro, destra sulla linea di base), M (mezzo), e AS, AC, AD, MS, MC, MD, BS, BC, BD (Alto, Mezzo, Basso + Sinistra, Centro, Destra). Nei testi multilinea S, C e D cambiano solo la colonna del punto di attacco.
