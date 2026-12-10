@@ -1,0 +1,3558 @@
+{
+  "unita": [
+    {
+      "id": "generazione-calore",
+      "nome": "Generazione del calore e del freddo",
+      "descrizione": "Comprende gli apparecchi che producono il calore e il freddo per l'edificio: caldaie, generatori a biomassa, pompe di calore, gruppi frigoriferi e sottostazioni di teleriscaldamento, con il locale che li ospita, i dispositivi di sicurezza, lo scarico dei fumi e la regolazione. È la parte dell'impianto termico che consuma energia e che la legge sottopone a controlli periodici.",
+      "requisiti": [
+        {
+          "nome": "Rendimento di generazione",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "I generatori devono trasformare l'energia con il rendimento previsto, senza sprechi di combustibile o di energia elettrica.",
+          "prestazioni": "Generatori puliti, tarati e regolati secondo le istruzioni del costruttore; si verifica con il controllo di efficienza energetica e la registrazione nel libretto di impianto.",
+          "livello_minimo": "Rendimento non inferiore ai limiti del D.P.R. 74/2013 per il tipo e la potenza del generatore."
+        },
+        {
+          "nome": "Sicurezza del funzionamento dei generatori",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I generatori non devono creare pericoli di scoppio, incendio, intossicazione o fuga di fluidi per chi usa l'edificio.",
+          "prestazioni": "Dispositivi di sicurezza, protezione ed espansione presenti, tarati e funzionanti; locale e scarico dei fumi conformi al progetto.",
+          "livello_minimo": "Dispositivi di sicurezza integri ed efficienti secondo le istruzioni del costruttore e le regole tecniche applicabili."
+        },
+        {
+          "nome": "Limitazione delle emissioni",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "I prodotti della combustione e le perdite di fluidi refrigeranti devono restare entro i limiti di legge.",
+          "prestazioni": "Combustione regolata e verificata con l'analisi dei fumi; circuiti frigoriferi a tenuta, controllati con la cadenza di legge.",
+          "livello_minimo": "Valori di emissione entro i limiti di legge; nessuna perdita di refrigerante rilevabile."
+        }
+      ]
+    },
+    {
+      "id": "distribuzione-terminali",
+      "nome": "Distribuzione del fluido termovettore e terminali",
+      "descrizione": "Comprende le reti che portano l'acqua calda o refrigerata dai generatori agli ambienti, con circolatori, collettori, valvole di bilanciamento e trattamento dell'acqua, e i terminali che cedono il calore o il freddo: radiatori, pannelli radianti, ventilconvettori, aerotermi e termostrisce. Comprende anche la contabilizzazione del calore.",
+      "requisiti": [
+        {
+          "nome": "Tenuta idraulica dei circuiti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Reti e terminali non devono perdere acqua né far entrare aria.",
+          "prestazioni": "Giunzioni e valvole a tenuta, pressione di esercizio stabile, sfiati efficienti.",
+          "livello_minimo": "Pressione stabile nel tempo, senza reintegri frequenti."
+        },
+        {
+          "nome": "Distribuzione equilibrata del calore",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Ogni ambiente deve ricevere la portata di fluido necessaria a raggiungere la temperatura di progetto.",
+          "prestazioni": "Circuiti bilanciati, terminali sfiatati e puliti, valvole funzionanti.",
+          "livello_minimo": "Temperature ambiente entro i valori di progetto in tutti i locali serviti."
+        },
+        {
+          "nome": "Contenimento delle dispersioni della rete",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il calore e il freddo non devono disperdersi lungo il percorso nei locali non riscaldati.",
+          "prestazioni": "Isolamento delle reti integro, continuo e protetto dove esposto.",
+          "livello_minimo": "Spessori di isolamento non inferiori a quelli di progetto e di legge."
+        }
+      ]
+    },
+    {
+      "id": "climatizzazione-ventilazione",
+      "nome": "Climatizzazione e ventilazione",
+      "descrizione": "Comprende gli apparecchi e le reti che trattano e muovono l'aria: climatizzatori ad espansione diretta, sistemi a portata di refrigerante variabile, unità di trattamento dell'aria, condotte, bocchette e diffusori, ventilazione meccanica controllata, estrattori, umidificatori, deumidificatori e filtri. Garantisce il ricambio dell'aria e il comfort termoigrometrico.",
+      "requisiti": [
+        {
+          "nome": "Qualità dell'aria immessa",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'aria immessa negli ambienti deve essere pulita, senza polveri, odori o contaminazioni microbiologiche.",
+          "prestazioni": "Filtri della classe di progetto sostituiti con regolarità, componenti umidi puliti e disinfettati, prese d'aria esterna lontane da fonti inquinanti.",
+          "livello_minimo": "Classi di filtrazione di progetto; condizioni igieniche secondo le linee guida nazionali sulla prevenzione della legionellosi."
+        },
+        {
+          "nome": "Portata di ricambio dell'aria",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Ogni ambiente deve ricevere la portata d'aria esterna prevista dal progetto.",
+          "prestazioni": "Ventilatori efficienti, filtri puliti, serrande e bocchette tarate.",
+          "livello_minimo": "Portate misurate non inferiori a quelle di progetto entro le tolleranze."
+        },
+        {
+          "nome": "Contenimento del rumore degli impianti",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Gli impianti non devono produrre rumore fastidioso negli ambienti e verso l'esterno.",
+          "prestazioni": "Macchine su supporti antivibranti, silenziatori integri, velocità dell'aria contenute.",
+          "livello_minimo": "Livelli di rumore entro i limiti di progetto e di legge (D.P.C.M. 05/12/1997)."
+        }
+      ]
+    },
+    {
+      "id": "solare-termico",
+      "nome": "Solare termico",
+      "descrizione": "Comprende l'impianto che trasforma la radiazione solare in calore per l'acqua calda sanitaria o per il riscaldamento: collettori piani o sottovuoto, circuito solare con fluido antigelo, gruppo di circolazione, centralina differenziale, accumulo e dispositivi di sicurezza. Integra i generatori tradizionali riducendo i consumi.",
+      "requisiti": [
+        {
+          "nome": "Resa dell'impianto solare",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "L'impianto deve produrre il calore stimato in progetto per il sito e l'orientamento.",
+          "prestazioni": "Collettori puliti e non ombreggiati, circuito pieno e sfiatato, regolazione efficiente.",
+          "livello_minimo": "Produzione annua non inferiore in modo significativo a quella di progetto."
+        },
+        {
+          "nome": "Protezione da surriscaldamento e gelo",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto deve sopportare la stagnazione estiva e le basse temperature invernali senza danni.",
+          "prestazioni": "Fluido antigelo con concentrazione corretta, vaso di espansione dimensionato per la stagnazione, valvole di sicurezza e dissipazione efficienti.",
+          "livello_minimo": "Protezione antigelo fino alla temperatura minima di progetto del luogo; dispositivi di sicurezza tarati."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "caldaia-condensazione",
+      "nome": "Caldaia a condensazione a gas",
+      "unita": "generazione-calore",
+      "descrizione": "Generatore di calore a gas che recupera anche il calore del vapore contenuto nei fumi facendolo condensare. Comprende il bruciatore, lo scambiatore, il ventilatore di combustione, la scheda di controllo, il sifone e lo scarico della condensa.",
+      "uso": "L'utente controlla la pressione dell'impianto sul manometro e la ripristina se scende sotto il valore indicato dal manutentore. Non chiude le aperture di aerazione del locale e non appoggia oggetti sulla caldaia. In caso di odore di gas chiude il rubinetto del gas, apre le finestre e chiama il manutentore senza azionare apparecchi elettrici. Il libretto di impianto va conservato e aggiornato.",
+      "requisiti": [
+        {
+          "nome": "Corretta combustione",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La miscela di aria e gas deve bruciare in modo completo e stabile.",
+          "prestazioni": "Bruciatore pulito e regolato, ventilatore efficiente, tenuta del circuito di combustione; si verifica con l'analisi dei fumi.",
+          "livello_minimo": "Valori di monossido di carbonio e rendimento di combustione entro i limiti del costruttore e del D.P.R. 74/2013."
+        },
+        {
+          "nome": "Scarico regolare della condensa",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La condensa prodotta deve defluire senza ristagni verso lo scarico.",
+          "prestazioni": "Sifone pieno e pulito, tubo di scarico con pendenza e, dove previsto, neutralizzatore efficiente.",
+          "livello_minimo": "Nessun ristagno né fuoriuscita di condensa."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Combustione irregolare",
+          "descrizione": "Fiamma instabile, accensioni difficili o valori dei fumi fuori dai limiti per sporcizia o cattiva regolazione."
+        },
+        {
+          "nome": "Calo di pressione dell'impianto",
+          "descrizione": "La pressione scende per perdite, sfiati o vaso di espansione scarico, e la caldaia va in blocco."
+        },
+        {
+          "nome": "Sifone della condensa ostruito",
+          "descrizione": "Depositi che bloccano lo scarico della condensa e fermano la caldaia."
+        },
+        {
+          "nome": "Scambiatore sporco o incrostato",
+          "descrizione": "Depositi sul lato fumi o sul lato acqua che riducono lo scambio e il rendimento."
+        },
+        {
+          "nome": "Blocchi e codici di errore ripetuti",
+          "descrizione": "La caldaia si ferma spesso segnalando anomalie di accensione, di fiamma o di temperatura."
+        },
+        {
+          "nome": "Perdite di gas o di acqua",
+          "descrizione": "Odore di gas o gocciolamenti da raccordi, valvole e componenti interni."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della pressione e delle segnalazioni",
+          "descrizione": "Leggere la pressione sul manometro e il display della caldaia, controllare che non ci siano gocciolamenti sotto l'apparecchio e che non si senta odore di gas.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Sicurezza del funzionamento dei generatori"
+          ],
+          "anomalie": [
+            "Calo di pressione dell'impianto",
+            "Blocchi e codici di errore ripetuti",
+            "Perdite di gas o di acqua"
+          ]
+        },
+        {
+          "nome": "Manutenzione ordinaria e controllo della tenuta",
+          "descrizione": "Pulire bruciatore, scambiatore e sifone, controllare elettrodi, ventilatore, dispositivi di sicurezza e tenuta del gas, secondo le istruzioni del costruttore.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Scarico regolare della condensa",
+            "Sicurezza del funzionamento dei generatori"
+          ],
+          "anomalie": [
+            "Sifone della condensa ostruito",
+            "Scambiatore sporco o incrostato",
+            "Perdite di gas o di acqua",
+            "Blocchi e codici di errore ripetuti"
+          ]
+        },
+        {
+          "nome": "Controllo di efficienza energetica",
+          "descrizione": "Analisi dei fumi con strumento tarato, calcolo del rendimento di combustione e compilazione del rapporto di controllo da allegare al libretto di impianto.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Corretta combustione",
+            "Rendimento di generazione",
+            "Limitazione delle emissioni"
+          ],
+          "anomalie": [
+            "Combustione irregolare"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e regolazione della combustione",
+          "descrizione": "Pulizia di bruciatore, scambiatore e sifone e regolazione della combustione ai valori del costruttore.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Ripristino della pressione",
+          "descrizione": "Reintegro dell'acqua dal rubinetto di carico fino alla pressione indicata, senza superarla.",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione dei componenti",
+          "descrizione": "Sostituzione di elettrodi, guarnizioni, ventilatore, valvola del gas o scheda con ricambi originali o equivalenti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; libretto di impianto; D.P.R. 74/2013 (controllo di efficienza energetica con la cadenza fissata per tipo e potenza: per il gas fra 10 e 100 kW ogni 4 anni, oltre 100 kW ogni 2 anni, salvo cadenze regionali più brevi); D.M. 37/2008; UNI 10389-1.",
+      "parole": "caldaia a condensazion; caldaie a condensazion; caldaia murale; caldaia a gas; generatore di calore a gas; caldaia"
+    },
+    {
+      "id": "generatore-biomassa",
+      "nome": "Generatore di calore a biomassa",
+      "unita": "generazione-calore",
+      "descrizione": "Caldaia o termostufa che brucia legna, cippato o pellet e cede il calore all'impianto ad acqua. Comprende il focolare, lo scambiatore, il sistema di carico del combustibile, l'estrazione della cenere, il serbatoio del combustibile e i dispositivi di sicurezza contro le sovratemperature.",
+      "uso": "Usare solo il combustibile indicato dal costruttore, asciutto e pulito. Svuotare il cassetto della cenere quando è pieno, a generatore spento e freddo, in un contenitore metallico. Non tenere materiali infiammabili vicino al generatore e lasciare libere le prese d'aria del locale.",
+      "requisiti": [
+        {
+          "nome": "Combustione completa del combustibile solido",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il combustibile deve bruciare in modo completo, con poca cenere incombusta e pochi fumi.",
+          "prestazioni": "Aria comburente regolata, focolare e scambiatore puliti, combustibile della qualità prevista.",
+          "livello_minimo": "Valori di emissione e rendimento entro i limiti del costruttore e di legge."
+        },
+        {
+          "nome": "Protezione dalle sovratemperature",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il calore prodotto deve poter essere smaltito anche quando manca la circolazione o l'energia elettrica.",
+          "prestazioni": "Scambiatore di sicurezza o valvola di scarico termico, termostato di sicurezza e dispositivi contro il ritorno di fiamma efficienti.",
+          "livello_minimo": "Intervento dei dispositivi alla temperatura di taratura del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Depositi di cenere e fuliggine",
+          "descrizione": "Accumuli nel focolare, nello scambiatore e nei condotti che riducono il rendimento e possono prendere fuoco."
+        },
+        {
+          "nome": "Blocco del sistema di carico",
+          "descrizione": "Coclea o caricatore inceppati da combustibile umido, polvere o corpi estranei."
+        },
+        {
+          "nome": "Ritorno di fiamma o fumo nel locale",
+          "descrizione": "Fumo che esce dall'apparecchio per tiraggio scarso, guarnizioni usurate o condotti ostruiti."
+        },
+        {
+          "nome": "Sovratemperatura dell'acqua",
+          "descrizione": "Temperatura che supera i limiti per mancanza di circolazione o dispositivi di sicurezza inefficienti."
+        },
+        {
+          "nome": "Guarnizioni delle porte usurate",
+          "descrizione": "Porte del focolare che non chiudono a tenuta e lasciano entrare aria non regolata."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del funzionamento e della cenere",
+          "descrizione": "Controllare che il generatore funzioni senza fumo nel locale, che il cassetto della cenere non sia pieno e che il serbatoio del combustibile sia carico.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Combustione completa del combustibile solido"
+          ],
+          "anomalie": [
+            "Depositi di cenere e fuliggine",
+            "Ritorno di fiamma o fumo nel locale",
+            "Blocco del sistema di carico"
+          ]
+        },
+        {
+          "nome": "Controllo dei dispositivi di sicurezza",
+          "descrizione": "Verificare l'intervento del termostato di sicurezza, della valvola di scarico termico e del dispositivo contro il ritorno di fiamma, e lo stato delle guarnizioni.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Protezione dalle sovratemperature",
+            "Sicurezza del funzionamento dei generatori"
+          ],
+          "anomalie": [
+            "Sovratemperatura dell'acqua",
+            "Guarnizioni delle porte usurate",
+            "Ritorno di fiamma o fumo nel locale"
+          ]
+        },
+        {
+          "nome": "Controllo di efficienza energetica",
+          "descrizione": "Analisi dei fumi e compilazione del rapporto di controllo da allegare al libretto di impianto.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Combustione completa del combustibile solido",
+            "Limitazione delle emissioni",
+            "Rendimento di generazione"
+          ],
+          "anomalie": [
+            "Depositi di cenere e fuliggine"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Svuotamento della cenere e pulizia del braciere",
+          "descrizione": "Rimozione della cenere e pulizia del braciere a generatore freddo, con la frequenza delle istruzioni del costruttore.",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Pulizia completa e sostituzione delle guarnizioni",
+          "descrizione": "Pulizia di focolare, scambiatore, condotti interni e sistema di carico; sostituzione delle guarnizioni usurate.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; libretto di impianto; D.P.R. 74/2013 (per i combustibili solidi fra 10 e 100 kW controllo di efficienza ogni 2 anni, oltre 100 kW ogni anno); D.M. 37/2008; UNI 10683.",
+      "parole": "generatore a biomass; caldaia a biomass; caldaia a pellet; caldaia a legna; caldaia a cippato; termostufa; termocamin; biomass"
+    },
+    {
+      "id": "pdc-aria-acqua",
+      "nome": "Pompa di calore aria-acqua",
+      "unita": "generazione-calore",
+      "descrizione": "Macchina che preleva calore dall'aria esterna e lo cede all'acqua dell'impianto, e in estate può funzionare al contrario per raffrescare. Comprende l'unità esterna con compressore, scambiatore alettato e ventilatori, l'eventuale modulo interno, il circuito frigorifero e il controllo elettronico.",
+      "uso": "Lasciare libero lo spazio intorno all'unità esterna, senza coperture, piante o oggetti che ostacolino il passaggio dell'aria. In inverno controllare che neve e ghiaccio non blocchino l'unità e che la condensa defluisca. Non modificare le impostazioni di sicurezza del controllo.",
+      "requisiti": [
+        {
+          "nome": "Efficienza della pompa di calore",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "La macchina deve produrre il calore e il freddo con il coefficiente di prestazione previsto.",
+          "prestazioni": "Scambiatori puliti, carica di refrigerante corretta, temperature di mandata regolate sul fabbisogno.",
+          "livello_minimo": "Prestazioni non inferiori a quelle del costruttore e ai limiti del D.P.R. 74/2013."
+        },
+        {
+          "nome": "Tenuta del circuito frigorifero",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il refrigerante non deve disperdersi nell'ambiente.",
+          "prestazioni": "Circuito sigillato, controllato con la cadenza del regolamento sui gas fluorurati in base alla carica.",
+          "livello_minimo": "Nessuna perdita rilevabile con i metodi del regolamento."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Batteria esterna sporca o ostruita",
+          "descrizione": "Foglie, polvere o ghiaccio sullo scambiatore alettato che riducono lo scambio con l'aria."
+        },
+        {
+          "nome": "Perdita di refrigerante",
+          "descrizione": "Calo della carica con perdita di prestazioni e rilascio di gas nell'ambiente."
+        },
+        {
+          "nome": "Rumore e vibrazioni anomali",
+          "descrizione": "Rumori del compressore o dei ventilatori, supporti antivibranti usurati."
+        },
+        {
+          "nome": "Sbrinamento inefficace",
+          "descrizione": "Ghiaccio che resta sulla batteria e blocchi in bassa pressione nei giorni freddi."
+        },
+        {
+          "nome": "Scarico della condensa ostruito",
+          "descrizione": "Acqua di sbrinamento che ristagna o gela sotto l'unità."
+        },
+        {
+          "nome": "Allarmi di alta o bassa pressione",
+          "descrizione": "Blocchi della macchina per portata d'acqua insufficiente, sporcizia o carica errata."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dell'unità esterna",
+          "descrizione": "Guardare che l'unità esterna sia libera da foglie, neve e oggetti, che la condensa scarichi e che non ci siano allarmi sul pannello.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Efficienza della pompa di calore"
+          ],
+          "anomalie": [
+            "Batteria esterna sporca o ostruita",
+            "Scarico della condensa ostruito",
+            "Allarmi di alta o bassa pressione"
+          ]
+        },
+        {
+          "nome": "Controllo delle perdite di refrigerante",
+          "descrizione": "Ricerca delle perdite sul circuito frigorifero con strumento adatto e annotazione nel registro dell'apparecchiatura, da personale certificato per i gas fluorurati.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Tenuta del circuito frigorifero",
+            "Limitazione delle emissioni"
+          ],
+          "anomalie": [
+            "Perdita di refrigerante"
+          ]
+        },
+        {
+          "nome": "Controllo di funzionamento e di efficienza",
+          "descrizione": "Misura delle pressioni e delle temperature di lavoro, della portata d'acqua e degli assorbimenti elettrici, verifica dello sbrinamento e compilazione del rapporto di controllo.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Efficienza della pompa di calore",
+            "Rendimento di generazione"
+          ],
+          "anomalie": [
+            "Sbrinamento inefficace",
+            "Allarmi di alta o bassa pressione",
+            "Rumore e vibrazioni anomali"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia delle batterie e degli scarichi",
+          "descrizione": "Pulizia dello scambiatore alettato con prodotti non aggressivi e pulizia della vaschetta e dello scarico della condensa.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato"
+        },
+        {
+          "nome": "Riparazione delle perdite e ripristino della carica",
+          "descrizione": "Riparazione del punto di perdita, prova di tenuta e ricarica con il refrigerante di targa, con registrazione delle quantità.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato"
+        },
+        {
+          "nome": "Sostituzione dei supporti antivibranti",
+          "descrizione": "Sostituzione dei supporti e dei giunti antivibranti usurati.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; libretto di impianto; D.P.R. 74/2013 (pompe di calore fra 12 e 100 kW controllo di efficienza ogni 4 anni, oltre 100 kW ogni 2 anni); Reg. UE 2024/573 sui gas fluorurati (controllo delle perdite con cadenza in base alle tonnellate di CO2 equivalente); D.M. 37/2008.",
+      "parole": "pompa di calore aria acqua; pompa di calore aria-acqua; pompe di calore aria acqua; pompa di calore; pompe di calore; pdc; unita esterna pompa di calore"
+    },
+    {
+      "id": "pdc-geotermica",
+      "nome": "Pompa di calore geotermica",
+      "unita": "generazione-calore",
+      "descrizione": "Pompa di calore che scambia calore con il terreno o con l'acqua di falda attraverso sonde verticali, collettori orizzontali o pozzi. Comprende la macchina, il circuito del terreno con il fluido antigelo, i circolatori e i dispositivi di controllo del circuito esterno.",
+      "uso": "La macchina lavora in automatico. L'utente controlla che non ci siano allarmi sul pannello e che la pressione del circuito delle sonde resti nel campo indicato. Non si scava né si pianta vegetazione con radici profonde sopra le sonde o i collettori interrati.",
+      "requisiti": [
+        {
+          "nome": "Efficienza dello scambio con il terreno",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il circuito esterno deve scambiare con il terreno o la falda la potenza di progetto senza impoverire la sorgente.",
+          "prestazioni": "Portata e concentrazione del fluido antigelo corrette, temperature di ritorno dal terreno entro i valori di progetto.",
+          "livello_minimo": "Temperature del circuito esterno entro i limiti di progetto e del costruttore."
+        },
+        {
+          "nome": "Tutela del terreno e della falda",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il fluido del circuito non deve disperdersi nel terreno e i pozzi non devono inquinare la falda.",
+          "prestazioni": "Circuito a tenuta controllato sulla pressione; fluido antigelo del tipo previsto; pozzi chiusi e protetti.",
+          "livello_minimo": "Nessuna perdita di fluido; prescrizioni delle autorizzazioni rispettate."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Calo di pressione del circuito delle sonde",
+          "descrizione": "Perdita di fluido dal circuito interrato o dai raccordi in centrale."
+        },
+        {
+          "nome": "Concentrazione dell'antigelo non corretta",
+          "descrizione": "Fluido diluito o degradato che può gelare o corrodere."
+        },
+        {
+          "nome": "Temperature del terreno troppo basse",
+          "descrizione": "Sorgente impoverita da prelievi superiori al progetto, con calo delle prestazioni."
+        },
+        {
+          "nome": "Filtri e scambiatori di falda intasati",
+          "descrizione": "Depositi e sabbia nei sistemi ad acqua di falda che riducono la portata."
+        },
+        {
+          "nome": "Perdita di refrigerante",
+          "descrizione": "Calo della carica del circuito frigorifero della macchina."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle pressioni e degli allarmi",
+          "descrizione": "Leggere la pressione del circuito delle sonde e il pannello della macchina, annotando le anomalie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tutela del terreno e della falda"
+          ],
+          "anomalie": [
+            "Calo di pressione del circuito delle sonde"
+          ]
+        },
+        {
+          "nome": "Controllo del fluido e delle temperature",
+          "descrizione": "Misura della concentrazione dell'antigelo, delle temperature di andata e ritorno del circuito esterno e della portata; pulizia dei filtri.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Efficienza dello scambio con il terreno"
+          ],
+          "anomalie": [
+            "Concentrazione dell'antigelo non corretta",
+            "Temperature del terreno troppo basse",
+            "Filtri e scambiatori di falda intasati"
+          ]
+        },
+        {
+          "nome": "Controllo delle perdite di refrigerante",
+          "descrizione": "Ricerca delle perdite sul circuito frigorifero da personale certificato, con registrazione dell'esito.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Limitazione delle emissioni"
+          ],
+          "anomalie": [
+            "Perdita di refrigerante"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Reintegro o sostituzione del fluido antigelo",
+          "descrizione": "Reintegro del fluido con la stessa miscela o sua sostituzione quando è degradato, con sfogo dell'aria dal circuito.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Pulizia dei filtri e degli scambiatori",
+          "descrizione": "Pulizia dei filtri del circuito esterno e, nei sistemi a falda, dello scambiatore intermedio.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto del campo sonde e autorizzazioni; libretto di impianto; D.P.R. 74/2013; Reg. UE 2024/573 sui gas fluorurati; D.M. 37/2008.",
+      "parole": "pompa di calore geotermic; pompe di calore geotermic; geotermic; sonda geotermic; sonde geotermic; pompa di calore acqua acqua"
+    },
+    {
+      "id": "gruppo-frigorifero",
+      "nome": "Gruppo frigorifero (refrigeratore d'acqua)",
+      "unita": "generazione-calore",
+      "descrizione": "Macchina che produce acqua refrigerata per la climatizzazione estiva o per processi. Comprende compressori, evaporatore, condensatore ad aria o ad acqua, circuito frigorifero, quadro di bordo e, per i condensatori ad acqua, la torre evaporativa o il raffreddatore a secco.",
+      "uso": "La macchina va avviata e fermata dal pannello secondo le istruzioni. Lo spazio intorno ai condensatori resta libero. L'utente segnala allarmi, rumori anomali e macchie d'olio sotto la macchina.",
+      "requisiti": [
+        {
+          "nome": "Produzione dell'acqua refrigerata",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La macchina deve fornire l'acqua refrigerata alla temperatura e con la potenza di progetto.",
+          "prestazioni": "Scambiatori puliti, carica e pressioni corrette, portata d'acqua costante.",
+          "livello_minimo": "Temperatura di mandata pari al valore di progetto in condizioni di carico normali."
+        },
+        {
+          "nome": "Tenuta del circuito del refrigeratore",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Refrigerante e olio non devono disperdersi.",
+          "prestazioni": "Controllo delle perdite con la cadenza del regolamento sui gas fluorurati e registro dell'apparecchiatura aggiornato.",
+          "livello_minimo": "Nessuna perdita rilevabile."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Condensatore sporco",
+          "descrizione": "Batterie o tubi del condensatore sporchi che alzano la pressione e i consumi."
+        },
+        {
+          "nome": "Perdita di refrigerante o di olio",
+          "descrizione": "Calo della carica, macchie d'olio sui raccordi e perdita di potenza."
+        },
+        {
+          "nome": "Usura dei compressori",
+          "descrizione": "Rumori, vibrazioni, assorbimenti elevati o ripartenze frequenti."
+        },
+        {
+          "nome": "Portata d'acqua insufficiente",
+          "descrizione": "Filtri intasati o circolatori inefficienti che fanno intervenire il flussostato o gelare l'evaporatore."
+        },
+        {
+          "nome": "Proliferazione batterica nelle torri evaporative",
+          "descrizione": "Acqua di torre non trattata, con rischio di legionella."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del pannello e del funzionamento",
+          "descrizione": "Leggere temperature e allarmi sul pannello e guardare che non ci siano perdite d'olio o rumori insoliti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Produzione dell'acqua refrigerata"
+          ],
+          "anomalie": [
+            "Usura dei compressori",
+            "Perdita di refrigerante o di olio"
+          ]
+        },
+        {
+          "nome": "Controllo delle perdite di refrigerante",
+          "descrizione": "Ricerca delle perdite con strumento adatto da personale certificato e registrazione nel registro dell'apparecchiatura.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Tenuta del circuito del refrigeratore",
+            "Limitazione delle emissioni"
+          ],
+          "anomalie": [
+            "Perdita di refrigerante o di olio"
+          ]
+        },
+        {
+          "nome": "Controllo di funzionamento a inizio stagione",
+          "descrizione": "Misura di pressioni, temperature, assorbimenti e portata d'acqua; prova di flussostato e sicurezze; controllo dell'acqua delle torri evaporative.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Produzione dell'acqua refrigerata",
+            "Rendimento di generazione"
+          ],
+          "anomalie": [
+            "Condensatore sporco",
+            "Usura dei compressori",
+            "Portata d'acqua insufficiente",
+            "Proliferazione batterica nelle torri evaporative"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei condensatori e dei filtri",
+          "descrizione": "Pulizia delle batterie o dei tubi del condensatore e dei filtri dell'acqua.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato"
+        },
+        {
+          "nome": "Trattamento e disinfezione delle torri evaporative",
+          "descrizione": "Pulizia, disinfezione e trattamento continuo dell'acqua delle torri secondo il piano di prevenzione della legionella.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Ditta specializzata in trattamento acque"
+        },
+        {
+          "nome": "Revisione dei compressori",
+          "descrizione": "Controllo e sostituzione di olio, filtri e componenti dei compressori alle ore di funzionamento indicate dal costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; libretto di impianto; D.P.R. 74/2013; Reg. UE 2024/573 sui gas fluorurati; Linee guida per la prevenzione e il controllo della legionellosi (Conferenza Stato-Regioni, 2015); D.M. 37/2008.",
+      "parole": "gruppo frigo; gruppi frigo; refrigeratore d'acqua; refrigeratori d'acqua; chiller; torre evaporativ; dry cooler; raffreddatore a secco"
+    },
+    {
+      "id": "sottostazione-teleriscaldamento",
+      "nome": "Sottostazione di teleriscaldamento",
+      "unita": "generazione-calore",
+      "descrizione": "Punto di consegna del calore della rete urbana all'edificio. Comprende lo scambiatore di calore, le valvole di regolazione e di intercettazione, il misuratore dell'energia, i filtri e la regolazione del circuito secondario.",
+      "uso": "La parte primaria appartiene al gestore della rete e non va manovrata dall'utente. L'utente controlla le temperature del circuito dell'edificio e segnala al gestore e al manutentore perdite o anomalie.",
+      "requisiti": [
+        {
+          "nome": "Scambio termico efficiente",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Lo scambiatore deve trasferire il calore con il minimo salto di temperatura e restituire alla rete l'acqua alla temperatura più bassa possibile.",
+          "prestazioni": "Scambiatore pulito, regolazione tarata sul fabbisogno, filtri puliti.",
+          "livello_minimo": "Temperature di ritorno entro i valori del contratto di fornitura e del progetto."
+        },
+        {
+          "nome": "Separazione dei circuiti",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'acqua della rete non deve passare nel circuito dell'edificio e viceversa.",
+          "prestazioni": "Scambiatore integro, controllato con le pressioni dei due circuiti.",
+          "livello_minimo": "Nessun trafilamento fra primario e secondario."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Scambiatore incrostato",
+          "descrizione": "Depositi che riducono lo scambio e alzano la temperatura di ritorno."
+        },
+        {
+          "nome": "Trafilamento fra i circuiti",
+          "descrizione": "Perdita interna dello scambiatore che fa salire la pressione del secondario."
+        },
+        {
+          "nome": "Valvola di regolazione bloccata",
+          "descrizione": "Valvola o attuatore che non modulano e lasciano l'edificio troppo caldo o freddo."
+        },
+        {
+          "nome": "Filtri intasati",
+          "descrizione": "Filtri a Y sporchi che riducono la portata."
+        },
+        {
+          "nome": "Perdite da flange e raccordi",
+          "descrizione": "Gocciolamenti e corrosione sulle giunzioni."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle temperature e delle perdite",
+          "descrizione": "Leggere termometri e manometri del circuito dell'edificio e guardare che non ci siano perdite in sottostazione.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Separazione dei circuiti"
+          ],
+          "anomalie": [
+            "Perdite da flange e raccordi",
+            "Trafilamento fra i circuiti"
+          ]
+        },
+        {
+          "nome": "Controllo della regolazione e dello scambiatore",
+          "descrizione": "Verificare la modulazione della valvola di regolazione, le temperature di andata e ritorno dei due circuiti e la pulizia dei filtri.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Scambio termico efficiente",
+            "Rendimento di generazione"
+          ],
+          "anomalie": [
+            "Scambiatore incrostato",
+            "Valvola di regolazione bloccata",
+            "Filtri intasati"
+          ]
+        },
+        {
+          "nome": "Controllo di efficienza energetica",
+          "descrizione": "Controllo della sottostazione e compilazione del rapporto di controllo per il libretto di impianto.",
+          "tipologia": "Controllo",
+          "frequenza": "4 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Scambio termico efficiente"
+          ],
+          "anomalie": [
+            "Scambiatore incrostato"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Lavaggio chimico dello scambiatore",
+          "descrizione": "Lavaggio o smontaggio e pulizia delle piastre dello scambiatore incrostato.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Pulizia dei filtri e revisione delle valvole",
+          "descrizione": "Pulizia dei filtri e revisione o sostituzione di valvole e attuatori difettosi, d'accordo con il gestore per la parte primaria.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore e del gestore della rete; contratto di fornitura; libretto di impianto; D.P.R. 74/2013 (sottostazioni oltre 10 kW controllo di efficienza ogni 4 anni); D.Lgs. 102/2014.",
+      "parole": "sottostazione di teleriscaldament; sottostazione teleriscaldament; teleriscaldament; scambiatore di teleriscaldament"
+    },
+    {
+      "id": "evacuazione-fumi",
+      "nome": "Sistema di evacuazione dei fumi",
+      "unita": "generazione-calore",
+      "descrizione": "Condotti che portano all'esterno i prodotti della combustione dei generatori: canali da fumo, canne fumarie singole e collettive, camini, terminali e comignoli, con le prese per l'analisi dei fumi e lo scarico della condensa.",
+      "uso": "Non si collegano altri apparecchi a una canna fumaria senza il progetto e la verifica di un'impresa abilitata. Non si chiudono i terminali e non si appoggiano materiali infiammabili sui condotti. Fumo nel locale, macchie di condensa o di fuliggine sui muri vanno segnalati subito.",
+      "requisiti": [
+        {
+          "nome": "Tiraggio e tenuta dei condotti",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I fumi devono uscire all'esterno senza rientrare negli ambienti.",
+          "prestazioni": "Condotti integri, a tenuta, liberi e con la sezione di progetto; terminali nella posizione prescritta.",
+          "livello_minimo": "Tiraggio o tenuta in pressione conformi al progetto e alle istruzioni del costruttore."
+        },
+        {
+          "nome": "Resistenza al calore e alla condensa",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I materiali devono resistere alla temperatura e alla condensa acida dei fumi.",
+          "prestazioni": "Condotti marcati per la classe di temperatura, pressione e resistenza alla condensa del generatore servito.",
+          "livello_minimo": "Designazione del condotto adatta al generatore collegato."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Ostruzione dei condotti",
+          "descrizione": "Fuliggine, nidi, detriti o crolli interni che riducono la sezione."
+        },
+        {
+          "nome": "Perdita di tenuta delle giunzioni",
+          "descrizione": "Giunti scollegati o guarnizioni deteriorate da cui escono fumi o condensa."
+        },
+        {
+          "nome": "Corrosione dei condotti",
+          "descrizione": "Corrosione da condensa acida sui condotti metallici."
+        },
+        {
+          "nome": "Infiltrazioni e macchie sui muri",
+          "descrizione": "Condensa o catrame che filtrano attraverso la muratura della canna."
+        },
+        {
+          "nome": "Terminale danneggiato o non conforme",
+          "descrizione": "Comignolo o terminale rotto, spostato o troppo vicino ad aperture."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista di condotti e terminali",
+          "descrizione": "Guardare i tratti visibili dei condotti e i terminali, cercando macchie, distacchi, fumo o odori nel locale.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tiraggio e tenuta dei condotti"
+          ],
+          "anomalie": [
+            "Infiltrazioni e macchie sui muri",
+            "Terminale danneggiato o non conforme"
+          ]
+        },
+        {
+          "nome": "Controllo del tiraggio e della tenuta",
+          "descrizione": "Misura del tiraggio o prova di tenuta dei condotti in pressione, controllo delle giunzioni e dello scarico della condensa.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Fumista",
+          "requisiti": [
+            "Tiraggio e tenuta dei condotti",
+            "Resistenza al calore e alla condensa"
+          ],
+          "anomalie": [
+            "Perdita di tenuta delle giunzioni",
+            "Corrosione dei condotti",
+            "Ostruzione dei condotti"
+          ]
+        },
+        {
+          "nome": "Ispezione interna con videocamera",
+          "descrizione": "Ispezione dell'interno della canna con videocamera per cercare ostruzioni, crepe e corrosioni.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "4 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Fumista",
+          "requisiti": [
+            "Resistenza al calore e alla condensa"
+          ],
+          "anomalie": [
+            "Ostruzione dei condotti",
+            "Corrosione dei condotti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei condotti",
+          "descrizione": "Pulizia meccanica della canna e dei canali da fumo con rimozione dei residui; per i combustibili solidi con la frequenza indicata dal costruttore e dalle regole locali.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Fumista"
+        },
+        {
+          "nome": "Risanamento o intubamento",
+          "descrizione": "Inserimento di un condotto nuovo nella canna esistente o rifacimento dei tratti corrosi, con condotti adatti al generatore.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Fumista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore del sistema fumario e del generatore; D.M. 37/2008; D.P.R. 74/2013; UNI 7129 per gli apparecchi a gas domestici; UNI 10683 per i generatori a legna e pellet; regolamenti comunali.",
+      "parole": "canna fumari; canne fumari; camino; camini; canale da fumo; canali da fumo; condotto fumari; sistema fumari; scarico fumi"
+    },
+    {
+      "id": "centrale-termica-locale",
+      "nome": "Locale della centrale termica",
+      "unita": "generazione-calore",
+      "descrizione": "Locale o vano che ospita i generatori di calore con le loro apparecchiature. Comprende le aperture di aerazione, la porta, le dotazioni di sicurezza, l'interruttore generale esterno, la valvola di intercettazione del combustibile e la cartellonistica.",
+      "uso": "Il locale si usa solo per l'impianto: non si depositano materiali, attrezzi o combustibili non previsti. Le aperture di aerazione restano sempre libere e la porta chiusa. Le istruzioni di emergenza e il libretto di impianto restano disponibili. Gli estintori previsti vanno tenuti al loro posto.",
+      "requisiti": [
+        {
+          "nome": "Aerazione del locale",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il locale deve ricevere l'aria necessaria alla combustione e smaltire eventuali fughe di gas.",
+          "prestazioni": "Aperture permanenti di superficie e posizione di progetto, libere da ostacoli e protette da reti.",
+          "livello_minimo": "Superficie libera delle aperture pari a quella di progetto e delle regole tecniche di prevenzione incendi."
+        },
+        {
+          "nome": "Separazione e protezione dal fuoco",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il locale deve contenere un eventuale incendio senza propagarlo al resto dell'edificio.",
+          "prestazioni": "Pareti, solai e porte con la resistenza al fuoco di progetto, porta a chiusura automatica, attraversamenti sigillati.",
+          "livello_minimo": "Caratteristiche previste dal progetto di prevenzione incendi e dalle regole tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Aperture di aerazione ostruite",
+          "descrizione": "Griglie chiuse, coperte o ingombrate che riducono l'aria di combustione."
+        },
+        {
+          "nome": "Materiali estranei depositati",
+          "descrizione": "Oggetti, combustibili o rifiuti accumulati nel locale."
+        },
+        {
+          "nome": "Porta che non chiude",
+          "descrizione": "Porta danneggiata o bloccata aperta, con chiudiporta inefficiente."
+        },
+        {
+          "nome": "Dotazioni di sicurezza mancanti",
+          "descrizione": "Estintore, cartelli, istruzioni o comando di sgancio esterno mancanti o non accessibili."
+        },
+        {
+          "nome": "Valvola del combustibile inefficiente",
+          "descrizione": "Valvola di intercettazione esterna bloccata, difficile da manovrare o non segnalata."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista del locale",
+          "descrizione": "Guardare che il locale sia libero e pulito, le aperture di aerazione sgombre, la porta chiusa e le dotazioni al loro posto.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Aerazione del locale",
+            "Separazione e protezione dal fuoco"
+          ],
+          "anomalie": [
+            "Aperture di aerazione ostruite",
+            "Materiali estranei depositati",
+            "Porta che non chiude",
+            "Dotazioni di sicurezza mancanti"
+          ]
+        },
+        {
+          "nome": "Verifica dei dispositivi di emergenza",
+          "descrizione": "Provare la manovra della valvola esterna del combustibile e dell'interruttore generale esterno, controllare cartelli, istruzioni e chiudiporta.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Sicurezza del funzionamento dei generatori",
+            "Separazione e protezione dal fuoco"
+          ],
+          "anomalie": [
+            "Valvola del combustibile inefficiente",
+            "Porta che non chiude",
+            "Dotazioni di sicurezza mancanti"
+          ]
+        },
+        {
+          "nome": "Controllo delle aperture di aerazione",
+          "descrizione": "Misurare la superficie libera delle aperture e confrontarla con il progetto, anche dopo lavori sull'edificio.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Aerazione del locale"
+          ],
+          "anomalie": [
+            "Aperture di aerazione ostruite"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sgombero e pulizia del locale",
+          "descrizione": "Rimozione dei materiali estranei e pulizia del locale e delle griglie.",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Ripristino delle dotazioni e delle chiusure",
+          "descrizione": "Riparazione di porta e chiudiporta, ripristino di cartelli, istruzioni e dotazioni, revisione della valvola esterna del combustibile.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Progetto dell'impianto e di prevenzione incendi; D.M. 37/2008; D.P.R. 151/2011 (attività soggette per impianti oltre 116 kW); regola tecnica di prevenzione incendi per gli impianti termici a combustibili gassosi (D.M. 12/04/1996); D.Lgs. 81/2008.",
+      "parole": "locale caldaia; locale caldaie; locale centrale termic; vano tecnico caldaia"
+    },
+    {
+      "id": "sicurezze-impianto-termico",
+      "nome": "Dispositivi di sicurezza, protezione ed espansione",
+      "unita": "generazione-calore",
+      "descrizione": "Dispositivi che proteggono l'impianto ad acqua calda da sovrapressioni e sovratemperature: valvole di sicurezza, termostati e pressostati di blocco, valvole di intercettazione del combustibile, termometri, manometri e vasi di espansione chiusi. Negli impianti oltre 35 kW sono soggetti alle disposizioni INAIL.",
+      "uso": "I dispositivi non si manomettono né si escludono. L'utente legge la pressione sul manometro e segnala valvole di sicurezza che gocciolano o scaricano, perché sono segno di un guasto da risolvere.",
+      "requisiti": [
+        {
+          "nome": "Protezione da sovrapressione e sovratemperatura",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Pressione e temperatura dell'acqua non devono superare i limiti dei componenti dell'impianto.",
+          "prestazioni": "Dispositivi tarati, collegati senza intercettazioni intermedie e controllati periodicamente.",
+          "livello_minimo": "Taratura e intervento conformi al progetto, alla denuncia dell'impianto e alle disposizioni INAIL."
+        },
+        {
+          "nome": "Assorbimento della dilatazione dell'acqua",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il vaso di espansione deve assorbire l'aumento di volume dell'acqua senza far scaricare le valvole di sicurezza.",
+          "prestazioni": "Vaso con precarica corretta e membrana integra, volume di progetto.",
+          "livello_minimo": "Precarica pari al valore di progetto, verificata a impianto scarico di pressione dal lato del vaso."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Valvola di sicurezza che gocciola o scarica",
+          "descrizione": "Scarichi frequenti per pressione eccessiva, sporcizia sulla sede o vaso di espansione inefficiente."
+        },
+        {
+          "nome": "Vaso di espansione scarico o rotto",
+          "descrizione": "Precarica persa o membrana rotta, con oscillazioni di pressione e scarichi."
+        },
+        {
+          "nome": "Termostato o pressostato di blocco inefficiente",
+          "descrizione": "Dispositivo che non interviene al valore di taratura."
+        },
+        {
+          "nome": "Strumenti di misura guasti",
+          "descrizione": "Manometri e termometri illeggibili o non attendibili."
+        },
+        {
+          "nome": "Dispositivi mancanti o non conformi",
+          "descrizione": "Dispositivi rimossi, sostituiti con altri non omologati o intercettabili."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Lettura di pressione e temperatura",
+          "descrizione": "Leggere manometro e termometro e guardare se le valvole di sicurezza gocciolano o hanno scaricato.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Protezione da sovrapressione e sovratemperatura"
+          ],
+          "anomalie": [
+            "Valvola di sicurezza che gocciola o scarica",
+            "Strumenti di misura guasti"
+          ]
+        },
+        {
+          "nome": "Prova dei dispositivi di sicurezza",
+          "descrizione": "Provare l'intervento di termostati e pressostati di blocco e della valvola di intercettazione del combustibile, e la manovra delle valvole di sicurezza.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Protezione da sovrapressione e sovratemperatura",
+            "Sicurezza del funzionamento dei generatori"
+          ],
+          "anomalie": [
+            "Termostato o pressostato di blocco inefficiente",
+            "Valvola di sicurezza che gocciola o scarica",
+            "Dispositivi mancanti o non conformi"
+          ]
+        },
+        {
+          "nome": "Controllo della precarica del vaso di espansione",
+          "descrizione": "Misurare la precarica del vaso con il lato acqua scarico di pressione e controllare l'integrità della membrana.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Assorbimento della dilatazione dell'acqua"
+          ],
+          "anomalie": [
+            "Vaso di espansione scarico o rotto"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino della precarica",
+          "descrizione": "Ricarica del vaso di espansione alla pressione di progetto o sostituzione se la membrana è rotta.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione dei dispositivi",
+          "descrizione": "Sostituzione di valvole, termostati, pressostati e strumenti difettosi con dispositivi omologati e della stessa taratura.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto e denuncia dell'impianto all'INAIL per potenze oltre 35 kW (D.M. 01/12/1975 e relative specificazioni tecniche); D.M. 329/2004 per le attrezzature a pressione soggette a verifica; D.M. 37/2008.",
+      "parole": "vaso di espansion; vaso d'espansion; vasi di espansion; valvola di sicurezza termic; valvola di scarico termic; pressostato di sicurezza; termostato di sicurezza; dispositivi inail; sicurezze inail"
+    },
+    {
+      "id": "termoregolazione",
+      "nome": "Regolazione e termoregolazione",
+      "unita": "generazione-calore",
+      "descrizione": "Apparecchi che regolano la temperatura dell'acqua e degli ambienti: centraline climatiche con sonda esterna, cronotermostati, termostati ambiente, valvole miscelatrici motorizzate, valvole di zona e sistemi di supervisione dell'impianto termico.",
+      "uso": "L'utente imposta orari e temperature sul cronotermostato restando nei limiti di legge per il periodo di accensione e la temperatura degli ambienti. Non copre le sonde ambiente e non le installa vicino a fonti di calore. Cambia le pile dei dispositivi senza fili quando il display lo segnala.",
+      "requisiti": [
+        {
+          "nome": "Regolazione della temperatura ambiente",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Gli ambienti devono raggiungere la temperatura impostata senza superarla, solo negli orari di utilizzo.",
+          "prestazioni": "Sonde tarate, programmi orari corretti, valvole e attuatori efficienti.",
+          "livello_minimo": "Scostamento dalla temperatura impostata entro i limiti del costruttore; temperature e orari entro i limiti del D.P.R. 74/2013."
+        },
+        {
+          "nome": "Affidabilità dei dispositivi di regolazione",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "I dispositivi devono rispondere ai comandi e segnalare i guasti.",
+          "prestazioni": "Collegamenti integri, pile cariche, orologi sincronizzati.",
+          "livello_minimo": "Risposta corretta a ogni prova di funzionamento."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Sonda starata o guasta",
+          "descrizione": "Sonda esterna o ambiente che legge valori sbagliati."
+        },
+        {
+          "nome": "Programmazione errata",
+          "descrizione": "Orari o temperature non adatti all'uso, con sprechi o disagi."
+        },
+        {
+          "nome": "Attuatore o valvola bloccata",
+          "descrizione": "Valvola miscelatrice o di zona ferma, che non apre o non chiude."
+        },
+        {
+          "nome": "Pile scariche o comunicazione persa",
+          "descrizione": "Dispositivi senza fili che non comunicano con la caldaia o la centralina."
+        },
+        {
+          "nome": "Curva climatica non adatta",
+          "descrizione": "Temperatura di mandata troppo alta o troppo bassa rispetto alla temperatura esterna."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo di orari e temperature",
+          "descrizione": "Controllare sul display del cronotermostato o della centralina orari, temperature impostate e segnalazioni di pile scariche.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Regolazione della temperatura ambiente"
+          ],
+          "anomalie": [
+            "Programmazione errata",
+            "Pile scariche o comunicazione persa"
+          ]
+        },
+        {
+          "nome": "Verifica di sonde e attuatori",
+          "descrizione": "Confrontare la lettura delle sonde con un termometro tarato e provare la corsa di valvole e attuatori.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Affidabilità dei dispositivi di regolazione"
+          ],
+          "anomalie": [
+            "Sonda starata o guasta",
+            "Attuatore o valvola bloccata"
+          ]
+        },
+        {
+          "nome": "Controllo della curva climatica",
+          "descrizione": "Verificare che la temperatura di mandata segua la curva impostata e correggerla in base al comfort degli ambienti.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Regolazione della temperatura ambiente",
+            "Rendimento di generazione"
+          ],
+          "anomalie": [
+            "Curva climatica non adatta"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione delle pile",
+          "descrizione": "Sostituzione delle pile dei dispositivi senza fili con il tipo indicato dal costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Taratura e sostituzione dei componenti",
+          "descrizione": "Taratura delle sonde, correzione dei parametri e sostituzione di attuatori e valvole guasti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.P.R. 74/2013 (periodi di accensione e temperature massime degli ambienti); D.M. 26/06/2015 sui requisiti minimi; D.M. 37/2008.",
+      "parole": "termoregolazion; cronotermostat; termostato ambient; centralina climatic; regolatore climatic; sonda esterna; valvola miscelatric; valvola di zona; valvole di zona"
+    },
+    {
+      "id": "circolatori-impianto-termico",
+      "nome": "Circolatori e pompe di circolazione",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Pompe che fanno circolare il fluido termovettore nei circuiti di riscaldamento e raffrescamento, singole o gemellari, a velocità fissa o variabile. Comprende le valvole di intercettazione, i giunti antivibranti e la valvola di ritegno.",
+      "uso": "I circolatori lavorano in automatico comandati dalla regolazione. L'utente segnala rumori, vibrazioni, gocciolamenti o allarmi. Dopo lunghe fermate estive il primo avvio va controllato dal manutentore.",
+      "requisiti": [
+        {
+          "nome": "Portata e prevalenza di progetto",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il circolatore deve garantire la portata necessaria ai circuiti serviti.",
+          "prestazioni": "Circolatore pulito e regolato, filtri puliti, circuiti sfiatati.",
+          "livello_minimo": "Portata e prevalenza pari ai valori di progetto."
+        },
+        {
+          "nome": "Basso consumo elettrico",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il circolatore deve adattare la velocità al fabbisogno.",
+          "prestazioni": "Circolatori a velocità variabile impostati sul modo di regolazione adatto.",
+          "livello_minimo": "Impostazione coerente con il progetto e le istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Rumorosità e vibrazioni",
+          "descrizione": "Rumori dei cuscinetti, aria nel circuito o giunti antivibranti deteriorati."
+        },
+        {
+          "nome": "Blocco del rotore",
+          "descrizione": "Rotore bloccato da depositi o calcare dopo una lunga fermata."
+        },
+        {
+          "nome": "Perdite dalle tenute",
+          "descrizione": "Gocciolamenti dalle guarnizioni o dalla tenuta meccanica."
+        },
+        {
+          "nome": "Surriscaldamento del motore",
+          "descrizione": "Assorbimento elevato e interventi della protezione termica."
+        },
+        {
+          "nome": "Valvola di ritegno inefficiente",
+          "descrizione": "Circolazione inversa nei circuiti fermi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista del funzionamento",
+          "descrizione": "Guardare le spie e il display del circolatore, ascoltare se ci sono rumori e controllare che non goccioli.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Portata e prevalenza di progetto"
+          ],
+          "anomalie": [
+            "Rumorosità e vibrazioni",
+            "Perdite dalle tenute"
+          ]
+        },
+        {
+          "nome": "Controllo di funzionamento e assorbimento",
+          "descrizione": "Misurare l'assorbimento elettrico, controllare impostazioni, cuscinetti, tenute, valvole di ritegno e scambio delle pompe gemellari.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Portata e prevalenza di progetto",
+            "Basso consumo elettrico"
+          ],
+          "anomalie": [
+            "Surriscaldamento del motore",
+            "Valvola di ritegno inefficiente",
+            "Rumorosità e vibrazioni",
+            "Perdite dalle tenute"
+          ]
+        },
+        {
+          "nome": "Prova di avviamento dopo la fermata",
+          "descrizione": "Provare l'avvio dei circolatori fermi da lungo tempo e sbloccare il rotore se necessario.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Portata e prevalenza di progetto"
+          ],
+          "anomalie": [
+            "Blocco del rotore"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sblocco e pulizia",
+          "descrizione": "Sblocco del rotore e pulizia del corpo pompa a circuito intercettato.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione del circolatore o delle tenute",
+          "descrizione": "Sostituzione delle tenute, dei giunti antivibranti o dell'intero circolatore con uno di prestazioni equivalenti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; D.M. 37/2008.",
+      "parole": "circolator; elettropompa di circolazion; pompa di circolazion; pompe di circolazion; pompa gemellar; pompe gemellar"
+    },
+    {
+      "id": "reti-fluido-termovettore",
+      "nome": "Collettori e reti di distribuzione del fluido termovettore",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Tubazioni di andata e ritorno, collettori di centrale e di zona, valvole di intercettazione e di bilanciamento, separatori idraulici, sfiati e isolamento termico delle reti di riscaldamento e raffrescamento.",
+      "uso": "Le valvole di intercettazione e bilanciamento non si manovrano senza motivo, perché cambiano l'equilibrio dell'impianto. Le cassette dei collettori di zona restano accessibili. Gocciolamenti, macchie di umidità o isolamenti rovinati vanno segnalati.",
+      "requisiti": [
+        {
+          "nome": "Bilanciamento dei circuiti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le portate devono distribuirsi fra i circuiti secondo il progetto.",
+          "prestazioni": "Valvole di bilanciamento tarate e bloccate nella posizione di taratura.",
+          "livello_minimo": "Portate dei circuiti entro le tolleranze di progetto."
+        },
+        {
+          "nome": "Assenza di condensa sulle reti fredde",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le reti di acqua refrigerata non devono formare condensa che bagna e corrode.",
+          "prestazioni": "Isolamento con barriera al vapore continua e sigillata.",
+          "livello_minimo": "Nessun gocciolamento di condensa."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Perdite da giunzioni e valvole",
+          "descrizione": "Gocciolamenti da raccordi, flange e premistoppa."
+        },
+        {
+          "nome": "Aria nei circuiti",
+          "descrizione": "Rumori di scorrimento e terminali freddi per sfiati inefficienti."
+        },
+        {
+          "nome": "Corrosione delle tubazioni",
+          "descrizione": "Ruggine esterna da condensa o umidità e corrosione interna da acqua non trattata."
+        },
+        {
+          "nome": "Isolamento danneggiato",
+          "descrizione": "Isolamento staccato, schiacciato o bagnato."
+        },
+        {
+          "nome": "Valvole bloccate",
+          "descrizione": "Valvole che non si manovrano o non chiudono a tenuta."
+        },
+        {
+          "nome": "Squilibrio delle portate",
+          "descrizione": "Zone troppo calde o troppo fredde per tarature alterate."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista delle reti accessibili",
+          "descrizione": "Guardare tubazioni, collettori e isolamento nei tratti a vista cercando gocciolamenti, macchie e danni.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta idraulica dei circuiti",
+            "Contenimento delle dispersioni della rete"
+          ],
+          "anomalie": [
+            "Perdite da giunzioni e valvole",
+            "Isolamento danneggiato"
+          ]
+        },
+        {
+          "nome": "Controllo di valvole, sfiati e collettori",
+          "descrizione": "Manovrare le valvole di intercettazione, controllare sfiati e separatori, lo stato della corrosione e la condensa sulle reti fredde.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Tenuta idraulica dei circuiti",
+            "Assenza di condensa sulle reti fredde"
+          ],
+          "anomalie": [
+            "Valvole bloccate",
+            "Aria nei circuiti",
+            "Corrosione delle tubazioni",
+            "Isolamento danneggiato"
+          ]
+        },
+        {
+          "nome": "Verifica del bilanciamento",
+          "descrizione": "Misurare le portate sulle valvole di bilanciamento e le temperature dei circuiti, confrontandole con il progetto.",
+          "tipologia": "Misura",
+          "frequenza": "4 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Bilanciamento dei circuiti",
+            "Distribuzione equilibrata del calore"
+          ],
+          "anomalie": [
+            "Squilibrio delle portate"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sfiato e reintegro dei circuiti",
+          "descrizione": "Sfiato dell'aria dai punti alti e reintegro della pressione.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Riparazione di perdite e isolamenti",
+          "descrizione": "Rifacimento delle giunzioni che perdono, sostituzione delle valvole difettose e ripristino dell'isolamento con barriera al vapore.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Ribilanciamento dell'impianto",
+          "descrizione": "Nuova taratura delle valvole di bilanciamento dopo modifiche dell'impianto o in caso di squilibri.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Progetto dell'impianto; istruzioni del costruttore; D.M. 37/2008; D.M. 26/06/2015 sui requisiti minimi (isolamento delle reti).",
+      "parole": "collettore di distribuzione riscaldament; collettore riscaldament; collettori riscaldament; collettore complanar; separatore idraulic; valvola di bilanciament; valvole di bilanciament; rete di riscaldament; tubazioni di riscaldament"
+    },
+    {
+      "id": "radiatori-valvole-termostatiche",
+      "nome": "Radiatori e valvole termostatiche",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Corpi scaldanti in ghisa, acciaio o alluminio, scaldasalviette e termoconvettori, con le valvole e i detentori, le valvole termostatiche e le valvoline di sfiato.",
+      "uso": "Non coprire i radiatori con tende, mobili o panni, che riducono la resa e falsano la valvola termostatica. Impostare la testa termostatica sul livello desiderato senza aprirla e chiuderla di continuo. A fine stagione lasciare le teste termostatiche tutte aperte. Sfiatare l'aria quando il radiatore è caldo sotto e freddo sopra.",
+      "requisiti": [
+        {
+          "nome": "Resa termica del radiatore",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Il radiatore deve cedere all'ambiente la potenza di progetto.",
+          "prestazioni": "Radiatore sfiatato, pulito e libero da ostacoli, valvole aperte.",
+          "livello_minimo": "Superficie del radiatore calda in modo uniforme durante il funzionamento."
+        },
+        {
+          "nome": "Regolazione per singolo ambiente",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Ogni radiatore deve regolare l'emissione in base alla temperatura del locale.",
+          "prestazioni": "Valvole termostatiche funzionanti, teste libere e non coperte.",
+          "livello_minimo": "Chiusura della valvola al raggiungimento della temperatura impostata."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Aria nel radiatore",
+          "descrizione": "Parte alta fredda e gorgoglii."
+        },
+        {
+          "nome": "Valvola termostatica bloccata",
+          "descrizione": "Spillo bloccato in chiusura o in apertura dopo la fermata estiva."
+        },
+        {
+          "nome": "Perdite da valvole o raccordi",
+          "descrizione": "Gocciolamenti dai premistoppa, dai tappi o dai raccordi."
+        },
+        {
+          "nome": "Corrosione o forature",
+          "descrizione": "Ruggine, macchie o forature dei corpi scaldanti."
+        },
+        {
+          "nome": "Radiatore ostruito da fanghi",
+          "descrizione": "Parte bassa fredda per depositi interni."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del riscaldamento dei radiatori",
+          "descrizione": "A impianto acceso, toccare i radiatori per sentire se scaldano in modo uniforme e guardare se ci sono gocciolamenti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Resa termica del radiatore"
+          ],
+          "anomalie": [
+            "Aria nel radiatore",
+            "Radiatore ostruito da fanghi",
+            "Perdite da valvole o raccordi"
+          ]
+        },
+        {
+          "nome": "Prova delle valvole termostatiche",
+          "descrizione": "Girare la testa termostatica da chiusa ad aperta e controllare che il radiatore si riscaldi e si raffreddi di conseguenza.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Regolazione per singolo ambiente"
+          ],
+          "anomalie": [
+            "Valvola termostatica bloccata"
+          ]
+        },
+        {
+          "nome": "Controllo di valvole e corpi scaldanti",
+          "descrizione": "Controllare tenute, detentori, sfiati e stato dei corpi scaldanti, sbloccando gli spilli delle valvole.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Tenuta idraulica dei circuiti",
+            "Resa termica del radiatore"
+          ],
+          "anomalie": [
+            "Perdite da valvole o raccordi",
+            "Corrosione o forature",
+            "Valvola termostatica bloccata"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sfiato dell'aria",
+          "descrizione": "Apertura della valvolina di sfiato fino all'uscita dell'acqua, poi controllo della pressione in caldaia.",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Pulizia esterna",
+          "descrizione": "Rimozione della polvere fra gli elementi con panno o spazzola a radiatore freddo.",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione di valvole e radiatori",
+          "descrizione": "Sostituzione di valvole, teste termostatiche o corpi scaldanti danneggiati, con lavaggio se ci sono fanghi.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 102/2014 e D.M. 26/06/2015 (regolazione per singolo ambiente); D.M. 37/2008.",
+      "parole": "radiator; termosifon; scaldasalviett; termoconvettor; valvola termostatic; valvole termostatic; testa termostatic; corpo scaldant; corpi scaldant"
+    },
+    {
+      "id": "pannelli-radianti",
+      "nome": "Pannelli radianti a pavimento, parete e soffitto",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Circuiti di tubi annegati nel massetto o inseriti in pannelli a parete o soffitto, che scaldano o raffrescano gli ambienti per irraggiamento a bassa temperatura. Comprende il collettore di zona con flussimetri e testine elettrotermiche e, per il raffrescamento, il controllo dell'umidità.",
+      "uso": "Non forare pavimenti, pareti o soffitti radianti senza conoscere il percorso dei tubi. Evitare tappeti spessi e mobili senza piedi sulle superfici radianti. In raffrescamento lasciare attivo il controllo dell'umidità per evitare condensa. Non cambiare la temperatura di mandata impostata dal manutentore.",
+      "requisiti": [
+        {
+          "nome": "Temperatura superficiale adeguata",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La superficie radiante non deve diventare troppo calda in inverno né bagnarsi di condensa in estate.",
+          "prestazioni": "Temperatura di mandata limitata da un termostato di sicurezza e punto di rugiada controllato in raffrescamento.",
+          "livello_minimo": "Temperature superficiali entro i valori di progetto; nessuna condensa."
+        },
+        {
+          "nome": "Circolazione in tutti i circuiti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni circuito deve ricevere la portata di progetto.",
+          "prestazioni": "Flussimetri tarati, testine efficienti, circuiti sfiatati e puliti.",
+          "livello_minimo": "Portate dei circuiti uguali a quelle di progetto entro le tolleranze."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Circuito freddo o poco caldo",
+          "descrizione": "Circuito senza portata per aria, fanghi, testina guasta o flussimetro chiuso."
+        },
+        {
+          "nome": "Testina elettrotermica guasta",
+          "descrizione": "Testina che non apre o non chiude il circuito."
+        },
+        {
+          "nome": "Condensa sulle superfici in raffrescamento",
+          "descrizione": "Pavimento o soffitto umidi per temperatura di mandata troppo bassa o umidità non controllata."
+        },
+        {
+          "nome": "Perdita da un circuito annegato",
+          "descrizione": "Calo di pressione e macchie di umidità sul pavimento o sul soffitto."
+        },
+        {
+          "nome": "Fanghi e alghe nei tubi",
+          "descrizione": "Depositi che riducono la portata nei tubi in materiale plastico."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del comfort e delle superfici",
+          "descrizione": "Segnalare locali che non scaldano o non raffrescano, macchie di umidità e condensa sulle superfici.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Distribuzione equilibrata del calore"
+          ],
+          "anomalie": [
+            "Circuito freddo o poco caldo",
+            "Condensa sulle superfici in raffrescamento",
+            "Perdita da un circuito annegato"
+          ]
+        },
+        {
+          "nome": "Controllo del collettore di zona",
+          "descrizione": "Controllare flussimetri, testine, sfiati e tenute del collettore, e la temperatura di mandata e ritorno di ogni circuito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Circolazione in tutti i circuiti",
+            "Temperatura superficiale adeguata"
+          ],
+          "anomalie": [
+            "Testina elettrotermica guasta",
+            "Circuito freddo o poco caldo",
+            "Fanghi e alghe nei tubi"
+          ]
+        },
+        {
+          "nome": "Verifica di termostato di sicurezza e controllo dell'umidità",
+          "descrizione": "Provare l'intervento del termostato di sicurezza sulla mandata e il funzionamento delle sonde di umidità.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Temperatura superficiale adeguata"
+          ],
+          "anomalie": [
+            "Condensa sulle superfici in raffrescamento"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Lavaggio dei circuiti",
+          "descrizione": "Lavaggio dei circuiti con apposita macchina e prodotti adatti ai tubi, poi trattamento dell'acqua.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione delle testine e riparazione delle perdite",
+          "descrizione": "Sostituzione delle testine guaste; ricerca strumentale e riparazione delle perdite dei circuiti annegati.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; UNI EN 1264 per i sistemi radianti annegati; D.M. 37/2008.",
+      "parole": "pannelli radiant; pannello radiant; pavimento radiant; soffitto radiant; parete radiant; riscaldamento a pavimento; impianto radiante; sistema radiant"
+    },
+    {
+      "id": "ventilconvettori",
+      "nome": "Ventilconvettori",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Terminali con batteria ad acqua e ventilatore che riscaldano, raffrescano e deumidificano l'aria del locale. Comprende il filtro, la bacinella e lo scarico della condensa, le valvole e il comando a bordo o a parete.",
+      "uso": "Non ostruire le griglie di ripresa e di mandata. Scegliere la velocità del ventilatore e la temperatura dal comando. Pulire il filtro lavabile con la frequenza indicata e segnalare gocciolamenti o odori.",
+      "requisiti": [
+        {
+          "nome": "Qualità dell'aria trattata dal terminale",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'aria trattata non deve diffondere polveri, odori o microrganismi.",
+          "prestazioni": "Filtri puliti, bacinella e scarico condensa puliti e disinfettati.",
+          "livello_minimo": "Nessun ristagno d'acqua e nessun odore all'avvio."
+        },
+        {
+          "nome": "Bassa rumorosità",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Il terminale non deve disturbare chi occupa il locale.",
+          "prestazioni": "Ventilatore pulito ed equilibrato, pannelli fissati, velocità adatta.",
+          "livello_minimo": "Rumore non superiore ai valori del costruttore per la velocità impostata."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Filtro intasato",
+          "descrizione": "Filtro sporco che riduce la portata d'aria e diffonde polvere."
+        },
+        {
+          "nome": "Bacinella o scarico della condensa ostruiti",
+          "descrizione": "Acqua che ristagna o trabocca, con gocciolamenti e muffe."
+        },
+        {
+          "nome": "Batteria sporca",
+          "descrizione": "Alette coperte di polvere che riducono lo scambio."
+        },
+        {
+          "nome": "Ventilatore rumoroso",
+          "descrizione": "Rumori o vibrazioni da sporcizia, sbilanciamento o cuscinetti usurati."
+        },
+        {
+          "nome": "Valvola o comando guasti",
+          "descrizione": "Il terminale non risponde ai comandi o resta sempre acceso."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo e pulizia del filtro",
+          "descrizione": "Estrarre il filtro, controllarne lo stato e pulirlo o segnalarne la sostituzione; guardare se ci sono gocciolamenti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Qualità dell'aria trattata dal terminale"
+          ],
+          "anomalie": [
+            "Filtro intasato",
+            "Bacinella o scarico della condensa ostruiti"
+          ]
+        },
+        {
+          "nome": "Controllo completo del terminale",
+          "descrizione": "Pulizia e disinfezione di batteria, bacinella e scarico, controllo di ventilatore, valvole, comandi e collegamenti.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Qualità dell'aria trattata dal terminale",
+            "Bassa rumorosità"
+          ],
+          "anomalie": [
+            "Batteria sporca",
+            "Bacinella o scarico della condensa ostruiti",
+            "Ventilatore rumoroso",
+            "Valvola o comando guasti"
+          ]
+        },
+        {
+          "nome": "Prova di funzionamento a inizio stagione",
+          "descrizione": "Provare le velocità, la commutazione caldo e freddo e la risposta al comando.",
+          "tipologia": "Prova",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Distribuzione equilibrata del calore"
+          ],
+          "anomalie": [
+            "Valvola o comando guasti",
+            "Ventilatore rumoroso"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia o sostituzione del filtro",
+          "descrizione": "Lavaggio del filtro lavabile o sostituzione di quello a perdere.",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sanificazione di batteria e bacinella",
+          "descrizione": "Pulizia della batteria e disinfezione di bacinella e scarico con prodotti adatti.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione di motori, valvole e comandi",
+          "descrizione": "Sostituzione dei componenti guasti con altri equivalenti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; Linee guida per la prevenzione e il controllo della legionellosi (Conferenza Stato-Regioni, 2015); D.M. 37/2008.",
+      "parole": "ventilconvettor; fan coil; fancoil; termoventilator; cassetta ad acqua; cassette ad acqua"
+    },
+    {
+      "id": "aerotermi-termostrisce",
+      "nome": "Aerotermi, termostrisce e pannelli radianti a soffitto per grandi ambienti",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Terminali per capannoni, palestre e grandi locali: aerotermi ad acqua calda con ventilatore e termostrisce o pannelli radianti appesi alla copertura, alimentati ad acqua calda o surriscaldata. Comprende staffe, valvole e sfiati.",
+      "uso": "Non appendere oggetti alle termostrisce e non ostruire il getto degli aerotermi con scaffalature o materiali. Lavorazioni con mezzi di sollevamento vicino ai terminali vanno fatte con attenzione per non urtarli.",
+      "requisiti": [
+        {
+          "nome": "Fissaggio sicuro dei terminali sospesi",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I terminali appesi non devono staccarsi né oscillare.",
+          "prestazioni": "Staffe, tiranti e ancoraggi integri e serrati.",
+          "livello_minimo": "Ancoraggi conformi alle istruzioni del costruttore, senza deformazioni."
+        },
+        {
+          "nome": "Emissione uniforme del calore",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Il calore deve raggiungere le zone di lavoro in modo uniforme.",
+          "prestazioni": "Terminali sfiatati, superfici pulite, ventilatori efficienti.",
+          "livello_minimo": "Temperature nelle zone occupate pari a quelle di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Ancoraggi allentati o deformati",
+          "descrizione": "Staffe o tiranti allentati, corrosi o deformati da urti."
+        },
+        {
+          "nome": "Aria nei terminali",
+          "descrizione": "Terminali freddi per aria non sfiatata nei punti alti."
+        },
+        {
+          "nome": "Superfici e batterie sporche",
+          "descrizione": "Polvere e depositi che riducono la resa."
+        },
+        {
+          "nome": "Perdite dai raccordi",
+          "descrizione": "Gocciolamenti dai collegamenti flessibili o dalle valvole."
+        },
+        {
+          "nome": "Ventilatore dell'aerotermo guasto",
+          "descrizione": "Ventilatore fermo, rumoroso o con pale danneggiate."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dal pavimento",
+          "descrizione": "Guardare dal basso che i terminali siano al loro posto, che non goccioli acqua e che gli aerotermi girino senza rumori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Fissaggio sicuro dei terminali sospesi"
+          ],
+          "anomalie": [
+            "Perdite dai raccordi",
+            "Ventilatore dell'aerotermo guasto"
+          ]
+        },
+        {
+          "nome": "Controllo ravvicinato di ancoraggi e collegamenti",
+          "descrizione": "Con mezzo di sollevamento adatto, controllare staffe, tiranti, raccordi, sfiati e pulizia delle superfici.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Fissaggio sicuro dei terminali sospesi",
+            "Emissione uniforme del calore"
+          ],
+          "anomalie": [
+            "Ancoraggi allentati o deformati",
+            "Aria nei terminali",
+            "Superfici e batterie sporche",
+            "Perdite dai raccordi"
+          ]
+        },
+        {
+          "nome": "Prova di funzionamento degli aerotermi",
+          "descrizione": "Provare ventilatori, comandi e termostati degli aerotermi a inizio stagione.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Emissione uniforme del calore"
+          ],
+          "anomalie": [
+            "Ventilatore dell'aerotermo guasto"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei terminali",
+          "descrizione": "Pulizia delle batterie degli aerotermi e delle superfici radianti.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Serraggio e ripristino degli ancoraggi",
+          "descrizione": "Serraggio, sostituzione dei tiranti corrosi o deformati e riparazione dei raccordi.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 81/2008 per i lavori in quota; D.M. 37/2008.",
+      "parole": "aeroterm; termostrisc; strisce radiant; nastri radiant; pannelli radianti a soffitto"
+    },
+    {
+      "id": "contabilizzazione-calore",
+      "nome": "Contabilizzazione del calore",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Dispositivi che misurano o stimano il calore consumato da ogni unità immobiliare: contatori di energia termica diretti sul circuito dell'alloggio o ripartitori installati sui radiatori, con il sistema di lettura a distanza.",
+      "uso": "I dispositivi non vanno manomessi, coperti o spostati: le misure servono a ripartire le spese. L'utente segnala display spenti, sigilli rotti o valori anomali e lascia accedere il tecnico per le letture e le verifiche.",
+      "requisiti": [
+        {
+          "nome": "Misura attendibile dei consumi",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Gestione",
+          "descrizione": "I dispositivi devono misurare i consumi con l'accuratezza prevista.",
+          "prestazioni": "Dispositivi integri, sigillati, con batteria efficiente e lettura regolare.",
+          "livello_minimo": "Dispositivi funzionanti e, per i contatori soggetti, con la verifica metrologica in corso di validità."
+        },
+        {
+          "nome": "Ripartizione corretta delle spese",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Le spese devono essere ripartite in base ai consumi misurati.",
+          "prestazioni": "Letture complete e controllate, parametri dei ripartitori corrispondenti ai radiatori.",
+          "livello_minimo": "Letture disponibili per tutte le unità a ogni ripartizione."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Dispositivo spento o guasto",
+          "descrizione": "Display spento, batteria scarica o errore del dispositivo."
+        },
+        {
+          "nome": "Manomissione o sigillo rotto",
+          "descrizione": "Dispositivo smontato, coperto o con il sigillo danneggiato."
+        },
+        {
+          "nome": "Lettura a distanza assente",
+          "descrizione": "Dati non ricevuti dal sistema di lettura."
+        },
+        {
+          "nome": "Parametri non corrispondenti",
+          "descrizione": "Ripartitore programmato per un radiatore diverso da quello su cui è montato."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del display",
+          "descrizione": "Guardare che il display del contatore o del ripartitore sia acceso e senza segnalazioni di errore.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Misura attendibile dei consumi"
+          ],
+          "anomalie": [
+            "Dispositivo spento o guasto",
+            "Manomissione o sigillo rotto"
+          ]
+        },
+        {
+          "nome": "Controllo delle letture",
+          "descrizione": "Controllare la completezza delle letture a distanza, cercare dati mancanti o anomali e verificare i parametri dei ripartitori.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di contabilizzazione",
+          "requisiti": [
+            "Ripartizione corretta delle spese"
+          ],
+          "anomalie": [
+            "Lettura a distanza assente",
+            "Parametri non corrispondenti",
+            "Dispositivo spento o guasto"
+          ]
+        },
+        {
+          "nome": "Verifica metrologica dei contatori",
+          "descrizione": "Verifica periodica dei contatori di energia termica soggetti, con la cadenza della normativa sulla metrologia legale.",
+          "tipologia": "Verifica",
+          "frequenza": "quando occorre",
+          "esecutore": "organismo di verifica",
+          "ditte": "",
+          "requisiti": [
+            "Misura attendibile dei consumi"
+          ],
+          "anomalie": [
+            "Dispositivo spento o guasto"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione di batterie e dispositivi",
+          "descrizione": "Sostituzione dei dispositivi guasti o a fine vita della batteria, con nuova sigillatura e registrazione.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di contabilizzazione"
+        },
+        {
+          "nome": "Riprogrammazione dei ripartitori",
+          "descrizione": "Correzione dei parametri dopo la sostituzione di un radiatore.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di contabilizzazione"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 102/2014 (contabilizzazione e ripartizione delle spese); D.M. 93/2017 sui controlli metrologici; UNI 10200 per la ripartizione delle spese.",
+      "parole": "contabilizzazion; contabilizzatore di calor; contatore di calor; contatore di energia termic; ripartitore di calor; ripartitori di calor; ripartitori dei costi di riscaldament"
+    },
+    {
+      "id": "trattamento-acqua-termico",
+      "nome": "Trattamento dell'acqua dell'impianto termico",
+      "unita": "distribuzione-terminali",
+      "descrizione": "Dispositivi che proteggono generatori e circuiti da calcare, corrosione e fanghi: filtri e defangatori magnetici, dosatori di prodotti condizionanti, sistemi di riempimento con acqua trattata e separatori di microbolle.",
+      "uso": "Il riempimento e i reintegri dell'impianto si fanno solo attraverso il sistema di trattamento previsto. Reintegri frequenti vanno segnalati perché indicano una perdita e portano nuovo calcare e ossigeno.",
+      "requisiti": [
+        {
+          "nome": "Qualità dell'acqua del circuito",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "L'acqua dell'impianto deve avere caratteristiche che limitano incrostazioni e corrosioni.",
+          "prestazioni": "Acqua trattata e condizionata, analizzata periodicamente, con defangatori puliti.",
+          "livello_minimo": "Durezza, pH e concentrazione dei condizionanti entro i valori del costruttore del generatore e della UNI 8065."
+        },
+        {
+          "nome": "Rimozione dei fanghi",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le impurità in circolazione devono essere trattenute prima del generatore.",
+          "prestazioni": "Defangatore installato sul ritorno e svuotato con regolarità.",
+          "livello_minimo": "Defangatore efficiente e privo di accumuli eccessivi."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Defangatore pieno",
+          "descrizione": "Accumulo di fanghi e magnetite che riduce l'efficacia del filtro."
+        },
+        {
+          "nome": "Prodotto condizionante esaurito",
+          "descrizione": "Dosatore vuoto o concentrazione insufficiente nel circuito."
+        },
+        {
+          "nome": "Acqua torbida o scura",
+          "descrizione": "Segno di corrosione in corso o di fanghi in circolazione."
+        },
+        {
+          "nome": "Reintegri frequenti",
+          "descrizione": "Ingresso continuo di acqua nuova per perdite nell'impianto."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del defangatore e del dosatore",
+          "descrizione": "Guardare il livello del prodotto nel dosatore e lo stato del defangatore, annotando i reintegri d'acqua.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Rimozione dei fanghi"
+          ],
+          "anomalie": [
+            "Defangatore pieno",
+            "Prodotto condizionante esaurito",
+            "Reintegri frequenti"
+          ]
+        },
+        {
+          "nome": "Analisi dell'acqua del circuito",
+          "descrizione": "Prelevare un campione e misurare durezza, pH, conducibilità e concentrazione dei condizionanti, registrando i valori nel libretto di impianto.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Qualità dell'acqua del circuito"
+          ],
+          "anomalie": [
+            "Acqua torbida o scura",
+            "Prodotto condizionante esaurito"
+          ]
+        },
+        {
+          "nome": "Controllo delle perdite dell'impianto",
+          "descrizione": "In caso di reintegri frequenti, ricercare le perdite con controlli di pressione e strumenti adatti.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Tenuta idraulica dei circuiti"
+          ],
+          "anomalie": [
+            "Reintegri frequenti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Svuotamento del defangatore",
+          "descrizione": "Scarico dei fanghi dal rubinetto del defangatore dopo aver tolto il magnete, se presente.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Rabbocco dei condizionanti e lavaggio",
+          "descrizione": "Rabbocco del prodotto condizionante; lavaggio chimico dell'impianto se l'acqua è degradata.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; UNI 8065 sul trattamento dell'acqua negli impianti termici; D.M. 26/06/2015 sui requisiti minimi; D.P.R. 74/2013 (dati del trattamento nel libretto di impianto).",
+      "parole": "defangator; filtro defangator; separatore di microboll; disaerator; dosatore di condizionant; trattamento acqua impianto termic; filtro magnetic"
+    },
+    {
+      "id": "climatizzatore-split",
+      "nome": "Climatizzatori split e multisplit",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Climatizzatori ad espansione diretta con una unità esterna e una o più unità interne a parete, a soffitto, a pavimento o canalizzabili, collegate da tubi del refrigerante. Possono funzionare anche in pompa di calore. Comprende filtri, scarico della condensa e telecomando.",
+      "uso": "Tenere chiuse porte e finestre quando il climatizzatore è acceso e impostare temperature moderate, senza grandi differenze rispetto all'esterno. Pulire i filtri delle unità interne come indicato nelle istruzioni. Lasciare libera l'unità esterna e non ostruire le griglie dell'unità interna.",
+      "requisiti": [
+        {
+          "nome": "Resa frigorifera e termica",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'apparecchio deve raggiungere la temperatura impostata con la potenza di targa.",
+          "prestazioni": "Filtri e batterie puliti, carica di refrigerante corretta, unità esterna ben ventilata.",
+          "livello_minimo": "Differenza di temperatura dell'aria fra ripresa e mandata entro i valori del costruttore."
+        },
+        {
+          "nome": "Tenuta del circuito del refrigerante",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il gas refrigerante non deve disperdersi.",
+          "prestazioni": "Collegamenti eseguiti e controllati da personale certificato; controllo delle perdite dove previsto dal regolamento.",
+          "livello_minimo": "Nessuna perdita rilevabile."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Filtri dell'unità interna sporchi",
+          "descrizione": "Filtri intasati che riducono la portata e diffondono polvere e odori."
+        },
+        {
+          "nome": "Gocciolamento di condensa",
+          "descrizione": "Scarico della condensa ostruito o pompa di scarico guasta."
+        },
+        {
+          "nome": "Calo di resa",
+          "descrizione": "Apparecchio che non raffresca o non scalda per perdita di gas o batterie sporche."
+        },
+        {
+          "nome": "Rumori e vibrazioni dell'unità esterna",
+          "descrizione": "Supporti allentati, ventilatore sbilanciato o tubi a contatto."
+        },
+        {
+          "nome": "Isolamento dei tubi del refrigerante danneggiato",
+          "descrizione": "Isolamento rotto o sbriciolato dal sole, con condensa e perdita di resa."
+        },
+        {
+          "nome": "Odori sgradevoli all'avvio",
+          "descrizione": "Muffe o batteri su batteria e bacinella dell'unità interna."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Pulizia e controllo dei filtri",
+          "descrizione": "Aprire il pannello dell'unità interna, togliere i filtri, lavarli e rimontarli asciutti; guardare se ci sono gocciolamenti o odori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Qualità dell'aria immessa"
+          ],
+          "anomalie": [
+            "Filtri dell'unità interna sporchi",
+            "Gocciolamento di condensa",
+            "Odori sgradevoli all'avvio"
+          ]
+        },
+        {
+          "nome": "Controllo di funzionamento a inizio stagione",
+          "descrizione": "Misurare le temperature di mandata e ripresa e gli assorbimenti, controllare scarico condensa, supporti, isolamento dei tubi e unità esterna.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Resa frigorifera e termica",
+            "Contenimento del rumore degli impianti"
+          ],
+          "anomalie": [
+            "Calo di resa",
+            "Rumori e vibrazioni dell'unità esterna",
+            "Isolamento dei tubi del refrigerante danneggiato",
+            "Gocciolamento di condensa"
+          ]
+        },
+        {
+          "nome": "Controllo delle perdite di refrigerante",
+          "descrizione": "Ricerca delle perdite e registrazione dell'esito, dove la carica di refrigerante lo rende obbligatorio, e in ogni caso quando la resa cala.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Tenuta del circuito del refrigerante"
+          ],
+          "anomalie": [
+            "Calo di resa"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Lavaggio dei filtri",
+          "descrizione": "Lavaggio dei filtri con acqua tiepida e asciugatura prima di rimontarli.",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sanificazione delle unità interne",
+          "descrizione": "Pulizia e disinfezione di batteria, ventilatore e bacinella con prodotti adatti.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato"
+        },
+        {
+          "nome": "Riparazione del circuito e ricarica",
+          "descrizione": "Riparazione delle perdite, prova di tenuta e ricarica con il refrigerante di targa; ripristino dell'isolamento dei tubi.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; libretto di impianto e D.P.R. 74/2013 per potenze utili da 12 kW; Reg. UE 2024/573 sui gas fluorurati; D.M. 37/2008.",
+      "parole": "climatizzator; condizionator; split; multisplit; mono split; unita interna split; unita esterna split"
+    },
+    {
+      "id": "sistema-vrf",
+      "nome": "Sistema a portata di refrigerante variabile (VRF)",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Sistema ad espansione diretta con una o più unità esterne che alimentano molte unità interne attraverso una rete di tubi del refrigerante, regolando la portata di refrigerante in base al carico. Comprende i giunti di derivazione, eventuali scatole di recupero del calore, i comandi e il sistema di supervisione.",
+      "uso": "Le unità interne si comandano dai comandi locali o dalla supervisione. L'utente pulisce i filtri delle unità interne accessibili e segnala allarmi, gocciolamenti e locali che non raggiungono la temperatura.",
+      "requisiti": [
+        {
+          "nome": "Tenuta della rete del refrigerante",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "La lunga rete del refrigerante non deve perdere gas.",
+          "prestazioni": "Controllo delle perdite con la cadenza del regolamento sui gas fluorurati in base alla carica, sistema di rilevamento delle perdite dove previsto.",
+          "livello_minimo": "Nessuna perdita rilevabile; registro dell'apparecchiatura aggiornato."
+        },
+        {
+          "nome": "Concentrazione del refrigerante nei locali",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "In caso di perdita il refrigerante non deve raggiungere concentrazioni pericolose nei locali piccoli.",
+          "prestazioni": "Carica e volumi dei locali verificati in progetto; rivelatori di perdita e valvole di intercettazione dove previsti.",
+          "livello_minimo": "Limiti di concentrazione del progetto rispettati; dispositivi di rilevamento efficienti."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Perdita di refrigerante dalla rete",
+          "descrizione": "Calo della carica da giunti, valvole o tubi, con allarmi e perdita di resa."
+        },
+        {
+          "nome": "Errori di comunicazione",
+          "descrizione": "Unità interne o comandi che non dialogano con l'unità esterna."
+        },
+        {
+          "nome": "Filtri e batterie delle unità interne sporchi",
+          "descrizione": "Riduzione della portata d'aria e diffusione di polvere."
+        },
+        {
+          "nome": "Scarico della condensa ostruito",
+          "descrizione": "Gocciolamenti dalle unità interne o pompe di scarico guaste."
+        },
+        {
+          "nome": "Batterie delle unità esterne sporche",
+          "descrizione": "Scambiatori ostruiti che riducono la resa e alzano i consumi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo di allarmi e comfort",
+          "descrizione": "Guardare sui comandi o sulla supervisione la presenza di allarmi e annotare i locali con temperature anomale o gocciolamenti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Portata di ricambio dell'aria"
+          ],
+          "anomalie": [
+            "Errori di comunicazione",
+            "Scarico della condensa ostruito"
+          ]
+        },
+        {
+          "nome": "Controllo delle perdite di refrigerante",
+          "descrizione": "Ricerca delle perdite su unità esterne, giunti e unità interne accessibili e prova dei rivelatori di perdita, con registrazione.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Tenuta della rete del refrigerante",
+            "Concentrazione del refrigerante nei locali"
+          ],
+          "anomalie": [
+            "Perdita di refrigerante dalla rete"
+          ]
+        },
+        {
+          "nome": "Manutenzione delle unità interne ed esterne",
+          "descrizione": "Pulizia di filtri, batterie e scarichi, lettura dei parametri di funzionamento e dello storico degli allarmi.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato",
+          "requisiti": [
+            "Qualità dell'aria immessa",
+            "Tenuta della rete del refrigerante"
+          ],
+          "anomalie": [
+            "Filtri e batterie delle unità interne sporchi",
+            "Batterie delle unità esterne sporche",
+            "Scarico della condensa ostruito",
+            "Errori di comunicazione"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei filtri delle unità interne",
+          "descrizione": "Pulizia dei filtri delle unità interne accessibili secondo le istruzioni.",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Riparazione delle perdite e ripristino della carica",
+          "descrizione": "Localizzazione e riparazione della perdita, prova di tenuta, vuoto e ricarica, con registrazione.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Frigorista certificato"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; libretto di impianto e D.P.R. 74/2013; Reg. UE 2024/573 sui gas fluorurati; UNI EN 378 per la sicurezza dei sistemi di refrigerazione; D.M. 37/2008.",
+      "parole": "vrf; portata di refrigerante variabil; volume di refrigerante variabil; sistema a espansione dirett; sistema ad espansione dirett"
+    },
+    {
+      "id": "unita-trattamento-aria",
+      "nome": "Unità di trattamento dell'aria (UTA)",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Macchina che filtra, riscalda, raffredda, umidifica o deumidifica e muove l'aria immessa negli ambienti e spesso recupera il calore dell'aria espulsa. Comprende sezioni filtranti, batterie, recuperatore, umidificatore, ventilatori, serrande, silenziatori, bacinelle e quadro di bordo.",
+      "uso": "La macchina funziona secondo gli orari e i parametri della regolazione. Le portine si aprono solo a macchina ferma e sezionata. L'utente segnala allarmi, rumori insoliti e gocciolamenti e non ostruisce le prese d'aria esterna.",
+      "requisiti": [
+        {
+          "nome": "Igiene delle sezioni della macchina",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Le sezioni interne non devono favorire la crescita di muffe e batteri.",
+          "prestazioni": "Bacinelle con scarico libero e sifone efficiente, superfici pulite e disinfettate, umidificatore gestito secondo le istruzioni.",
+          "livello_minimo": "Nessun ristagno d'acqua; condizioni igieniche verificate secondo le linee guida sulla legionellosi."
+        },
+        {
+          "nome": "Efficienza del recupero di calore",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il recuperatore deve trasferire all'aria immessa la quota di calore di progetto.",
+          "prestazioni": "Recuperatore pulito, by-pass e serrande funzionanti.",
+          "livello_minimo": "Efficienza del recupero pari al valore di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Filtri intasati",
+          "descrizione": "Perdita di carico elevata che riduce le portate e aumenta i consumi."
+        },
+        {
+          "nome": "Bacinella con acqua stagnante",
+          "descrizione": "Scarico o sifone ostruiti, con proliferazione di microrganismi."
+        },
+        {
+          "nome": "Batterie sporche o danneggiate",
+          "descrizione": "Alette ostruite, deformate o perdite dalle batterie ad acqua."
+        },
+        {
+          "nome": "Usura delle cinghie o dei cuscinetti",
+          "descrizione": "Cinghie allentate o consumate, cuscinetti rumorosi."
+        },
+        {
+          "nome": "Serrande bloccate",
+          "descrizione": "Serrande o attuatori fermi che alterano le portate."
+        },
+        {
+          "nome": "Recuperatore sporco",
+          "descrizione": "Depositi che riducono il recupero e la portata."
+        },
+        {
+          "nome": "Rischio di gelo delle batterie",
+          "descrizione": "Protezione antigelo inefficiente con rischio di rottura delle batterie ad acqua."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo di allarmi e funzionamento",
+          "descrizione": "Guardare il quadro di bordo o la supervisione, segnalare allarmi, rumori, odori e gocciolamenti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Portata di ricambio dell'aria"
+          ],
+          "anomalie": [
+            "Filtri intasati",
+            "Usura delle cinghie o dei cuscinetti"
+          ]
+        },
+        {
+          "nome": "Controllo di filtri, bacinelle e ventilatori",
+          "descrizione": "Leggere la perdita di carico dei filtri, controllare bacinelle, sifoni, cinghie, cuscinetti e serrande.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Igiene delle sezioni della macchina",
+            "Qualità dell'aria immessa"
+          ],
+          "anomalie": [
+            "Filtri intasati",
+            "Bacinella con acqua stagnante",
+            "Usura delle cinghie o dei cuscinetti",
+            "Serrande bloccate"
+          ]
+        },
+        {
+          "nome": "Controllo completo e igienico",
+          "descrizione": "Ispezione di tutte le sezioni, pulizia e disinfezione delle parti umide, controllo di batterie, recuperatore, protezione antigelo e taratura delle sonde.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Igiene delle sezioni della macchina",
+            "Efficienza del recupero di calore"
+          ],
+          "anomalie": [
+            "Batterie sporche o danneggiate",
+            "Recuperatore sporco",
+            "Rischio di gelo delle batterie",
+            "Bacinella con acqua stagnante"
+          ]
+        },
+        {
+          "nome": "Misura delle portate d'aria",
+          "descrizione": "Misurare le portate di mandata, ripresa e aria esterna e confrontarle con il progetto.",
+          "tipologia": "Misura",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Portata di ricambio dell'aria"
+          ],
+          "anomalie": [
+            "Serrande bloccate",
+            "Filtri intasati"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei filtri",
+          "descrizione": "Sostituzione dei filtri con altri della stessa classe quando la perdita di carico raggiunge il valore finale o alla scadenza del costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Pulizia e disinfezione delle sezioni",
+          "descrizione": "Pulizia e disinfezione di bacinelle, batterie, umidificatore e superfici interne.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione di cinghie e cuscinetti",
+          "descrizione": "Tensionamento o sostituzione delle cinghie e sostituzione dei cuscinetti usurati.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; Linee guida per la prevenzione e il controllo della legionellosi (Conferenza Stato-Regioni, 2015); Accordo Stato-Regioni del 07/02/2013 sulla manutenzione igienica degli impianti di climatizzazione; D.M. 37/2008.",
+      "parole": "unita di trattamento aria; unita di trattamento dell'aria; uta; centrale di trattamento aria; condizionatore autonomo a tetto; roof top; rooftop"
+    },
+    {
+      "id": "condotte-aria",
+      "nome": "Canalizzazioni dell'aria",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Condotte di mandata, ripresa, espulsione e presa d'aria esterna in lamiera, pannelli preisolati o materiali flessibili, con isolamento, serrande di taratura, silenziatori, portine di ispezione e staffaggi.",
+      "uso": "Non si praticano fori nelle condotte e non si appoggiano carichi sopra. Le portine di ispezione restano accessibili. Polvere che esce dalle bocchette o rumori nelle condotte vanno segnalati.",
+      "requisiti": [
+        {
+          "nome": "Pulizia interna delle condotte",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'interno delle condotte non deve accumulare polvere e sporcizia che passano nell'aria.",
+          "prestazioni": "Ispezioni periodiche dalle portine e pulizia quando il deposito supera i limiti.",
+          "livello_minimo": "Condizioni igieniche secondo l'accordo Stato-Regioni sulla manutenzione degli impianti di climatizzazione."
+        },
+        {
+          "nome": "Tenuta all'aria delle condotte",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le condotte non devono disperdere l'aria lungo il percorso.",
+          "prestazioni": "Giunti sigillati, portine chiuse con guarnizioni integre.",
+          "livello_minimo": "Classe di tenuta di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Depositi di polvere all'interno",
+          "descrizione": "Polvere e sporcizia accumulate, con rischio igienico e di incendio."
+        },
+        {
+          "nome": "Giunti scollegati o non a tenuta",
+          "descrizione": "Fughe d'aria e rumori dai giunti."
+        },
+        {
+          "nome": "Isolamento danneggiato o bagnato",
+          "descrizione": "Isolamento staccato o con condensa sulle condotte fredde."
+        },
+        {
+          "nome": "Staffaggi allentati",
+          "descrizione": "Condotte che si abbassano o vibrano per sostegni allentati."
+        },
+        {
+          "nome": "Condotte flessibili schiacciate",
+          "descrizione": "Tratti flessibili piegati o schiacciati che riducono la portata."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista delle condotte accessibili",
+          "descrizione": "Guardare i tratti a vista cercando condensa, distacchi, vibrazioni e polvere che esce dalle bocchette.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta all'aria delle condotte"
+          ],
+          "anomalie": [
+            "Giunti scollegati o non a tenuta",
+            "Isolamento danneggiato o bagnato",
+            "Staffaggi allentati"
+          ]
+        },
+        {
+          "nome": "Ispezione tecnica interna",
+          "descrizione": "Ispezione dell'interno delle condotte dalle portine, con videocamera dove serve, e valutazione dei depositi.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Ditta di sanificazione aeraulica",
+          "requisiti": [
+            "Pulizia interna delle condotte",
+            "Qualità dell'aria immessa"
+          ],
+          "anomalie": [
+            "Depositi di polvere all'interno",
+            "Condotte flessibili schiacciate"
+          ]
+        },
+        {
+          "nome": "Controllo di sostegni, giunti e isolamento",
+          "descrizione": "Controllo nei controsoffitti e nei locali tecnici di staffaggi, giunti, serrande di taratura, silenziatori e isolamento.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Tenuta all'aria delle condotte",
+            "Contenimento del rumore degli impianti"
+          ],
+          "anomalie": [
+            "Staffaggi allentati",
+            "Giunti scollegati o non a tenuta",
+            "Isolamento danneggiato o bagnato",
+            "Condotte flessibili schiacciate"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e disinfezione delle condotte",
+          "descrizione": "Rimozione meccanica dei depositi con spazzole e aspirazione e, se necessario, disinfezione, con verifica del risultato.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Ditta di sanificazione aeraulica"
+        },
+        {
+          "nome": "Ripristino di giunti, sostegni e isolamento",
+          "descrizione": "Sigillatura dei giunti, fissaggio dei sostegni, sostituzione dei tratti flessibili e rifacimento dell'isolamento.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Progetto dell'impianto; Accordo Stato-Regioni del 07/02/2013 sulla manutenzione igienica degli impianti di climatizzazione; Linee guida per la prevenzione e il controllo della legionellosi (2015); D.M. 37/2008.",
+      "parole": "canalizzazione dell'aria; canalizzazioni dell'aria; canale dell'aria; canali dell'aria; condotta d'aria; condotte d'aria; condotta aeraulic; condotte aeraulic; canale di mandata aria; canale di ripresa aria; canale flessibile aria"
+    },
+    {
+      "id": "bocchette-diffusori-aria",
+      "nome": "Bocchette e diffusori dell'aria",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Terminali da cui l'aria entra o esce dagli ambienti: bocchette di mandata e di ripresa, diffusori a soffitto, diffusori lineari, ugelli, valvole di ventilazione e griglie di transito.",
+      "uso": "Non coprire bocchette e diffusori con mobili, pannelli o carta e non cambiare l'orientamento delle alette o la regolazione delle valvole senza motivo. Pulire le parti esterne con un panno.",
+      "requisiti": [
+        {
+          "nome": "Distribuzione dell'aria senza correnti",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'aria deve diffondersi nell'ambiente senza correnti fastidiose sulle persone.",
+          "prestazioni": "Terminali orientati e tarati come da progetto, velocità contenute nella zona occupata.",
+          "livello_minimo": "Portate e lanci secondo il progetto."
+        },
+        {
+          "nome": "Pulizia dei terminali",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Aspetto",
+          "descrizione": "I terminali non devono sporcare le superfici vicine né diffondere polvere.",
+          "prestazioni": "Pulizia periodica delle superfici e delle alette.",
+          "livello_minimo": "Nessun deposito visibile sulle alette e intorno al terminale."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Terminali sporchi",
+          "descrizione": "Polvere sulle alette e aloni scuri sul soffitto intorno ai diffusori."
+        },
+        {
+          "nome": "Alette o regolazioni spostate",
+          "descrizione": "Alette piegate o regolazioni modificate che alterano portate e lanci."
+        },
+        {
+          "nome": "Fissaggio allentato",
+          "descrizione": "Terminali che si staccano dal controsoffitto o vibrano."
+        },
+        {
+          "nome": "Fischi e rumori",
+          "descrizione": "Rumori per velocità eccessiva o serrande parzializzate."
+        },
+        {
+          "nome": "Terminali ostruiti",
+          "descrizione": "Bocchette coperte da arredi o materiali."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei terminali",
+          "descrizione": "Guardare che bocchette e diffusori siano liberi, puliti e ben fissati, e segnalare correnti d'aria e rumori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Pulizia dei terminali"
+          ],
+          "anomalie": [
+            "Terminali sporchi",
+            "Terminali ostruiti",
+            "Fissaggio allentato"
+          ]
+        },
+        {
+          "nome": "Controllo di taratura e fissaggio",
+          "descrizione": "Controllare regolazioni, serrande dei plenum, fissaggi e rumorosità dei terminali, misurando le portate dove serve.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Distribuzione dell'aria senza correnti",
+            "Portata di ricambio dell'aria",
+            "Contenimento del rumore degli impianti"
+          ],
+          "anomalie": [
+            "Alette o regolazioni spostate",
+            "Fischi e rumori",
+            "Fissaggio allentato"
+          ]
+        },
+        {
+          "nome": "Controllo igienico dei terminali e dei plenum",
+          "descrizione": "Smontare a campione bocchette e diffusori e controllare la pulizia dei plenum e dei tratti di condotta vicini.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Ditta di sanificazione aeraulica",
+          "requisiti": [
+            "Qualità dell'aria immessa",
+            "Pulizia dei terminali"
+          ],
+          "anomalie": [
+            "Terminali sporchi"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei terminali",
+          "descrizione": "Pulizia delle superfici esterne con panno o aspirapolvere; smontaggio e lavaggio dei terminali più sporchi.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Ritaratura e sostituzione",
+          "descrizione": "Nuova taratura delle portate e sostituzione dei terminali danneggiati.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Progetto dell'impianto; istruzioni del costruttore; D.M. 37/2008.",
+      "parole": "bocchetta di mandata; bocchette di mandata; bocchetta di ripresa; bocchette di ripresa; diffusore d'aria; diffusori d'aria; diffusore a soffitto; diffusori a soffitto; diffusore lineare; diffusori lineari; anemostat; valvola di ventilazione ambient; griglia di transito"
+    },
+    {
+      "id": "vmc-recupero-calore",
+      "nome": "Ventilazione meccanica controllata con recupero di calore",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Impianto che rinnova l'aria degli ambienti in modo continuo, estraendo l'aria viziata da bagni e cucine e immettendo aria esterna filtrata nei locali di soggiorno, con un recuperatore che trasferisce il calore fra i due flussi. Può essere centralizzato o con apparecchi singoli a parete.",
+      "uso": "L'impianto resta acceso tutto l'anno: spegnerlo favorisce umidità e muffe. Si regola la velocità dal comando secondo l'occupazione. I filtri si controllano e si cambiano come indicato nelle istruzioni; le valvole delle stanze non si chiudono né si girano.",
+      "requisiti": [
+        {
+          "nome": "Ricambio continuo dell'aria",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Le stanze devono ricevere e cedere aria con continuità secondo il progetto.",
+          "prestazioni": "Ventilatori efficienti, filtri puliti, valvole tarate.",
+          "livello_minimo": "Portate di immissione ed estrazione pari a quelle di progetto e bilanciate."
+        },
+        {
+          "nome": "Recupero del calore dell'aria estratta",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il recuperatore deve trasferire all'aria immessa gran parte del calore dell'aria estratta.",
+          "prestazioni": "Scambiatore pulito, by-pass estivo funzionante, condensa scaricata.",
+          "livello_minimo": "Efficienza pari ai dati del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Filtri della ventilazione intasati",
+          "descrizione": "Riduzione delle portate e aumento del rumore e dei consumi."
+        },
+        {
+          "nome": "Scambiatore sporco",
+          "descrizione": "Depositi che riducono recupero e portata."
+        },
+        {
+          "nome": "Scarico della condensa del recuperatore ostruito",
+          "descrizione": "Acqua nell'apparecchio con rischio di muffe e gocciolamenti."
+        },
+        {
+          "nome": "Valvole delle stanze sporche o manomesse",
+          "descrizione": "Valvole ostruite o girate che squilibrano i flussi."
+        },
+        {
+          "nome": "Ventilatori rumorosi",
+          "descrizione": "Rumori e vibrazioni trasmessi alle stanze."
+        },
+        {
+          "nome": "Presa d'aria esterna ostruita",
+          "descrizione": "Griglia esterna intasata da foglie, insetti o neve."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dei filtri e delle segnalazioni",
+          "descrizione": "Controllare sul comando la segnalazione di filtri sporchi e lo stato dei filtri; guardare la presa d'aria esterna.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Ricambio continuo dell'aria"
+          ],
+          "anomalie": [
+            "Filtri della ventilazione intasati",
+            "Presa d'aria esterna ostruita"
+          ]
+        },
+        {
+          "nome": "Manutenzione dell'apparecchio",
+          "descrizione": "Pulizia di scambiatore, ventilatori e scarico condensa, controllo del by-pass e dei comandi.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Recupero del calore dell'aria estratta",
+            "Contenimento del rumore degli impianti"
+          ],
+          "anomalie": [
+            "Scambiatore sporco",
+            "Scarico della condensa del recuperatore ostruito",
+            "Ventilatori rumorosi"
+          ]
+        },
+        {
+          "nome": "Verifica delle portate nelle stanze",
+          "descrizione": "Misurare le portate alle valvole delle stanze e ribilanciare immissione ed estrazione.",
+          "tipologia": "Misura",
+          "frequenza": "4 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Ricambio continuo dell'aria",
+            "Portata di ricambio dell'aria"
+          ],
+          "anomalie": [
+            "Valvole delle stanze sporche o manomesse"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei filtri",
+          "descrizione": "Sostituzione dei filtri con ricambi della stessa classe, almeno con la frequenza del costruttore.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Pulizia di valvole e condotte",
+          "descrizione": "Pulizia delle valvole delle stanze e, quando serve, delle condotte di distribuzione.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; D.M. 26/06/2015 sui requisiti minimi; D.M. 37/2008.",
+      "parole": "vmc; ventilazione meccanica controllat; recuperatore di calor; recuperatori di calor; recuperatore entalpic; vmc decentralizzat; vmc a doppio flusso"
+    },
+    {
+      "id": "estrattori-aria",
+      "nome": "Estrattori e ventilatori di estrazione",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Ventilatori che espellono all'esterno l'aria viziata di bagni ciechi, cucine, autorimesse, locali tecnici e cappe: aspiratori da parete o da condotta, torrini di estrazione in copertura e ventilatori centrifughi, con serrande a gravità e comandi.",
+      "uso": "Nei bagni ciechi l'aspiratore deve funzionare quando il locale è usato: non va scollegato né coperto. Le griglie si puliscono dall'esterno con un panno. Rumori o mancato funzionamento vanno segnalati.",
+      "requisiti": [
+        {
+          "nome": "Portata di estrazione",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'estrattore deve espellere la portata d'aria prevista per il locale.",
+          "prestazioni": "Girante pulita, condotto di espulsione libero, serranda a gravità efficiente.",
+          "livello_minimo": "Portata o ricambi orari pari a quelli di progetto e dei regolamenti locali."
+        },
+        {
+          "nome": "Funzionamento dei comandi di avvio",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "L'estrattore deve avviarsi e fermarsi secondo il comando previsto, anche temporizzato o da sensore.",
+          "prestazioni": "Comandi, temporizzatori e sensori efficienti.",
+          "livello_minimo": "Avvio e ritardo di spegnimento come da progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Girante e griglie sporche",
+          "descrizione": "Polvere e grasso che riducono la portata."
+        },
+        {
+          "nome": "Estrattore fermo",
+          "descrizione": "Motore bruciato, comando guasto o protezione intervenuta."
+        },
+        {
+          "nome": "Serranda a gravità bloccata",
+          "descrizione": "Serranda che non apre o lascia rientrare aria fredda."
+        },
+        {
+          "nome": "Rumore e vibrazioni dell'estrattore",
+          "descrizione": "Cuscinetti usurati o girante sbilanciata."
+        },
+        {
+          "nome": "Condotto di espulsione ostruito",
+          "descrizione": "Nidi, foglie o sporcizia nel condotto o nel terminale esterno."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo di funzionamento",
+          "descrizione": "Accendere l'estrattore e controllare che giri senza rumori e che il foglio di carta appoggiato alla griglia venga trattenuto.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Portata di estrazione",
+            "Funzionamento dei comandi di avvio"
+          ],
+          "anomalie": [
+            "Estrattore fermo",
+            "Girante e griglie sporche",
+            "Rumore e vibrazioni dell'estrattore"
+          ]
+        },
+        {
+          "nome": "Controllo tecnico dell'estrattore",
+          "descrizione": "Pulizia della girante, controllo di cuscinetti, serrande, condotto e terminale di espulsione e misura della portata dove serve.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Portata di estrazione",
+            "Portata di ricambio dell'aria"
+          ],
+          "anomalie": [
+            "Serranda a gravità bloccata",
+            "Condotto di espulsione ostruito",
+            "Rumore e vibrazioni dell'estrattore"
+          ]
+        },
+        {
+          "nome": "Prova dei comandi automatici",
+          "descrizione": "Provare temporizzatori, sensori di umidità o di gas e comandi di avvio automatico degli estrattori dei locali tecnici e delle autorimesse.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Funzionamento dei comandi di avvio"
+          ],
+          "anomalie": [
+            "Estrattore fermo"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia delle griglie",
+          "descrizione": "Pulizia delle griglie interne con panno umido a estrattore spento.",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione dell'estrattore o del motore",
+          "descrizione": "Sostituzione con apparecchio di portata e prevalenza uguali.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; regolamento edilizio e d'igiene comunale; D.M. 37/2008.",
+      "parole": "estrattor; aspiratore da bagno; aspiratore elicoidal; aspiratore centrifug; torrino di estrazion; torrini di estrazion; ventilatore di estrazion; ventilatori di estrazion"
+    },
+    {
+      "id": "umidificatori-deumidificatori",
+      "nome": "Umidificatori e deumidificatori",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Apparecchi che controllano l'umidità dell'aria: umidificatori a vapore, adiabatici o a pacco evaporante, inseriti nelle unità di trattamento o autonomi, e deumidificatori da canale o da ambiente usati anche con gli impianti radianti.",
+      "uso": "Gli apparecchi si regolano dall'umidostato sui valori consigliati, senza eccedere. Non si lascia acqua ferma nei serbatoi degli apparecchi portatili. Odori o gocciolamenti vanno segnalati subito.",
+      "requisiti": [
+        {
+          "nome": "Igiene dell'acqua degli umidificatori",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'acqua usata non deve diventare un serbatoio di batteri, legionella compresa.",
+          "prestazioni": "Acqua di alimentazione trattata, vasche svuotate e pulite, cicli di scarico automatici attivi.",
+          "livello_minimo": "Condizioni igieniche secondo le linee guida sulla legionellosi; nessun ristagno."
+        },
+        {
+          "nome": "Controllo dell'umidità relativa",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'umidità degli ambienti deve restare nei valori di progetto.",
+          "prestazioni": "Umidostati tarati, apparecchi efficienti.",
+          "livello_minimo": "Umidità relativa entro i valori di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Incrostazioni di calcare",
+          "descrizione": "Depositi su cilindri, ugelli e pacchi evaporanti che riducono la resa."
+        },
+        {
+          "nome": "Ristagni e proliferazione batterica",
+          "descrizione": "Acqua ferma nelle vasche, odori e rischio di legionella."
+        },
+        {
+          "nome": "Umidostato starato",
+          "descrizione": "Umidità ambiente lontana dal valore impostato."
+        },
+        {
+          "nome": "Perdite d'acqua",
+          "descrizione": "Gocciolamenti da raccordi, vasche o scarichi."
+        },
+        {
+          "nome": "Batteria del deumidificatore sporca",
+          "descrizione": "Polvere sulla batteria e filtro intasato che riducono la deumidificazione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista e dell'umidità",
+          "descrizione": "Leggere l'umidità sull'umidostato o su un igrometro, guardare se ci sono perdite e sentire se ci sono odori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Controllo dell'umidità relativa"
+          ],
+          "anomalie": [
+            "Perdite d'acqua",
+            "Ristagni e proliferazione batterica",
+            "Umidostato starato"
+          ]
+        },
+        {
+          "nome": "Controllo igienico e funzionale",
+          "descrizione": "Svuotamento e pulizia di vasche e cilindri, controllo di ugelli, pacchi evaporanti, scarichi e trattamento dell'acqua; pulizia di filtro e batteria dei deumidificatori.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Igiene dell'acqua degli umidificatori",
+            "Qualità dell'aria immessa"
+          ],
+          "anomalie": [
+            "Incrostazioni di calcare",
+            "Ristagni e proliferazione batterica",
+            "Batteria del deumidificatore sporca"
+          ]
+        },
+        {
+          "nome": "Taratura degli umidostati",
+          "descrizione": "Confrontare la lettura degli umidostati con uno strumento tarato e correggere la taratura.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Controllo dell'umidità relativa"
+          ],
+          "anomalie": [
+            "Umidostato starato"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Disincrostazione e disinfezione",
+          "descrizione": "Rimozione del calcare, disinfezione delle parti bagnate e sostituzione di cilindri o pacchi evaporanti esauriti.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione dei componenti",
+          "descrizione": "Sostituzione di elettrovalvole, ugelli, umidostati e ventilatori guasti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; Linee guida per la prevenzione e il controllo della legionellosi (Conferenza Stato-Regioni, 2015); D.M. 37/2008.",
+      "parole": "umidificator; deumidificator; umidostat; umidificazione adiabatic; pacco evaporant"
+    },
+    {
+      "id": "filtri-aria",
+      "nome": "Filtri dell'aria",
+      "unita": "climatizzazione-ventilazione",
+      "descrizione": "Elementi che trattengono polveri e particelle nell'aria trattata dagli impianti: prefiltri, filtri a tasche, filtri compatti ad alta efficienza e filtri assoluti, con i loro telai, le guarnizioni e i misuratori della perdita di carico.",
+      "uso": "I filtri si sostituiscono solo con altri della stessa classe e dimensione, a impianto fermo. I filtri tolti si chiudono in sacchi prima di portarli via. Non si fa funzionare l'impianto senza filtri.",
+      "requisiti": [
+        {
+          "nome": "Efficienza di filtrazione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "I filtri devono trattenere le particelle secondo la classe di progetto.",
+          "prestazioni": "Filtri della classe prevista, montati senza aperture laterali e sostituiti in tempo.",
+          "livello_minimo": "Classe di filtrazione pari a quella di progetto, secondo la UNI EN ISO 16890 o la classificazione dei filtri ad alta efficienza."
+        },
+        {
+          "nome": "Perdita di carico contenuta",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "I filtri sporchi non devono ridurre le portate né far crescere troppo i consumi dei ventilatori.",
+          "prestazioni": "Sostituzione al raggiungimento della perdita di carico finale indicata dal costruttore.",
+          "livello_minimo": "Perdita di carico sotto il valore finale del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Filtri saturi",
+          "descrizione": "Perdita di carico oltre il valore finale e portate ridotte."
+        },
+        {
+          "nome": "Filtri rotti o mal montati",
+          "descrizione": "Tasche strappate o telai non a tenuta che lasciano passare aria non filtrata."
+        },
+        {
+          "nome": "Filtri umidi o con muffe",
+          "descrizione": "Filtri bagnati da pioggia o condensa, con crescita di microrganismi."
+        },
+        {
+          "nome": "Misuratore di perdita di carico guasto",
+          "descrizione": "Manometro differenziale che non segna o è scollegato."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Lettura della perdita di carico",
+          "descrizione": "Leggere i manometri differenziali dei filtri o la segnalazione sulla supervisione e annotare i valori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Perdita di carico contenuta"
+          ],
+          "anomalie": [
+            "Filtri saturi",
+            "Misuratore di perdita di carico guasto"
+          ]
+        },
+        {
+          "nome": "Ispezione dei filtri",
+          "descrizione": "A macchina ferma, controllare stato, tenuta dei telai e guarnizioni, umidità e pulizia dei filtri.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Efficienza di filtrazione",
+            "Qualità dell'aria immessa"
+          ],
+          "anomalie": [
+            "Filtri rotti o mal montati",
+            "Filtri umidi o con muffe",
+            "Filtri saturi"
+          ]
+        },
+        {
+          "nome": "Prova di tenuta dei filtri ad alta efficienza",
+          "descrizione": "Dopo la sostituzione dei filtri assoluti, provare la tenuta del filtro e del telaio con strumento adatto.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Efficienza di filtrazione"
+          ],
+          "anomalie": [
+            "Filtri rotti o mal montati"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei prefiltri",
+          "descrizione": "Sostituzione dei prefiltri con altri della stessa classe.",
+          "frequenza": "3 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione dei filtri finali",
+          "descrizione": "Sostituzione dei filtri a tasche, compatti o assoluti a fine vita o al raggiungimento della perdita di carico finale, con prova di tenuta per i filtri assoluti.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; UNI EN ISO 16890 per la classificazione dei filtri per la ventilazione generale; Accordo Stato-Regioni del 07/02/2013.",
+      "parole": "filtro dell'aria; filtri dell'aria; filtro a tasch; filtri a tasch; filtro assolut; filtri assolut; prefiltr; hepa"
+    },
+    {
+      "id": "collettori-solari-termici",
+      "nome": "Collettori solari termici",
+      "unita": "solare-termico",
+      "descrizione": "Collettori piani vetrati o a tubi sottovuoto montati in copertura, in facciata o a terra, con i telai di sostegno, gli ancoraggi, i collegamenti idraulici e gli sfiati di sommità.",
+      "uso": "I collettori lavorano senza interventi dell'utente. Non si coprono e non si lasciano crescere alberi o si installano oggetti che li ombreggino. Dopo grandinate e tempeste si controlla dal basso che vetri e telai siano integri. In copertura si sale solo con i dispositivi anticaduta.",
+      "requisiti": [
+        {
+          "nome": "Captazione della radiazione solare",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La superficie captante deve ricevere e assorbire la radiazione senza ostacoli.",
+          "prestazioni": "Vetri puliti e integri, nessuna ombra, orientamento e inclinazione di progetto.",
+          "livello_minimo": "Assenza di ombre e di rotture sulla superficie captante."
+        },
+        {
+          "nome": "Ancoraggio dei collettori",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Collettori e telai devono resistere al vento e alla neve senza spostarsi.",
+          "prestazioni": "Telai e ancoraggi integri, serrati e protetti dalla corrosione.",
+          "livello_minimo": "Ancoraggi conformi al progetto e alle istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Vetri o tubi rotti",
+          "descrizione": "Rotture da grandine o urti, con perdita di resa e ingresso d'acqua."
+        },
+        {
+          "nome": "Sporcizia e ombreggiamenti",
+          "descrizione": "Polvere, foglie, escrementi di uccelli o nuove ombre sulla superficie."
+        },
+        {
+          "nome": "Condensa interna o perdita del vuoto",
+          "descrizione": "Appannamento del collettore piano o tubi sottovuoto che hanno perso il vuoto."
+        },
+        {
+          "nome": "Corrosione di telai e ancoraggi",
+          "descrizione": "Ruggine e allentamento dei fissaggi."
+        },
+        {
+          "nome": "Perdite dai raccordi dei collettori",
+          "descrizione": "Fuoriuscite di fluido antigelo dai collegamenti idraulici."
+        },
+        {
+          "nome": "Isolamento dei tubi esterni degradato",
+          "descrizione": "Isolamento rovinato dai raggi solari o dagli animali."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dal basso",
+          "descrizione": "Guardare da un punto sicuro che i collettori siano integri, puliti e non ombreggiati, soprattutto dopo grandinate e vento forte.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Captazione della radiazione solare"
+          ],
+          "anomalie": [
+            "Vetri o tubi rotti",
+            "Sporcizia e ombreggiamenti"
+          ]
+        },
+        {
+          "nome": "Ispezione ravvicinata dei collettori",
+          "descrizione": "Con accesso sicuro alla copertura, controllare vetri, tubi, guarnizioni, raccordi, sfiati, isolamento dei tubi e ancoraggi.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Ancoraggio dei collettori",
+            "Captazione della radiazione solare"
+          ],
+          "anomalie": [
+            "Condensa interna o perdita del vuoto",
+            "Corrosione di telai e ancoraggi",
+            "Perdite dai raccordi dei collettori",
+            "Isolamento dei tubi esterni degradato"
+          ]
+        },
+        {
+          "nome": "Controllo di serraggi e telai",
+          "descrizione": "Verificare il serraggio della bulloneria dei telai e degli ancoraggi alla struttura.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Ancoraggio dei collettori"
+          ],
+          "anomalie": [
+            "Corrosione di telai e ancoraggi"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei collettori",
+          "descrizione": "Lavaggio dei vetri con acqua e detergente neutro nelle ore fresche, con accesso sicuro.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione di vetri, tubi e isolamenti",
+          "descrizione": "Sostituzione dei vetri o dei tubi rotti, delle guarnizioni e dell'isolamento esterno con materiali resistenti ai raggi solari.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; D.M. 37/2008; D.Lgs. 81/2008 per i lavori in copertura; D.M. 17/01/2018 NTC per gli ancoraggi alla struttura.",
+      "parole": "collettore solare; collettori solari; collettore solare termic; pannello solare termic; pannelli solari termic; solare termic; tubi sottovuot; collettore sottovuot"
+    },
+    {
+      "id": "circuito-solare-accumulo",
+      "nome": "Circuito solare con accumulo",
+      "unita": "solare-termico",
+      "descrizione": "Parte dell'impianto solare in centrale: gruppo di circolazione con circolatore, valvole e flussimetro, centralina differenziale con sonde, vaso di espansione solare, valvola di sicurezza, fluido antigelo, accumulo con scambiatore solare e integrazione con il generatore. Comprende anche i sistemi a circolazione naturale con serbatoio sul tetto.",
+      "uso": "La centralina lavora in automatico; l'utente legge le temperature e la pressione del circuito e segnala allarmi o pressioni basse. Non si scarica e non si riempie il circuito con acqua: si usa solo il fluido indicato dal costruttore. In estate, nei periodi di assenza, si possono attivare le funzioni di vacanza previste dalla centralina.",
+      "requisiti": [
+        {
+          "nome": "Circolazione e regolazione del circuito solare",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il fluido deve circolare quando i collettori sono più caldi dell'accumulo e fermarsi quando non c'è guadagno.",
+          "prestazioni": "Sonde ben posizionate e tarate, circolatore efficiente, portata regolata come da progetto.",
+          "livello_minimo": "Avvio e arresto della circolazione ai differenziali impostati."
+        },
+        {
+          "nome": "Condizioni del fluido termovettore solare",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il fluido antigelo non deve degradarsi né diventare corrosivo.",
+          "prestazioni": "Controllo periodico di punto di congelamento e pH, sostituzione quando degradato.",
+          "livello_minimo": "Punto di congelamento e pH entro i valori del costruttore del fluido."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Pressione del circuito solare bassa",
+          "descrizione": "Perdite, scarichi della valvola di sicurezza o vaso di espansione inefficiente."
+        },
+        {
+          "nome": "Fluido antigelo degradato",
+          "descrizione": "Fluido scuro o acido per surriscaldamenti ripetuti, con perdita della protezione dal gelo."
+        },
+        {
+          "nome": "Sonde guaste o fuori posizione",
+          "descrizione": "Letture errate che fanno girare la pompa a vuoto o non la avviano."
+        },
+        {
+          "nome": "Aria nel circuito solare",
+          "descrizione": "Circolazione assente o rumorosa per aria non sfiatata."
+        },
+        {
+          "nome": "Surriscaldamento dell'accumulo",
+          "descrizione": "Acqua sanitaria troppo calda per miscelatore termostatico o protezioni inefficienti."
+        },
+        {
+          "nome": "Anodo dell'accumulo consumato",
+          "descrizione": "Anodo di protezione esaurito con rischio di corrosione del serbatoio."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Lettura di pressione e temperature",
+          "descrizione": "Leggere sul gruppo di circolazione la pressione e sulla centralina le temperature dei collettori e dell'accumulo, annotando allarmi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Circolazione e regolazione del circuito solare"
+          ],
+          "anomalie": [
+            "Pressione del circuito solare bassa",
+            "Sonde guaste o fuori posizione",
+            "Surriscaldamento dell'accumulo"
+          ]
+        },
+        {
+          "nome": "Analisi del fluido antigelo",
+          "descrizione": "Misurare il punto di congelamento con rifrattometro e il pH del fluido, valutandone il colore e l'odore.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Condizioni del fluido termovettore solare",
+            "Protezione da surriscaldamento e gelo"
+          ],
+          "anomalie": [
+            "Fluido antigelo degradato"
+          ]
+        },
+        {
+          "nome": "Controllo del gruppo di circolazione e delle sicurezze",
+          "descrizione": "Controllare circolatore, portata, sfiati, precarica del vaso di espansione solare, valvola di sicurezza, miscelatore termostatico e sonde della centralina.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Circolazione e regolazione del circuito solare",
+            "Protezione da surriscaldamento e gelo"
+          ],
+          "anomalie": [
+            "Aria nel circuito solare",
+            "Pressione del circuito solare bassa",
+            "Sonde guaste o fuori posizione",
+            "Surriscaldamento dell'accumulo"
+          ]
+        },
+        {
+          "nome": "Controllo dell'anodo dell'accumulo",
+          "descrizione": "Controllare lo stato dell'anodo di protezione o il funzionamento dell'anodo elettronico.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico",
+          "requisiti": [
+            "Resa dell'impianto solare"
+          ],
+          "anomalie": [
+            "Anodo dell'accumulo consumato"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione del fluido antigelo",
+          "descrizione": "Svuotamento, lavaggio e riempimento del circuito con fluido nuovo del tipo indicato, con sfiato dell'aria e messa in pressione.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Sostituzione dell'anodo",
+          "descrizione": "Sostituzione dell'anodo di protezione consumato.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        },
+        {
+          "nome": "Riparazione dei componenti di centrale",
+          "descrizione": "Sostituzione di circolatore, sonde, centralina, vaso di espansione o valvola di sicurezza guasti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Termoidraulico"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; progetto dell'impianto; D.M. 37/2008; Linee guida per la prevenzione e il controllo della legionellosi (2015) per gli accumuli di acqua sanitaria.",
+      "parole": "circuito solar; gruppo solar; stazione solar; centralina solar; centralina differenzial; bollitore solar; accumulo solar; vaso di espansione solar; circolazione natural"
+    }
+  ]
+}

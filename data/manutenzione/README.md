@@ -2,7 +2,9 @@
 
 Le schede del piano di manutenzione (comando PIANOMANUTENZIONE) vengono da librerie in un formato aperto:
 file JSON in UTF-8 che chiunque può scrivere, scambiare e importare. CartesioCAD ne ha una interna
-(`cartesiocad-impianti-elettrici.json`, compilata nel programma); le altre si importano dalla finestra del piano
+(`cartesiocad-impianti-elettrici.json`, compilata nel programma, unita dai file di `parti/`): strutture, chiusure,
+coperture, partizioni, finiture e sistemazioni esterne, impianti idrico-sanitari, di scarico, gas, riscaldamento e
+climatizzazione, impianti elettrici e speciali, antincendio ed elevatori; le altre si importano dalla finestra del piano
 (pulsante **Librerie**) o con l'assistente IA, e finiscono nella cartella delle librerie dell'utente
 (`%APPDATA%/CartesioCAD/CartesioCAD/librerie-manutenzione`).
 

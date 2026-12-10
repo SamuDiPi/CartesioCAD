@@ -1,0 +1,2929 @@
+{
+  "unita": [
+    {
+      "id": "antincendio",
+      "nome": "Impianti e presidi antincendio",
+      "descrizione": "Comprende i mezzi di estinzione, le reti di idranti e sprinkler con l'alimentazione idrica, gli impianti di spegnimento a gas e ad aerosol, l'evacuazione di fumo e calore, le chiusure resistenti al fuoco, i protettivi delle strutture e la segnaletica. Sono i presidi che limitano un incendio, proteggono le vie d'esodo e aiutano le squadre di soccorso. La rivelazione e l'allarme incendio sono trattati con gli impianti elettrici.",
+      "requisiti": [
+        {
+          "nome": "Efficienza dei presidi antincendio",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Ogni presidio deve essere pronto a funzionare in qualsiasi momento, come previsto dal progetto e dalla valutazione del rischio d'incendio.",
+          "prestazioni": "Sorveglianza dell'utente, controlli periodici e manutenzione eseguiti da personale qualificato, con le registrazioni conservate.",
+          "livello_minimo": "Presidi efficienti e controllati alle cadenze del D.M. 01/09/2021 e delle norme tecniche applicabili."
+        },
+        {
+          "nome": "Accessibilità e visibilità",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "I presidi devono essere facili da trovare e da raggiungere da chi deve usarli.",
+          "prestazioni": "Posizioni segnalate con cartelli, spazi davanti ai presidi sempre liberi, altezze di installazione corrette.",
+          "livello_minimo": "Nessun presidio coperto, ingombrato o privo di segnalazione."
+        },
+        {
+          "nome": "Registrazione dei controlli",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Ogni controllo e ogni intervento deve lasciare traccia per dimostrare lo stato dei presidi.",
+          "prestazioni": "Registro dei controlli antincendio aggiornato dopo ogni sorveglianza, controllo periodico e intervento, con data, esito e firma.",
+          "livello_minimo": "Registro completo e disponibile per gli organi di controllo."
+        }
+      ]
+    },
+    {
+      "id": "elevatori",
+      "nome": "Impianti di sollevamento",
+      "descrizione": "Comprende gli ascensori elettrici e oleodinamici, i montacarichi, le piattaforme elevatrici, i servoscala e le scale e i marciapiedi mobili. Spostano persone e cose fra i piani e superano le barriere architettoniche. Hanno organi di sicurezza che devono restare efficienti per tutta la vita dell'impianto.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza delle persone trasportate",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto deve evitare cadute, schiacciamenti, cesoiamenti e urti per chi lo usa e per chi si trova vicino.",
+          "prestazioni": "Dispositivi di sicurezza, porte e protezioni efficienti, controllati dal manutentore abilitato e sottoposti a verifica periodica.",
+          "livello_minimo": "Organi di sicurezza efficienti secondo le istruzioni del costruttore e le norme applicabili; esito favorevole dell'ultima verifica periodica."
+        },
+        {
+          "nome": "Soccorso alle persone bloccate",
+          "classe_requisiti": "Sicurezza d'intervento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Chi resta bloccato deve poter chiamare aiuto ed essere liberato in tempi brevi.",
+          "prestazioni": "Dispositivo di chiamata bidirezionale collegato a un servizio di soccorso sempre presidiato e procedura di riporto al piano scritta.",
+          "livello_minimo": "Chiamata di allarme funzionante e procedura di soccorso nota al personale incaricato."
+        },
+        {
+          "nome": "Continuità del servizio",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'impianto deve funzionare con regolarità, senza fermi ripetuti, con fermate precise al piano.",
+          "prestazioni": "Manutenzione programmata con le cadenze di legge e del costruttore, sostituzione tempestiva delle parti usurate.",
+          "livello_minimo": "Fermi dovuti a guasti limitati e livellamento al piano entro le tolleranze del costruttore."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "estintori",
+      "nome": "Estintori portatili e carrellati",
+      "unita": "antincendio",
+      "descrizione": "Apparecchi con un agente estinguente sotto pressione (polvere, anidride carbonica, schiuma, acqua o altri agenti) che l'utente usa per spegnere un principio d'incendio. Gli estintori carrellati, più grandi, sono montati su ruote. Comprendono il supporto a parete o la colonnina, il cartello e l'eventuale custodia.",
+      "uso": "L'estintore resta appeso al suo supporto o nella sua custodia, nel posto segnalato, con lo spazio davanti libero. Si usa togliendo la spina di sicurezza e dirigendo il getto alla base delle fiamme, stando sopravento e a distanza di sicurezza. Gli estintori ad anidride carbonica non si usano su persone. Dopo ogni uso, anche parziale, l'estintore va fatto ricaricare subito. Non si sposta senza rimetterne un altro uguale al suo posto.",
+      "requisiti": [
+        {
+          "nome": "Pressione di esercizio",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'estintore pressurizzato deve conservare la pressione necessaria a scaricare l'agente estinguente.",
+          "prestazioni": "Manometro con l'indice nel campo verde; per gli estintori ad anidride carbonica controllo del peso.",
+          "livello_minimo": "Pressione nel campo indicato dal costruttore; perdita di peso entro i limiti della norma tecnica."
+        },
+        {
+          "nome": "Adeguatezza alla classe di fuoco",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Tipo, capacità estinguente e numero degli estintori devono essere adatti ai materiali presenti.",
+          "prestazioni": "Estintori scelti secondo la valutazione del rischio, con l'etichetta che riporta le classi di fuoco.",
+          "livello_minimo": "Tipo e numero di estintori pari a quelli del progetto antincendio."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Pressione insufficiente",
+          "descrizione": "Indice del manometro fuori dal campo verde per perdite dalla valvola o dalle guarnizioni."
+        },
+        {
+          "nome": "Sigillo o spina di sicurezza mancanti",
+          "descrizione": "Estintore manomesso o già usato, che potrebbe essere parzialmente scarico."
+        },
+        {
+          "nome": "Corrosione o ammaccature del serbatoio",
+          "descrizione": "Danni che riducono la resistenza del serbatoio in pressione."
+        },
+        {
+          "nome": "Tubo erogatore danneggiato o ostruito",
+          "descrizione": "Tubo screpolato, piegato o con l'ugello ostruito da sporco o insetti."
+        },
+        {
+          "nome": "Estintore non accessibile o non segnalato",
+          "descrizione": "Estintore spostato, coperto da materiali o senza cartello."
+        },
+        {
+          "nome": "Etichetta illeggibile",
+          "descrizione": "Istruzioni d'uso e classi di fuoco non più leggibili."
+        },
+        {
+          "nome": "Scadenza di revisione superata",
+          "descrizione": "Revisione o collaudo non eseguiti alle cadenze previste."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza dell'estintore",
+          "descrizione": "Guardare che l'estintore sia al suo posto, segnalato e libero, con sigillo e spina integri, manometro nel campo verde, serbatoio senza danni e cartellino di manutenzione presente.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Accessibilità e visibilità",
+            "Pressione di esercizio"
+          ],
+          "anomalie": [
+            "Pressione insufficiente",
+            "Sigillo o spina di sicurezza mancanti",
+            "Estintore non accessibile o non segnalato",
+            "Corrosione o ammaccature del serbatoio"
+          ]
+        },
+        {
+          "nome": "Controllo periodico",
+          "descrizione": "Controllare pressione o peso, stato del serbatoio, della valvola, del tubo erogatore e dell'etichetta; verificare l'idoneità alla classe di fuoco e aggiornare il cartellino e il registro.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Pressione di esercizio",
+            "Adeguatezza alla classe di fuoco",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Pressione insufficiente",
+            "Corrosione o ammaccature del serbatoio",
+            "Tubo erogatore danneggiato o ostruito",
+            "Etichetta illeggibile",
+            "Scadenza di revisione superata"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Revisione",
+          "descrizione": "Svuotare l'estintore, controllare l'interno del serbatoio e le parti, sostituire guarnizioni e agente estinguente e ripressurizzare, alla cadenza prevista per il tipo di agente estinguente.",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Collaudo del serbatoio",
+          "descrizione": "Prova idraulica del serbatoio o della bombola alle scadenze previste per gli apparecchi in pressione, come per le bombole ad anidride carbonica.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Ricarica dopo l'uso",
+          "descrizione": "Ricaricare o sostituire l'estintore dopo ogni scarica anche parziale, mettendo subito un estintore sostitutivo.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione",
+          "descrizione": "Sostituire l'estintore danneggiato, non più revisionabile o arrivato a fine vita.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.P.R. 151/2011; UNI 9994-1; progetto antincendio; istruzioni del costruttore.",
+      "parole": "estintor; estintore portatil; estintore carrellat; estintore a polver; estintore a co2; estintore a schium; estintore idric"
+    },
+    {
+      "id": "rete-idranti",
+      "nome": "Rete di idranti",
+      "unita": "antincendio",
+      "descrizione": "Rete di tubazioni fisse, sempre in pressione, che porta l'acqua antincendio dall'alimentazione agli idranti, ai naspi e agli altri terminali. Comprende le tubazioni interne ed esterne, le valvole di intercettazione e di non ritorno, i manometri, i drenaggi e i sostegni.",
+      "uso": "La rete resta sempre in pressione e con le valvole di intercettazione aperte e bloccate nella posizione corretta. Le valvole si chiudono solo per lavori, avvisando il responsabile della sicurezza e segnando il fuori servizio sul registro. Nei tratti esposti al gelo va mantenuta la protezione prevista.",
+      "requisiti": [
+        {
+          "nome": "Pressione e portata di progetto",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La rete deve fornire agli idranti più sfavoriti la pressione e la portata di progetto.",
+          "prestazioni": "Rete integra, valvole aperte, alimentazione efficiente; si verifica con prove di portata e pressione.",
+          "livello_minimo": "Valori di pressione e portata non inferiori a quelli di progetto secondo UNI 10779."
+        },
+        {
+          "nome": "Tenuta della rete",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La rete non deve perdere acqua né lasciar calare la pressione a riposo.",
+          "prestazioni": "Giunti e valvole in buono stato, tubazioni protette dalla corrosione e dal gelo.",
+          "livello_minimo": "Nessuna perdita visibile e pressione stabile a riposo."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Perdite d'acqua",
+          "descrizione": "Gocciolamenti o perdite da giunti, valvole o tubazioni."
+        },
+        {
+          "nome": "Valvola di intercettazione chiusa",
+          "descrizione": "Valvola chiusa o parzialmente chiusa che esclude una parte della rete."
+        },
+        {
+          "nome": "Corrosione delle tubazioni",
+          "descrizione": "Ruggine esterna o interna che riduce lo spessore e la sezione utile."
+        },
+        {
+          "nome": "Calo di pressione",
+          "descrizione": "Pressione della rete a riposo inferiore al valore di taratura."
+        },
+        {
+          "nome": "Danni da gelo",
+          "descrizione": "Tubazioni o valvole rotte o deformate dal gelo nei tratti non protetti."
+        },
+        {
+          "nome": "Sostegni allentati",
+          "descrizione": "Staffe e collari allentati o mancanti che lasciano la rete libera di muoversi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza della rete",
+          "descrizione": "Leggere i manometri, guardare che le valvole siano aperte e bloccate e che non ci siano perdite visibili.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta della rete"
+          ],
+          "anomalie": [
+            "Perdite d'acqua",
+            "Valvola di intercettazione chiusa",
+            "Calo di pressione"
+          ]
+        },
+        {
+          "nome": "Controllo periodico della rete",
+          "descrizione": "Controllare posizione e funzionamento delle valvole, tenuta dei giunti, stato delle tubazioni e dei sostegni e protezione dal gelo; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Tenuta della rete",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Perdite d'acqua",
+            "Valvola di intercettazione chiusa",
+            "Corrosione delle tubazioni",
+            "Danni da gelo",
+            "Sostegni allentati"
+          ]
+        },
+        {
+          "nome": "Prova di portata e pressione",
+          "descrizione": "Misurare pressione e portata sui terminali più sfavoriti, con il numero di idranti aperti contemporaneamente previsto dal progetto.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Pressione e portata di progetto"
+          ],
+          "anomalie": [
+            "Calo di pressione"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Riparazione delle perdite",
+          "descrizione": "Sostituire guarnizioni, giunti o tratti di tubazione danneggiati e ripristinare la protezione dalla corrosione.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Manovra delle valvole",
+          "descrizione": "Aprire e chiudere completamente le valvole di intercettazione per evitare che si blocchino, rimettendole poi aperte e bloccate.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Lavaggio della rete",
+          "descrizione": "Scaricare e lavare i tratti con depositi o acqua stagnante, quando le prove mostrano una perdita di portata.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.M. 37/2008; UNI 10779; UNI EN 671-3; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "rete idranti; rete di idranti; rete antincendio; anello antincendio; tubazione antincendio"
+    },
+    {
+      "id": "idranti-naspi",
+      "nome": "Idranti a muro e naspi",
+      "unita": "antincendio",
+      "descrizione": "Terminali della rete installati in una cassetta a parete o a incasso: l'idrante a muro ha una tubazione flessibile appiattibile con lancia, il naspo una tubazione semirigida avvolta su una bobina orientabile. Servono per il primo intervento degli occupanti formati e per le squadre di soccorso.",
+      "uso": "La cassetta resta chiusa, segnalata e con lo spazio davanti libero; il vetro frangibile o la serratura devono permettere l'apertura immediata. Il naspo si usa svolgendo la tubazione e aprendo la valvola e la lancia; l'idrante a muro si usa stendendo tutta la tubazione prima di aprire la valvola. Dopo l'uso la tubazione va asciugata e riavvolta da personale incaricato.",
+      "requisiti": [
+        {
+          "nome": "Integrità della tubazione flessibile",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La tubazione deve resistere alla pressione di esercizio senza rotture né perdite.",
+          "prestazioni": "Tubazione asciutta, ben riposta e lontana da fonti di calore, provata a pressione alle cadenze previste.",
+          "livello_minimo": "Nessuna screpolatura, abrasione o perdita alla pressione di prova della norma tecnica."
+        },
+        {
+          "nome": "Apertura e uso immediati",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il presidio deve poter essere aperto e usato subito, senza attrezzi.",
+          "prestazioni": "Cassetta con vetro frangibile o apertura rapida, lancia collegata, valvola manovrabile a mano.",
+          "livello_minimo": "Apertura e uso possibili in pochi secondi da parte di una persona formata."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Tubazione screpolata o abrasa",
+          "descrizione": "Tubazione flessibile o semirigida invecchiata, tagliata o con perdite."
+        },
+        {
+          "nome": "Lancia mancante o difettosa",
+          "descrizione": "Lancia non collegata, persa o che non regola il getto."
+        },
+        {
+          "nome": "Valvola bloccata o che perde",
+          "descrizione": "Valvola dura da manovrare, grippata o che gocciola."
+        },
+        {
+          "nome": "Cassetta danneggiata",
+          "descrizione": "Sportello rotto, vetro mancante o serratura che non si apre."
+        },
+        {
+          "nome": "Presidio ostruito o non segnalato",
+          "descrizione": "Cassetta coperta da materiali o priva di cartello."
+        },
+        {
+          "nome": "Bobina del naspo bloccata",
+          "descrizione": "Bobina che non ruota o non si orienta e impedisce di svolgere la tubazione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza del presidio",
+          "descrizione": "Guardare che la cassetta sia accessibile, segnalata, chiusa e integra e che dentro ci siano la tubazione e la lancia.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Accessibilità e visibilità",
+            "Apertura e uso immediati"
+          ],
+          "anomalie": [
+            "Cassetta danneggiata",
+            "Presidio ostruito o non segnalato",
+            "Lancia mancante o difettosa"
+          ]
+        },
+        {
+          "nome": "Controllo periodico",
+          "descrizione": "Svolgere la tubazione e controllarla per tutta la lunghezza, aprire l'acqua e verificare getto, pressione al manometro, tenuta della valvola, rotazione della bobina e stato della cassetta; registrare l'esito.",
+          "tipologia": "Prova",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Integrità della tubazione flessibile",
+            "Apertura e uso immediati",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Tubazione screpolata o abrasa",
+            "Lancia mancante o difettosa",
+            "Valvola bloccata o che perde",
+            "Bobina del naspo bloccata"
+          ]
+        },
+        {
+          "nome": "Prova a pressione della tubazione",
+          "descrizione": "Provare la tubazione alla pressione massima di esercizio indicata dalla norma tecnica.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Integrità della tubazione flessibile"
+          ],
+          "anomalie": [
+            "Tubazione screpolata o abrasa"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione della tubazione",
+          "descrizione": "Sostituire la tubazione o i raccordi danneggiati con parti dello stesso tipo e diametro.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Ripristino della cassetta",
+          "descrizione": "Sostituire vetro, sportello o serratura e rimettere il cartello.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Revisione della valvola",
+          "descrizione": "Sostituire guarnizioni o la valvola che perde o non si manovra.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI 10779; UNI EN 671-3; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "idrante a muro; idranti a muro; idrante a parete; idrante uni 45; idrante uni 70; naspo; naspi; cassetta idrante; cassetta naspo"
+    },
+    {
+      "id": "idranti-soprasuolo",
+      "nome": "Idranti soprasuolo e sottosuolo",
+      "unita": "antincendio",
+      "descrizione": "Idranti esterni collegati alla rete antincendio, a colonna fuori terra o interrati in pozzetto, usati soprattutto dai vigili del fuoco. Sono spesso accompagnati da una cassetta con tubazioni flessibili, lance e chiave di manovra.",
+      "uso": "L'idrante deve restare visibile, segnalato e raggiungibile dai mezzi di soccorso: non si parcheggia davanti e non si copre con vegetazione o materiali. Gli attacchi restano chiusi con i loro tappi. La manovra spetta al personale formato e ai vigili del fuoco.",
+      "requisiti": [
+        {
+          "nome": "Erogazione ai mezzi di soccorso",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'idrante deve erogare la portata di progetto agli attacchi delle tubazioni dei soccorritori.",
+          "prestazioni": "Valvola e attacchi efficienti, scarico antigelo funzionante, rete in pressione.",
+          "livello_minimo": "Portata e pressione non inferiori a quelle di progetto."
+        },
+        {
+          "nome": "Raggiungibilità dall'esterno",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "L'idrante deve essere raggiungibile e manovrabile senza ostacoli.",
+          "prestazioni": "Area libera e segnalata, chiave e dotazioni nella cassetta vicina.",
+          "livello_minimo": "Nessun ostacolo fra l'idrante e la viabilità dei mezzi di soccorso."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Idrante urtato o inclinato",
+          "descrizione": "Colonna danneggiata da veicoli o fuori piombo."
+        },
+        {
+          "nome": "Tappi o attacchi danneggiati",
+          "descrizione": "Tappi mancanti, filettature rovinate o guarnizioni rotte."
+        },
+        {
+          "nome": "Scarico antigelo inefficiente",
+          "descrizione": "Acqua che resta nella colonna e può gelare."
+        },
+        {
+          "nome": "Pozzetto allagato o ostruito",
+          "descrizione": "Idrante sottosuolo coperto da detriti o con il chiusino bloccato."
+        },
+        {
+          "nome": "Dotazioni mancanti",
+          "descrizione": "Tubazioni, lance o chiave di manovra mancanti nella cassetta."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza dell'idrante",
+          "descrizione": "Guardare che l'idrante sia visibile, segnalato e libero, integro e con i tappi al loro posto, e che la cassetta delle dotazioni sia completa.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Raggiungibilità dall'esterno"
+          ],
+          "anomalie": [
+            "Idrante urtato o inclinato",
+            "Tappi o attacchi danneggiati",
+            "Dotazioni mancanti",
+            "Pozzetto allagato o ostruito"
+          ]
+        },
+        {
+          "nome": "Controllo periodico con erogazione",
+          "descrizione": "Aprire l'idrante, far scorrere l'acqua, verificare pressione, tenuta e chiusura, controllare lo scarico antigelo e lo stato di attacchi e dotazioni; registrare l'esito.",
+          "tipologia": "Prova",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Erogazione ai mezzi di soccorso",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Scarico antigelo inefficiente",
+            "Tappi o attacchi danneggiati",
+            "Pozzetto allagato o ostruito",
+            "Dotazioni mancanti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino di tappi e guarnizioni",
+          "descrizione": "Sostituire tappi, guarnizioni e raccordi danneggiati.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Riparazione o sostituzione dell'idrante",
+          "descrizione": "Raddrizzare o sostituire la colonna urtata e revisionare la valvola di manovra.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Pulizia del pozzetto",
+          "descrizione": "Togliere detriti e acqua dal pozzetto dell'idrante sottosuolo e liberare il chiusino.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI 10779; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "idrante soprasuol; idranti soprasuol; idrante sottosuol; idranti sottosuol; idrante a colonn; idrante estern"
+    },
+    {
+      "id": "attacco-autopompa",
+      "nome": "Attacco di mandata per autopompa",
+      "unita": "antincendio",
+      "descrizione": "Gruppo di raccordi, valvole di intercettazione, di non ritorno e di sicurezza con cui i vigili del fuoco immettono acqua nella rete antincendio con la loro autopompa. Si trova all'esterno, in posizione raggiungibile dai mezzi di soccorso.",
+      "uso": "L'attacco resta raggiungibile dai mezzi di soccorso, segnalato con il cartello che indica la rete servita e con i tappi chiusi. Non si parcheggia davanti e non si chiude con recinzioni o vegetazione. Solo i vigili del fuoco o il personale incaricato lo usano.",
+      "requisiti": [
+        {
+          "nome": "Immissione di acqua nella rete",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'attacco deve permettere di immettere acqua nella rete senza perdite e senza ritorni verso l'alimentazione.",
+          "prestazioni": "Valvola di non ritorno e valvola di sicurezza efficienti, attacchi integri e compatibili con le dotazioni dei soccorritori.",
+          "livello_minimo": "Attacchi e valvole funzionanti secondo il progetto e UNI 10779."
+        },
+        {
+          "nome": "Identificazione dell'attacco",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "L'attacco deve essere riconoscibile subito e indicare la rete che alimenta.",
+          "prestazioni": "Cartello durevole vicino all'attacco con la scritta della rete servita.",
+          "livello_minimo": "Cartello presente e leggibile da distanza."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Attacco non raggiungibile",
+          "descrizione": "Attacco coperto, chiuso da recinzioni o bloccato da veicoli."
+        },
+        {
+          "nome": "Tappi mancanti o raccordi danneggiati",
+          "descrizione": "Raccordi aperti, sporchi o con filettature rovinate."
+        },
+        {
+          "nome": "Valvola di non ritorno che perde",
+          "descrizione": "Ritorno d'acqua dalla rete attraverso l'attacco."
+        },
+        {
+          "nome": "Cartello mancante",
+          "descrizione": "Attacco non identificato o senza indicazione della rete servita."
+        },
+        {
+          "nome": "Corrosione del gruppo",
+          "descrizione": "Ruggine su corpo, valvole e raccordi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza dell'attacco",
+          "descrizione": "Guardare che l'attacco sia libero, segnalato, integro e con i tappi chiusi.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Identificazione dell'attacco"
+          ],
+          "anomalie": [
+            "Attacco non raggiungibile",
+            "Tappi mancanti o raccordi danneggiati",
+            "Cartello mancante"
+          ]
+        },
+        {
+          "nome": "Controllo periodico dell'attacco",
+          "descrizione": "Manovrare le valvole, controllare tenuta della valvola di non ritorno e funzionamento della valvola di sicurezza, stato dei raccordi e della protezione dalla corrosione; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Immissione di acqua nella rete",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Valvola di non ritorno che perde",
+            "Tappi mancanti o raccordi danneggiati",
+            "Corrosione del gruppo"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione di tappi e guarnizioni",
+          "descrizione": "Sostituire tappi, guarnizioni e raccordi danneggiati.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Revisione delle valvole",
+          "descrizione": "Smontare e revisionare la valvola di non ritorno e la valvola di sicurezza.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Ripristino della verniciatura",
+          "descrizione": "Pulire la ruggine e riverniciare il gruppo con il colore di sicurezza.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI 10779; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "attacco autopomp; attacco di mandata per autopomp; attacco motopomp; gruppo attacco autopomp; attacco vvf"
+    },
+    {
+      "id": "pompaggio-antincendio",
+      "nome": "Gruppo di pompaggio antincendio",
+      "unita": "antincendio",
+      "descrizione": "Insieme di elettropompe, motopompe diesel e pompa di compensazione con i loro quadri di controllo, che alimentano la rete di idranti o sprinkler con pressione e portata di progetto. È installato in un locale dedicato, protetto e raggiungibile dall'esterno.",
+      "uso": "Il gruppo resta sempre in automatico, con i quadri accesi e senza allarmi. Il locale pompe resta pulito, aerato, riscaldato quanto basta a evitare il gelo e libero da materiali estranei. Le pompe non si fermano a mano durante un incendio. Ogni allarme o fuori servizio va segnalato subito al manutentore e annotato nel registro.",
+      "requisiti": [
+        {
+          "nome": "Avviamento automatico",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le pompe devono avviarsi da sole al calo di pressione della rete e restare in marcia fino all'arresto manuale.",
+          "prestazioni": "Pressostati tarati, quadri in automatico, batterie e combustibile della motopompa efficienti; prova di avviamento periodica.",
+          "livello_minimo": "Avviamento automatico a ogni prova, con le pressioni di taratura del progetto."
+        },
+        {
+          "nome": "Prestazioni idrauliche",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le pompe devono fornire la portata e la prevalenza di progetto.",
+          "prestazioni": "Prova con il circuito di prova e il misuratore di portata, confrontando i valori con la curva della pompa.",
+          "livello_minimo": "Portata e pressione non inferiori ai valori di progetto secondo la norma tecnica dell'impianto servito."
+        },
+        {
+          "nome": "Idoneità del locale pompe",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il locale deve proteggere il gruppo dal fuoco, dal gelo e dagli allagamenti.",
+          "prestazioni": "Locale dedicato con temperatura minima mantenuta, ventilazione, illuminazione e accesso protetto.",
+          "livello_minimo": "Caratteristiche del locale pari a quelle di progetto e della UNI 11292."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Mancato avviamento",
+          "descrizione": "Pompa che non parte al calo di pressione per guasti al quadro, al pressostato o alla batteria."
+        },
+        {
+          "nome": "Calo di prestazioni",
+          "descrizione": "Portata o pressione inferiori al progetto per usura della girante o ostruzioni in aspirazione."
+        },
+        {
+          "nome": "Perdite dalle tenute",
+          "descrizione": "Gocciolamento eccessivo dalle tenute meccaniche o dai premistoppa."
+        },
+        {
+          "nome": "Avviamenti frequenti della pompa di compensazione",
+          "descrizione": "Pompa di compensazione che parte spesso per perdite nella rete."
+        },
+        {
+          "nome": "Batterie o combustibile della motopompa insufficienti",
+          "descrizione": "Batterie scariche, gasolio sotto il livello minimo o olio da sostituire."
+        },
+        {
+          "nome": "Allarmi del quadro di controllo",
+          "descrizione": "Segnalazioni di guasto, mancanza di tensione o pompa in manuale."
+        },
+        {
+          "nome": "Locale pompe non idoneo",
+          "descrizione": "Temperatura troppo bassa, allagamento, materiali estranei o accesso bloccato."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza del gruppo",
+          "descrizione": "Controllare che i quadri siano in automatico e senza allarmi, leggere le pressioni, guardare livello del gasolio, perdite e stato del locale.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Avviamento automatico",
+            "Idoneità del locale pompe"
+          ],
+          "anomalie": [
+            "Allarmi del quadro di controllo",
+            "Batterie o combustibile della motopompa insufficienti",
+            "Locale pompe non idoneo",
+            "Avviamenti frequenti della pompa di compensazione"
+          ]
+        },
+        {
+          "nome": "Prova di avviamento automatico",
+          "descrizione": "Simulare il calo di pressione aprendo la valvola di prova e verificare l'avviamento delle pompe, le pressioni di intervento e il funzionamento a regime della motopompa per il tempo previsto.",
+          "tipologia": "Prova",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Avviamento automatico"
+          ],
+          "anomalie": [
+            "Mancato avviamento",
+            "Perdite dalle tenute"
+          ]
+        },
+        {
+          "nome": "Controllo periodico del gruppo",
+          "descrizione": "Controllare quadri, pressostati, batterie, motore diesel, tenute, valvole e strumenti; provare l'avviamento da tutte le cause previste; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Avviamento automatico",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Mancato avviamento",
+            "Perdite dalle tenute",
+            "Batterie o combustibile della motopompa insufficienti",
+            "Allarmi del quadro di controllo"
+          ]
+        },
+        {
+          "nome": "Prova di portata",
+          "descrizione": "Misurare portata e pressione con il circuito di prova e confrontarle con la curva caratteristica.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Prestazioni idrauliche"
+          ],
+          "anomalie": [
+            "Calo di prestazioni"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Manutenzione del motore diesel",
+          "descrizione": "Sostituire olio, filtri e liquido di raffreddamento, controllare cinghie e tubi secondo le istruzioni del costruttore.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione delle batterie di avviamento",
+          "descrizione": "Sostituire le batterie della motopompa alla fine della vita indicata dal costruttore o se non superano la prova.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Revisione delle pompe",
+          "descrizione": "Smontare e revisionare pompe, tenute e cuscinetti quando le prove mostrano un calo di prestazioni.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI EN 12845; UNI 11292; UNI 10779; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "gruppo di pompaggio antincend; gruppo pompe antincend; stazione di pompaggio antincend; elettropompa antincend; motopompa antincend; pompa di compensazion; pompa jockey; locale pompe antincend"
+    },
+    {
+      "id": "riserva-antincendio",
+      "nome": "Riserva idrica antincendio",
+      "unita": "antincendio",
+      "descrizione": "Vasca, serbatoio fuori terra o interrato che conserva l'acqua destinata solo all'impianto antincendio, con il reintegro dall'acquedotto, gli indicatori di livello, le tubazioni di aspirazione e gli sfiati.",
+      "uso": "La riserva resta sempre piena e usata solo per l'antincendio. Il reintegro resta aperto. Gli accessi restano chiusi per evitare l'ingresso di sporco e animali. Dopo un uso, il riempimento va controllato fino al livello pieno.",
+      "requisiti": [
+        {
+          "nome": "Volume di riserva",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La riserva deve contenere il volume d'acqua di progetto per la durata di alimentazione richiesta.",
+          "prestazioni": "Livello mantenuto dal reintegro automatico e controllato con l'indicatore di livello.",
+          "livello_minimo": "Livello non inferiore a quello di progetto."
+        },
+        {
+          "nome": "Tenuta e pulizia della vasca",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La vasca non deve perdere acqua né accumulare depositi che ostruiscono l'aspirazione delle pompe.",
+          "prestazioni": "Pareti impermeabili, chiusure efficienti, pulizia periodica del fondo.",
+          "livello_minimo": "Nessuna perdita e nessun deposito vicino alla bocca di aspirazione."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Livello basso",
+          "descrizione": "Acqua sotto il livello di progetto per reintegro chiuso o guasto o per perdite."
+        },
+        {
+          "nome": "Reintegro guasto",
+          "descrizione": "Valvola a galleggiante bloccata o rotta, che non riempie o fa traboccare."
+        },
+        {
+          "nome": "Depositi e sedimenti",
+          "descrizione": "Fanghi, alghe o corpi estranei sul fondo o vicino all'aspirazione."
+        },
+        {
+          "nome": "Perdite o fessure",
+          "descrizione": "Fessure nelle pareti, perdite dai giunti o dalle tubazioni collegate."
+        },
+        {
+          "nome": "Indicatore di livello guasto",
+          "descrizione": "Indicazione falsa o assente del livello."
+        },
+        {
+          "nome": "Chiusure aperte o danneggiate",
+          "descrizione": "Botole aperte o rotte, sfiati senza rete di protezione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza del livello",
+          "descrizione": "Leggere l'indicatore di livello e controllare che il reintegro funzioni e che le botole siano chiuse.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Volume di riserva"
+          ],
+          "anomalie": [
+            "Livello basso",
+            "Chiusure aperte o danneggiate",
+            "Indicatore di livello guasto"
+          ]
+        },
+        {
+          "nome": "Controllo periodico della riserva",
+          "descrizione": "Controllare reintegro, indicatore di livello, tenuta, sfiati, chiusure e assenza di depositi all'aspirazione; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Volume di riserva",
+            "Tenuta e pulizia della vasca",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Reintegro guasto",
+            "Depositi e sedimenti",
+            "Perdite o fessure",
+            "Indicatore di livello guasto"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia della vasca",
+          "descrizione": "Svuotare, togliere i depositi, controllare le pareti e riempire di nuovo, tenendo l'impianto alimentato in altro modo o segnalando il fuori servizio.",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Riparazione del reintegro",
+          "descrizione": "Sostituire la valvola a galleggiante o i suoi componenti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Ripristino della tenuta",
+          "descrizione": "Sigillare fessure e giunti o rifare il rivestimento impermeabile.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI EN 12845; UNI 11292; progetto dell'impianto.",
+      "parole": "riserva idrica antincend; vasca antincend; serbatoio antincend; vasca di accumulo antincend; riserva antincend"
+    },
+    {
+      "id": "sprinkler",
+      "nome": "Impianto sprinkler",
+      "unita": "antincendio",
+      "descrizione": "Impianto automatico di estinzione ad acqua formato da una rete di tubazioni con erogatori a bulbo o a fusibile, che si aprono da soli con il calore dell'incendio. Comprende le stazioni di controllo con valvola di allarme, i pressostati, il campanello idraulico, le valvole di intercettazione e il circuito di prova.",
+      "uso": "Le valvole della stazione restano aperte e bloccate. Gli erogatori non si verniciano, non si coprono e non si usano per appendere oggetti; i materiali si tengono ad almeno la distanza indicata dal progetto sotto gli erogatori. Le modifiche ai locali, ai controsoffitti o allo stoccaggio vanno valutate con il progettista. La scorta di erogatori di ricambio con la chiave resta vicino alla stazione.",
+      "requisiti": [
+        {
+          "nome": "Intervento automatico",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto deve erogare acqua sull'area dell'incendio e dare l'allarme senza intervento delle persone.",
+          "prestazioni": "Erogatori integri e liberi, stazione di controllo aperta, alimentazione idrica efficiente.",
+          "livello_minimo": "Configurazione, densità di scarica e alimentazione pari a quelle di progetto secondo UNI EN 12845."
+        },
+        {
+          "nome": "Segnalazione dell'allarme",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "L'apertura dell'impianto deve essere segnalata sul posto e a distanza.",
+          "prestazioni": "Campanello idraulico e pressostati di allarme collegati e provati periodicamente.",
+          "livello_minimo": "Allarme a ogni prova della valvola di allarme."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Erogatore danneggiato o verniciato",
+          "descrizione": "Erogatore urtato, verniciato, sporco o corroso, che potrebbe non aprirsi o aprirsi da solo."
+        },
+        {
+          "nome": "Ostacoli sotto gli erogatori",
+          "descrizione": "Materiali accatastati o elementi nuovi che impediscono la distribuzione dell'acqua."
+        },
+        {
+          "nome": "Valvola di stazione chiusa",
+          "descrizione": "Stazione esclusa del tutto o in parte."
+        },
+        {
+          "nome": "Mancato allarme",
+          "descrizione": "Campanello o pressostato che non segnala l'apertura."
+        },
+        {
+          "nome": "Pressione insufficiente",
+          "descrizione": "Pressione a valle o a monte della stazione inferiore al valore di riferimento."
+        },
+        {
+          "nome": "Perdite o corrosione della rete",
+          "descrizione": "Gocciolamenti, ruggine o depositi nelle tubazioni."
+        },
+        {
+          "nome": "Scorta di ricambio mancante",
+          "descrizione": "Erogatori di riserva o chiave non presenti vicino alla stazione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza della stazione",
+          "descrizione": "Leggere i manometri a monte e a valle della valvola di allarme, controllare che le valvole siano aperte e bloccate e che non ci siano perdite.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Intervento automatico"
+          ],
+          "anomalie": [
+            "Valvola di stazione chiusa",
+            "Pressione insufficiente",
+            "Perdite o corrosione della rete"
+          ]
+        },
+        {
+          "nome": "Prova della valvola di allarme",
+          "descrizione": "Aprire la valvola di prova e verificare l'intervento del campanello idraulico e del pressostato di allarme.",
+          "tipologia": "Prova",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Segnalazione dell'allarme"
+          ],
+          "anomalie": [
+            "Mancato allarme"
+          ]
+        },
+        {
+          "nome": "Controllo a vista degli erogatori",
+          "descrizione": "Guardare che gli erogatori siano integri, puliti, non verniciati e senza ostacoli sotto.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Intervento automatico"
+          ],
+          "anomalie": [
+            "Erogatore danneggiato o verniciato",
+            "Ostacoli sotto gli erogatori"
+          ]
+        },
+        {
+          "nome": "Controllo periodico dell'impianto",
+          "descrizione": "Controllare stazioni, valvole, pressostati, allarmi, erogatori campione, tubazioni, sostegni e scorta di ricambio; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Intervento automatico",
+            "Segnalazione dell'allarme",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Valvola di stazione chiusa",
+            "Mancato allarme",
+            "Perdite o corrosione della rete",
+            "Scorta di ricambio mancante",
+            "Erogatore danneggiato o verniciato"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione degli erogatori",
+          "descrizione": "Sostituire gli erogatori danneggiati, verniciati o aperti con altri dello stesso tipo e temperatura.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Revisione della stazione di controllo",
+          "descrizione": "Smontare e revisionare la valvola di allarme, le guarnizioni e il campanello idraulico.",
+          "frequenza": "5 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Verifica degli erogatori campione",
+          "descrizione": "Far provare in laboratorio un campione di erogatori quando raggiungono l'età indicata dalla norma tecnica e sostituirli se non idonei.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI EN 12845; D.M. 37/2008; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "sprinkler; erogatore sprinkler; erogatori sprinkler; stazione di controllo sprinkler; valvola di allarme sprinkler; impianto a pioggia"
+    },
+    {
+      "id": "spegnimento-gas",
+      "nome": "Impianto di spegnimento a gas",
+      "unita": "antincendio",
+      "descrizione": "Impianto fisso che scarica un gas estinguente inerte o chimico in un locale chiuso, come una sala server o un archivio, per spegnere l'incendio senza acqua. Comprende le bombole con le valvole, i collettori, gli ugelli, la centrale di comando con i ritardi e i pulsanti di blocco e di scarica manuale.",
+      "uso": "Il locale protetto resta chiuso: porte e aperture non vanno lasciate aperte, perché il gas deve restare dentro per il tempo previsto. Prima della scarica suonano gli avvisi: chi è dentro deve uscire subito. Dopo una scarica si rientra solo dopo aver ventilato il locale. Le bombole non si spostano e non si manomettono.",
+      "requisiti": [
+        {
+          "nome": "Concentrazione di estinzione",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il gas deve raggiungere e mantenere nel locale la concentrazione di progetto.",
+          "prestazioni": "Quantità di estinguente controllata, ugelli liberi, locale a tenuta verificata con prova di tenuta.",
+          "livello_minimo": "Quantità di estinguente e tenuta del locale pari a quelle di progetto secondo la norma tecnica applicabile."
+        },
+        {
+          "nome": "Sicurezza delle persone nel locale",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Chi si trova nel locale deve essere avvisato e poter uscire prima della scarica.",
+          "prestazioni": "Allarmi ottici e acustici, ritardo di scarica, cartelli, pulsante di blocco funzionanti.",
+          "livello_minimo": "Avvisi e ritardo funzionanti a ogni prova."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Calo di pressione o di peso delle bombole",
+          "descrizione": "Perdita di estinguente che riduce la quantità disponibile."
+        },
+        {
+          "nome": "Ugelli ostruiti o spostati",
+          "descrizione": "Ugelli coperti, sporchi o spostati da lavori nel locale."
+        },
+        {
+          "nome": "Perdita di tenuta del locale",
+          "descrizione": "Aperture nuove, passaggi non sigillati o serrande che non chiudono."
+        },
+        {
+          "nome": "Guasto della centrale di comando",
+          "descrizione": "Centrale in guasto, in esclusione o con batterie esaurite."
+        },
+        {
+          "nome": "Avvisi di scarica non funzionanti",
+          "descrizione": "Pannelli o avvisatori che non segnalano l'imminente scarica."
+        },
+        {
+          "nome": "Bombole o collettori non fissati",
+          "descrizione": "Staffe allentate o tubazioni non ancorate."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza dell'impianto",
+          "descrizione": "Controllare che la centrale non segnali guasti o esclusioni, che i manometri delle bombole siano nel campo corretto e che porte e aperture del locale siano chiuse.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Sicurezza delle persone nel locale"
+          ],
+          "anomalie": [
+            "Guasto della centrale di comando",
+            "Calo di pressione o di peso delle bombole",
+            "Perdita di tenuta del locale"
+          ]
+        },
+        {
+          "nome": "Controllo periodico dell'impianto",
+          "descrizione": "Controllare pressione o peso delle bombole, fissaggi, collettori, ugelli, centrale, ritardi, avvisi, blocchi e comandi manuali, senza scarica; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Concentrazione di estinzione",
+            "Sicurezza delle persone nel locale",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Calo di pressione o di peso delle bombole",
+            "Ugelli ostruiti o spostati",
+            "Guasto della centrale di comando",
+            "Avvisi di scarica non funzionanti",
+            "Bombole o collettori non fissati"
+          ]
+        },
+        {
+          "nome": "Prova di tenuta del locale",
+          "descrizione": "Verificare con prova strumentale che il locale trattenga il gas per il tempo di progetto, in particolare dopo lavori.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Concentrazione di estinzione"
+          ],
+          "anomalie": [
+            "Perdita di tenuta del locale"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ricarica delle bombole",
+          "descrizione": "Ricaricare o sostituire le bombole con perdite di estinguente oltre il limite o dopo una scarica.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Collaudo delle bombole",
+          "descrizione": "Sottoporre le bombole alla prova periodica prevista per gli apparecchi in pressione.",
+          "frequenza": "10 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Sigillatura del locale",
+          "descrizione": "Chiudere le aperture e sigillare i passaggi che riducono la tenuta.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI EN 15004; Reg. UE 2024/573 per i gas fluorurati; D.M. 37/2008; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "spegnimento a gas; estinzione a gas; impianto a gas inerte; gas estinguent; bombole di estinguent; ugello di scarica"
+    },
+    {
+      "id": "spegnimento-aerosol",
+      "nome": "Impianto di spegnimento ad aerosol",
+      "unita": "antincendio",
+      "descrizione": "Impianto con generatori che, attivati da un comando elettrico o termico, producono un aerosol di particelle solide finissime che interrompe la combustione. Si usa in locali tecnici chiusi e in quadri o cabine. Comprende i generatori, la centrale di attivazione e gli avvisi.",
+      "uso": "Il locale protetto resta chiuso e non si cambia la disposizione dei generatori. Prima dell'attivazione suonano gli avvisi e chi è dentro deve uscire. Dopo un'attivazione si rientra solo dopo aver ventilato e si fa pulire il locale dalle polveri.",
+      "requisiti": [
+        {
+          "nome": "Attivazione affidabile dei generatori",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I generatori devono attivarsi al comando e scaricare la quantità di aerosol di progetto.",
+          "prestazioni": "Generatori entro la data di scadenza, collegamenti di attivazione integri, centrale efficiente.",
+          "livello_minimo": "Numero, tipo e scadenza dei generatori conformi al progetto."
+        },
+        {
+          "nome": "Distanze di sicurezza",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Lo scarico caldo dei generatori non deve colpire persone o materiali combustibili.",
+          "prestazioni": "Distanze dal getto rispettate e verificate dopo ogni modifica del locale.",
+          "livello_minimo": "Distanze minime delle istruzioni del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Generatore scaduto",
+          "descrizione": "Generatore oltre la vita utile indicata dal costruttore."
+        },
+        {
+          "nome": "Collegamento di attivazione interrotto",
+          "descrizione": "Linea o connettore di attivazione danneggiati."
+        },
+        {
+          "nome": "Generatore spostato o urtato",
+          "descrizione": "Generatore non più fissato o orientato male."
+        },
+        {
+          "nome": "Materiali vicino allo scarico",
+          "descrizione": "Oggetti combustibili nella zona di uscita dell'aerosol."
+        },
+        {
+          "nome": "Guasto della centrale di attivazione",
+          "descrizione": "Centrale in guasto o in esclusione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza dell'impianto",
+          "descrizione": "Guardare che i generatori siano al loro posto, che la centrale non segnali guasti e che non ci siano materiali vicino agli scarichi.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Distanze di sicurezza"
+          ],
+          "anomalie": [
+            "Generatore spostato o urtato",
+            "Materiali vicino allo scarico",
+            "Guasto della centrale di attivazione"
+          ]
+        },
+        {
+          "nome": "Controllo periodico dell'impianto",
+          "descrizione": "Controllare generatori, scadenze, fissaggi, circuiti di attivazione con strumento, centrale e avvisi; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Attivazione affidabile dei generatori",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Generatore scaduto",
+            "Collegamento di attivazione interrotto",
+            "Generatore spostato o urtato",
+            "Guasto della centrale di attivazione"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei generatori",
+          "descrizione": "Sostituire i generatori scaduti o attivati con altri dello stesso tipo e capacità.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Ripristino dei collegamenti",
+          "descrizione": "Riparare linee e connettori di attivazione danneggiati.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); norme tecniche applicabili agli impianti ad aerosol; D.M. 37/2008; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "aerosol estinguent; spegnimento ad aerosol; generatore di aerosol; generatori di aerosol"
+    },
+    {
+      "id": "evacuatori-fumo",
+      "nome": "Evacuatori di fumo e calore",
+      "unita": "antincendio",
+      "descrizione": "Aperture in copertura o in facciata, naturali o con ventilatori, che in caso d'incendio si aprono per far uscire fumo e calore, tenendo libere dal fumo le vie d'esodo e limitando la temperatura. Comprendono gli evacuatori, i dispositivi di apertura a fusibile, pneumatici o elettrici, le aperture di afflusso dell'aria e i quadri di comando.",
+      "uso": "Gli evacuatori restano chiusi e pronti ad aprirsi; non si bloccano e non si usano per la ventilazione ordinaria se il progetto non lo prevede. Le aperture di afflusso dell'aria non vanno ostruite. I comandi manuali restano raggiungibili e segnalati.",
+      "requisiti": [
+        {
+          "nome": "Apertura in caso d'incendio",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli evacuatori devono aprirsi completamente da soli o con il comando manuale.",
+          "prestazioni": "Dispositivi di apertura efficienti, bombole o alimentazioni cariche, cerniere libere; prova di apertura periodica.",
+          "livello_minimo": "Apertura completa di tutti gli evacuatori a ogni prova, secondo UNI 9494."
+        },
+        {
+          "nome": "Tenuta all'acqua da chiusi",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Da chiusi gli evacuatori non devono far entrare acqua né aria.",
+          "prestazioni": "Guarnizioni e telai in buono stato, raccordi con la copertura sigillati.",
+          "livello_minimo": "Nessuna infiltrazione."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Mancata apertura",
+          "descrizione": "Evacuatore che non si apre per meccanismi bloccati, bombola scarica o guasto elettrico."
+        },
+        {
+          "nome": "Fusibile termico o bombola esauriti",
+          "descrizione": "Elemento termico rotto o bombola di CO2 scarica o scaduta."
+        },
+        {
+          "nome": "Infiltrazioni d'acqua",
+          "descrizione": "Guarnizioni rovinate o raccordi con la copertura danneggiati."
+        },
+        {
+          "nome": "Aperture di afflusso ostruite",
+          "descrizione": "Porte o griglie di ingresso dell'aria chiuse o bloccate."
+        },
+        {
+          "nome": "Comando manuale non raggiungibile",
+          "descrizione": "Pulsante o leva coperti o senza cartello."
+        },
+        {
+          "nome": "Elementi trasparenti rotti",
+          "descrizione": "Cupole o lastre rotte o opacizzate."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza degli evacuatori",
+          "descrizione": "Guardare che gli evacuatori siano chiusi e integri, che i comandi manuali siano raggiungibili e segnalati e che le aperture di afflusso siano libere.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Apertura in caso d'incendio"
+          ],
+          "anomalie": [
+            "Comando manuale non raggiungibile",
+            "Aperture di afflusso ostruite",
+            "Elementi trasparenti rotti"
+          ]
+        },
+        {
+          "nome": "Controllo periodico con prova di apertura",
+          "descrizione": "Azionare l'apertura dai comandi previsti e verificare l'apertura completa e la richiusura; controllare elementi termici, bombole, alimentazioni, guarnizioni e quadri; registrare l'esito.",
+          "tipologia": "Prova",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Apertura in caso d'incendio",
+            "Tenuta all'acqua da chiusi",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Mancata apertura",
+            "Fusibile termico o bombola esauriti",
+            "Infiltrazioni d'acqua"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione di fusibili e bombole",
+          "descrizione": "Sostituire elementi termici e bombole esauriti o scaduti.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Lubrificazione dei meccanismi",
+          "descrizione": "Pulire e lubrificare cerniere, pistoni e leverismi.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione delle guarnizioni",
+          "descrizione": "Rifare guarnizioni e sigillature che lasciano passare acqua.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Lattoniere"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI 9494; progetto dell'impianto; istruzioni del costruttore.",
+      "parole": "evacuatore di fum; evacuatori di fum; efc; smaltimento fumi; evacuazione fumo e calor; sefc"
+    },
+    {
+      "id": "serrande-tagliafuoco",
+      "nome": "Serrande tagliafuoco",
+      "unita": "antincendio",
+      "descrizione": "Serrande installate nelle canalizzazioni dell'aria dove attraversano pareti e solai resistenti al fuoco. In caso d'incendio si chiudono, con un fusibile termico o un comando elettrico, e ripristinano la compartimentazione. Comprendono il meccanismo di chiusura, i contatti di posizione e lo sportello d'ispezione.",
+      "uso": "Le serrande devono restare raggiungibili dallo sportello d'ispezione e non si bloccano aperte. Lavori sulle canalizzazioni o sulle pareti vicine vanno fatti senza danneggiare la serranda e la sua sigillatura. Dopo un intervento la serranda va riarmata da personale incaricato.",
+      "requisiti": [
+        {
+          "nome": "Chiusura in caso d'incendio",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La serranda deve chiudersi completamente al comando o al raggiungimento della temperatura di intervento.",
+          "prestazioni": "Meccanismo libero, fusibile integro, comando elettrico efficiente; prova di chiusura periodica.",
+          "livello_minimo": "Chiusura completa a ogni prova, con classe di resistenza al fuoco pari a quella di progetto."
+        },
+        {
+          "nome": "Segnalazione di posizione",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "La posizione aperta o chiusa della serranda deve essere riconoscibile anche a distanza dove previsto.",
+          "prestazioni": "Contatti di fine corsa collegati alla centrale o al sistema di gestione dell'edificio.",
+          "livello_minimo": "Corrispondenza fra posizione reale e posizione segnalata."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Mancata chiusura",
+          "descrizione": "Pala bloccata da sporco, deformazioni o meccanismo grippato."
+        },
+        {
+          "nome": "Fusibile termico rotto o mancante",
+          "descrizione": "Elemento termico che ha già agito o è stato tolto."
+        },
+        {
+          "nome": "Segnalazione di posizione errata",
+          "descrizione": "Contatti di fine corsa guasti o scollegati."
+        },
+        {
+          "nome": "Sigillatura perimetrale danneggiata",
+          "descrizione": "Fessure fra serranda e parete che lasciano passare fumo e fiamme."
+        },
+        {
+          "nome": "Sportello d'ispezione non raggiungibile",
+          "descrizione": "Accesso coperto da controsoffitti o impianti installati dopo."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo periodico con prova di chiusura",
+          "descrizione": "Azionare la chiusura con il comando manuale o elettrico, verificare la chiusura completa, la segnalazione di posizione e il riarmo; controllare fusibile, pala, guarnizioni e sigillatura perimetrale; registrare l'esito.",
+          "tipologia": "Prova",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Chiusura in caso d'incendio",
+            "Segnalazione di posizione",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Mancata chiusura",
+            "Fusibile termico rotto o mancante",
+            "Segnalazione di posizione errata",
+            "Sigillatura perimetrale danneggiata"
+          ]
+        },
+        {
+          "nome": "Controllo dell'accessibilità",
+          "descrizione": "Guardare che gli sportelli d'ispezione delle serrande siano raggiungibili e segnalati.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Accessibilità e visibilità"
+          ],
+          "anomalie": [
+            "Sportello d'ispezione non raggiungibile"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e lubrificazione",
+          "descrizione": "Pulire la pala e il meccanismo e lubrificare secondo le istruzioni del costruttore.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione del fusibile o dell'attuatore",
+          "descrizione": "Sostituire l'elemento termico o l'attuatore elettrico guasto con parti originali.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        },
+        {
+          "nome": "Ripristino della sigillatura",
+          "descrizione": "Rifare la sigillatura perimetrale con un sistema certificato per la classe di progetto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.P.R. 151/2011; progetto antincendio; istruzioni del costruttore e certificazione del prodotto.",
+      "parole": "serranda tagliafuoc; serrande tagliafuoc; serranda antincendi; serrande antincendi; serranda rei"
+    },
+    {
+      "id": "porte-tagliafuoco",
+      "nome": "Porte tagliafuoco",
+      "unita": "antincendio",
+      "descrizione": "Porte a battente resistenti al fuoco e al fumo che chiudono i varchi delle pareti di compartimentazione e dei filtri a prova di fumo. Comprendono anta, telaio, cerniere, guarnizioni termoespandenti e per il fumo, chiudiporta, selettore di chiusura per le porte a due ante, serratura e targa di identificazione.",
+      "uso": "La porta deve restare chiusa, oppure tenuta aperta solo con fermi elettromagnetici che la rilasciano in caso d'allarme. Non si blocca aperta con cunei, ganci o oggetti. Non si forano né si modificano anta e telaio e non si tolgono targhe e guarnizioni. Se la porta non si richiude da sola, va segnalato subito.",
+      "requisiti": [
+        {
+          "nome": "Resistenza al fuoco e tenuta al fumo",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La porta chiusa deve mantenere la classe di resistenza al fuoco e di tenuta al fumo dichiarata.",
+          "prestazioni": "Anta, telaio e guarnizioni integri e originali, nessuna modifica non prevista dal costruttore.",
+          "livello_minimo": "Classe indicata sulla targa e nella certificazione del prodotto, pari a quella di progetto."
+        },
+        {
+          "nome": "Autochiusura",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La porta deve richiudersi da sola completamente da qualsiasi apertura, con le ante nell'ordine giusto.",
+          "prestazioni": "Chiudiporta e selettore di chiusura regolati, cerniere libere, fermi elettromagnetici che rilasciano.",
+          "livello_minimo": "Chiusura completa con scatto della serratura da qualsiasi angolo di apertura."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Mancata autochiusura",
+          "descrizione": "Porta che resta socchiusa per chiudiporta scarico, selettore guasto o anta che sfrega."
+        },
+        {
+          "nome": "Porta bloccata aperta",
+          "descrizione": "Cunei, ganci o oggetti che impediscono la chiusura."
+        },
+        {
+          "nome": "Guarnizioni danneggiate o mancanti",
+          "descrizione": "Guarnizioni termoespandenti o per il fumo staccate, rovinate o verniciate."
+        },
+        {
+          "nome": "Anta o telaio danneggiati",
+          "descrizione": "Ammaccature, fori, deformazioni o telaio staccato dalla muratura."
+        },
+        {
+          "nome": "Targa di identificazione mancante",
+          "descrizione": "Targa tolta o illeggibile: non si può dimostrare la classe della porta."
+        },
+        {
+          "nome": "Fermo elettromagnetico che non rilascia",
+          "descrizione": "Porta tenuta aperta che non si sgancia all'allarme o alla prova."
+        },
+        {
+          "nome": "Cerniere o serratura difettose",
+          "descrizione": "Cerniere allentate, serratura che non scatta o maniglia rotta."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza della porta",
+          "descrizione": "Guardare che la porta sia chiusa o tenuta aperta solo dal fermo previsto, che si richiuda da sola, che non sia bloccata e che anta e guarnizioni siano integre.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Autochiusura"
+          ],
+          "anomalie": [
+            "Mancata autochiusura",
+            "Porta bloccata aperta",
+            "Anta o telaio danneggiati"
+          ]
+        },
+        {
+          "nome": "Controllo periodico della porta",
+          "descrizione": "Controllare anta, telaio, fissaggi, cerniere, guarnizioni, targa, chiudiporta, selettore, serratura e fermi elettromagnetici; provare la chiusura da diverse aperture; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Resistenza al fuoco e tenuta al fumo",
+            "Autochiusura",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Mancata autochiusura",
+            "Guarnizioni danneggiate o mancanti",
+            "Anta o telaio danneggiati",
+            "Targa di identificazione mancante",
+            "Fermo elettromagnetico che non rilascia",
+            "Cerniere o serratura difettose"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Regolazione del chiudiporta e del selettore",
+          "descrizione": "Regolare velocità e forza di chiusura e la sequenza delle ante.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione di guarnizioni e accessori",
+          "descrizione": "Sostituire guarnizioni, cerniere, serratura e chiudiporta solo con ricambi ammessi dal costruttore.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Lubrificazione",
+          "descrizione": "Lubrificare cerniere, serratura e selettore.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.P.R. 151/2011; UNI 11473; progetto antincendio; certificazione e istruzioni del costruttore.",
+      "parole": "porta tagliafuoc; porte tagliafuoc; porta rei; porte rei; porta resistente al fuoc; porta ei; porta a tenuta di fum"
+    },
+    {
+      "id": "uscite-antipanico",
+      "nome": "Porte delle uscite di sicurezza con maniglioni antipanico",
+      "unita": "antincendio",
+      "descrizione": "Porte poste lungo le vie d'esodo e sulle uscite verso l'esterno, con dispositivi di apertura a barra orizzontale o a maniglia che si aprono con una spinta nel verso dell'esodo, anche senza conoscere il dispositivo. Possono essere anche tagliafuoco e avere contatti di allarme.",
+      "uso": "La porta deve potersi aprire sempre dall'interno con una semplice spinta sul maniglione, anche quando l'edificio è chiuso. Non si chiude con lucchetti, catene o chiavistelli aggiunti e lo spazio davanti e dietro la porta resta libero. Dall'esterno la porta si può tenere chiusa senza impedire l'apertura dall'interno.",
+      "requisiti": [
+        {
+          "nome": "Apertura immediata nel verso dell'esodo",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La porta deve aprirsi con una sola azione sul dispositivo, con una forza contenuta.",
+          "prestazioni": "Dispositivo antipanico regolato, scrocchi e aste liberi, anta senza attriti; prova di apertura periodica.",
+          "livello_minimo": "Apertura con una sola spinta e forza entro i limiti della norma del dispositivo (UNI EN 1125 o UNI EN 179)."
+        },
+        {
+          "nome": "Percorso libero",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il passaggio deve essere sempre libero su entrambi i lati.",
+          "prestazioni": "Nessun materiale appoggiato, segnaletica dell'uscita al suo posto.",
+          "livello_minimo": "Larghezza utile pari a quella di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Maniglione bloccato o duro",
+          "descrizione": "Dispositivo che non si aziona o richiede una forza eccessiva."
+        },
+        {
+          "nome": "Chiusure aggiuntive",
+          "descrizione": "Lucchetti, catene o chiavistelli che impediscono l'apertura."
+        },
+        {
+          "nome": "Scrocchi o aste che non rientrano",
+          "descrizione": "Aste verticali piegate o scrocchi che restano impegnati."
+        },
+        {
+          "nome": "Uscita ostruita",
+          "descrizione": "Materiali davanti o dietro la porta."
+        },
+        {
+          "nome": "Porta che non si richiude",
+          "descrizione": "Anta che resta aperta e lascia l'edificio non protetto o accessibile dall'esterno."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Prova di apertura",
+          "descrizione": "Aprire la porta con il maniglione e guardare che si apra subito, che non ci siano chiusure aggiunte, che il passaggio sia libero e che la porta si richiuda.",
+          "tipologia": "Prova",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Apertura immediata nel verso dell'esodo",
+            "Percorso libero"
+          ],
+          "anomalie": [
+            "Maniglione bloccato o duro",
+            "Chiusure aggiuntive",
+            "Uscita ostruita",
+            "Porta che non si richiude"
+          ]
+        },
+        {
+          "nome": "Controllo periodico del dispositivo",
+          "descrizione": "Controllare fissaggi, aste, scrocchi, punti di chiusura e forza di apertura; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Apertura immediata nel verso dell'esodo",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Maniglione bloccato o duro",
+            "Scrocchi o aste che non rientrano",
+            "Porta che non si richiude"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Regolazione e lubrificazione",
+          "descrizione": "Regolare aste e scrocchi, serrare i fissaggi e lubrificare le parti mobili.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione del dispositivo",
+          "descrizione": "Sostituire il dispositivo danneggiato con uno certificato dello stesso tipo, compatibile con la porta.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.M. 03/08/2015 e regole tecniche di prevenzione incendi applicabili; D.Lgs. 81/2008; UNI EN 1125; UNI EN 179; istruzioni del costruttore.",
+      "parole": "maniglione antipanic; maniglioni antipanic; maniglia antipanic; dispositivo antipanic; porta antipanic; porta di emergenz"
+    },
+    {
+      "id": "serramenti-rei",
+      "nome": "Chiusure e serramenti resistenti al fuoco",
+      "unita": "antincendio",
+      "descrizione": "Chiusure diverse dalle porte a battente che separano i compartimenti: portoni scorrevoli o a libro tagliafuoco, serrande avvolgibili resistenti al fuoco, vetrate fisse e finestre resistenti al fuoco, sportelli d'ispezione di cavedi. Comprendono i dispositivi di chiusura automatica e di sgancio.",
+      "uso": "Le chiusure restano chiuse o tenute aperte solo dai dispositivi previsti, che le rilasciano in caso d'allarme. La zona di scorrimento o di chiusura resta libera da materiali. Non si forano né si modificano gli elementi e non si sostituiscono i vetri con vetri comuni.",
+      "requisiti": [
+        {
+          "nome": "Compartimentazione",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La chiusura deve mantenere la classe di resistenza al fuoco di progetto.",
+          "prestazioni": "Elementi originali e integri, vetri resistenti al fuoco, guarnizioni al loro posto.",
+          "livello_minimo": "Classe indicata nella certificazione del prodotto, pari a quella di progetto."
+        },
+        {
+          "nome": "Chiusura automatica",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La chiusura mobile deve chiudersi da sola in caso d'incendio.",
+          "prestazioni": "Contrappesi, molle o motori e dispositivi di sgancio efficienti; prova di chiusura periodica.",
+          "livello_minimo": "Chiusura completa a ogni prova."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Mancata chiusura",
+          "descrizione": "Portone o serranda che si ferma per ostacoli, guide sporche o sgancio guasto."
+        },
+        {
+          "nome": "Zona di chiusura ingombra",
+          "descrizione": "Materiali o merci nella zona di scorrimento."
+        },
+        {
+          "nome": "Vetri incrinati o sostituiti",
+          "descrizione": "Vetri rotti o sostituiti con vetri non resistenti al fuoco."
+        },
+        {
+          "nome": "Guarnizioni danneggiate",
+          "descrizione": "Guarnizioni termoespandenti staccate o rovinate."
+        },
+        {
+          "nome": "Danni agli elementi",
+          "descrizione": "Pannelli ammaccati, guide deformate o telai staccati."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza delle chiusure",
+          "descrizione": "Guardare che la zona di chiusura sia libera e che gli elementi e i vetri siano integri.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Compartimentazione"
+          ],
+          "anomalie": [
+            "Zona di chiusura ingombra",
+            "Vetri incrinati o sostituiti",
+            "Danni agli elementi"
+          ]
+        },
+        {
+          "nome": "Controllo periodico con prova di chiusura",
+          "descrizione": "Azionare lo sgancio e verificare la chiusura completa; controllare guide, contrappesi, freni, guarnizioni, vetri e fissaggi; registrare l'esito.",
+          "tipologia": "Prova",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Compartimentazione",
+            "Chiusura automatica",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Mancata chiusura",
+            "Guarnizioni danneggiate",
+            "Danni agli elementi",
+            "Vetri incrinati o sostituiti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e lubrificazione di guide e meccanismi",
+          "descrizione": "Pulire le guide e lubrificare carrelli, pulegge e meccanismi.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione di vetri e guarnizioni",
+          "descrizione": "Sostituire vetri e guarnizioni con prodotti della stessa classe ammessi dal costruttore.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Riparazione dei dispositivi di sgancio",
+          "descrizione": "Riparare o sostituire sganci, motori e freni guasti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore di impianti antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.P.R. 151/2011; progetto antincendio; certificazione e istruzioni del costruttore.",
+      "parole": "portone tagliafuoc; portone scorrevole tagliafuoc; serranda avvolgibile tagliafuoc; vetrata resistente al fuoc; vetrata tagliafuoc; finestra tagliafuoc; portone rei; vetrata rei"
+    },
+    {
+      "id": "protettivi-antincendio",
+      "nome": "Protettivi antincendio delle strutture",
+      "unita": "antincendio",
+      "descrizione": "Rivestimenti che aumentano la resistenza al fuoco di strutture e partizioni: vernici intumescenti su acciaio o legno, intonaci e malte protettive, lastre e pannelli in materiale incombustibile. Proteggono gli elementi portanti dal calore per il tempo richiesto dal progetto.",
+      "uso": "I protettivi non si rimuovono, non si forano e non si ricoprono con pitture qualsiasi. Ogni lavoro che li danneggia, come il passaggio di nuovi impianti, va seguito dal ripristino con lo stesso prodotto. Le zone protette vanno indicate negli elaborati del fascicolo dell'opera.",
+      "requisiti": [
+        {
+          "nome": "Resistenza al fuoco degli elementi protetti",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli elementi protetti devono mantenere la classe di resistenza al fuoco di progetto.",
+          "prestazioni": "Protettivo continuo, aderente, dello spessore indicato nella certificazione del prodotto.",
+          "livello_minimo": "Spessore e continuità pari a quelli della certificazione e del progetto."
+        },
+        {
+          "nome": "Durata del rivestimento",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il protettivo deve conservare aderenza e spessore nell'ambiente in cui si trova.",
+          "prestazioni": "Strato di finitura protettivo dove richiesto, protezione dall'umidità e dagli urti.",
+          "livello_minimo": "Nessun distacco né sfogliamento."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Distacchi e sfogliamenti",
+          "descrizione": "Parti di vernice, intonaco o lastre staccate dal supporto."
+        },
+        {
+          "nome": "Danni da urti o lavori",
+          "descrizione": "Rotture, fori o asportazioni dovute a urti o a nuovi impianti."
+        },
+        {
+          "nome": "Spessore insufficiente",
+          "descrizione": "Spessore inferiore a quello certificato, anche dopo ripristini fatti male."
+        },
+        {
+          "nome": "Umidità e corrosione sotto il rivestimento",
+          "descrizione": "Infiltrazioni che rovinano il protettivo e il supporto."
+        },
+        {
+          "nome": "Finitura non compatibile",
+          "descrizione": "Pitture applicate sopra che possono ridurre l'efficacia del protettivo."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei protettivi",
+          "descrizione": "Guardare le superfici protette accessibili e segnalare distacchi, rotture, macchie di umidità o lavori che le hanno danneggiate.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Durata del rivestimento"
+          ],
+          "anomalie": [
+            "Distacchi e sfogliamenti",
+            "Danni da urti o lavori",
+            "Umidità e corrosione sotto il rivestimento"
+          ]
+        },
+        {
+          "nome": "Controllo periodico dei protettivi",
+          "descrizione": "Controllare continuità, aderenza e spessore a campione con strumento, compatibilità delle finiture e ripristini eseguiti; registrare l'esito.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Resistenza al fuoco degli elementi protetti",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Spessore insufficiente",
+            "Finitura non compatibile",
+            "Distacchi e sfogliamenti",
+            "Umidità e corrosione sotto il rivestimento"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino locale del protettivo",
+          "descrizione": "Pulire il supporto e riapplicare lo stesso prodotto fino allo spessore certificato, con dichiarazione del posatore.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Applicatore di protettivi antincendio"
+        },
+        {
+          "nome": "Rifacimento della finitura",
+          "descrizione": "Rifare lo strato di finitura con un prodotto compatibile indicato dal costruttore del protettivo.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.M. 16/02/2007 (classificazione di resistenza al fuoco); D.P.R. 151/2011; progetto antincendio; certificazione e istruzioni del costruttore.",
+      "parole": "vernice intumescent; vernici intumescent; pittura intumescent; intonaco antincendi; intonaco protettivo antincendi; lastra antincendi; lastre antincendi; protettivo antincendi; protezione passiva antincendi"
+    },
+    {
+      "id": "segnaletica-antincendio",
+      "nome": "Segnaletica di sicurezza non luminosa",
+      "unita": "antincendio",
+      "descrizione": "Cartelli di sicurezza non alimentati che indicano presidi antincendio, vie d'esodo, divieti, avvertimenti e obblighi, comprese le planimetrie di emergenza e i cartelli fotoluminescenti. Aiutano a trovare i presidi e le uscite e a comportarsi in modo corretto.",
+      "uso": "I cartelli non si spostano, non si coprono e non si tolgono. Se un presidio cambia posto, va spostato anche il suo cartello. Le planimetrie di emergenza vanno aggiornate dopo ogni modifica dei locali.",
+      "requisiti": [
+        {
+          "nome": "Visibilità e leggibilità",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "I cartelli devono essere visibili e comprensibili dalla distanza a cui servono.",
+          "prestazioni": "Cartelli con simboli e colori normalizzati, dimensioni adatte alla distanza, posizioni libere.",
+          "livello_minimo": "Simboli conformi al D.Lgs. 81/2008 e alla UNI EN ISO 7010."
+        },
+        {
+          "nome": "Corrispondenza allo stato dei luoghi",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Cartelli e planimetrie devono corrispondere ai presidi e ai percorsi reali.",
+          "prestazioni": "Aggiornamento dopo ogni modifica dei locali, dei presidi o delle vie d'esodo.",
+          "livello_minimo": "Nessuna differenza fra segnaletica e stato dei luoghi."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Cartello mancante",
+          "descrizione": "Cartello tolto, caduto o mai installato."
+        },
+        {
+          "nome": "Cartello scolorito o illeggibile",
+          "descrizione": "Colori sbiaditi, superficie sporca o fotoluminescenza esaurita."
+        },
+        {
+          "nome": "Cartello coperto",
+          "descrizione": "Cartello nascosto da arredi, materiali o porte aperte."
+        },
+        {
+          "nome": "Indicazioni sbagliate",
+          "descrizione": "Cartelli o planimetrie che indicano presidi o percorsi non più esistenti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza della segnaletica",
+          "descrizione": "Percorrere i locali e guardare che i cartelli ci siano, siano visibili, puliti e leggibili.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Visibilità e leggibilità"
+          ],
+          "anomalie": [
+            "Cartello mancante",
+            "Cartello scolorito o illeggibile",
+            "Cartello coperto"
+          ]
+        },
+        {
+          "nome": "Controllo della corrispondenza",
+          "descrizione": "Confrontare cartelli e planimetrie di emergenza con lo stato dei luoghi, le posizioni dei presidi e le vie d'esodo; registrare l'esito.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Corrispondenza allo stato dei luoghi",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Indicazioni sbagliate",
+            "Cartello mancante"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei cartelli",
+          "descrizione": "Pulire i cartelli con prodotti che non rovinano colori e pellicole.",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione dei cartelli",
+          "descrizione": "Sostituire i cartelli rovinati o mancanti e aggiornare le planimetrie di emergenza.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.Lgs. 81/2008, Titolo V e allegati; D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); UNI EN ISO 7010; piano di emergenza.",
+      "parole": "cartello antincendi; cartelli antincendi; cartellonistica di sicurezz; cartello di sicurezz; cartelli di sicurezz; planimetria di emergenz; planimetrie di emergenz; cartello fotoluminescent"
+    },
+    {
+      "id": "dotazioni-primo-intervento",
+      "nome": "Cassette e dotazioni di primo intervento antincendio",
+      "unita": "antincendio",
+      "descrizione": "Dotazioni conservate in cassette, armadi o nicchie per il primo intervento e per la squadra di emergenza: coperte antifiamma, secchi di sabbia, attrezzi da taglio e di forzatura, torce, dispositivi di protezione individuale e maschere. Non comprendono estintori e idranti, che hanno schede proprie.",
+      "uso": "Le dotazioni restano nel loro contenitore, nel posto segnalato, con il contenitore chiuso ma apribile senza chiavi o con la chiave a portata di mano. Dopo ogni uso le dotazioni vanno rimesse al loro posto o reintegrate.",
+      "requisiti": [
+        {
+          "nome": "Completezza delle dotazioni",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il contenitore deve avere tutte le dotazioni previste dal piano di emergenza, in buono stato.",
+          "prestazioni": "Elenco del contenuto affisso nel contenitore e controllo periodico.",
+          "livello_minimo": "Contenuto corrispondente all'elenco e alle scadenze dei singoli dispositivi."
+        },
+        {
+          "nome": "Efficienza dei dispositivi di protezione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I dispositivi di protezione individuale devono proteggere chi li usa.",
+          "prestazioni": "Dispositivi conservati al riparo dall'umidità, sostituiti alla scadenza o dopo l'uso.",
+          "livello_minimo": "Nessun dispositivo scaduto o danneggiato."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Dotazioni mancanti",
+          "descrizione": "Oggetti tolti e non rimessi o mai forniti."
+        },
+        {
+          "nome": "Dispositivi scaduti o rovinati",
+          "descrizione": "Filtri, maschere o guanti scaduti, coperte strappate o umide."
+        },
+        {
+          "nome": "Contenitore danneggiato o chiuso",
+          "descrizione": "Contenitore rotto o chiuso a chiave senza chiave disponibile."
+        },
+        {
+          "nome": "Contenitore non segnalato o ingombro",
+          "descrizione": "Posizione non indicata o accesso bloccato."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Sorveglianza delle dotazioni",
+          "descrizione": "Aprire il contenitore e controllare con l'elenco che le dotazioni ci siano e siano in ordine; guardare che il contenitore sia segnalato e raggiungibile.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Completezza delle dotazioni",
+            "Accessibilità e visibilità"
+          ],
+          "anomalie": [
+            "Dotazioni mancanti",
+            "Contenitore danneggiato o chiuso",
+            "Contenitore non segnalato o ingombro"
+          ]
+        },
+        {
+          "nome": "Controllo periodico delle dotazioni",
+          "descrizione": "Controllare stato e scadenze di tutte le dotazioni e dei dispositivi di protezione; registrare l'esito.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio",
+          "requisiti": [
+            "Completezza delle dotazioni",
+            "Efficienza dei dispositivi di protezione",
+            "Registrazione dei controlli"
+          ],
+          "anomalie": [
+            "Dispositivi scaduti o rovinati",
+            "Dotazioni mancanti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Reintegro delle dotazioni",
+          "descrizione": "Rimettere le dotazioni mancanti e sostituire quelle scadute o rovinate.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        },
+        {
+          "nome": "Sostituzione del contenitore",
+          "descrizione": "Sostituire la cassetta o l'armadio danneggiato.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico manutentore qualificato antincendio"
+        }
+      ],
+      "riferimenti": "D.M. 01/09/2021 (controlli e manutenzione degli impianti e delle attrezzature antincendio); D.Lgs. 81/2008; piano di emergenza; istruzioni del costruttore dei dispositivi.",
+      "parole": "coperta antifiamm; coperte antifiamm; coperta antincendi; armadio antincendi; cassetta antincendi; dotazioni antincendi; dotazioni di primo intervent; cassetta di primo intervento antincendi"
+    },
+    {
+      "id": "ascensore-fune",
+      "nome": "Ascensore elettrico a fune",
+      "unita": "elevatori",
+      "descrizione": "Ascensore con cabina sospesa a funi o cinghie mosse da un argano elettrico, con o senza locale macchinario. Comprende argano e motore, quadro di manovra, funi, cabina, contrappeso, guide, porte di piano e di cabina, limitatore di velocità, paracadute, ammortizzatori, dispositivo di allarme e illuminazione.",
+      "uso": "L'ascensore si usa rispettando la portata e il numero di persone indicati in cabina; non si forzano le porte e non si usa in caso d'incendio, se non è un ascensore antincendio. In caso di blocco si preme il pulsante di allarme e si aspetta il soccorso senza tentare di uscire. Il proprietario affida la manutenzione a un manutentore abilitato, fa eseguire la verifica periodica e conserva il libretto. Il locale macchinario resta chiuso a chiave e libero da materiali estranei.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza delle porte",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le porte di piano non devono potersi aprire se la cabina non è al piano e il movimento non deve partire con le porte aperte.",
+          "prestazioni": "Serrature e contatti delle porte efficienti, dispositivi di protezione della chiusura funzionanti.",
+          "livello_minimo": "Nessuna apertura di porta di piano senza cabina presente; arresto immediato all'apertura."
+        },
+        {
+          "nome": "Efficienza dei dispositivi contro la caduta e l'extracorsa",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La cabina non deve poter cadere né superare le estremità della corsa.",
+          "prestazioni": "Limitatore di velocità, paracadute, freno, ammortizzatori e finecorsa provati alle cadenze previste.",
+          "livello_minimo": "Intervento corretto a ogni prova del manutentore e della verifica periodica."
+        },
+        {
+          "nome": "Stato delle funi di sospensione",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le funi o cinghie devono avere resistenza sufficiente per tutta la vita di esercizio.",
+          "prestazioni": "Controllo di fili rotti, usura, allungamento e tensione uniforme; sostituzione ai limiti del costruttore.",
+          "livello_minimo": "Nessuna fune oltre i criteri di scarto del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Fermata fuori piano",
+          "descrizione": "Cabina che si ferma sopra o sotto il piano formando un gradino pericoloso."
+        },
+        {
+          "nome": "Porte che non chiudono o si riaprono",
+          "descrizione": "Porte bloccate, guide sporche o dispositivo di protezione della chiusura difettoso."
+        },
+        {
+          "nome": "Allarme non funzionante",
+          "descrizione": "Pulsante di allarme o comunicazione bidirezionale che non collega al servizio di soccorso."
+        },
+        {
+          "nome": "Rumori e vibrazioni anomali",
+          "descrizione": "Rumori di strisciamento, colpi o vibrazioni durante la corsa."
+        },
+        {
+          "nome": "Illuminazione di cabina guasta",
+          "descrizione": "Luce di cabina o di emergenza spenta."
+        },
+        {
+          "nome": "Usura delle funi",
+          "descrizione": "Fili rotti, diametro ridotto o tensioni diverse fra le funi."
+        },
+        {
+          "nome": "Freno o paracadute inefficienti",
+          "descrizione": "Freno che non tiene o paracadute che non interviene alla prova."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso dell'utente",
+          "descrizione": "Usando l'impianto, guardare che la cabina si fermi a livello, che le porte si aprano e chiudano bene, che la luce funzioni e che non ci siano rumori insoliti; segnalare subito i problemi al manutentore.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Continuità del servizio"
+          ],
+          "anomalie": [
+            "Fermata fuori piano",
+            "Porte che non chiudono o si riaprono",
+            "Illuminazione di cabina guasta",
+            "Rumori e vibrazioni anomali"
+          ]
+        },
+        {
+          "nome": "Visita periodica di manutenzione",
+          "descrizione": "Verificare l'efficienza di porte e serrature, funi e attacchi, freno, limitatore, paracadute, finecorsa, isolamento e collegamenti elettrici, allarme e illuminazione; annotare l'esito nel libretto.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Sicurezza delle porte",
+            "Efficienza dei dispositivi contro la caduta e l'extracorsa",
+            "Stato delle funi di sospensione",
+            "Soccorso alle persone bloccate"
+          ],
+          "anomalie": [
+            "Porte che non chiudono o si riaprono",
+            "Usura delle funi",
+            "Freno o paracadute inefficienti",
+            "Allarme non funzionante"
+          ]
+        },
+        {
+          "nome": "Verifica periodica",
+          "descrizione": "Verifica di legge dello stato e del funzionamento dell'impianto e dei dispositivi di sicurezza, con verbale e prescrizioni.",
+          "tipologia": "Verifica",
+          "frequenza": "2 anni",
+          "esecutore": "organismo di verifica",
+          "ditte": "Organismo notificato o soggetto incaricato della verifica periodica",
+          "requisiti": [
+            "Sicurezza delle persone trasportate",
+            "Efficienza dei dispositivi contro la caduta e l'extracorsa"
+          ],
+          "anomalie": [
+            "Freno o paracadute inefficienti",
+            "Usura delle funi"
+          ]
+        },
+        {
+          "nome": "Prova del dispositivo di allarme",
+          "descrizione": "Premere il pulsante di allarme e verificare il collegamento vocale con il servizio di soccorso.",
+          "tipologia": "Prova",
+          "frequenza": "ogni mese",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Soccorso alle persone bloccate"
+          ],
+          "anomalie": [
+            "Allarme non funzionante"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e lubrificazione",
+          "descrizione": "Pulire fossa, tetto di cabina, guide e locale macchinario e lubrificare le parti previste dal costruttore.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Regolazione di porte e livellamento",
+          "descrizione": "Regolare operatori delle porte, pattini, serrature e precisione di fermata.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Sostituzione delle funi",
+          "descrizione": "Sostituire tutte le funi o cinghie quando raggiungono i criteri di scarto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Riparazione dei guasti",
+          "descrizione": "Sostituire le parti guaste con ricambi conformi e annotare l'intervento nel libretto.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        }
+      ],
+      "riferimenti": "D.P.R. 162/1999 (manutenzione e verifiche periodiche); D.M. 37/2008 per le parti elettriche; UNI EN 81-20; istruzioni del costruttore e libretto dell'impianto.",
+      "parole": "ascensore a fun; ascensore elettric; ascensore elettrico a fun; ascensore senza locale macchin; locale macchinario ascensor; vano ascensor; cabina ascensor"
+    },
+    {
+      "id": "ascensore-oleodinamico",
+      "nome": "Ascensore oleodinamico",
+      "unita": "elevatori",
+      "descrizione": "Ascensore con cabina mossa da uno o più pistoni idraulici alimentati da una centralina con pompa, motore, serbatoio dell'olio e blocco valvole. Comprende pistone, tubazioni idrauliche, valvola di blocco, cabina, guide, porte, quadro di manovra, dispositivo di allarme e manovra di emergenza in discesa.",
+      "uso": "Valgono le regole d'uso dell'ascensore: portata rispettata, porte non forzate, nessun uso in caso d'incendio e attesa dei soccorsi in caso di blocco. Il locale della centralina resta chiuso, aerato e libero; eventuali macchie d'olio vanno segnalate subito. La manutenzione è affidata a un manutentore abilitato e l'impianto è sottoposto a verifica periodica.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza delle porte",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le porte di piano non devono potersi aprire se la cabina non è al piano e il movimento non deve partire con le porte aperte.",
+          "prestazioni": "Serrature e contatti delle porte efficienti, dispositivi di protezione della chiusura funzionanti.",
+          "livello_minimo": "Nessuna apertura di porta di piano senza cabina presente; arresto immediato all'apertura."
+        },
+        {
+          "nome": "Tenuta del circuito idraulico",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il circuito idraulico non deve perdere olio e la cabina non deve scendere da sola a riposo.",
+          "prestazioni": "Guarnizioni del pistone e raccordi efficienti, valvola di blocco provata, dispositivo di ripescaggio funzionante.",
+          "livello_minimo": "Nessuna perdita visibile e deriva della cabina entro i limiti del costruttore."
+        },
+        {
+          "nome": "Contenimento dell'olio",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "L'olio non deve disperdersi nel terreno o nelle fognature.",
+          "prestazioni": "Vasca di raccolta sotto la centralina e il pistone, olio esausto smaltito come rifiuto.",
+          "livello_minimo": "Nessuna dispersione di olio."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Fermata fuori piano",
+          "descrizione": "Cabina che si ferma sopra o sotto il piano formando un gradino pericoloso."
+        },
+        {
+          "nome": "Porte che non chiudono o si riaprono",
+          "descrizione": "Porte bloccate, guide sporche o dispositivo di protezione della chiusura difettoso."
+        },
+        {
+          "nome": "Allarme non funzionante",
+          "descrizione": "Pulsante di allarme o comunicazione bidirezionale che non collega al servizio di soccorso."
+        },
+        {
+          "nome": "Rumori e vibrazioni anomali",
+          "descrizione": "Rumori di strisciamento, colpi o vibrazioni durante la corsa."
+        },
+        {
+          "nome": "Illuminazione di cabina guasta",
+          "descrizione": "Luce di cabina o di emergenza spenta."
+        },
+        {
+          "nome": "Perdite d'olio",
+          "descrizione": "Olio dal pistone, dai raccordi o dalla centralina."
+        },
+        {
+          "nome": "Discesa lenta a riposo",
+          "descrizione": "Cabina che scende da sola per perdite interne o valvole difettose."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso dell'utente",
+          "descrizione": "Usando l'impianto, guardare che la cabina si fermi a livello, che le porte funzionino, che la luce sia accesa e che non ci siano rumori o macchie d'olio; segnalare subito i problemi al manutentore.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Continuità del servizio"
+          ],
+          "anomalie": [
+            "Fermata fuori piano",
+            "Porte che non chiudono o si riaprono",
+            "Illuminazione di cabina guasta",
+            "Rumori e vibrazioni anomali"
+          ]
+        },
+        {
+          "nome": "Visita periodica di manutenzione",
+          "descrizione": "Verificare porte e serrature, livello, temperatura e qualità dell'olio, tenuta di pistone e raccordi, valvole, manovra di emergenza, collegamenti elettrici, allarme e illuminazione; annotare l'esito nel libretto.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Sicurezza delle porte",
+            "Tenuta del circuito idraulico",
+            "Contenimento dell'olio",
+            "Soccorso alle persone bloccate"
+          ],
+          "anomalie": [
+            "Perdite d'olio",
+            "Discesa lenta a riposo",
+            "Allarme non funzionante",
+            "Porte che non chiudono o si riaprono"
+          ]
+        },
+        {
+          "nome": "Verifica periodica",
+          "descrizione": "Verifica di legge dello stato e del funzionamento dell'impianto e dei dispositivi di sicurezza, con verbale e prescrizioni.",
+          "tipologia": "Verifica",
+          "frequenza": "2 anni",
+          "esecutore": "organismo di verifica",
+          "ditte": "Organismo notificato o soggetto incaricato della verifica periodica",
+          "requisiti": [
+            "Sicurezza delle persone trasportate",
+            "Tenuta del circuito idraulico"
+          ],
+          "anomalie": [
+            "Perdite d'olio",
+            "Discesa lenta a riposo"
+          ]
+        },
+        {
+          "nome": "Prova del dispositivo di allarme",
+          "descrizione": "Premere il pulsante di allarme e verificare il collegamento vocale con il servizio di soccorso.",
+          "tipologia": "Prova",
+          "frequenza": "ogni mese",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Soccorso alle persone bloccate"
+          ],
+          "anomalie": [
+            "Allarme non funzionante"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Rabbocco e sostituzione dell'olio",
+          "descrizione": "Rabboccare l'olio e sostituirlo con i filtri quando le analisi o il costruttore lo indicano, smaltendo l'olio esausto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Sostituzione delle guarnizioni del pistone",
+          "descrizione": "Sostituire le guarnizioni che lasciano passare olio.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Pulizia e lubrificazione",
+          "descrizione": "Pulire fossa, tetto di cabina e locale della centralina e lubrificare guide e parti previste.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Riparazione dei guasti",
+          "descrizione": "Sostituire le parti guaste con ricambi conformi e annotare l'intervento nel libretto.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        }
+      ],
+      "riferimenti": "D.P.R. 162/1999 (manutenzione e verifiche periodiche); D.M. 37/2008 per le parti elettriche; UNI EN 81-20; istruzioni del costruttore e libretto dell'impianto.",
+      "parole": "ascensore oleodinamic; ascensore idraulic; centralina oleodinamica ascensor; pistone ascensor"
+    },
+    {
+      "id": "montacarichi",
+      "nome": "Montacarichi",
+      "unita": "elevatori",
+      "descrizione": "Impianto che trasporta solo cose fra piani stabiliti, con una cabina o una piattaforma guidata. Nei montacarichi con cabina accessibile alle persone per carico e scarico valgono regole simili a quelle degli ascensori; i piccoli montacarichi non accessibili sono macchine.",
+      "uso": "Il montacarichi si usa solo per le cose: le persone non viaggiano nella cabina se non è previsto. Si rispetta la portata e si distribuisce il carico in modo che non si sposti. Le porte di piano restano chiuse quando non si carica. I guasti vanno segnalati subito al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza delle porte",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le porte di piano non devono potersi aprire se la cabina non è al piano e il movimento non deve partire con le porte aperte.",
+          "prestazioni": "Serrature e contatti delle porte efficienti, dispositivi di protezione della chiusura funzionanti.",
+          "livello_minimo": "Nessuna apertura di porta di piano senza cabina presente; arresto immediato all'apertura."
+        },
+        {
+          "nome": "Rispetto della portata",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto non deve essere usato oltre la portata e deve fermarsi in caso di sovraccarico dove previsto.",
+          "prestazioni": "Targa della portata visibile, dispositivo di controllo del carico provato.",
+          "livello_minimo": "Portata indicata sulla targa e intervento del dispositivo di sovraccarico a ogni prova."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Fermata fuori piano",
+          "descrizione": "Piattaforma che si ferma sopra o sotto il piano."
+        },
+        {
+          "nome": "Porte che non chiudono o si riaprono",
+          "descrizione": "Porte bloccate o serrature difettose."
+        },
+        {
+          "nome": "Sovraccarico",
+          "descrizione": "Carichi oltre la portata o mal distribuiti."
+        },
+        {
+          "nome": "Targa della portata mancante",
+          "descrizione": "Portata non indicata o illeggibile."
+        },
+        {
+          "nome": "Rumori e vibrazioni anomali",
+          "descrizione": "Rumori di strisciamento, colpi o vibrazioni durante la corsa."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso dell'utente",
+          "descrizione": "Usando l'impianto, guardare che fermata e porte funzionino, che la targa della portata sia leggibile e che non ci siano rumori insoliti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Continuità del servizio",
+            "Rispetto della portata"
+          ],
+          "anomalie": [
+            "Fermata fuori piano",
+            "Porte che non chiudono o si riaprono",
+            "Targa della portata mancante",
+            "Rumori e vibrazioni anomali"
+          ]
+        },
+        {
+          "nome": "Visita periodica di manutenzione",
+          "descrizione": "Verificare porte e serrature, organi di sospensione, freno, dispositivi di sicurezza e di controllo del carico, collegamenti elettrici; annotare l'esito nel libretto.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Sicurezza delle porte",
+            "Rispetto della portata",
+            "Sicurezza delle persone trasportate"
+          ],
+          "anomalie": [
+            "Porte che non chiudono o si riaprono",
+            "Sovraccarico",
+            "Rumori e vibrazioni anomali"
+          ]
+        },
+        {
+          "nome": "Verifica periodica",
+          "descrizione": "Verifica di legge dello stato e del funzionamento dell'impianto, dove prevista per il tipo di montacarichi.",
+          "tipologia": "Verifica",
+          "frequenza": "2 anni",
+          "esecutore": "organismo di verifica",
+          "ditte": "Organismo notificato o soggetto incaricato della verifica periodica",
+          "requisiti": [
+            "Sicurezza delle persone trasportate"
+          ],
+          "anomalie": [
+            "Sovraccarico"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e lubrificazione",
+          "descrizione": "Pulire vano e cabina e lubrificare guide e parti previste dal costruttore.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Riparazione dei guasti",
+          "descrizione": "Sostituire le parti guaste con ricambi conformi e annotare l'intervento nel libretto.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        }
+      ],
+      "riferimenti": "D.P.R. 162/1999 dove applicabile (manutenzione almeno annuale per i montacarichi); D.Lgs. 17/2010 per i montacarichi che sono macchine; istruzioni del costruttore.",
+      "parole": "montacarich; montavivand; montacarichi a fun; montacarichi oleodinamic"
+    },
+    {
+      "id": "piattaforma-elevatrice",
+      "nome": "Piattaforma elevatrice",
+      "unita": "elevatori",
+      "descrizione": "Impianto per il trasporto di persone, anche su sedia a ruote, fra piani diversi a bassa velocità, con piattaforma in un vano chiuso o protetto. Si comanda tenendo premuto il pulsante. È una macchina e serve soprattutto a superare le barriere architettoniche.",
+      "uso": "Si usa tenendo premuto il comando fino all'arrivo; si rispettano portata e numero di persone. Le porte si chiudono sempre dopo l'uso. In caso di blocco si usa il dispositivo di allarme o la manovra di emergenza indicata nelle istruzioni. Il proprietario fa eseguire la manutenzione alle cadenze del costruttore.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza delle porte",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le porte di piano non devono potersi aprire se la cabina non è al piano e il movimento non deve partire con le porte aperte.",
+          "prestazioni": "Serrature e contatti delle porte efficienti, dispositivi di protezione della chiusura funzionanti.",
+          "livello_minimo": "Nessuna apertura di porta di piano senza cabina presente; arresto immediato all'apertura."
+        },
+        {
+          "nome": "Protezione contro schiacciamento e cesoiamento",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Durante il movimento nessuna parte del corpo deve poter restare schiacciata fra piattaforma e parti fisse.",
+          "prestazioni": "Bordi sensibili, pannelli e protezioni efficienti, comando a pressione mantenuta.",
+          "livello_minimo": "Arresto immediato all'intervento di qualsiasi bordo sensibile."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Mancato arresto ai bordi sensibili",
+          "descrizione": "Bordi sensibili sotto la piattaforma che non fermano il movimento."
+        },
+        {
+          "nome": "Porte che non chiudono o si riaprono",
+          "descrizione": "Porte bloccate o serrature difettose."
+        },
+        {
+          "nome": "Fermata fuori piano",
+          "descrizione": "Piattaforma che si ferma sopra o sotto il piano."
+        },
+        {
+          "nome": "Allarme non funzionante",
+          "descrizione": "Pulsante di allarme o comunicazione che non collega al soccorso."
+        },
+        {
+          "nome": "Batteria della manovra di emergenza scarica",
+          "descrizione": "Manovra di emergenza non disponibile in mancanza di corrente."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso dell'utente",
+          "descrizione": "Usando la piattaforma, guardare che porte e fermate funzionino e che il comando risponda correttamente; segnalare i problemi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Continuità del servizio"
+          ],
+          "anomalie": [
+            "Porte che non chiudono o si riaprono",
+            "Fermata fuori piano"
+          ]
+        },
+        {
+          "nome": "Visita periodica di manutenzione",
+          "descrizione": "Verificare porte e serrature, bordi sensibili, organi di sollevamento, freno o valvole, dispositivi di sicurezza, manovra di emergenza e allarme; annotare l'esito.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Sicurezza delle porte",
+            "Protezione contro schiacciamento e cesoiamento",
+            "Soccorso alle persone bloccate"
+          ],
+          "anomalie": [
+            "Mancato arresto ai bordi sensibili",
+            "Allarme non funzionante",
+            "Batteria della manovra di emergenza scarica",
+            "Porte che non chiudono o si riaprono"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Regolazione e lubrificazione",
+          "descrizione": "Regolare fermate e porte e lubrificare le parti indicate dal costruttore.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Sostituzione delle batterie di emergenza",
+          "descrizione": "Sostituire le batterie della manovra di emergenza a fine vita.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Riparazione dei guasti",
+          "descrizione": "Sostituire le parti guaste con ricambi conformi.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        }
+      ],
+      "riferimenti": "D.Lgs. 17/2010 (macchine); D.Lgs. 81/2008 dove l'impianto è usato da lavoratori; istruzioni del costruttore. UNI EN 81-41; D.M. 236/1989 (barriere architettoniche).",
+      "parole": "piattaforma elevatric; piattaforme elevatric; elevatore per disabil; miniascensor"
+    },
+    {
+      "id": "servoscala",
+      "nome": "Servoscala e montascale",
+      "unita": "elevatori",
+      "descrizione": "Apparecchi che portano una persona seduta, in piedi o su sedia a ruote lungo una rampa di scale, con una sedia o una pedana che scorre su una guida fissata ai gradini o alla parete. Comprendono guida, carrello con motore, batterie, comandi a bordo e ai piani, bordi sensibili e cintura.",
+      "uso": "Si usa seguendo le istruzioni: cintura allacciata, comando a pressione mantenuta, pedana o sedia ripiegata dopo l'uso per lasciare libera la scala. Sulla guida non si appoggiano oggetti. L'apparecchio va lasciato in carica al punto previsto.",
+      "requisiti": [
+        {
+          "nome": "Arresto in presenza di ostacoli",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'apparecchio deve fermarsi se incontra un ostacolo o una persona lungo la scala.",
+          "prestazioni": "Bordi e superfici sensibili efficienti, comando a pressione mantenuta.",
+          "livello_minimo": "Arresto immediato a ogni prova dei bordi sensibili."
+        },
+        {
+          "nome": "Autonomia delle batterie",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'apparecchio deve completare la corsa anche in mancanza di corrente.",
+          "prestazioni": "Batterie in carica e sostituite a fine vita.",
+          "livello_minimo": "Almeno le corse indicate dal costruttore senza alimentazione."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Mancato arresto ai bordi sensibili",
+          "descrizione": "Bordi sensibili che non fermano il movimento."
+        },
+        {
+          "nome": "Batterie esaurite",
+          "descrizione": "Apparecchio che si ferma a metà corsa o non parte."
+        },
+        {
+          "nome": "Guida sporca o danneggiata",
+          "descrizione": "Sporco, oggetti o deformazioni sulla guida."
+        },
+        {
+          "nome": "Movimento a scatti o rumoroso",
+          "descrizione": "Usura di ruote, pignone o cremagliera."
+        },
+        {
+          "nome": "Cintura o braccioli difettosi",
+          "descrizione": "Cintura che non si allaccia o braccioli che non si bloccano."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso dell'utente",
+          "descrizione": "Guardare che l'apparecchio sia in carica, che la guida sia libera e pulita, che cintura e braccioli funzionino e che il movimento sia regolare.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Autonomia delle batterie"
+          ],
+          "anomalie": [
+            "Batterie esaurite",
+            "Guida sporca o danneggiata",
+            "Cintura o braccioli difettosi",
+            "Movimento a scatti o rumoroso"
+          ]
+        },
+        {
+          "nome": "Visita periodica di manutenzione",
+          "descrizione": "Provare bordi sensibili, finecorsa, freno, paracadute e comandi; controllare guida, cremagliera, ruote e batterie; annotare l'esito.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Arresto in presenza di ostacoli",
+            "Autonomia delle batterie",
+            "Sicurezza delle persone trasportate"
+          ],
+          "anomalie": [
+            "Mancato arresto ai bordi sensibili",
+            "Movimento a scatti o rumoroso",
+            "Batterie esaurite"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e lubrificazione della guida",
+          "descrizione": "Pulire la guida e lubrificare cremagliera e ruote come indicato dal costruttore.",
+          "frequenza": "ogni 6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Sostituzione delle batterie",
+          "descrizione": "Sostituire le batterie a fine vita.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Riparazione dei guasti",
+          "descrizione": "Sostituire le parti guaste con ricambi conformi.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        }
+      ],
+      "riferimenti": "D.Lgs. 17/2010 (macchine); D.Lgs. 81/2008 dove l'impianto è usato da lavoratori; istruzioni del costruttore. UNI EN 81-40; D.M. 236/1989 (barriere architettoniche).",
+      "parole": "servoscal; montascal; poltroncina montascal; pedana servoscal"
+    },
+    {
+      "id": "scale-mobili",
+      "nome": "Scale e marciapiedi mobili",
+      "unita": "elevatori",
+      "descrizione": "Impianti a gradini o a nastro continuo che trasportano persone fra due livelli o in piano. Comprendono gradini o tappeto, catene, argano, freno, corrimano mobili, pettini, balaustre, dispositivi di arresto di emergenza e di sicurezza.",
+      "uso": "Si sale tenendo il corrimano, stando al centro del gradino e lontano dai bordi; bambini per mano e niente carrelli dove vietato. Il pulsante di arresto di emergenza si usa solo in caso di pericolo. L'impianto si avvia dopo aver controllato che non ci siano persone o oggetti sui gradini. La manutenzione è affidata a un manutentore qualificato alle cadenze del costruttore.",
+      "requisiti": [
+        {
+          "nome": "Protezione contro l'intrappolamento",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Nessuna parte del corpo o degli abiti deve restare presa fra gradini, pettini, zoccolo e corrimano.",
+          "prestazioni": "Pettini integri, distanze entro i limiti, dispositivi di sicurezza su pettini, zoccoli e ingressi corrimano efficienti.",
+          "livello_minimo": "Distanze e dispositivi conformi alla UNI EN 115-1 e alle istruzioni del costruttore."
+        },
+        {
+          "nome": "Arresto sicuro",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto deve fermarsi in modo graduale al comando di emergenza o all'intervento di una sicurezza.",
+          "prestazioni": "Freno regolato e provato, pulsanti di arresto raggiungibili e funzionanti.",
+          "livello_minimo": "Spazio di arresto entro i valori del costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Pettini rotti",
+          "descrizione": "Denti dei pettini rotti o consumati."
+        },
+        {
+          "nome": "Corrimano non sincronizzato o danneggiato",
+          "descrizione": "Corrimano più lento dei gradini, tagliato o surriscaldato."
+        },
+        {
+          "nome": "Gradini danneggiati",
+          "descrizione": "Gradini rotti, scheggiati o con giochi eccessivi."
+        },
+        {
+          "nome": "Arresto di emergenza inefficiente",
+          "descrizione": "Pulsante che non ferma l'impianto o spazio di arresto troppo lungo."
+        },
+        {
+          "nome": "Rumori e vibrazioni anomali",
+          "descrizione": "Rumori di catene, rulli o argano."
+        },
+        {
+          "nome": "Sporco nelle parti di scorrimento",
+          "descrizione": "Accumuli di sporco e oggetti sotto i gradini o nella fossa."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo prima dell'avviamento",
+          "descrizione": "Prima di avviare l'impianto guardare che gradini, pettini e corrimano siano integri e che non ci siano oggetti; provare il pulsante di arresto quando previsto dalle istruzioni.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni settimana",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Arresto sicuro"
+          ],
+          "anomalie": [
+            "Pettini rotti",
+            "Gradini danneggiati",
+            "Corrimano non sincronizzato o danneggiato"
+          ]
+        },
+        {
+          "nome": "Visita periodica di manutenzione",
+          "descrizione": "Controllare gradini, pettini, catene, corrimano, freno e spazio di arresto, dispositivi di sicurezza e pulizia della fossa; annotare l'esito.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni mese",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato",
+          "requisiti": [
+            "Protezione contro l'intrappolamento",
+            "Arresto sicuro",
+            "Sicurezza delle persone trasportate"
+          ],
+          "anomalie": [
+            "Arresto di emergenza inefficiente",
+            "Rumori e vibrazioni anomali",
+            "Sporco nelle parti di scorrimento",
+            "Pettini rotti",
+            "Gradini danneggiati",
+            "Corrimano non sincronizzato o danneggiato"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e lubrificazione",
+          "descrizione": "Pulire fossa e parti di scorrimento e lubrificare catene e rulli.",
+          "frequenza": "ogni mese",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Sostituzione di pettini e gradini",
+          "descrizione": "Sostituire i pettini e i gradini danneggiati con ricambi originali.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        },
+        {
+          "nome": "Sostituzione del corrimano",
+          "descrizione": "Sostituire il corrimano danneggiato o usurato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Manutentore di ascensori abilitato"
+        }
+      ],
+      "riferimenti": "D.Lgs. 17/2010 (macchine); D.Lgs. 81/2008 dove l'impianto è usato da lavoratori; istruzioni del costruttore. UNI EN 115-1.",
+      "parole": "scala mobil; scale mobil; marciapiede mobil; marciapiedi mobil; tappeto mobil"
+    }
+  ]
+}

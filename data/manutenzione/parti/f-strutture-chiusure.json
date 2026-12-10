@@ -1,0 +1,4069 @@
+{
+  "unita": [
+    {
+      "id": "strutture-fondazione",
+      "nome": "Strutture di fondazione",
+      "descrizione": "Comprende le opere che trasmettono al terreno i carichi dell'edificio: fondazioni dirette, fondazioni su pali, muri controterra con la loro impermeabilizzazione, vespai e drenaggi. Sono quasi sempre nascoste, per cui si controllano soprattutto attraverso gli effetti visibili sulle parti fuori terra.",
+      "requisiti": [
+        {
+          "nome": "Stabilità delle fondazioni",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le fondazioni devono portare i carichi dell'edificio senza cedimenti che ne compromettano la sicurezza o l'uso.",
+          "prestazioni": "Fondazioni dimensionate in progetto sulle caratteristiche del terreno e sui carichi; si controllano con l'osservazione di lesioni, fuori piombo e dislivelli nelle parti fuori terra.",
+          "livello_minimo": "Nessun cedimento differenziale che produca lesioni strutturali; valori di progetto secondo le norme tecniche per le costruzioni."
+        },
+        {
+          "nome": "Tenuta all'acqua delle parti interrate",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le parti interrate devono impedire l'ingresso dell'acqua e dell'umidità del terreno nei locali e nelle strutture.",
+          "prestazioni": "Impermeabilizzazioni continue, drenaggi efficienti e vespai ventilati; si controllano con l'assenza di macchie, efflorescenze e infiltrazioni nei locali interrati.",
+          "livello_minimo": "Nessuna infiltrazione d'acqua nei locali interrati; umidità delle pareti compatibile con l'uso previsto."
+        }
+      ]
+    },
+    {
+      "id": "strutture-elevazione",
+      "nome": "Strutture di elevazione",
+      "descrizione": "Comprende le strutture portanti verticali e orizzontali sopra le fondazioni: telai in calcestruzzo armato gettati in opera o prefabbricati, strutture in acciaio, strutture in legno, murature portanti e giunti fra corpi di fabbrica. Portano i carichi dei solai e resistono alle azioni del vento e del sisma.",
+      "requisiti": [
+        {
+          "nome": "Resistenza meccanica e stabilità",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le strutture devono portare i carichi di esercizio e resistere alle azioni ambientali e sismiche senza crolli né deformazioni eccessive.",
+          "prestazioni": "Elementi dimensionati secondo il progetto strutturale, eseguiti con i materiali previsti e collaudati; si controllano con ispezioni periodiche del quadro fessurativo e delle deformazioni.",
+          "livello_minimo": "Livelli di sicurezza del progetto e delle norme tecniche per le costruzioni; nessuna modifica senza progetto."
+        },
+        {
+          "nome": "Resistenza al fuoco delle strutture",
+          "classe_requisiti": "Protezione antincendio",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le strutture devono mantenere la capacità portante per il tempo richiesto in caso d'incendio.",
+          "prestazioni": "Dimensioni, copriferri e protettivi scelti per la classe di resistenza al fuoco di progetto.",
+          "livello_minimo": "Classe di resistenza al fuoco indicata nel progetto antincendio."
+        },
+        {
+          "nome": "Durabilità dei materiali strutturali",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I materiali devono conservare le loro caratteristiche per tutta la vita nominale dell'opera.",
+          "prestazioni": "Protezione dalle intemperie, dall'umidità, dalla corrosione e dagli attacchi biologici adeguata all'ambiente.",
+          "livello_minimo": "Vita nominale e classe d'uso del progetto strutturale."
+        }
+      ]
+    },
+    {
+      "id": "solai-scale",
+      "nome": "Solai, balconi e scale",
+      "descrizione": "Comprende le strutture orizzontali e inclinate che portano le persone e le cose: solai in laterocemento, in lamiera grecata collaborante e in legno, balconi e sbalzi, scale in calcestruzzo armato e metalliche. Trasmettono i carichi alle strutture verticali e collegano fra loro i piani.",
+      "requisiti": [
+        {
+          "nome": "Portata dei solai e delle scale",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Solai, balconi e scale devono portare i carichi dell'uso previsto senza rotture né deformazioni fastidiose.",
+          "prestazioni": "Elementi dimensionati per i sovraccarichi della destinazione d'uso; si controllano le inflessioni, le fessure e le vibrazioni.",
+          "livello_minimo": "Sovraccarichi e limiti di deformazione del progetto strutturale e delle norme tecniche per le costruzioni."
+        },
+        {
+          "nome": "Sicurezza al calpestio e contro le cadute",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le superfici di calpestio e i bordi devono permettere di camminare senza scivolare, inciampare o cadere.",
+          "prestazioni": "Superfici integre e non scivolose, gradini regolari, parapetti e corrimano solidi e completi.",
+          "livello_minimo": "Altezze e resistenze dei parapetti e regolarità dei gradini del progetto e dei regolamenti edilizi."
+        }
+      ]
+    },
+    {
+      "id": "chiusure-verticali",
+      "nome": "Chiusure verticali esterne",
+      "descrizione": "Comprende le pareti che separano l'interno dall'esterno e le loro finiture: murature di tamponamento, isolamento a cappotto, facciate ventilate e continue vetrate, intonaci e rivestimenti esterni, giunti e sigillature, davanzali e soglie. Proteggono dagli agenti atmosferici, isolano dal caldo, dal freddo e dal rumore e danno l'aspetto all'edificio.",
+      "requisiti": [
+        {
+          "nome": "Tenuta all'acqua e all'aria",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La chiusura deve impedire l'ingresso di acqua piovana e le infiltrazioni d'aria non controllate.",
+          "prestazioni": "Strati di finitura integri, giunti sigillati, raccordi con serramenti e davanzali a tenuta.",
+          "livello_minimo": "Nessuna infiltrazione d'acqua verso l'interno; prestazioni di progetto."
+        },
+        {
+          "nome": "Isolamento termico e controllo della condensa",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La parete deve limitare le dispersioni di calore ed evitare condensa e muffe sulle superfici interne.",
+          "prestazioni": "Strati isolanti continui e asciutti, ponti termici corretti in progetto.",
+          "livello_minimo": "Trasmittanza termica di progetto, nel rispetto delle norme sul contenimento dei consumi energetici."
+        },
+        {
+          "nome": "Sicurezza contro la caduta di elementi",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Dalla facciata non devono staccarsi frammenti di intonaco, rivestimento, vetro o accessori.",
+          "prestazioni": "Ancoraggi e adesioni efficienti, controllati periodicamente con battitura e ispezione ravvicinata.",
+          "livello_minimo": "Nessun elemento distaccato o in pericolo di caduta."
+        }
+      ]
+    },
+    {
+      "id": "infissi-esterni",
+      "nome": "Infissi esterni e schermature",
+      "descrizione": "Comprende i serramenti delle aperture esterne e i loro accessori: finestre e porte finestre in alluminio, PVC o legno con le vetrate isolanti, porte e portoncini d'ingresso, portoni sezionali e basculanti, tapparelle, persiane e scuri, frangisole e schermature, zanzariere. Danno luce e aria ai locali, li chiudono e li proteggono dal sole e dalle intrusioni.",
+      "requisiti": [
+        {
+          "nome": "Tenuta all'acqua, all'aria e al vento",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Il serramento chiuso deve impedire il passaggio di acqua e aria e resistere alla pressione del vento.",
+          "prestazioni": "Guarnizioni integre, ferramenta regolata, drenaggi liberi e raccordi con la muratura sigillati.",
+          "livello_minimo": "Classi di tenuta all'acqua, permeabilità all'aria e resistenza al vento dichiarate dal costruttore e richieste dal progetto."
+        },
+        {
+          "nome": "Isolamento termico e acustico",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Il serramento deve limitare le dispersioni di calore e il rumore esterno.",
+          "prestazioni": "Telai e vetrate con la trasmittanza e il potere fonoisolante di progetto, guarnizioni continue.",
+          "livello_minimo": "Trasmittanza termica e isolamento acustico di progetto, nel rispetto delle norme sul contenimento dei consumi energetici e dei requisiti acustici passivi."
+        },
+        {
+          "nome": "Manovrabilità e sicurezza d'uso",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Ante, avvolgibili e chiusure devono muoversi con sforzo ridotto e senza pericolo di schiacciamento o caduta.",
+          "prestazioni": "Ferramenta lubrificata e regolata, organi di manovra integri, dispositivi di sicurezza efficienti.",
+          "livello_minimo": "Manovra agevole e senza impedimenti; nessuna parte in pericolo di distacco."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "fondazioni-dirette",
+      "nome": "Fondazioni dirette (plinti, travi rovesce, platee)",
+      "unita": "strutture-fondazione",
+      "descrizione": "Elementi in calcestruzzo armato appoggiati direttamente sul terreno a poca profondità: plinti isolati sotto i pilastri, travi rovesce continue sotto pilastri e muri, platee che coprono tutta l'impronta dell'edificio. Distribuiscono i carichi sul terreno in modo che resti entro la sua capacità portante.",
+      "uso": "Le fondazioni non si modificano: scavi vicini, nuove aperture, aumenti di carico o cambi di destinazione d'uso richiedono prima la valutazione di un tecnico abilitato. Bisogna evitare che l'acqua piovana ristagni o si disperda vicino al piede dell'edificio e segnalare subito lesioni nuove nei muri e nei pavimenti del piano terra.",
+      "requisiti": [
+        {
+          "nome": "Resistenza meccanica",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli elementi di fondazione devono resistere alle sollecitazioni senza rotture né deformazioni eccessive.",
+          "prestazioni": "Calcestruzzo e armature con le caratteristiche di progetto, copriferro adeguato all'ambiente del terreno.",
+          "livello_minimo": "Resistenze e copriferri indicati nel progetto strutturale."
+        },
+        {
+          "nome": "Durabilità del calcestruzzo interrato",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il calcestruzzo deve resistere all'aggressione dell'acqua e delle sostanze presenti nel terreno.",
+          "prestazioni": "Classe di esposizione del calcestruzzo scelta in base al terreno e all'acqua di falda.",
+          "livello_minimo": "Classe di esposizione e resistenza di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Cedimenti differenziali",
+          "descrizione": "Abbassamenti diversi fra parti dell'edificio che si vedono come lesioni inclinate nei muri, porte che non chiudono più e pavimenti fuori livello."
+        },
+        {
+          "nome": "Lesioni nelle strutture fuori terra",
+          "descrizione": "Fessure nuove o in aumento nei muri, nei pilastri o negli intonaci del piano terra che possono dipendere da movimenti della fondazione."
+        },
+        {
+          "nome": "Scalzamento del terreno",
+          "descrizione": "Asportazione del terreno sotto o accanto alla fondazione per scavi, erosione o perdite d'acqua."
+        },
+        {
+          "nome": "Degrado del calcestruzzo",
+          "descrizione": "Sfaldamento, disgregazione o espulsione del copriferro nelle parti di fondazione visibili, con armature scoperte."
+        },
+        {
+          "nome": "Ristagno d'acqua al piede dell'edificio",
+          "descrizione": "Acqua piovana o di perdite che si raccoglie vicino al perimetro e imbibisce il terreno di fondazione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione delle parti fuori terra",
+          "descrizione": "Guardare muri, pavimenti e serramenti del piano terra e del perimetro esterno per scoprire lesioni nuove, porte che si incastrano e acqua ferma vicino all'edificio.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Stabilità delle fondazioni"
+          ],
+          "anomalie": [
+            "Lesioni nelle strutture fuori terra",
+            "Ristagno d'acqua al piede dell'edificio"
+          ]
+        },
+        {
+          "nome": "Ispezione strutturale delle fondazioni",
+          "descrizione": "Ispezionare le parti di fondazione accessibili e il quadro fessurativo dell'edificio, misurare l'ampiezza delle lesioni con fessurimetri o vetrini se ci sono segni di movimento e valutarne l'evoluzione.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Resistenza meccanica",
+            "Stabilità delle fondazioni"
+          ],
+          "anomalie": [
+            "Cedimenti differenziali",
+            "Lesioni nelle strutture fuori terra",
+            "Degrado del calcestruzzo"
+          ]
+        },
+        {
+          "nome": "Controllo del terreno perimetrale",
+          "descrizione": "Controllare lungo il perimetro che non ci siano scavi, erosioni, perdite d'acqua o alberi con radici vicine alla fondazione.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Stabilità delle fondazioni"
+          ],
+          "anomalie": [
+            "Scalzamento del terreno",
+            "Ristagno d'acqua al piede dell'edificio"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino del terreno e dello smaltimento delle acque",
+          "descrizione": "Riempire e costipare le zone scalzate e sistemare le pendenze in modo che l'acqua si allontani dall'edificio.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Consolidamento delle fondazioni",
+          "descrizione": "Interventi di sottofondazione, allargamento o iniezioni nel terreno, progettati da un tecnico abilitato dopo le indagini necessarie.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Ripristino del calcestruzzo degradato",
+          "descrizione": "Rimuovere le parti incoerenti, trattare le armature e ricostruire il copriferro con malte da ripristino strutturale.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e relazione geotecnica; D.M. 17/01/2018 (Norme tecniche per le costruzioni) e circolare applicativa; D.P.R. 380/2001.",
+      "parole": "trave rovescia; travi rovesce; platea di fondazione; fondazione diretta; fondazioni dirette"
+    },
+    {
+      "id": "fondazioni-pali",
+      "nome": "Fondazioni su pali",
+      "unita": "strutture-fondazione",
+      "descrizione": "Fondazioni profonde formate da pali trivellati, battuti o micropali collegati in testa da plinti o travi di collegamento. Portano i carichi a strati di terreno profondi e più resistenti quando quelli superficiali non bastano.",
+      "uso": "I pali non sono ispezionabili e non si modificano. Scavi vicini, abbassamenti della falda, pompaggi d'acqua e nuovi carichi importanti vanno valutati prima da un tecnico abilitato. Va segnalato ogni segno di movimento dell'edificio.",
+      "requisiti": [
+        {
+          "nome": "Capacità portante dei pali",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I pali devono trasferire i carichi al terreno senza cedimenti eccessivi.",
+          "prestazioni": "Pali con lunghezza, diametro e armatura di progetto, verificati con prove di carico o di integrità in fase di costruzione.",
+          "livello_minimo": "Portata e cedimenti entro i valori del progetto strutturale e geotecnico."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Cedimenti dell'edificio",
+          "descrizione": "Abbassamenti o rotazioni della struttura che si manifestano con lesioni e fuori piombo."
+        },
+        {
+          "nome": "Lesioni nei plinti di collegamento",
+          "descrizione": "Fessure o rotture nei plinti e nelle travi che collegano le teste dei pali."
+        },
+        {
+          "nome": "Variazioni della falda",
+          "descrizione": "Abbassamenti o innalzamenti dell'acqua nel terreno che modificano il comportamento dei pali, per esempio per pompaggi vicini."
+        },
+        {
+          "nome": "Corrosione delle armature in testa",
+          "descrizione": "Ruggine ed espulsione del calcestruzzo nelle teste dei pali o nei plinti esposti all'umidità."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione dei segni di movimento",
+          "descrizione": "Guardare se compaiono lesioni nuove nei muri e nei pavimenti, porte che si bloccano o pavimenti inclinati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Capacità portante dei pali"
+          ],
+          "anomalie": [
+            "Cedimenti dell'edificio"
+          ]
+        },
+        {
+          "nome": "Ispezione strutturale e monitoraggio",
+          "descrizione": "Ispezionare plinti e travi di collegamento accessibili, rilevare il quadro fessurativo e, se ci sono segni di movimento, impostare un monitoraggio topografico dei cedimenti.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Capacità portante dei pali",
+            "Stabilità delle fondazioni"
+          ],
+          "anomalie": [
+            "Cedimenti dell'edificio",
+            "Lesioni nei plinti di collegamento",
+            "Corrosione delle armature in testa"
+          ]
+        },
+        {
+          "nome": "Controllo del livello della falda",
+          "descrizione": "Dove ci sono piezometri, leggere il livello dell'acqua nel terreno e confrontarlo con i valori di progetto.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Capacità portante dei pali"
+          ],
+          "anomalie": [
+            "Variazioni della falda"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Consolidamento con pali integrativi",
+          "descrizione": "Aggiunta di micropali o altri sistemi di rinforzo progettati da un tecnico abilitato dopo le indagini.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Ripristino dei plinti di collegamento",
+          "descrizione": "Rimozione del calcestruzzo degradato, trattamento delle armature e ricostruzione con malte strutturali.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e relazione geotecnica; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.P.R. 380/2001.",
+      "parole": "pali di fondazione; palo di fondazione; micropali; micropalo; palificat; fondazione su pali; fondazioni profonde"
+    },
+    {
+      "id": "muri-controterra",
+      "nome": "Muri controterra e impermeabilizzazione delle opere interrate",
+      "unita": "strutture-fondazione",
+      "descrizione": "Pareti in calcestruzzo armato che delimitano i piani interrati e sostengono la spinta del terreno, con il manto impermeabile esterno, la protezione dell'impermeabilizzazione e gli eventuali giunti a tenuta. Tengono asciutti i locali interrati.",
+      "uso": "Non si appoggiano carichi pesanti contro i muri dal lato del terreno e non si fanno scavi o fori senza un progetto. Nei locali interrati bisogna aerare e segnalare subito macchie d'umidità, gocciolamenti o acqua sul pavimento. Le piante con radici profonde vanno tenute lontane dalle pareti.",
+      "requisiti": [
+        {
+          "nome": "Resistenza alla spinta del terreno",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il muro deve sostenere la spinta del terreno e dell'acqua senza deformazioni né lesioni.",
+          "prestazioni": "Spessori, armature e drenaggi secondo progetto.",
+          "livello_minimo": "Nessuna deformazione o lesione passante; valori di progetto delle norme tecniche per le costruzioni."
+        },
+        {
+          "nome": "Impermeabilità della parete",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La parete deve impedire il passaggio dell'acqua dal terreno verso i locali interni.",
+          "prestazioni": "Manto impermeabile continuo e protetto, giunti di ripresa del getto sigillati, riprese e attraversamenti a tenuta.",
+          "livello_minimo": "Nessuna infiltrazione visibile nei locali interrati."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Infiltrazioni d'acqua",
+          "descrizione": "Acqua o umidità che passa attraverso la parete, i giunti o gli attraversamenti e compare all'interno come macchie, gocciolamenti o pozze."
+        },
+        {
+          "nome": "Efflorescenze e muffe",
+          "descrizione": "Depositi bianchi di sali o muffe sulla faccia interna, segno di umidità che attraversa il muro."
+        },
+        {
+          "nome": "Lesioni nella parete",
+          "descrizione": "Fessure orizzontali o inclinate dovute alla spinta del terreno o a ritiro del calcestruzzo."
+        },
+        {
+          "nome": "Corrosione delle armature",
+          "descrizione": "Macchie di ruggine ed espulsione del copriferro dove l'umidità ha raggiunto le armature."
+        },
+        {
+          "nome": "Rigonfiamento della parete",
+          "descrizione": "Spanciamento o rotazione del muro verso l'interno."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dei locali interrati",
+          "descrizione": "Guardare le pareti e il pavimento dei locali interrati, soprattutto dopo forti piogge, per scoprire macchie, muffe, gocciolamenti o acqua.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Impermeabilità della parete"
+          ],
+          "anomalie": [
+            "Infiltrazioni d'acqua",
+            "Efflorescenze e muffe"
+          ]
+        },
+        {
+          "nome": "Ispezione della parete e dei giunti",
+          "descrizione": "Ispezionare la faccia interna dei muri, i giunti di ripresa e gli attraversamenti di impianti; rilevare lesioni, armature in vista e umidità, se serve con un igrometro.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Impermeabilità della parete",
+            "Tenuta all'acqua delle parti interrate"
+          ],
+          "anomalie": [
+            "Infiltrazioni d'acqua",
+            "Lesioni nella parete",
+            "Corrosione delle armature"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale del muro",
+          "descrizione": "Valutare deformazioni, lesioni e verticalità del muro con rilievi strumentali e confrontarli con quelli precedenti.",
+          "tipologia": "Verifica",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Resistenza alla spinta del terreno"
+          ],
+          "anomalie": [
+            "Rigonfiamento della parete",
+            "Lesioni nella parete"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sigillatura delle infiltrazioni dall'interno",
+          "descrizione": "Iniezioni di resine o malte espansive nelle fessure e nei giunti che lasciano passare acqua, con trattamento impermeabilizzante della faccia interna.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rifacimento dell'impermeabilizzazione esterna",
+          "descrizione": "Scavo lungo il muro, rimozione del manto degradato, posa di un nuovo manto con protezione e drenaggio, rinterro.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Ripristino del calcestruzzo",
+          "descrizione": "Rimozione delle parti incoerenti, trattamento delle armature e ricostruzione del copriferro.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e relazione geotecnica; istruzioni del produttore dei materiali impermeabili; D.M. 17/01/2018 (Norme tecniche per le costruzioni).",
+      "parole": "muro controterra; muri controterra; parete controterra; impermeabilizzazione controterra; impermeabilizzazione interrat; piano interrato"
+    },
+    {
+      "id": "vespaio-drenaggio",
+      "nome": "Vespaio e drenaggio perimetrale",
+      "unita": "strutture-fondazione",
+      "descrizione": "Strato ventilato o drenante sotto il pavimento del piano terra, fatto con elementi plastici a cupola o con pietrame, e tubo drenante con ghiaia lungo il perimetro delle fondazioni. Tolgono l'umidità di risalita e allontanano l'acqua dal terreno vicino ai muri.",
+      "uso": "Le bocchette di aerazione del vespaio devono restare libere e non vanno chiuse con piante, terra o oggetti. I pozzetti del drenaggio si tengono accessibili. Va segnalata la comparsa di umidità alla base dei muri o sotto i pavimenti.",
+      "requisiti": [
+        {
+          "nome": "Ventilazione del vespaio",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'aria deve circolare sotto il pavimento per smaltire l'umidità e gli eventuali gas del terreno.",
+          "prestazioni": "Aperture di aerazione libere e protette da reti contro animali, collegate fra loro sotto il solaio.",
+          "livello_minimo": "Sezione delle aperture pari a quella di progetto, tutte libere."
+        },
+        {
+          "nome": "Efficienza del drenaggio",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il drenaggio deve raccogliere e allontanare l'acqua del terreno senza intasarsi.",
+          "prestazioni": "Tubo drenante con pendenza continua, protetto da tessuto filtrante e collegato a un recapito; pozzetti puliti.",
+          "livello_minimo": "Deflusso libero in tutti i pozzetti di ispezione."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Bocchette di aerazione ostruite",
+          "descrizione": "Aperture chiuse da terra, foglie, vegetazione o oggetti che fermano la ventilazione."
+        },
+        {
+          "nome": "Umidità di risalita",
+          "descrizione": "Macchie, distacchi di intonaco e muffe alla base dei muri del piano terra."
+        },
+        {
+          "nome": "Intasamento del drenaggio",
+          "descrizione": "Tubo drenante o pozzetti pieni di fango, sabbia o radici che non scaricano più."
+        },
+        {
+          "nome": "Ristagno d'acqua nei pozzetti",
+          "descrizione": "Acqua ferma nei pozzetti di ispezione del drenaggio anche lontano dalle piogge."
+        },
+        {
+          "nome": "Reti di protezione danneggiate",
+          "descrizione": "Reti delle bocchette rotte o mancanti che lasciano entrare animali."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle bocchette di aerazione",
+          "descrizione": "Guardare che le bocchette del vespaio siano libere e che le reti siano al loro posto.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Ventilazione del vespaio"
+          ],
+          "anomalie": [
+            "Bocchette di aerazione ostruite",
+            "Reti di protezione danneggiate"
+          ]
+        },
+        {
+          "nome": "Ispezione dei pozzetti del drenaggio",
+          "descrizione": "Aprire i pozzetti, controllare il deflusso versando acqua se serve, rilevare fanghi, radici e ristagni.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Efficienza del drenaggio"
+          ],
+          "anomalie": [
+            "Intasamento del drenaggio",
+            "Ristagno d'acqua nei pozzetti"
+          ]
+        },
+        {
+          "nome": "Controllo dell'umidità alla base dei muri",
+          "descrizione": "Ispezionare la base dei muri del piano terra e misurare l'umidità con un igrometro dove ci sono macchie.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Ventilazione del vespaio",
+            "Tenuta all'acqua delle parti interrate"
+          ],
+          "anomalie": [
+            "Umidità di risalita"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia delle bocchette",
+          "descrizione": "Togliere terra, foglie e oggetti dalle bocchette e sostituire le reti rotte.",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Lavaggio del drenaggio",
+          "descrizione": "Lavare il tubo drenante con acqua in pressione dai pozzetti e togliere i fanghi.",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rifacimento del drenaggio",
+          "descrizione": "Scavo, sostituzione del tubo, del tessuto filtrante e della ghiaia dove il drenaggio è intasato in modo permanente.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto architettonico e strutturale; istruzioni del produttore degli elementi del vespaio; D.M. 17/01/2018 (Norme tecniche per le costruzioni).",
+      "parole": "vespaio; vespai; vespaio aerato; casseri a perdere; drenaggio perimetral; tubo drenante; tubi drenanti"
+    },
+    {
+      "id": "strutture-ca-opera",
+      "nome": "Strutture in calcestruzzo armato gettate in opera",
+      "unita": "strutture-elevazione",
+      "descrizione": "Pilastri, travi, setti e nuclei in calcestruzzo armato gettati nel cantiere, collegati fra loro a formare telai o pareti resistenti. Portano i carichi verticali e quelli orizzontali del vento e del sisma.",
+      "uso": "Pilastri, travi e setti non si tagliano, non si forano e non si scalpellano senza un progetto di un tecnico abilitato. Non si aumentano i carichi oltre quelli di progetto. Vanno segnalate subito fessure, macchie di ruggine o pezzi di calcestruzzo staccati.",
+      "requisiti": [
+        {
+          "nome": "Protezione delle armature",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il calcestruzzo deve proteggere le armature dalla corrosione.",
+          "prestazioni": "Copriferro di spessore adeguato, calcestruzzo compatto e protezione delle superfici esposte alle intemperie.",
+          "livello_minimo": "Copriferro e classe di esposizione di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Distacco del copriferro",
+          "descrizione": "Espulsione di pezzi di calcestruzzo per l'aumento di volume delle armature arrugginite, con ferri in vista."
+        },
+        {
+          "nome": "Fessurazioni",
+          "descrizione": "Fessure nelle travi, nei pilastri o nei nodi, dovute a carichi eccessivi, cedimenti, ritiro o azioni sismiche."
+        },
+        {
+          "nome": "Macchie di ruggine",
+          "descrizione": "Colature brune sulla superficie che indicano la corrosione delle armature sottostanti."
+        },
+        {
+          "nome": "Deformazioni eccessive",
+          "descrizione": "Inflessioni visibili delle travi o fuori piombo dei pilastri."
+        },
+        {
+          "nome": "Dilavamento e degrado superficiale",
+          "descrizione": "Perdita della parte fine del calcestruzzo, porosità e croste nelle parti esposte all'acqua."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione delle strutture in vista",
+          "descrizione": "Guardare pilastri, travi e soffitti per scoprire fessure nuove, macchie di ruggine o pezzi di calcestruzzo staccati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Resistenza meccanica e stabilità"
+          ],
+          "anomalie": [
+            "Fessurazioni",
+            "Macchie di ruggine",
+            "Distacco del copriferro"
+          ]
+        },
+        {
+          "nome": "Ispezione dello stato di conservazione",
+          "descrizione": "Ispezionare le strutture in vista, battere le superfici sospette per scoprire parti distaccate, rilevare le fessure e le zone degradate.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Protezione delle armature",
+            "Durabilità dei materiali strutturali"
+          ],
+          "anomalie": [
+            "Distacco del copriferro",
+            "Dilavamento e degrado superficiale",
+            "Macchie di ruggine"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale periodica",
+          "descrizione": "Valutare quadro fessurativo e deformazioni con misure e, se serve, prove non distruttive su calcestruzzo e armature (profondità di carbonatazione, posizione dei ferri, sclerometro).",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Resistenza meccanica e stabilità",
+            "Protezione delle armature"
+          ],
+          "anomalie": [
+            "Fessurazioni",
+            "Deformazioni eccessive"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino del copriferro",
+          "descrizione": "Rimuovere il calcestruzzo ammalorato, pulire le armature, applicare un trattamento passivante e ricostruire la sezione con malta da ripristino strutturale.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Protezione delle superfici",
+          "descrizione": "Applicare sulle parti esposte un rivestimento protettivo contro l'acqua e l'anidride carbonica.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rinforzo strutturale",
+          "descrizione": "Interventi di rinforzo con incamiciature, placcaggi o elementi aggiuntivi progettati da un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e certificato di collaudo; D.M. 17/01/2018 (Norme tecniche per le costruzioni) e circolare applicativa; D.P.R. 380/2001.",
+      "parole": "trave in c.a.; travi in c.a.; setto in c.a.; setti in c.a.; cemento armato; calcestruzzo armato"
+    },
+    {
+      "id": "strutture-prefabbricate",
+      "nome": "Strutture prefabbricate in c.a. e c.a.p.",
+      "unita": "strutture-elevazione",
+      "descrizione": "Pilastri, travi, tegoli e pannelli in calcestruzzo armato o precompresso prodotti in stabilimento e montati in cantiere. Gli elementi sono collegati da appoggi, connessioni metalliche e getti di completamento.",
+      "uso": "Gli elementi prefabbricati non si forano e non si tagliano, soprattutto quelli precompressi, nei quali un foro può tranciare i trefoli. Non si appendono carichi senza la verifica di un tecnico abilitato. Vanno segnalati gocciolamenti dai giunti e scorrimenti visibili degli appoggi.",
+      "requisiti": [
+        {
+          "nome": "Efficienza delle connessioni e degli appoggi",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli elementi devono restare collegati fra loro e appoggiati in modo sicuro anche durante un sisma.",
+          "prestazioni": "Appoggi con le dimensioni di progetto, dispositivi di collegamento meccanici integri e protetti dalla corrosione.",
+          "livello_minimo": "Connessioni e lunghezze d'appoggio del progetto e delle norme tecniche per le costruzioni."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Scorrimento degli appoggi",
+          "descrizione": "Spostamento di travi o tegoli sugli appoggi, con riduzione della superficie appoggiata."
+        },
+        {
+          "nome": "Corrosione delle connessioni metalliche",
+          "descrizione": "Ruggine su piastre, spinotti, angolari e bulloni di collegamento."
+        },
+        {
+          "nome": "Fessure in testa agli elementi",
+          "descrizione": "Fessure o rotture degli spigoli nelle zone d'appoggio."
+        },
+        {
+          "nome": "Infiltrazioni dai giunti",
+          "descrizione": "Acqua che passa dai giunti fra gli elementi di copertura o di parete."
+        },
+        {
+          "nome": "Distacco del copriferro",
+          "descrizione": "Espulsione del calcestruzzo con armature o trefoli in vista."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione di giunti e appoggi",
+          "descrizione": "Guardare dal basso giunti, appoggi e intradossi per scoprire gocciolamenti, fessure o pezzi staccati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Efficienza delle connessioni e degli appoggi"
+          ],
+          "anomalie": [
+            "Infiltrazioni dai giunti",
+            "Distacco del copriferro"
+          ]
+        },
+        {
+          "nome": "Ispezione delle connessioni",
+          "descrizione": "Ispezionare da vicino, con piattaforma, appoggi e collegamenti; controllare la posizione degli elementi, la corrosione e il serraggio dei bulloni.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Efficienza delle connessioni e degli appoggi"
+          ],
+          "anomalie": [
+            "Scorrimento degli appoggi",
+            "Corrosione delle connessioni metalliche",
+            "Fessure in testa agli elementi"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale periodica",
+          "descrizione": "Valutare lo stato degli elementi, delle connessioni e il comportamento sismico dell'insieme, con misure dove servono.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Resistenza meccanica e stabilità",
+            "Efficienza delle connessioni e degli appoggi"
+          ],
+          "anomalie": [
+            "Scorrimento degli appoggi",
+            "Fessure in testa agli elementi",
+            "Distacco del copriferro"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Trattamento delle connessioni",
+          "descrizione": "Pulire le parti metalliche arrugginite, proteggerle con prodotti anticorrosivi e serrare i bulloni.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rifacimento delle sigillature dei giunti",
+          "descrizione": "Togliere le sigillature degradate e ripristinare la tenuta dei giunti con materiali elastici adatti.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Inserimento di dispositivi di ritegno",
+          "descrizione": "Aggiunta di collegamenti meccanici contro la caduta degli elementi dagli appoggi, su progetto di un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale, documentazione del produttore degli elementi e certificato di collaudo; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.P.R. 380/2001.",
+      "parole": "struttura prefabbricat; strutture prefabbricat; tegolo prefabbricat; tegoli prefabbricat; trave prefabbricat; travi prefabbricat; pilastro prefabbricat; pilastri prefabbricat; cemento armato precompresso"
+    },
+    {
+      "id": "strutture-acciaio",
+      "nome": "Strutture in acciaio",
+      "unita": "strutture-elevazione",
+      "descrizione": "Colonne, travi, controventi e reticolari in profilati d'acciaio collegati con bulloni o saldature, protetti dalla corrosione con zincatura o verniciatura e, dove richiesto, dal fuoco con vernici o lastre protettive. Comprende anche le piastre di base e i tirafondi.",
+      "uso": "Non si saldano, non si forano e non si appendono carichi agli elementi senza un progetto. Gli urti dei mezzi contro le colonne vanno evitati e segnalati. Vanno segnalate subito ruggine, protettivi rovinati e bulloni mancanti.",
+      "requisiti": [
+        {
+          "nome": "Protezione dalla corrosione",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "L'acciaio deve essere protetto dalla corrosione per tutta la durata prevista.",
+          "prestazioni": "Zincatura o ciclo di verniciatura scelti per la categoria di corrosività dell'ambiente, ripristinati dove danneggiati.",
+          "livello_minimo": "Spessori e cicli di protezione indicati nel progetto."
+        },
+        {
+          "nome": "Efficienza dei collegamenti",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Bulloni e saldature devono trasmettere le forze senza allentamenti né rotture.",
+          "prestazioni": "Bulloni della classe di progetto serrati alla coppia prevista, saldature integre.",
+          "livello_minimo": "Classi e coppie di serraggio del progetto strutturale."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Corrosione",
+          "descrizione": "Ruggine superficiale o profonda con perdita di spessore, specie nei punti dove ristagna l'acqua e alla base delle colonne."
+        },
+        {
+          "nome": "Allentamento dei bulloni",
+          "descrizione": "Bulloni lenti o mancanti nei nodi e nei controventi."
+        },
+        {
+          "nome": "Danneggiamento del protettivo antincendio",
+          "descrizione": "Vernici protettive scrostate, rigonfie o lastre rotte e mancanti che riducono la resistenza al fuoco."
+        },
+        {
+          "nome": "Deformazioni degli elementi",
+          "descrizione": "Profili piegati o imbozzati da urti o sovraccarichi."
+        },
+        {
+          "nome": "Fessure nelle saldature",
+          "descrizione": "Cricche nelle saldature o nel metallo vicino ai nodi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione degli elementi in vista",
+          "descrizione": "Guardare colonne e travi visibili per scoprire ruggine, urti, protettivi rovinati o bulloni mancanti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Protezione dalla corrosione"
+          ],
+          "anomalie": [
+            "Corrosione",
+            "Danneggiamento del protettivo antincendio",
+            "Deformazioni degli elementi"
+          ]
+        },
+        {
+          "nome": "Ispezione dei nodi e della protezione",
+          "descrizione": "Ispezionare da vicino nodi, giunti bullonati, piastre di base e protettivi; controllare a campione la coppia di serraggio e lo spessore della verniciatura.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere metallico",
+          "requisiti": [
+            "Efficienza dei collegamenti",
+            "Protezione dalla corrosione",
+            "Resistenza al fuoco delle strutture"
+          ],
+          "anomalie": [
+            "Allentamento dei bulloni",
+            "Corrosione",
+            "Danneggiamento del protettivo antincendio"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale periodica",
+          "descrizione": "Valutare lo stato della struttura, le deformazioni e le saldature dei nodi principali, con controlli non distruttivi dove servono.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Resistenza meccanica e stabilità",
+            "Efficienza dei collegamenti"
+          ],
+          "anomalie": [
+            "Fessure nelle saldature",
+            "Deformazioni degli elementi"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino della protezione anticorrosiva",
+          "descrizione": "Pulire le zone arrugginite fino al metallo sano e riapplicare il ciclo di protezione previsto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        },
+        {
+          "nome": "Serraggio e sostituzione dei bulloni",
+          "descrizione": "Serrare i bulloni alla coppia di progetto e sostituire quelli mancanti o corrosi con altri della stessa classe.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere metallico"
+        },
+        {
+          "nome": "Ripristino del protettivo antincendio",
+          "descrizione": "Rifare le parti danneggiate di vernice protettiva o di lastre con lo stesso sistema certificato e con lo spessore previsto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Applicatore qualificato"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e certificato di collaudo; progetto antincendio e certificazioni dei protettivi; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.M. 16/02/2007 (classificazione di resistenza al fuoco); D.P.R. 380/2001.",
+      "parole": "struttura in acciaio; strutture in acciaio; carpenteria metallica; struttura metallica; strutture metallich; controvent; reticolar"
+    },
+    {
+      "id": "strutture-legno",
+      "nome": "Strutture in legno",
+      "unita": "strutture-elevazione",
+      "descrizione": "Travi, pilastri e pannelli portanti in legno massiccio, lamellare o a strati incrociati, collegati con connettori metallici, viti e piastre. Il legno lavora bene se resta asciutto e protetto dagli insetti e dai funghi.",
+      "uso": "Gli elementi devono restare asciutti: ogni perdita d'acqua dal tetto o dagli impianti va riparata subito. Non si tagliano e non si intaccano travi e pannelli senza progetto. Vanno segnalati fori di insetti, polvere di legno, macchie scure e muffe.",
+      "requisiti": [
+        {
+          "nome": "Protezione dagli attacchi biologici",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il legno non deve essere attaccato da funghi e insetti.",
+          "prestazioni": "Umidità del legno bassa, dettagli costruttivi che evitano ristagni, trattamenti preservanti dove previsti.",
+          "livello_minimo": "Umidità del legno compatibile con la classe di servizio di progetto; nessun attacco attivo."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Attacco di insetti",
+          "descrizione": "Fori di sfarfallamento, gallerie e rosume di legno sotto gli elementi."
+        },
+        {
+          "nome": "Marcescenza",
+          "descrizione": "Legno scuro, molle e sfibrato per attacco di funghi dove c'è umidità, specie in appoggio e alle testate."
+        },
+        {
+          "nome": "Fessurazioni da ritiro",
+          "descrizione": "Fessure lungo le fibre per l'essiccazione; diventano un problema se profonde o vicine ai connettori."
+        },
+        {
+          "nome": "Allentamento dei connettori",
+          "descrizione": "Viti, bulloni e piastre lenti o corrosi che lasciano muovere i nodi."
+        },
+        {
+          "nome": "Inflessione eccessiva",
+          "descrizione": "Travi che si abbassano nel tempo per carichi eccessivi o per l'umidità."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione degli elementi in legno",
+          "descrizione": "Guardare travi e pannelli visibili per scoprire macchie d'acqua, muffe, fori di insetti o polvere di legno.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Protezione dagli attacchi biologici"
+          ],
+          "anomalie": [
+            "Attacco di insetti",
+            "Marcescenza"
+          ]
+        },
+        {
+          "nome": "Ispezione con misura dell'umidità",
+          "descrizione": "Ispezionare gli elementi, misurare l'umidità del legno con un igrometro a punte negli appoggi e nelle zone a rischio, controllare connettori e fessure.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere in legno",
+          "requisiti": [
+            "Protezione dagli attacchi biologici",
+            "Durabilità dei materiali strutturali"
+          ],
+          "anomalie": [
+            "Marcescenza",
+            "Fessurazioni da ritiro",
+            "Allentamento dei connettori"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale periodica",
+          "descrizione": "Valutare deformazioni, sezioni resistenti residue e nodi, con prove non distruttive dove ci sono attacchi o degradi.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Resistenza meccanica e stabilità"
+          ],
+          "anomalie": [
+            "Inflessione eccessiva",
+            "Marcescenza",
+            "Attacco di insetti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Trattamento antiparassitario",
+          "descrizione": "Trattare gli elementi attaccati con prodotti insetticidi e fungicidi adatti, dopo aver tolto la causa dell'umidità.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere in legno"
+        },
+        {
+          "nome": "Serraggio dei connettori",
+          "descrizione": "Serrare viti e bulloni dei nodi e sostituire quelli corrosi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere in legno"
+        },
+        {
+          "nome": "Sostituzione o rinforzo degli elementi",
+          "descrizione": "Sostituire o rinforzare le parti degradate con protesi in legno, piastre o elementi aggiuntivi su progetto di un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere in legno"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e documentazione del produttore degli elementi; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.P.R. 380/2001.",
+      "parole": "struttura in legno; strutture in legno; lamellar; legno lamellare; xlam; x-lam; trave in legno; travi in legno"
+    },
+    {
+      "id": "murature-portanti",
+      "nome": "Murature portanti",
+      "unita": "strutture-elevazione",
+      "descrizione": "Muri che portano i carichi dei solai e della copertura, in mattoni pieni o forati, blocchi di laterizio o calcestruzzo, pietra, anche armati o confinati. Sono collegati ai solai da cordoli e devono restare ben ammorsati fra loro.",
+      "uso": "Nei muri portanti non si aprono vani, tracce profonde o nicchie senza il progetto di un tecnico abilitato. L'umidità di risalita o di infiltrazione va eliminata alla causa. Vanno segnalate subito lesioni nuove, soprattutto se inclinate o vicine agli angoli e alle aperture.",
+      "requisiti": [
+        {
+          "nome": "Integrità della muratura",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La muratura deve restare compatta, ben collegata ai muri ortogonali e ai solai.",
+          "prestazioni": "Malta in buono stato, ammorsamenti negli angoli, cordoli e catene efficienti.",
+          "livello_minimo": "Nessuna lesione passante o distacco fra pareti; requisiti del progetto strutturale."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Lesioni passanti",
+          "descrizione": "Fessure che attraversano il muro, inclinate per cedimenti o a croce per azioni sismiche."
+        },
+        {
+          "nome": "Distacco fra pareti ortogonali",
+          "descrizione": "Fessura verticale negli angoli che separa due muri un tempo collegati."
+        },
+        {
+          "nome": "Degrado della malta",
+          "descrizione": "Giunti di malta polverosi e svuotati che riducono la resistenza della muratura."
+        },
+        {
+          "nome": "Umidità e efflorescenze",
+          "descrizione": "Macchie, sali e distacchi di intonaco per umidità di risalita o infiltrazione."
+        },
+        {
+          "nome": "Spanciamento",
+          "descrizione": "Rigonfiamento o fuori piombo della parete."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione dei muri",
+          "descrizione": "Guardare muri, angoli e contorni delle aperture per scoprire fessure nuove o in aumento e macchie di umidità.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Integrità della muratura"
+          ],
+          "anomalie": [
+            "Lesioni passanti",
+            "Umidità e efflorescenze"
+          ]
+        },
+        {
+          "nome": "Ispezione del quadro fessurativo",
+          "descrizione": "Rilevare posizione e ampiezza delle lesioni, applicare spie o fessurimetri su quelle significative e confrontarle nel tempo; controllare malte e collegamenti.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Integrità della muratura",
+            "Resistenza meccanica e stabilità"
+          ],
+          "anomalie": [
+            "Lesioni passanti",
+            "Distacco fra pareti ortogonali",
+            "Degrado della malta"
+          ]
+        },
+        {
+          "nome": "Verifica di verticalità",
+          "descrizione": "Misurare il fuori piombo delle pareti sospette con strumenti topografici o filo a piombo.",
+          "tipologia": "Misura",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Resistenza meccanica e stabilità"
+          ],
+          "anomalie": [
+            "Spanciamento"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ristilatura dei giunti",
+          "descrizione": "Togliere la malta degradata dai giunti e rifarli con malta compatibile con la muratura.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Cuci e scuci e iniezioni",
+          "descrizione": "Sostituire i mattoni o le pietre rotti lungo le lesioni e consolidare con iniezioni di malta.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Consolidamento strutturale",
+          "descrizione": "Catene, cordoli, intonaci armati o altri rinforzi su progetto di un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale; D.M. 17/01/2018 (Norme tecniche per le costruzioni) e circolare applicativa; D.P.R. 380/2001.",
+      "parole": "muratura portante; murature portanti; muro portante; muri portanti; muratura in pietra; muratura armata"
+    },
+    {
+      "id": "giunti-strutturali",
+      "nome": "Giunti strutturali e sismici",
+      "unita": "strutture-elevazione",
+      "descrizione": "Separazioni fra corpi di fabbrica strutturalmente indipendenti, che lasciano liberi i movimenti dovuti a temperatura, ritiro, cedimenti e sisma. Comprendono i coprigiunti di pavimento, parete e copertura e i materiali di riempimento e tenuta.",
+      "uso": "Il varco del giunto deve restare libero: non si riempie con materiali rigidi, non ci si fissano oggetti a cavallo e non si murano impianti fra le due parti. I coprigiunti a pavimento non vanno smontati né forzati con carichi pesanti.",
+      "requisiti": [
+        {
+          "nome": "Libertà di movimento del giunto",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il giunto deve permettere i movimenti previsti senza che le parti si urtino.",
+          "prestazioni": "Varco libero da materiali rigidi, coprigiunti scorrevoli e impianti con tratti flessibili a cavallo del giunto.",
+          "livello_minimo": "Ampiezza del varco pari a quella di progetto."
+        },
+        {
+          "nome": "Tenuta del giunto",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il giunto non deve lasciar passare acqua, aria e rumore.",
+          "prestazioni": "Profili e sigillanti elastici integri e aderenti.",
+          "livello_minimo": "Nessuna infiltrazione d'acqua dal giunto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Varco ostruito",
+          "descrizione": "Materiali rigidi, detriti o elementi fissati che impediscono il movimento delle parti."
+        },
+        {
+          "nome": "Coprigiunti danneggiati",
+          "descrizione": "Profili deformati, staccati o mancanti, con pericolo di inciampo a pavimento."
+        },
+        {
+          "nome": "Sigillature degradate",
+          "descrizione": "Sigillanti induriti, fessurati o staccati che lasciano passare l'acqua."
+        },
+        {
+          "nome": "Infiltrazioni d'acqua",
+          "descrizione": "Acqua che entra dal giunto di copertura o di facciata."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei coprigiunti",
+          "descrizione": "Guardare i coprigiunti di pavimento e parete per scoprire parti staccate, sporgenti o rumorose al passaggio.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Libertà di movimento del giunto"
+          ],
+          "anomalie": [
+            "Coprigiunti danneggiati"
+          ]
+        },
+        {
+          "nome": "Ispezione dei giunti",
+          "descrizione": "Ispezionare il varco lungo tutto il giunto, compresi copertura e facciate, controllando ostruzioni, sigillature e tracce d'acqua.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Libertà di movimento del giunto",
+            "Tenuta del giunto"
+          ],
+          "anomalie": [
+            "Varco ostruito",
+            "Sigillature degradate",
+            "Infiltrazioni d'acqua",
+            "Coprigiunti danneggiati"
+          ]
+        },
+        {
+          "nome": "Misura dell'ampiezza del varco",
+          "descrizione": "Misurare l'ampiezza del giunto in punti fissi e confrontarla con il progetto e con le misure precedenti.",
+          "tipologia": "Misura",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Libertà di movimento del giunto"
+          ],
+          "anomalie": [
+            "Varco ostruito"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia del varco",
+          "descrizione": "Togliere detriti e materiali rigidi dal giunto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rifacimento delle sigillature",
+          "descrizione": "Togliere i sigillanti degradati e rifare la tenuta con materiali elastici adatti all'ampiezza del movimento.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Sostituzione dei coprigiunti",
+          "descrizione": "Sostituire i profili danneggiati con altri di uguale capacità di movimento.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale; istruzioni del produttore dei coprigiunti; D.M. 17/01/2018 (Norme tecniche per le costruzioni).",
+      "parole": "giunto sismic; giunti sismic; giunto strutturale; giunti strutturali; giunto di dilatazion; giunti di dilatazion"
+    },
+    {
+      "id": "solai-laterocemento",
+      "nome": "Solai in laterocemento",
+      "unita": "solai-scale",
+      "descrizione": "Solai formati da travetti in calcestruzzo armato, blocchi di laterizio di alleggerimento e soletta di calcestruzzo gettata in opera, anche con lastre prefabbricate. Sono il tipo di solaio più diffuso negli edifici residenziali e terziari.",
+      "uso": "Non si caricano i solai oltre la destinazione d'uso di progetto, per esempio con archivi, scaffalature pesanti o vasche, senza la verifica di un tecnico abilitato. Non si fanno fori o tracce nei travetti. Vanno segnalate macchie d'acqua, crepe nei soffitti e pezzi di intonaco o laterizio che cadono.",
+      "requisiti": [
+        {
+          "nome": "Integrità dell'intradosso",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Dal soffitto non devono staccarsi pezzi di laterizio, intonaco o calcestruzzo.",
+          "prestazioni": "Fondelli dei blocchi integri, intonaco aderente, umidità assente; si controlla con la battitura del soffitto.",
+          "livello_minimo": "Nessuna parte distaccata o in pericolo di caduta."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Sfondellamento",
+          "descrizione": "Distacco e caduta della parte inferiore dei blocchi di laterizio e dell'intonaco, spesso improvviso."
+        },
+        {
+          "nome": "Fessure all'intradosso",
+          "descrizione": "Fessure parallele ai travetti o lungo gli appoggi, dovute a inflessione o a dilatazioni."
+        },
+        {
+          "nome": "Inflessione eccessiva",
+          "descrizione": "Abbassamento visibile del solaio, con fessure nei tramezzi sovrastanti o sottostanti."
+        },
+        {
+          "nome": "Corrosione dei travetti",
+          "descrizione": "Ruggine ed espulsione del calcestruzzo dei travetti, specie in locali umidi o in solai di copertura con infiltrazioni."
+        },
+        {
+          "nome": "Macchie d'umidità",
+          "descrizione": "Aloni sul soffitto per infiltrazioni dalla copertura o perdite degli impianti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione dei soffitti",
+          "descrizione": "Guardare i soffitti per scoprire crepe, rigonfiamenti dell'intonaco, macchie d'acqua o frammenti caduti a terra.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Integrità dell'intradosso"
+          ],
+          "anomalie": [
+            "Sfondellamento",
+            "Fessure all'intradosso",
+            "Macchie d'umidità"
+          ]
+        },
+        {
+          "nome": "Indagine antisfondellamento",
+          "descrizione": "Battere il soffitto con un martelletto o eseguire indagini termografiche e soniche per individuare i fondelli distaccati e le zone a rischio.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Integrità dell'intradosso"
+          ],
+          "anomalie": [
+            "Sfondellamento",
+            "Corrosione dei travetti"
+          ]
+        },
+        {
+          "nome": "Verifica delle deformazioni",
+          "descrizione": "Misurare le inflessioni dei solai sospetti e valutare fessure e corrosione, con saggi sui travetti dove serve.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Portata dei solai e delle scale"
+          ],
+          "anomalie": [
+            "Inflessione eccessiva",
+            "Fessure all'intradosso",
+            "Corrosione dei travetti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Messa in sicurezza antisfondellamento",
+          "descrizione": "Rimuovere le parti distaccate e applicare all'intradosso reti, controsoffitti di protezione o sistemi di ancoraggio dei fondelli.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Ripristino dei travetti",
+          "descrizione": "Pulire le armature corrose, trattarle e ricostruire il calcestruzzo con malte strutturali.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rinforzo del solaio",
+          "descrizione": "Rinforzo con soletta collaborante, placcaggi o travi aggiuntive su progetto di un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.P.R. 380/2001.",
+      "parole": "laterocement; solaio in laterocemento; solai in laterocemento; travetti; pignatt; predall; lastra predalle"
+    },
+    {
+      "id": "solai-lamiera-grecata",
+      "nome": "Solai in lamiera grecata collaborante",
+      "unita": "solai-scale",
+      "descrizione": "Solai formati da una lamiera d'acciaio sagomata, appoggiata su travi metalliche, su cui si getta una soletta di calcestruzzo armato con rete. La lamiera fa da cassero e da armatura inferiore; connettori saldati alle travi le fanno lavorare insieme alla soletta.",
+      "uso": "La lamiera all'intradosso non va forata né tagliata senza progetto e non si appendono carichi pesanti con fissaggi improvvisati. I locali sottostanti vanno tenuti asciutti. Vanno segnalate ruggine sulla lamiera e gocciolamenti.",
+      "requisiti": [
+        {
+          "nome": "Protezione della lamiera dalla corrosione",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La lamiera deve conservare lo spessore resistente, protetta dalla zincatura e dalla verniciatura.",
+          "prestazioni": "Zincatura integra, locali asciutti e ventilati, ripresa della protezione dove danneggiata.",
+          "livello_minimo": "Nessuna corrosione con perdita di spessore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Corrosione della lamiera",
+          "descrizione": "Ruggine sulla faccia inferiore della lamiera, soprattutto vicino agli appoggi e nei locali umidi."
+        },
+        {
+          "nome": "Distacco fra lamiera e soletta",
+          "descrizione": "Scorrimento o separazione fra lamiera e calcestruzzo, che riduce la collaborazione."
+        },
+        {
+          "nome": "Fessure nella soletta",
+          "descrizione": "Fessure nel pavimento sopra le travi o lungo le campate."
+        },
+        {
+          "nome": "Protezione antincendio danneggiata",
+          "descrizione": "Vernici o rivestimenti protettivi dell'intradosso rovinati o mancanti, dove previsti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione dell'intradosso",
+          "descrizione": "Guardare la lamiera all'intradosso per scoprire ruggine, gocciolamenti o protezioni rovinate.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Protezione della lamiera dalla corrosione"
+          ],
+          "anomalie": [
+            "Corrosione della lamiera",
+            "Protezione antincendio danneggiata"
+          ]
+        },
+        {
+          "nome": "Ispezione della lamiera e degli appoggi",
+          "descrizione": "Ispezionare da vicino lamiera, appoggi e travi, misurare lo spessore residuo dove c'è ruggine e controllare le protezioni.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere metallico",
+          "requisiti": [
+            "Protezione della lamiera dalla corrosione"
+          ],
+          "anomalie": [
+            "Corrosione della lamiera",
+            "Protezione antincendio danneggiata"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale del solaio",
+          "descrizione": "Valutare fessure, inflessioni ed eventuali distacchi fra lamiera e soletta con battitura e misure.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Portata dei solai e delle scale"
+          ],
+          "anomalie": [
+            "Distacco fra lamiera e soletta",
+            "Fessure nella soletta"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino della protezione anticorrosiva",
+          "descrizione": "Pulire la ruggine fino al metallo sano e riapplicare un ciclo protettivo compatibile con la zincatura.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        },
+        {
+          "nome": "Ripristino della protezione antincendio",
+          "descrizione": "Rifare le parti di protettivo danneggiate con lo stesso sistema certificato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Applicatore qualificato"
+        },
+        {
+          "nome": "Rinforzo del solaio",
+          "descrizione": "Rinforzo su progetto di un tecnico abilitato dove la lamiera ha perso spessore o la collaborazione è compromessa.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale; istruzioni del produttore della lamiera; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.M. 16/02/2007 (classificazione di resistenza al fuoco).",
+      "parole": "lamiera grecata; lamiera collaborante; solaio collaborante; solai collaboranti"
+    },
+    {
+      "id": "solai-legno",
+      "nome": "Solai in legno",
+      "unita": "solai-scale",
+      "descrizione": "Solai formati da travi principali e secondarie in legno con tavolato o pannelli, eventualmente collegati a una soletta in calcestruzzo con connettori. Sono frequenti negli edifici storici e nelle costruzioni in legno.",
+      "uso": "Il solaio va tenuto asciutto e non va caricato oltre l'uso di progetto. Non si intaccano le travi per passare impianti. Vanno segnalati scricchiolii nuovi, vibrazioni eccessive, fori di insetti e macchie d'acqua.",
+      "requisiti": [
+        {
+          "nome": "Integrità delle travi in legno",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le travi devono restare sane, senza attacchi biologici né perdite di sezione.",
+          "prestazioni": "Legno asciutto, appoggi ventilati, trattamenti preservanti dove previsti.",
+          "livello_minimo": "Sezioni resistenti del progetto; nessun attacco attivo."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Marcescenza degli appoggi",
+          "descrizione": "Testate delle travi degradate dove entrano nel muro umido."
+        },
+        {
+          "nome": "Attacco di insetti",
+          "descrizione": "Fori, gallerie e rosume di legno sulle travi o sul tavolato."
+        },
+        {
+          "nome": "Inflessione e vibrazioni",
+          "descrizione": "Abbassamento visibile o oscillazioni fastidiose al passaggio."
+        },
+        {
+          "nome": "Allentamento dei collegamenti",
+          "descrizione": "Connettori, chiodi o staffe lenti, tavolato che si muove e scricchiola."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione del solaio",
+          "descrizione": "Guardare travi e tavolato visibili e fare attenzione a scricchiolii, vibrazioni e macchie d'acqua.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Integrità delle travi in legno"
+          ],
+          "anomalie": [
+            "Attacco di insetti",
+            "Inflessione e vibrazioni"
+          ]
+        },
+        {
+          "nome": "Ispezione delle travi e degli appoggi",
+          "descrizione": "Ispezionare le travi, misurare l'umidità del legno negli appoggi e sondare le testate per scoprire marcescenze.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere in legno",
+          "requisiti": [
+            "Integrità delle travi in legno"
+          ],
+          "anomalie": [
+            "Marcescenza degli appoggi",
+            "Attacco di insetti",
+            "Allentamento dei collegamenti"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale del solaio",
+          "descrizione": "Valutare sezioni residue, deformazioni e collegamenti, con prove non distruttive dove ci sono degradi.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Portata dei solai e delle scale"
+          ],
+          "anomalie": [
+            "Inflessione e vibrazioni",
+            "Marcescenza degli appoggi"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Trattamento antiparassitario",
+          "descrizione": "Trattare il legno con prodotti insetticidi e fungicidi dopo aver eliminato le cause di umidità.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere in legno"
+        },
+        {
+          "nome": "Ripristino delle testate",
+          "descrizione": "Ricostruire le testate marcite con protesi in legno o resine strutturali, su progetto di un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere in legno"
+        },
+        {
+          "nome": "Irrigidimento del solaio",
+          "descrizione": "Aggiungere un secondo tavolato, pannelli o una soletta collaborante con connettori per ridurre deformazioni e vibrazioni.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.P.R. 380/2001.",
+      "parole": "solaio in legno; solai in legno; solaio ligneo; travicell"
+    },
+    {
+      "id": "balconi-sbalzi",
+      "nome": "Balconi e sbalzi",
+      "unita": "solai-scale",
+      "descrizione": "Solette e strutture a sbalzo fuori dal filo della facciata, in calcestruzzo armato, acciaio o pietra, con la loro impermeabilizzazione, il pavimento, il gocciolatoio e lo scarico dell'acqua. Sono esposti alle intemperie e quindi al degrado più degli altri solai.",
+      "uso": "Sui balconi non si mettono carichi concentrati pesanti, come grandi vasi pieni di terra, vasche o arredi in muratura, senza la verifica di un tecnico. Gli scarichi dell'acqua devono restare liberi. Vanno segnalati subito pezzi di calcestruzzo staccati dal frontalino o dall'intradosso.",
+      "requisiti": [
+        {
+          "nome": "Integrità della soletta a sbalzo",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La soletta deve mantenere la sua resistenza e non lasciar cadere frammenti sulla strada o sui balconi sottostanti.",
+          "prestazioni": "Calcestruzzo e armature protetti dall'acqua con impermeabilizzazione, gocciolatoio e pendenze verso gli scarichi.",
+          "livello_minimo": "Nessuna armatura in vista e nessuna parte in pericolo di caduta."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Distacco del frontalino",
+          "descrizione": "Caduta o fessurazione del calcestruzzo del bordo, con armature arrugginite in vista."
+        },
+        {
+          "nome": "Infiltrazioni nella soletta",
+          "descrizione": "Acqua che passa dal pavimento rotto o dalla impermeabilizzazione degradata e bagna la soletta."
+        },
+        {
+          "nome": "Scarichi ostruiti",
+          "descrizione": "Bocchettoni o doccioni intasati che fanno ristagnare l'acqua sul balcone."
+        },
+        {
+          "nome": "Gocciolatoio inefficiente",
+          "descrizione": "Gocciolatoio mancante o rovinato che lascia scorrere l'acqua sotto l'intradosso."
+        },
+        {
+          "nome": "Ancoraggi dei parapetti allentati",
+          "descrizione": "Fissaggi di ringhiere e parapetti corrosi o lenti nella soletta."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del balcone",
+          "descrizione": "Guardare pavimento, frontalino e intradosso per scoprire crepe, pezzi staccati e macchie di ruggine; controllare che gli scarichi siano liberi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Integrità della soletta a sbalzo"
+          ],
+          "anomalie": [
+            "Distacco del frontalino",
+            "Scarichi ostruiti"
+          ]
+        },
+        {
+          "nome": "Ispezione delle solette a sbalzo",
+          "descrizione": "Battere frontalini e intradossi per scoprire parti distaccate, controllare impermeabilizzazione, gocciolatoi e fissaggi dei parapetti.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Integrità della soletta a sbalzo",
+            "Sicurezza al calpestio e contro le cadute"
+          ],
+          "anomalie": [
+            "Distacco del frontalino",
+            "Infiltrazioni nella soletta",
+            "Gocciolatoio inefficiente",
+            "Ancoraggi dei parapetti allentati"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale degli sbalzi",
+          "descrizione": "Valutare lo stato delle armature e la capacità portante degli sbalzi degradati con saggi e misure.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Portata dei solai e delle scale"
+          ],
+          "anomalie": [
+            "Distacco del frontalino",
+            "Infiltrazioni nella soletta"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia degli scarichi",
+          "descrizione": "Togliere foglie e sporco da bocchettoni e doccioni.",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Ripristino di frontalini e intradossi",
+          "descrizione": "Rimuovere il calcestruzzo ammalorato, trattare le armature, ricostruire con malte strutturali e rifare il gocciolatoio.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rifacimento dell'impermeabilizzazione",
+          "descrizione": "Rimuovere il pavimento, rifare impermeabilizzazione e pendenze, ricollegare gli scarichi e ripavimentare.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e architettonico; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.P.R. 380/2001; regolamento edilizio comunale.",
+      "parole": "balcon; sbalzi; frontalin; soletta a sbalzo"
+    },
+    {
+      "id": "scale-ca",
+      "nome": "Scale in calcestruzzo armato",
+      "unita": "solai-scale",
+      "descrizione": "Rampe e pianerottoli in calcestruzzo armato gettati in opera o prefabbricati, con gradini rivestiti, parapetti e corrimano. Collegano i piani e spesso fanno parte delle vie d'esodo.",
+      "uso": "La scala va tenuta libera da oggetti e ben illuminata. I gradini bagnati vanno asciugati e i rivestimenti rotti vanno segnalati. Se la scala è una via d'esodo non si depositano materiali e non si bloccano le porte.",
+      "requisiti": [
+        {
+          "nome": "Regolarità dei gradini",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Alzate e pedate devono essere costanti e i rivestimenti ben fissati e non scivolosi.",
+          "prestazioni": "Rivestimenti integri e ancorati, bordi antiscivolo dove previsti.",
+          "livello_minimo": "Dimensioni dei gradini del progetto e dei regolamenti edilizi; nessun elemento mobile o rotto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Rivestimenti dei gradini rotti o mobili",
+          "descrizione": "Pedate o alzate staccate, sbeccate o che si muovono, con pericolo di inciampo."
+        },
+        {
+          "nome": "Superfici scivolose",
+          "descrizione": "Gradini consumati o lucidati che hanno perso aderenza."
+        },
+        {
+          "nome": "Fessure nelle rampe",
+          "descrizione": "Fessure nelle rampe o negli attacchi ai pianerottoli e ai muri."
+        },
+        {
+          "nome": "Corrimano e parapetti instabili",
+          "descrizione": "Corrimano o parapetti che si muovono o hanno fissaggi allentati."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della scala",
+          "descrizione": "Percorrere la scala e guardare gradini, corrimano e parapetti per scoprire parti mobili, rotte o scivolose.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Regolarità dei gradini",
+            "Sicurezza al calpestio e contro le cadute"
+          ],
+          "anomalie": [
+            "Rivestimenti dei gradini rotti o mobili",
+            "Superfici scivolose",
+            "Corrimano e parapetti instabili"
+          ]
+        },
+        {
+          "nome": "Ispezione della struttura della scala",
+          "descrizione": "Ispezionare rampe, pianerottoli e attacchi, controllare il fissaggio di parapetti e corrimano spingendoli con decisione.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Portata dei solai e delle scale",
+            "Sicurezza al calpestio e contro le cadute"
+          ],
+          "anomalie": [
+            "Fessure nelle rampe",
+            "Corrimano e parapetti instabili"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale della scala",
+          "descrizione": "Valutare fessure, deformazioni e stato delle armature di rampe e pianerottoli, con saggi e misure dove ci sono degradi.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Portata dei solai e delle scale"
+          ],
+          "anomalie": [
+            "Fessure nelle rampe"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino dei rivestimenti",
+          "descrizione": "Rifissare o sostituire pedate e alzate rotte o mobili.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Trattamento antiscivolo",
+          "descrizione": "Applicare strisce o trattamenti antiscivolo sui gradini consumati.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Ripristino strutturale delle rampe",
+          "descrizione": "Riparare fessure e parti degradate su indicazione di un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto strutturale e architettonico; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.M. 236/1989 (barriere architettoniche); D.M. 03/08/2015 e D.M. 18/10/2019 (prevenzione incendi) per le vie d'esodo; regolamento edilizio comunale.",
+      "parole": "scala in c.a.; scale in c.a.; scala in cemento armato; scale in cemento armato; rampa di scale; rampe di scale; pianerottol"
+    },
+    {
+      "id": "scale-metalliche",
+      "nome": "Scale metalliche",
+      "unita": "solai-scale",
+      "descrizione": "Scale con struttura in acciaio, a rampe o a chiocciola, con gradini in lamiera, grigliato o altri materiali, interne o esterne; spesso usate come scale di emergenza. Sono collegate alla struttura dell'edificio con piastre e tasselli.",
+      "uso": "Le scale esterne si tengono pulite da foglie, neve e ghiaccio. Non si appendono carichi alla struttura. Se è una scala di emergenza deve restare sempre libera fino all'uscita a terra.",
+      "requisiti": [
+        {
+          "nome": "Protezione della struttura metallica",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La struttura deve essere protetta dalla corrosione, soprattutto se esterna.",
+          "prestazioni": "Zincatura o verniciatura integre, ancoraggi protetti, drenaggio dell'acqua dai profili.",
+          "livello_minimo": "Nessuna corrosione con perdita di spessore."
+        },
+        {
+          "nome": "Antiscivolo dei gradini",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I gradini devono restare aderenti anche bagnati.",
+          "prestazioni": "Gradini in grigliato o lamiera con rilievi, puliti e integri.",
+          "livello_minimo": "Nessun gradino liscio, deformato o allentato."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Corrosione della struttura",
+          "descrizione": "Ruggine su cosciali, gradini, piastre e bulloni, con perdita di spessore."
+        },
+        {
+          "nome": "Ancoraggi allentati",
+          "descrizione": "Tasselli, piastre o bulloni di collegamento lenti, con oscillazioni della scala."
+        },
+        {
+          "nome": "Gradini deformati o lisci",
+          "descrizione": "Gradini piegati, consumati o con fissaggi rotti."
+        },
+        {
+          "nome": "Parapetti danneggiati",
+          "descrizione": "Montanti o correnti piegati, staccati o mancanti."
+        },
+        {
+          "nome": "Ostruzioni lungo la scala",
+          "descrizione": "Oggetti, foglie, neve o ghiaccio che rendono pericoloso il passaggio."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della scala e del passaggio",
+          "descrizione": "Percorrere la scala e controllare che sia libera, pulita e senza parti mobili o rotte.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Antiscivolo dei gradini",
+            "Sicurezza al calpestio e contro le cadute"
+          ],
+          "anomalie": [
+            "Ostruzioni lungo la scala",
+            "Gradini deformati o lisci",
+            "Parapetti danneggiati"
+          ]
+        },
+        {
+          "nome": "Ispezione della struttura e degli ancoraggi",
+          "descrizione": "Ispezionare la struttura, controllare la corrosione e il serraggio di bulloni e tasselli, verificare la stabilità di parapetti e gradini.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere metallico",
+          "requisiti": [
+            "Protezione della struttura metallica",
+            "Portata dei solai e delle scale"
+          ],
+          "anomalie": [
+            "Corrosione della struttura",
+            "Ancoraggi allentati",
+            "Parapetti danneggiati"
+          ]
+        },
+        {
+          "nome": "Verifica strutturale della scala",
+          "descrizione": "Valutare la capacità portante della scala misurando lo spessore residuo dei profili corrosi e controllando nodi e ancoraggi alla struttura.",
+          "tipologia": "Verifica",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Portata dei solai e delle scale",
+            "Protezione della struttura metallica"
+          ],
+          "anomalie": [
+            "Corrosione della struttura",
+            "Ancoraggi allentati"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia della scala",
+          "descrizione": "Togliere foglie, sporco, neve e ghiaccio dai gradini e dai pianerottoli.",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Serraggio degli ancoraggi",
+          "descrizione": "Serrare bulloni e tasselli e sostituire quelli corrosi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Carpentiere metallico"
+        },
+        {
+          "nome": "Ripristino della protezione anticorrosiva",
+          "descrizione": "Spazzolare la ruggine e riapplicare il ciclo di verniciatura o la zincatura a freddo.",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        }
+      ],
+      "riferimenti": "Progetto strutturale; istruzioni del costruttore; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.M. 03/08/2015 e D.M. 18/10/2019 (prevenzione incendi) per le scale di emergenza; D.Lgs. 81/2008 nei luoghi di lavoro.",
+      "parole": "scala metallica; scale metallich; scala di emergenza; scale di emergenza; scala a chiocciola; scala antincendio"
+    },
+    {
+      "id": "murature-tamponamento",
+      "nome": "Murature di tamponamento",
+      "unita": "chiusure-verticali",
+      "descrizione": "Pareti esterne non portanti che chiudono i telai strutturali, in blocchi di laterizio, calcestruzzo cellulare o altri materiali, a una o due fodere con eventuale isolante nell'intercapedine. Devono restare ben collegate alla struttura per non ribaltarsi in caso di sisma.",
+      "uso": "Nelle pareti esterne non si aprono vani o tracce profonde senza un progetto. Vanno segnalate fessure lungo il contatto con travi e pilastri, macchie di umidità e muffe sulla faccia interna.",
+      "requisiti": [
+        {
+          "nome": "Collegamento alla struttura",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il tamponamento deve restare collegato a travi e pilastri senza pericolo di espulsione.",
+          "prestazioni": "Collegamenti, reti o ancoraggi previsti in progetto; nessun distacco netto dalla struttura.",
+          "livello_minimo": "Dettagli antiribaltamento del progetto strutturale."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Fessure al contatto con la struttura",
+          "descrizione": "Fessure lungo travi e pilastri per i diversi movimenti di struttura e muratura."
+        },
+        {
+          "nome": "Umidità e muffe interne",
+          "descrizione": "Macchie scure sulla faccia interna per infiltrazioni o condensa nei ponti termici."
+        },
+        {
+          "nome": "Lesioni nella muratura",
+          "descrizione": "Fessure inclinate o orizzontali nel corpo della parete."
+        },
+        {
+          "nome": "Rigonfiamento o fuori piombo",
+          "descrizione": "Parete che si piega verso l'esterno o si stacca dalla struttura."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione delle pareti",
+          "descrizione": "Guardare le pareti esterne dall'interno e dall'esterno per scoprire fessure, macchie e muffe.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta all'acqua e all'aria"
+          ],
+          "anomalie": [
+            "Umidità e muffe interne",
+            "Fessure al contatto con la struttura"
+          ]
+        },
+        {
+          "nome": "Ispezione delle murature",
+          "descrizione": "Rilevare fessure e deformazioni, misurare l'umidità dove ci sono macchie e valutare il collegamento alla struttura.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Collegamento alla struttura",
+            "Isolamento termico e controllo della condensa"
+          ],
+          "anomalie": [
+            "Lesioni nella muratura",
+            "Rigonfiamento o fuori piombo",
+            "Umidità e muffe interne"
+          ]
+        },
+        {
+          "nome": "Indagine termografica",
+          "descrizione": "Eseguire una termografia nella stagione fredda per individuare ponti termici, zone umide e difetti dell'isolamento.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Isolamento termico e controllo della condensa"
+          ],
+          "anomalie": [
+            "Umidità e muffe interne"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sigillatura delle fessure",
+          "descrizione": "Aprire, pulire e chiudere le fessure con malte o sigillanti elastici, con rete di rinforzo nell'intonaco lungo il contatto con la struttura.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Trattamento delle muffe",
+          "descrizione": "Pulire le superfici con prodotti antimuffa e correggere la causa, migliorando l'isolamento o la ventilazione.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        },
+        {
+          "nome": "Ancoraggio alla struttura",
+          "descrizione": "Collegare le pareti instabili con reti, profili o connettori su progetto di un tecnico abilitato.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto architettonico e strutturale; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici).",
+      "parole": "tamponament; muratura di tamponamento; muratura a cassa vuota"
+    },
+    {
+      "id": "isolamento-cappotto",
+      "nome": "Isolamento a cappotto",
+      "unita": "chiusure-verticali",
+      "descrizione": "Sistema di isolamento termico applicato all'esterno delle pareti: pannelli isolanti incollati e tassellati, rasatura armata con rete e finitura di intonachino. Riduce le dispersioni e i ponti termici ma è delicato agli urti e all'umidità.",
+      "uso": "Non si fissano tende, staffe, condizionatori o insegne al cappotto con tasselli comuni: servono fissaggi appositi che attraversano l'isolante senza ponti termici. Gli urti, specie al piano terra, vanno evitati. Vanno segnalati rigonfiamenti, fessure e macchie scure o verdi.",
+      "requisiti": [
+        {
+          "nome": "Adesione del sistema",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Pannelli e finitura devono restare aderenti al supporto anche col vento forte.",
+          "prestazioni": "Incollaggio e tassellatura secondo il progetto del sistema, rasatura continua.",
+          "livello_minimo": "Nessun distacco o rigonfiamento."
+        },
+        {
+          "nome": "Resistenza agli urti della finitura",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La finitura deve resistere agli urti dell'uso normale, soprattutto vicino a terra.",
+          "prestazioni": "Rinforzi con doppia rete o paraspigoli nelle zone esposte.",
+          "livello_minimo": "Nessun foro o rottura che lasci scoperto l'isolante."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Fessure nella rasatura",
+          "descrizione": "Fessure che seguono i bordi dei pannelli o partono dagli angoli delle aperture."
+        },
+        {
+          "nome": "Distacchi e rigonfiamenti",
+          "descrizione": "Zone che suonano vuote o si gonfiano, con pericolo di caduta della finitura."
+        },
+        {
+          "nome": "Alghe e muffe",
+          "descrizione": "Macchie verdi o scure sulla facciata, più frequenti sui lati in ombra."
+        },
+        {
+          "nome": "Danni da urto o da fissaggi",
+          "descrizione": "Fori, ammaccature o rotture della finitura che lasciano entrare acqua nell'isolante."
+        },
+        {
+          "nome": "Segni dei tasselli",
+          "descrizione": "Macchie circolari in corrispondenza dei tasselli, segno di ponti termici o fissaggi difettosi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione della facciata",
+          "descrizione": "Guardare la facciata, soprattutto al piano terra e attorno alle aperture, per scoprire fessure, ammaccature e macchie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Resistenza agli urti della finitura"
+          ],
+          "anomalie": [
+            "Danni da urto o da fissaggi",
+            "Alghe e muffe",
+            "Fessure nella rasatura"
+          ]
+        },
+        {
+          "nome": "Ispezione del cappotto",
+          "descrizione": "Ispezionare la facciata da vicino, battere le zone sospette per scoprire distacchi, controllare raccordi con davanzali, serramenti e coperture.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Applicatore di sistemi a cappotto",
+          "requisiti": [
+            "Adesione del sistema",
+            "Sicurezza contro la caduta di elementi"
+          ],
+          "anomalie": [
+            "Distacchi e rigonfiamenti",
+            "Fessure nella rasatura",
+            "Segni dei tasselli"
+          ]
+        },
+        {
+          "nome": "Indagine termografica",
+          "descrizione": "Eseguire una termografia nella stagione fredda per individuare ponti termici, zone umide e distacchi.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Isolamento termico e controllo della condensa"
+          ],
+          "anomalie": [
+            "Segni dei tasselli",
+            "Distacchi e rigonfiamenti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e trattamento biocida",
+          "descrizione": "Lavare la facciata a bassa pressione e applicare un trattamento contro alghe e muffe compatibile con la finitura.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        },
+        {
+          "nome": "Riparazione localizzata",
+          "descrizione": "Tagliare la zona danneggiata, sostituire l'isolante, rifare rasatura armata e finitura con materiali dello stesso sistema.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Applicatore di sistemi a cappotto"
+        },
+        {
+          "nome": "Ritinteggiatura della finitura",
+          "descrizione": "Applicare una pittura compatibile con il sistema, di colore non troppo scuro per non surriscaldare l'isolante.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        }
+      ],
+      "riferimenti": "Progetto architettonico ed energetico; istruzioni del produttore del sistema; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); norme tecniche applicabili ai sistemi di isolamento termico per esterni.",
+      "parole": "cappotto; isolamento a cappotto; isolamento termico esterno; etics"
+    },
+    {
+      "id": "facciata-ventilata",
+      "nome": "Facciata ventilata",
+      "unita": "chiusure-verticali",
+      "descrizione": "Rivestimento esterno in lastre di pietra, ceramica, metallo, fibrocemento o altri materiali appeso a una sottostruttura metallica fissata alla parete, con un'intercapedine d'aria fra rivestimento e isolante. L'aria che sale nell'intercapedine porta via umidità e calore estivo.",
+      "uso": "Non si fissano oggetti al rivestimento e non si chiudono le aperture di ventilazione in basso e in alto. Vanno segnalate subito lastre rotte, spostate o rumorose al vento, perché possono cadere.",
+      "requisiti": [
+        {
+          "nome": "Ancoraggio delle lastre",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Ogni lastra deve restare fissata alla sottostruttura anche con vento forte e dilatazioni termiche.",
+          "prestazioni": "Ganci, clip e viti integri e serrati, sottostruttura protetta dalla corrosione e ancorata alla parete.",
+          "livello_minimo": "Nessuna lastra mobile, rotta o mancante."
+        },
+        {
+          "nome": "Ventilazione dell'intercapedine",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'aria deve poter entrare in basso e uscire in alto lungo tutta la facciata.",
+          "prestazioni": "Aperture di ingresso e uscita libere e protette da reti contro animali.",
+          "livello_minimo": "Aperture libere per tutta la lunghezza della facciata."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Lastre rotte o spostate",
+          "descrizione": "Lastre fessurate, scheggiate, uscite dalla loro sede o mancanti."
+        },
+        {
+          "nome": "Corrosione della sottostruttura",
+          "descrizione": "Ruggine o corrosione su montanti, staffe e ganci, anche per contatto fra metalli diversi."
+        },
+        {
+          "nome": "Ancoraggi allentati",
+          "descrizione": "Staffe o tasselli lenti che fanno muovere o vibrare il rivestimento."
+        },
+        {
+          "nome": "Aperture di ventilazione ostruite",
+          "descrizione": "Ingressi o uscite d'aria chiusi da sporco, nidi o vegetazione."
+        },
+        {
+          "nome": "Isolante bagnato o degradato",
+          "descrizione": "Pannelli isolanti nell'intercapedine umidi, staccati o rovinati."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione del rivestimento",
+          "descrizione": "Guardare la facciata da terra per scoprire lastre rotte, spostate o mancanti e rumori al vento.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Ancoraggio delle lastre",
+            "Sicurezza contro la caduta di elementi"
+          ],
+          "anomalie": [
+            "Lastre rotte o spostate"
+          ]
+        },
+        {
+          "nome": "Ispezione ravvicinata della facciata",
+          "descrizione": "Ispezionare da piattaforma lastre e ganci, smontare a campione qualche lastra per vedere sottostruttura, ancoraggi e isolante, controllare le aperture di ventilazione.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Facciatista",
+          "requisiti": [
+            "Ancoraggio delle lastre",
+            "Ventilazione dell'intercapedine"
+          ],
+          "anomalie": [
+            "Corrosione della sottostruttura",
+            "Ancoraggi allentati",
+            "Aperture di ventilazione ostruite",
+            "Isolante bagnato o degradato"
+          ]
+        },
+        {
+          "nome": "Prova degli ancoraggi a parete",
+          "descrizione": "Eseguire prove di estrazione a campione sui tasselli della sottostruttura dove ci sono dubbi sulla tenuta.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico abilitato",
+          "requisiti": [
+            "Ancoraggio delle lastre"
+          ],
+          "anomalie": [
+            "Ancoraggi allentati"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione delle lastre",
+          "descrizione": "Sostituire le lastre rotte con altre uguali e con fissaggi nuovi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Facciatista"
+        },
+        {
+          "nome": "Ripristino della sottostruttura",
+          "descrizione": "Serrare o sostituire staffe, ganci e tasselli, trattare la corrosione.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Facciatista"
+        },
+        {
+          "nome": "Pulizia della facciata e delle aperture",
+          "descrizione": "Lavare il rivestimento con prodotti adatti al materiale e liberare le aperture di ventilazione.",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa di pulizie"
+        }
+      ],
+      "riferimenti": "Progetto architettonico e calcolo degli ancoraggi; istruzioni del produttore del sistema; D.M. 17/01/2018 (Norme tecniche per le costruzioni) per le azioni del vento; norme tecniche applicabili alle facciate ventilate.",
+      "parole": "facciata ventilat; facciate ventilat; parete ventilat; rivestimento ventilat"
+    },
+    {
+      "id": "facciata-continua",
+      "nome": "Facciata continua vetrata",
+      "unita": "chiusure-verticali",
+      "descrizione": "Involucro leggero formato da montanti e traversi in alluminio o acciaio, appesi alla struttura, con vetrate isolanti e pannelli opachi, a vista o a cellule. Comprende guarnizioni, sigillature, drenaggi dei traversi e parti apribili.",
+      "uso": "Non si fissano oggetti ai profili e non si tolgono guarnizioni o tappi. Le parti apribili si usano con le maniglie e non si lasciano aperte col vento forte. La pulizia esterna si fa solo con attrezzature e prodotti adatti, mai con abrasivi. Vanno segnalati vetri rotti, infiltrazioni e condensa fra le lastre.",
+      "requisiti": [
+        {
+          "nome": "Tenuta all'acqua della facciata",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La facciata non deve lasciar entrare acqua e deve scaricare all'esterno quella che penetra nei profili.",
+          "prestazioni": "Guarnizioni continue, sigillature integre, fori di drenaggio liberi.",
+          "livello_minimo": "Classe di tenuta all'acqua dichiarata per la facciata."
+        },
+        {
+          "nome": "Sicurezza dei vetri",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I vetri devono resistere agli urti e non devono cadere se si rompono.",
+          "prestazioni": "Vetri stratificati o temperati dove previsto, ritenuti dai profili o dagli incollaggi strutturali.",
+          "livello_minimo": "Vetri di sicurezza come da progetto; nessun vetro rotto in opera."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Infiltrazioni d'acqua",
+          "descrizione": "Acqua che entra dai giunti, dalle guarnizioni o dai traversi con drenaggi intasati."
+        },
+        {
+          "nome": "Guarnizioni degradate",
+          "descrizione": "Guarnizioni indurite, ritirate o uscite dalla sede."
+        },
+        {
+          "nome": "Condensa fra le lastre",
+          "descrizione": "Appannamento interno della vetrata isolante per perdita di tenuta del bordo."
+        },
+        {
+          "nome": "Vetri rotti o fessurati",
+          "descrizione": "Lastre incrinate da urti, sbalzi termici o tensioni del telaio."
+        },
+        {
+          "nome": "Ancoraggi alla struttura corrosi",
+          "descrizione": "Staffe e bulloni che collegano la facciata ai solai arrugginiti o allentati."
+        },
+        {
+          "nome": "Parti apribili difettose",
+          "descrizione": "Ante che non chiudono bene, ferramenta rotta o allentata."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione della facciata",
+          "descrizione": "Guardare vetri, profili e guarnizioni dall'interno per scoprire infiltrazioni, condensa fra le lastre, vetri incrinati e ante che chiudono male.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta all'acqua della facciata",
+            "Sicurezza dei vetri"
+          ],
+          "anomalie": [
+            "Infiltrazioni d'acqua",
+            "Condensa fra le lastre",
+            "Vetri rotti o fessurati",
+            "Parti apribili difettose"
+          ]
+        },
+        {
+          "nome": "Ispezione di profili e guarnizioni",
+          "descrizione": "Ispezionare la facciata dall'esterno con piattaforma, controllare guarnizioni, sigillature, drenaggi e ferramenta delle parti apribili.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Tenuta all'acqua della facciata",
+            "Tenuta all'acqua e all'aria"
+          ],
+          "anomalie": [
+            "Guarnizioni degradate",
+            "Infiltrazioni d'acqua",
+            "Parti apribili difettose"
+          ]
+        },
+        {
+          "nome": "Ispezione degli ancoraggi",
+          "descrizione": "Ispezionare a campione gli ancoraggi della facciata ai solai, controllando corrosione e serraggi.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Facciatista",
+          "requisiti": [
+            "Sicurezza contro la caduta di elementi"
+          ],
+          "anomalie": [
+            "Ancoraggi alla struttura corrosi"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei vetri e dei profili",
+          "descrizione": "Lavare vetri e profili con acqua e detergenti neutri, liberare i fori di drenaggio.",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Impresa di pulizie"
+        },
+        {
+          "nome": "Sostituzione di guarnizioni e sigillature",
+          "descrizione": "Sostituire guarnizioni e sigillanti degradati con prodotti compatibili.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Sostituzione dei vetri",
+          "descrizione": "Sostituire le lastre rotte o appannate con vetrate delle stesse caratteristiche.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Vetraio"
+        },
+        {
+          "nome": "Regolazione delle parti apribili",
+          "descrizione": "Regolare e lubrificare la ferramenta, sostituire le parti rotte.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        }
+      ],
+      "riferimenti": "Progetto della facciata e calcolo degli ancoraggi; istruzioni del costruttore; D.M. 17/01/2018 (Norme tecniche per le costruzioni); D.Lgs. 81/2008 per i lavori in quota; norme tecniche applicabili alle facciate continue e ai vetri di sicurezza.",
+      "parole": "facciata continu; facciate continu; facciata vetrat; facciate vetrat; curtain wall; montanti e traversi"
+    },
+    {
+      "id": "intonaco-esterno",
+      "nome": "Intonaci esterni",
+      "unita": "chiusure-verticali",
+      "descrizione": "Rivestimento continuo di malta delle pareti esterne, in uno o più strati, con eventuale finitura colorata. Protegge la muratura dalla pioggia e dà l'aspetto alla facciata.",
+      "uso": "Non si fissano oggetti all'intonaco senza tasselli adatti. Vanno segnalati pezzi caduti, rigonfiamenti, fessure larghe e macchie d'umidità, soprattutto sotto davanzali, cornicioni e pluviali.",
+      "requisiti": [
+        {
+          "nome": "Aderenza dell'intonaco",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'intonaco deve restare aderente alla muratura senza distacchi.",
+          "prestazioni": "Malte compatibili col supporto, assenza di infiltrazioni dietro l'intonaco.",
+          "livello_minimo": "Nessuna zona distaccata in pericolo di caduta."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Distacco dell'intonaco",
+          "descrizione": "Zone che suonano vuote, si gonfiano o cadono."
+        },
+        {
+          "nome": "Fessurazioni",
+          "descrizione": "Cavillature diffuse o fessure singole che lasciano entrare l'acqua."
+        },
+        {
+          "nome": "Efflorescenze",
+          "descrizione": "Macchie bianche di sali portati in superficie dall'umidità."
+        },
+        {
+          "nome": "Macchie e colature",
+          "descrizione": "Sporco, alghe e colature sotto davanzali, cornicioni e scarichi."
+        },
+        {
+          "nome": "Erosione superficiale",
+          "descrizione": "Perdita della finitura e della parte superficiale della malta per pioggia battente e vento."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione delle facciate",
+          "descrizione": "Guardare le facciate da terra per scoprire fessure, rigonfiamenti, pezzi caduti e macchie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Aderenza dell'intonaco"
+          ],
+          "anomalie": [
+            "Distacco dell'intonaco",
+            "Fessurazioni",
+            "Macchie e colature"
+          ]
+        },
+        {
+          "nome": "Ispezione con battitura",
+          "descrizione": "Battere l'intonaco da vicino, almeno nelle zone a rischio sopra i passaggi, per scoprire distacchi; rilevare fessure, efflorescenze ed erosioni.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Muratore",
+          "requisiti": [
+            "Aderenza dell'intonaco",
+            "Sicurezza contro la caduta di elementi"
+          ],
+          "anomalie": [
+            "Distacco dell'intonaco",
+            "Efflorescenze",
+            "Erosione superficiale"
+          ]
+        },
+        {
+          "nome": "Misura dell'umidità",
+          "descrizione": "Misurare l'umidità della muratura sotto le zone con efflorescenze o distacchi per trovarne la causa.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore",
+          "requisiti": [
+            "Tenuta all'acqua e all'aria"
+          ],
+          "anomalie": [
+            "Efflorescenze",
+            "Distacco dell'intonaco"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Messa in sicurezza",
+          "descrizione": "Rimuovere subito le parti distaccate pericolanti sopra i passaggi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Ripristino dell'intonaco",
+          "descrizione": "Rifare le zone degradate con malta compatibile, dopo aver eliminato la causa dell'umidità.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Rifacimento della finitura",
+          "descrizione": "Pulire la facciata e applicare una nuova finitura o tinteggiatura traspirante.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        }
+      ],
+      "riferimenti": "Progetto architettonico; istruzioni del produttore delle malte; regolamento edilizio comunale; norme tecniche applicabili.",
+      "parole": "intonaco estern; intonaci estern; intonachin; rasatura estern"
+    },
+    {
+      "id": "rivestimenti-esterni",
+      "nome": "Rivestimenti esterni in pietra o laterizio a vista",
+      "unita": "chiusure-verticali",
+      "descrizione": "Paramenti in lastre di pietra incollate o ancorate, in mattoni o listelli di laterizio a faccia vista, con i loro giunti di malta. Sono durevoli ma soffrono l'acqua, il gelo e gli ancoraggi corrosi.",
+      "uso": "Il rivestimento si pulisce solo con acqua e prodotti neutri, mai con acidi o idropulitrici ad alta pressione senza parere esperto. Vanno segnalate lastre spostate, fessurate o che suonano vuote e giunti svuotati.",
+      "requisiti": [
+        {
+          "nome": "Ancoraggio del paramento",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Lastre, mattoni e listelli devono restare fissati al supporto.",
+          "prestazioni": "Collanti o ancoraggi metallici inossidabili integri, giunti di malta pieni.",
+          "livello_minimo": "Nessun elemento mobile o in pericolo di caduta."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Elementi distaccati",
+          "descrizione": "Lastre o listelli che suonano vuoti, sporgono o sono già caduti."
+        },
+        {
+          "nome": "Giunti di malta degradati",
+          "descrizione": "Giunti svuotati, polverosi o fessurati che lasciano entrare l'acqua."
+        },
+        {
+          "nome": "Efflorescenze",
+          "descrizione": "Macchie bianche di sali sulla superficie dei mattoni o della pietra."
+        },
+        {
+          "nome": "Esfoliazione e degrado da gelo",
+          "descrizione": "Sfaldamento della superficie per cicli di gelo e disgelo."
+        },
+        {
+          "nome": "Patine biologiche",
+          "descrizione": "Muschi, licheni e alghe nelle zone umide e in ombra."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione del rivestimento",
+          "descrizione": "Guardare il rivestimento da terra per scoprire elementi spostati, caduti o macchie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Ancoraggio del paramento"
+          ],
+          "anomalie": [
+            "Elementi distaccati",
+            "Patine biologiche"
+          ]
+        },
+        {
+          "nome": "Ispezione ravvicinata con battitura",
+          "descrizione": "Battere gli elementi, controllare giunti, ancoraggi visibili, efflorescenze e degradi superficiali.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Muratore",
+          "requisiti": [
+            "Ancoraggio del paramento",
+            "Sicurezza contro la caduta di elementi"
+          ],
+          "anomalie": [
+            "Elementi distaccati",
+            "Giunti di malta degradati",
+            "Efflorescenze",
+            "Esfoliazione e degrado da gelo"
+          ]
+        },
+        {
+          "nome": "Controllo degli ancoraggi metallici",
+          "descrizione": "Smontare a campione qualche elemento o usare una sonda ottica per vedere lo stato di perni e staffe di ancoraggio delle lastre.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Ancoraggio del paramento"
+          ],
+          "anomalie": [
+            "Elementi distaccati"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia del paramento",
+          "descrizione": "Lavare con acqua a bassa pressione e prodotti neutri, togliere le patine con biocidi adatti.",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Rifacimento dei giunti",
+          "descrizione": "Svuotare i giunti degradati e rifarli con malta compatibile.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Rifissaggio o sostituzione degli elementi",
+          "descrizione": "Rifissare con ancoraggi inossidabili o sostituire gli elementi rotti con altri uguali.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Trattamento idrorepellente",
+          "descrizione": "Applicare un protettivo idrorepellente traspirante sulle superfici molto esposte.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto architettonico; istruzioni del produttore dei materiali; regolamento edilizio comunale; norme tecniche applicabili.",
+      "parole": "faccia vista; facciavista; mattoni a vista; laterizio a vista; rivestimento in pietra; rivestimenti in pietra"
+    },
+    {
+      "id": "giunti-facciata",
+      "nome": "Giunti e sigillature di facciata",
+      "unita": "chiusure-verticali",
+      "descrizione": "Giunti fra pannelli, fra materiali diversi e attorno ai serramenti, chiusi con sigillanti elastici, nastri o profili. Assorbono i movimenti della facciata mantenendo la tenuta all'acqua e all'aria.",
+      "uso": "Le sigillature non si verniciano con prodotti non compatibili e non si tagliano. Vanno segnalate sigillature staccate, screpolate o mancanti, soprattutto attorno alle finestre.",
+      "requisiti": [
+        {
+          "nome": "Elasticità e aderenza dei sigillanti",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I sigillanti devono seguire i movimenti senza staccarsi né rompersi.",
+          "prestazioni": "Sigillanti adatti all'ampiezza del movimento e ai materiali, posati su supporti puliti con fondo di giunto.",
+          "livello_minimo": "Nessun distacco o rottura lungo i giunti."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Distacco del sigillante",
+          "descrizione": "Sigillante staccato da uno dei bordi del giunto."
+        },
+        {
+          "nome": "Indurimento e screpolatura",
+          "descrizione": "Sigillante invecchiato dal sole, rigido e fessurato."
+        },
+        {
+          "nome": "Sigillatura mancante",
+          "descrizione": "Tratti di giunto vuoti o con il solo fondo di giunto in vista."
+        },
+        {
+          "nome": "Infiltrazioni dai giunti",
+          "descrizione": "Macchie d'acqua all'interno vicino ai giunti o ai serramenti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione delle sigillature",
+          "descrizione": "Guardare le sigillature attorno alle finestre e fra i pannelli e le pareti interne vicine per scoprire distacchi e macchie d'acqua.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta all'acqua e all'aria"
+          ],
+          "anomalie": [
+            "Infiltrazioni dai giunti",
+            "Sigillatura mancante"
+          ]
+        },
+        {
+          "nome": "Ispezione dei giunti",
+          "descrizione": "Ispezionare i giunti da vicino, premere i sigillanti per sentirne l'elasticità e l'aderenza.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Elasticità e aderenza dei sigillanti"
+          ],
+          "anomalie": [
+            "Distacco del sigillante",
+            "Indurimento e screpolatura",
+            "Sigillatura mancante"
+          ]
+        },
+        {
+          "nome": "Prova di tenuta all'acqua",
+          "descrizione": "Bagnare con acqua il giunto sospetto e controllare dall'interno se compaiono infiltrazioni.",
+          "tipologia": "Prova",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Tenuta all'acqua e all'aria"
+          ],
+          "anomalie": [
+            "Infiltrazioni dai giunti",
+            "Distacco del sigillante"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Rifacimento delle sigillature",
+          "descrizione": "Togliere il sigillante vecchio, pulire e preparare i bordi, inserire il fondo di giunto e applicare un sigillante nuovo adatto.",
+          "frequenza": "10 anni",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Ripristino localizzato",
+          "descrizione": "Rifare i tratti staccati o mancanti.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "Progetto architettonico; istruzioni del produttore dei sigillanti; norme tecniche applicabili.",
+      "parole": "giunto di facciata; giunti di facciata; sigillatura di facciata; sigillature di facciata"
+    },
+    {
+      "id": "davanzali-soglie",
+      "nome": "Davanzali e soglie",
+      "unita": "chiusure-verticali",
+      "descrizione": "Elementi in pietra, marmo, cemento, laterizio o metallo posti sotto le finestre e alla base delle porte esterne, con pendenza verso l'esterno e gocciolatoio. Allontanano l'acqua dalla facciata e dal raccordo con il serramento.",
+      "uso": "Sui davanzali non si appoggiano vasi pesanti o oggetti che possono cadere, se non fissati. Vanno segnalati davanzali crepati, mobili o con l'acqua che cola sulla facciata.",
+      "requisiti": [
+        {
+          "nome": "Smaltimento dell'acqua",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Davanzali e soglie devono allontanare l'acqua dalla facciata e dal serramento.",
+          "prestazioni": "Pendenza verso l'esterno, gocciolatoio libero, giunti con il serramento e le spallette sigillati.",
+          "livello_minimo": "Nessun ristagno né colatura sulla facciata sottostante."
+        },
+        {
+          "nome": "Stabilità di davanzali e soglie",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli elementi devono essere ben fissati e non devono rompersi o cadere.",
+          "prestazioni": "Posa su letto di malta o con fissaggi meccanici, elementi integri.",
+          "livello_minimo": "Nessun elemento mobile o rotto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Rotture e fessure",
+          "descrizione": "Elementi spaccati o scheggiati, con pezzi che possono cadere."
+        },
+        {
+          "nome": "Elementi mobili",
+          "descrizione": "Davanzali o soglie che si muovono per malta di posa degradata."
+        },
+        {
+          "nome": "Gocciolatoio inefficiente",
+          "descrizione": "Gocciolatoio assente o pieno di sporco che lascia colare l'acqua sulla facciata."
+        },
+        {
+          "nome": "Sigillature con il serramento degradate",
+          "descrizione": "Giunti fra davanzale, telaio e spallette aperti, con infiltrazioni sotto il serramento."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dei davanzali",
+          "descrizione": "Guardare davanzali e soglie per scoprire rotture, parti mobili e colature sulla facciata.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Stabilità di davanzali e soglie",
+            "Smaltimento dell'acqua"
+          ],
+          "anomalie": [
+            "Rotture e fessure",
+            "Elementi mobili",
+            "Gocciolatoio inefficiente"
+          ]
+        },
+        {
+          "nome": "Ispezione dei raccordi",
+          "descrizione": "Ispezionare fissaggio, pendenza e sigillature con serramento e spallette.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Muratore",
+          "requisiti": [
+            "Smaltimento dell'acqua",
+            "Tenuta all'acqua e all'aria"
+          ],
+          "anomalie": [
+            "Sigillature con il serramento degradate",
+            "Elementi mobili",
+            "Gocciolatoio inefficiente"
+          ]
+        },
+        {
+          "nome": "Verifica della pendenza e del gocciolatoio",
+          "descrizione": "Controllare con una livella la pendenza verso l'esterno e la continuità del gocciolatoio.",
+          "tipologia": "Misura",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Muratore",
+          "requisiti": [
+            "Smaltimento dell'acqua"
+          ],
+          "anomalie": [
+            "Gocciolatoio inefficiente"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia del gocciolatoio",
+          "descrizione": "Pulire la scanalatura del gocciolatoio.",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Rifacimento delle sigillature",
+          "descrizione": "Rifare i giunti con il serramento e le spallette con sigillante elastico.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        },
+        {
+          "nome": "Rifissaggio o sostituzione",
+          "descrizione": "Rimettere in opera gli elementi mobili o sostituire quelli rotti.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Muratore"
+        }
+      ],
+      "riferimenti": "Progetto architettonico; regolamento edilizio comunale; norme tecniche applicabili.",
+      "parole": "sottofinestr"
+    },
+    {
+      "id": "serramenti-alluminio",
+      "nome": "Serramenti in alluminio",
+      "unita": "infissi-esterni",
+      "descrizione": "Finestre e porte finestre con telaio e ante in profilati di alluminio a taglio termico, verniciati o anodizzati, con guarnizioni, ferramenta e vetrata isolante. Sono leggeri e durevoli e chiedono poca manutenzione.",
+      "uso": "Le ante si aprono e chiudono con la maniglia, senza forzarle e senza appendere pesi. Profili e vetri si puliscono con acqua e detergenti neutri, mai con prodotti abrasivi o solventi. Le fessure di drenaggio nella parte bassa del telaio devono restare libere.",
+      "requisiti": [
+        {
+          "nome": "Integrità della finitura superficiale",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Aspetto",
+          "descrizione": "La verniciatura o l'anodizzazione deve proteggere i profili e conservarne l'aspetto.",
+          "prestazioni": "Finitura scelta per l'ambiente, pulita periodicamente, ritoccata se graffiata.",
+          "livello_minimo": "Nessuna corrosione visibile dei profili."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Guarnizioni deteriorate",
+          "descrizione": "Guarnizioni indurite, schiacciate o staccate che lasciano passare aria e acqua."
+        },
+        {
+          "nome": "Ferramenta difettosa",
+          "descrizione": "Cerniere, maniglie e meccanismi duri, allentati o rotti; ante che non chiudono bene."
+        },
+        {
+          "nome": "Drenaggi ostruiti",
+          "descrizione": "Fori di scarico del telaio intasati, con acqua che ristagna o entra nel locale."
+        },
+        {
+          "nome": "Corrosione dei profili",
+          "descrizione": "Macchie, bolle o polvere bianca sulla verniciatura, specie vicino al mare o in zone industriali."
+        },
+        {
+          "nome": "Infiltrazioni perimetrali",
+          "descrizione": "Acqua o aria che passa dal giunto fra telaio e muratura."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della manovra e della chiusura",
+          "descrizione": "Aprire e chiudere le ante, controllare che si muovano bene e chiudano su tutto il perimetro; guardare se entra acqua durante la pioggia.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Manovrabilità e sicurezza d'uso",
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Ferramenta difettosa",
+            "Drenaggi ostruiti",
+            "Infiltrazioni perimetrali"
+          ]
+        },
+        {
+          "nome": "Ispezione del serramento",
+          "descrizione": "Controllare guarnizioni, ferramenta, drenaggi, finitura dei profili e sigillature con la muratura.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Tenuta all'acqua, all'aria e al vento",
+            "Integrità della finitura superficiale"
+          ],
+          "anomalie": [
+            "Guarnizioni deteriorate",
+            "Corrosione dei profili",
+            "Infiltrazioni perimetrali"
+          ]
+        },
+        {
+          "nome": "Prova di tenuta all'acqua",
+          "descrizione": "Bagnare il serramento chiuso dall'esterno e controllare dall'interno se passa acqua dai giunti, dalle guarnizioni o dal perimetro.",
+          "tipologia": "Prova",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Infiltrazioni perimetrali",
+            "Guarnizioni deteriorate"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia di profili e drenaggi",
+          "descrizione": "Lavare profili e guarnizioni con acqua e detergente neutro e liberare i fori di drenaggio.",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Regolazione e lubrificazione della ferramenta",
+          "descrizione": "Lubrificare i meccanismi, regolare le ante e serrare le viti di cerniere e maniglie.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Sostituzione delle guarnizioni",
+          "descrizione": "Sostituire le guarnizioni deteriorate con altre dello stesso profilo.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); D.P.C.M. 05/12/1997 (requisiti acustici passivi); norme tecniche applicabili ai serramenti.",
+      "parole": "serramento in alluminio; serramenti in alluminio; finestra in alluminio; finestre in alluminio; infisso in alluminio; infissi in alluminio"
+    },
+    {
+      "id": "serramenti-pvc",
+      "nome": "Serramenti in PVC",
+      "unita": "infissi-esterni",
+      "descrizione": "Finestre e porte finestre con profili in PVC rinforzati all'interno con acciaio, con guarnizioni, ferramenta e vetrata isolante. Isolano bene e non richiedono verniciatura.",
+      "uso": "Le ante non si forzano e non si appendono pesi. I profili si puliscono con acqua e sapone neutro, senza solventi né abrasivi che li opacizzano. Le fessure di drenaggio devono restare libere.",
+      "requisiti": [
+        {
+          "nome": "Stabilità dei profili",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "I profili non devono deformarsi col calore né scolorirsi.",
+          "prestazioni": "Profili rinforzati e colori adatti all'esposizione al sole.",
+          "livello_minimo": "Nessuna deformazione che impedisca la chiusura."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Guarnizioni deteriorate",
+          "descrizione": "Guarnizioni indurite o staccate che lasciano passare aria e acqua."
+        },
+        {
+          "nome": "Ferramenta difettosa",
+          "descrizione": "Meccanismi duri, lenti o rotti; ante che scendono e strisciano sul telaio."
+        },
+        {
+          "nome": "Deformazione dei profili",
+          "descrizione": "Profili imbarcati dal calore, specie se di colore scuro ed esposti al sole."
+        },
+        {
+          "nome": "Ingiallimento e opacizzazione",
+          "descrizione": "Perdita del colore e della brillantezza della superficie."
+        },
+        {
+          "nome": "Drenaggi ostruiti",
+          "descrizione": "Fori di scarico intasati con acqua che ristagna nel telaio."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della manovra e della chiusura",
+          "descrizione": "Aprire e chiudere le ante, controllare che chiudano bene e che non entri acqua.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Manovrabilità e sicurezza d'uso",
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Ferramenta difettosa",
+            "Drenaggi ostruiti"
+          ]
+        },
+        {
+          "nome": "Ispezione del serramento",
+          "descrizione": "Controllare guarnizioni, ferramenta, deformazioni e stato della superficie dei profili.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Stabilità dei profili",
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Guarnizioni deteriorate",
+            "Deformazione dei profili",
+            "Ingiallimento e opacizzazione"
+          ]
+        },
+        {
+          "nome": "Prova di tenuta all'acqua",
+          "descrizione": "Bagnare il serramento chiuso dall'esterno e controllare dall'interno se passa acqua dalle guarnizioni o dai drenaggi.",
+          "tipologia": "Prova",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Guarnizioni deteriorate",
+            "Drenaggi ostruiti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia di profili e drenaggi",
+          "descrizione": "Lavare profili e guarnizioni con acqua e sapone neutro e liberare i drenaggi.",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Regolazione e lubrificazione della ferramenta",
+          "descrizione": "Lubrificare i meccanismi e regolare le ante.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Sostituzione delle guarnizioni",
+          "descrizione": "Sostituire le guarnizioni deteriorate.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); D.P.C.M. 05/12/1997 (requisiti acustici passivi); norme tecniche applicabili ai serramenti.",
+      "parole": "serramento in pvc; serramenti in pvc; finestra in pvc; finestre in pvc; infisso in pvc; infissi in pvc"
+    },
+    {
+      "id": "serramenti-legno",
+      "nome": "Serramenti in legno",
+      "unita": "infissi-esterni",
+      "descrizione": "Finestre e porte finestre con telaio e ante in legno massiccio o lamellare, anche con rivestimento esterno in alluminio, con guarnizioni, ferramenta e vetrata isolante. Il legno va protetto dalla vernice, che si consuma col sole e la pioggia.",
+      "uso": "Il legno si pulisce con un panno umido e detergenti delicati, senza solventi. La vernice va ravvivata quando perde lucentezza, prima che il legno resti scoperto. Le ante non si forzano quando il legno si gonfia con l'umidità.",
+      "requisiti": [
+        {
+          "nome": "Protezione del legno",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "La vernice deve proteggere il legno dall'acqua e dai raggi del sole.",
+          "prestazioni": "Ciclo di verniciatura continuo, ravvivato periodicamente sulle parti esposte.",
+          "livello_minimo": "Nessuna zona di legno scoperto o annerito."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Degrado della vernice",
+          "descrizione": "Vernice screpolata, sfogliata o sbiadita, soprattutto sul traverso basso e sul lato esposto al sole."
+        },
+        {
+          "nome": "Rigonfiamento e deformazione",
+          "descrizione": "Ante che si gonfiano con l'umidità e strisciano o non chiudono."
+        },
+        {
+          "nome": "Marcescenza",
+          "descrizione": "Legno scuro e molle nella parte bassa del telaio e negli incastri, dove ristagna l'acqua."
+        },
+        {
+          "nome": "Guarnizioni deteriorate",
+          "descrizione": "Guarnizioni indurite o staccate."
+        },
+        {
+          "nome": "Ferramenta difettosa",
+          "descrizione": "Cerniere e meccanismi duri, allentati o arrugginiti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della manovra e della vernice",
+          "descrizione": "Aprire e chiudere le ante, guardare lo stato della vernice e se entra acqua.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Manovrabilità e sicurezza d'uso",
+            "Protezione del legno"
+          ],
+          "anomalie": [
+            "Degrado della vernice",
+            "Rigonfiamento e deformazione"
+          ]
+        },
+        {
+          "nome": "Ispezione del serramento",
+          "descrizione": "Controllare vernice, incastri, parti basse del telaio, guarnizioni e ferramenta; sondare il legno dove è scuro.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Protezione del legno",
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Marcescenza",
+            "Guarnizioni deteriorate",
+            "Ferramenta difettosa"
+          ]
+        },
+        {
+          "nome": "Prova di tenuta all'acqua",
+          "descrizione": "Bagnare il serramento chiuso dall'esterno e controllare dall'interno se passa acqua dalle guarnizioni o fra anta e telaio.",
+          "tipologia": "Prova",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Guarnizioni deteriorate",
+            "Rigonfiamento e deformazione"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ravvivatura della vernice",
+          "descrizione": "Pulire e applicare un prodotto ravvivante o una mano di vernice protettiva sulle parti esposte.",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        },
+        {
+          "nome": "Riverniciatura completa",
+          "descrizione": "Carteggiare fino al legno sano e rifare il ciclo di verniciatura.",
+          "frequenza": "8 anni",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Regolazione della ferramenta e delle ante",
+          "descrizione": "Lubrificare, regolare le ante e sostituire le guarnizioni deteriorate.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Ripristino delle parti marcite",
+          "descrizione": "Sostituire o ricostruire le parti di legno degradate.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Falegname"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); D.P.C.M. 05/12/1997 (requisiti acustici passivi); norme tecniche applicabili ai serramenti.",
+      "parole": "serramento in legno; serramenti in legno; finestra in legno; finestre in legno; infisso in legno; infissi in legno; legno alluminio"
+    },
+    {
+      "id": "vetrate-isolanti",
+      "nome": "Vetrate isolanti",
+      "unita": "infissi-esterni",
+      "descrizione": "Vetrate formate da due o tre lastre separate da un'intercapedine sigillata, riempita d'aria secca o gas, con eventuali vetri basso emissivi, di controllo solare, stratificati o temperati. Isolano dal freddo, dal caldo e dal rumore.",
+      "uso": "I vetri si puliscono con acqua e detergenti per vetri, senza raschietti metallici o abrasivi che rigano i trattamenti. Non si applicano pellicole o adesivi scuri senza il parere del costruttore: possono far rompere il vetro per il calore. Vanno segnalati vetri incrinati e appannamenti fra le lastre.",
+      "requisiti": [
+        {
+          "nome": "Tenuta del sigillo perimetrale",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'intercapedine deve restare asciutta e piena del gas previsto.",
+          "prestazioni": "Sigillatura del bordo integra, non esposta al sole diretto né all'acqua stagnante.",
+          "livello_minimo": "Nessuna condensa nell'intercapedine."
+        },
+        {
+          "nome": "Sicurezza in caso di rottura",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Dove c'è rischio di urto o di caduta, il vetro deve rompersi senza schegge taglienti o restare in sede.",
+          "prestazioni": "Vetri stratificati o temperati nelle posizioni previste dal progetto.",
+          "livello_minimo": "Tipo di vetro di sicurezza indicato nel progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Condensa nell'intercapedine",
+          "descrizione": "Appannamento o goccioline fra le lastre che non si tolgono pulendo."
+        },
+        {
+          "nome": "Vetro incrinato o rotto",
+          "descrizione": "Fessure da urto o da tensioni termiche."
+        },
+        {
+          "nome": "Rigature e macchie",
+          "descrizione": "Graffi o macchie permanenti sulle superfici o sui trattamenti."
+        },
+        {
+          "nome": "Sigillatura vetro telaio degradata",
+          "descrizione": "Sigillante o guarnizione fra vetro e telaio staccato, con infiltrazioni."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Osservazione dei vetri",
+          "descrizione": "Guardare i vetri durante la pulizia per scoprire incrinature, appannamenti interni e macchie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta del sigillo perimetrale",
+            "Sicurezza in caso di rottura"
+          ],
+          "anomalie": [
+            "Condensa nell'intercapedine",
+            "Vetro incrinato o rotto",
+            "Rigature e macchie"
+          ]
+        },
+        {
+          "nome": "Ispezione delle vetrate",
+          "descrizione": "Controllare il bordo delle vetrate, la sigillatura con il telaio, la marcatura dei vetri di sicurezza.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Vetraio",
+          "requisiti": [
+            "Tenuta del sigillo perimetrale",
+            "Sicurezza in caso di rottura"
+          ],
+          "anomalie": [
+            "Sigillatura vetro telaio degradata",
+            "Condensa nell'intercapedine"
+          ]
+        },
+        {
+          "nome": "Verifica dei vetri di sicurezza",
+          "descrizione": "Controllare che nelle posizioni a rischio d'urto o di caduta siano montati vetri di sicurezza del tipo previsto, leggendo la marcatura.",
+          "tipologia": "Verifica",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Vetraio",
+          "requisiti": [
+            "Sicurezza in caso di rottura"
+          ],
+          "anomalie": [
+            "Vetro incrinato o rotto"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei vetri",
+          "descrizione": "Lavare i vetri con acqua e detergente adatto.",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione della vetrata",
+          "descrizione": "Sostituire le vetrate rotte o appannate con altre delle stesse prestazioni e dello stesso tipo di sicurezza.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Vetraio"
+        },
+        {
+          "nome": "Rifacimento della sigillatura",
+          "descrizione": "Rifare la sigillatura o sostituire le guarnizioni fra vetro e telaio.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Vetraio"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); D.Lgs. 81/2008 per le superfici vetrate nei luoghi di lavoro; norme tecniche applicabili al vetro per edilizia.",
+      "parole": "vetrocamer; vetrata isolant; vetrate isolant; doppio vetro; triplo vetro; vetro stratificat; vetro temperat"
+    },
+    {
+      "id": "portoncini-ingresso",
+      "nome": "Porte e portoncini d'ingresso",
+      "unita": "infissi-esterni",
+      "descrizione": "Porte esterne di ingresso agli edifici e alle unità immobiliari, anche blindate o con vetri, con telaio, anta, serratura, cilindro, cerniere, chiudiporta e guarnizioni. Devono chiudere bene, isolare e resistere ai tentativi di effrazione.",
+      "uso": "La porta si chiude accompagnandola, senza sbatterla. Il cilindro si lubrifica solo con prodotti secchi adatti, mai con olio. Se la porta struscia, si chiude male o la chiave gira con fatica va chiamato il serramentista prima che la serratura si blocchi.",
+      "requisiti": [
+        {
+          "nome": "Resistenza all'effrazione",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La porta deve resistere ai tentativi di apertura forzata per il tempo previsto dalla sua classe.",
+          "prestazioni": "Serratura, cilindro, cerniere e rostri integri e regolati.",
+          "livello_minimo": "Classe di resistenza all'effrazione dichiarata dal costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Serratura dura o bloccata",
+          "descrizione": "Chiave che gira con fatica, scrocco che non entra o cilindro usurato."
+        },
+        {
+          "nome": "Anta che struscia o non chiude",
+          "descrizione": "Cerniere lente o anta deformata che tocca il telaio o la soglia."
+        },
+        {
+          "nome": "Chiudiporta inefficiente",
+          "descrizione": "Porta che sbatte o non si richiude da sola."
+        },
+        {
+          "nome": "Guarnizioni e paraspifferi deteriorati",
+          "descrizione": "Aria, acqua e rumore che passano attorno all'anta o sotto."
+        },
+        {
+          "nome": "Rivestimento danneggiato",
+          "descrizione": "Pannelli esterni graffiati, gonfi o scoloriti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della chiusura",
+          "descrizione": "Aprire e chiudere la porta e la serratura, controllare che l'anta non strusci e che il chiudiporta la accompagni.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Manovrabilità e sicurezza d'uso",
+            "Resistenza all'effrazione"
+          ],
+          "anomalie": [
+            "Serratura dura o bloccata",
+            "Anta che struscia o non chiude",
+            "Chiudiporta inefficiente"
+          ]
+        },
+        {
+          "nome": "Ispezione della porta",
+          "descrizione": "Controllare serratura, cilindro, cerniere, chiudiporta, guarnizioni e rivestimenti.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Resistenza all'effrazione",
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Guarnizioni e paraspifferi deteriorati",
+            "Rivestimento danneggiato",
+            "Serratura dura o bloccata"
+          ]
+        },
+        {
+          "nome": "Verifica del sistema di chiusura",
+          "descrizione": "Provare serratura, chiavistelli e rostri a porta aperta e chiusa, controllare il gioco dell'anta e lo stato del cilindro.",
+          "tipologia": "Verifica",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Resistenza all'effrazione"
+          ],
+          "anomalie": [
+            "Serratura dura o bloccata",
+            "Anta che struscia o non chiude"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Regolazione e lubrificazione",
+          "descrizione": "Regolare cerniere e chiudiporta, lubrificare serratura e meccanismi con prodotti adatti.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Sostituzione di cilindro o serratura",
+          "descrizione": "Sostituire cilindro o serratura usurati con altri della stessa classe di sicurezza.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Sostituzione delle guarnizioni",
+          "descrizione": "Sostituire guarnizioni e paraspifferi deteriorati.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); D.M. 236/1989 (barriere architettoniche); norme tecniche applicabili alle porte pedonali esterne.",
+      "parole": "portoncin; porta d'ingresso; porte d'ingresso; porta di ingresso; porta blindat; porte blindat; portone d'ingresso"
+    },
+    {
+      "id": "portoni-sezionali-basculanti",
+      "nome": "Portoni sezionali e basculanti",
+      "unita": "infissi-esterni",
+      "descrizione": "Chiusure di autorimesse e capannoni formate da pannelli che scorrono su guide e si raccolgono sotto il soffitto (sezionali) o da un'anta unica che ruota verso l'alto (basculanti), bilanciate da molle o contrappesi, a mano o con motore. La scheda riguarda la parte meccanica; il motore e i comandi elettrici sono nell'impianto di automazione.",
+      "uso": "Durante il movimento nessuno deve stare sotto il portone o nella sua corsa. Non si sale sul portone e non si appendono carichi. Se il portone è pesante da muovere a mano, si ferma a metà corsa o fa rumori nuovi va fermato e fatto controllare: molle e cavi in tensione sono pericolosi e li tocca solo il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Bilanciamento e protezione contro la caduta",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'anta deve restare bilanciata e non deve cadere se si rompe una molla o un cavo.",
+          "prestazioni": "Molle, cavi e contrappesi integri e regolati, dispositivi paracadute e paramolle efficienti.",
+          "livello_minimo": "Anta ferma in ogni posizione intermedia; dispositivi contro la caduta funzionanti."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Molle o cavi usurati",
+          "descrizione": "Molle stanche o rotte, cavi sfilacciati o arrugginiti."
+        },
+        {
+          "nome": "Sbilanciamento dell'anta",
+          "descrizione": "Anta che sale o scende da sola o è pesante da muovere a mano."
+        },
+        {
+          "nome": "Guide e rulli usurati",
+          "descrizione": "Rulli consumati, guide deformate o sporche, movimento rumoroso o a scatti."
+        },
+        {
+          "nome": "Pannelli danneggiati",
+          "descrizione": "Pannelli ammaccati o staccati, guarnizioni rotte."
+        },
+        {
+          "nome": "Paracadute inefficiente",
+          "descrizione": "Dispositivo contro la caduta bloccato, rotto o mancante."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del movimento",
+          "descrizione": "Aprire e chiudere il portone e osservare che si muova senza scatti, rumori e sforzo e che resti fermo a metà corsa.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni mese",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Manovrabilità e sicurezza d'uso",
+            "Bilanciamento e protezione contro la caduta"
+          ],
+          "anomalie": [
+            "Sbilanciamento dell'anta",
+            "Guide e rulli usurati",
+            "Pannelli danneggiati"
+          ]
+        },
+        {
+          "nome": "Verifica di molle, cavi e sicurezze",
+          "descrizione": "Controllare molle, cavi, pulegge, contrappesi, rulli e guide, provare i dispositivi paracadute e il bilanciamento a motore sganciato.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di chiusure tecniche",
+          "requisiti": [
+            "Bilanciamento e protezione contro la caduta"
+          ],
+          "anomalie": [
+            "Molle o cavi usurati",
+            "Paracadute inefficiente",
+            "Sbilanciamento dell'anta",
+            "Guide e rulli usurati"
+          ]
+        },
+        {
+          "nome": "Ispezione di pannelli e guarnizioni",
+          "descrizione": "Controllare pannelli, cerniere fra i pannelli e guarnizioni perimetrali e a pavimento.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di chiusure tecniche",
+          "requisiti": [
+            "Tenuta all'acqua, all'aria e al vento"
+          ],
+          "anomalie": [
+            "Pannelli danneggiati"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Lubrificazione e regolazione",
+          "descrizione": "Pulire le guide, lubrificare rulli, cerniere e cuscinetti, regolare la tensione delle molle.",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di chiusure tecniche"
+        },
+        {
+          "nome": "Sostituzione di molle e cavi",
+          "descrizione": "Sostituire molle e cavi usurati con ricambi originali, in coppia dove previsto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di chiusure tecniche"
+        },
+        {
+          "nome": "Sostituzione di pannelli e guarnizioni",
+          "descrizione": "Sostituire i pannelli ammaccati e le guarnizioni rotte.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di chiusure tecniche"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore e fascicolo tecnico della chiusura; D.Lgs. 81/2008 nei luoghi di lavoro; Direttiva 2006/42/CE (D.Lgs. 17/2010) per le chiusure motorizzate; norme tecniche applicabili alle porte industriali, commerciali e da garage.",
+      "parole": "portone sezional; portoni sezional; porta sezional; porte sezional; portone basculant; portoni basculant; porta basculant; porte basculant; basculante garage"
+    },
+    {
+      "id": "tapparelle-avvolgibili",
+      "nome": "Tapparelle e avvolgibili",
+      "unita": "infissi-esterni",
+      "descrizione": "Schermi formati da stecche in PVC, alluminio o acciaio che si avvolgono su un rullo nel cassonetto, mossi a cinghia, con argano o con motore. Oscurano, proteggono dal sole e rendono più difficili le intrusioni.",
+      "uso": "La tapparella si alza e si abbassa senza strattoni e senza forzarla quando è bloccata dal ghiaccio o da un ostacolo. La cinghia si accompagna fino all'avvolgitore. Il cassonetto si apre solo per la manutenzione.",
+      "requisiti": [
+        {
+          "nome": "Scorrimento regolare",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Il telo deve salire e scendere nelle guide senza impuntarsi.",
+          "prestazioni": "Guide pulite e allineate, rullo e cuscinetti integri, cinghia o argano efficienti.",
+          "livello_minimo": "Manovra completa senza sforzo eccessivo."
+        },
+        {
+          "nome": "Tenuta all'aria del cassonetto",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Il cassonetto non deve far passare aria fredda e rumore nel locale.",
+          "prestazioni": "Cassonetto isolato, coperchio chiuso e guarnito, passaggio della cinghia con spazzolino.",
+          "livello_minimo": "Nessuno spiffero avvertibile dal cassonetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Cinghia logora o rotta",
+          "descrizione": "Cinghia sfilacciata, strappata o avvolgitore che non la richiama."
+        },
+        {
+          "nome": "Stecche rotte o uscite dalle guide",
+          "descrizione": "Stecche spaccate, deformate o sganciate che bloccano il telo."
+        },
+        {
+          "nome": "Rullo o cuscinetti usurati",
+          "descrizione": "Rullo che gira a scatti o rumoroso, supporti allentati."
+        },
+        {
+          "nome": "Ganci di attacco al rullo rotti",
+          "descrizione": "Telo che si stacca dal rullo e cade nelle guide."
+        },
+        {
+          "nome": "Cassonetto non isolato o aperto",
+          "descrizione": "Coperchio che non chiude o isolamento mancante, con spifferi e condensa."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della manovra",
+          "descrizione": "Alzare e abbassare la tapparella fino in fondo, ascoltare rumori e controllare lo stato della cinghia.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Scorrimento regolare"
+          ],
+          "anomalie": [
+            "Cinghia logora o rotta",
+            "Stecche rotte o uscite dalle guide"
+          ]
+        },
+        {
+          "nome": "Ispezione del cassonetto e del telo",
+          "descrizione": "Aprire il cassonetto, controllare rullo, supporti, ganci, avvolgitore, isolamento e guide.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Scorrimento regolare",
+            "Tenuta all'aria del cassonetto"
+          ],
+          "anomalie": [
+            "Rullo o cuscinetti usurati",
+            "Ganci di attacco al rullo rotti",
+            "Cassonetto non isolato o aperto"
+          ]
+        },
+        {
+          "nome": "Controllo del cassonetto",
+          "descrizione": "Controllare che il coperchio del cassonetto sia chiuso e che non entri aria fredda dal cassonetto o dal passaggio della cinghia.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta all'aria del cassonetto"
+          ],
+          "anomalie": [
+            "Cassonetto non isolato o aperto"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia delle guide e del telo",
+          "descrizione": "Lavare il telo e pulire le guide da sporco e foglie.",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione di cinghia e avvolgitore",
+          "descrizione": "Sostituire la cinghia logora e l'avvolgitore difettoso.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Riparazione del telo e del rullo",
+          "descrizione": "Sostituire stecche rotte, ganci e cuscinetti, lubrificare i supporti del rullo.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); norme tecniche applicabili alle chiusure oscuranti.",
+      "parole": "tapparella in pvc; tapparelle in pvc; tapparella in alluminio; tapparelle in alluminio; serranda avvolgibil; cassonetto avvolgibil; telo avvolgibil"
+    },
+    {
+      "id": "persiane-scuri",
+      "nome": "Persiane e scuri",
+      "unita": "infissi-esterni",
+      "descrizione": "Ante esterne o interne in legno, alluminio o PVC che si chiudono davanti alla finestra: persiane con lamelle fisse o orientabili, scuri pieni, ante scorrevoli. Sono fissate a cardini nella muratura e trattenute da fermi quando sono aperte.",
+      "uso": "Le ante aperte si fissano sempre ai fermi, soprattutto con il vento. Si chiudono con la spagnoletta o il chiavistello senza sbatterle. Vanno segnalati cardini allentati e fermi rotti, perché un'anta può cadere.",
+      "requisiti": [
+        {
+          "nome": "Fissaggio delle ante",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le ante non devono staccarsi né sbattere con il vento.",
+          "prestazioni": "Cardini ben ancorati, fermi e chiusure efficienti.",
+          "livello_minimo": "Nessun cardine allentato e fermi funzionanti su tutte le ante."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Cardini allentati o corrosi",
+          "descrizione": "Cardini che si muovono nella muratura o sono arrugginiti."
+        },
+        {
+          "nome": "Fermi rotti o mancanti",
+          "descrizione": "Ante aperte che non si fissano e sbattono."
+        },
+        {
+          "nome": "Degrado della vernice",
+          "descrizione": "Vernice screpolata, legno scoperto o metallo arrugginito."
+        },
+        {
+          "nome": "Lamelle rotte o bloccate",
+          "descrizione": "Lamelle staccate, deformate o che non si orientano più."
+        },
+        {
+          "nome": "Ante deformate",
+          "descrizione": "Ante imbarcate che non chiudono o strisciano sul davanzale."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle ante",
+          "descrizione": "Aprire e chiudere le ante, controllare che i fermi le tengano e che i cardini non si muovano.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Fissaggio delle ante",
+            "Manovrabilità e sicurezza d'uso"
+          ],
+          "anomalie": [
+            "Fermi rotti o mancanti",
+            "Cardini allentati o corrosi",
+            "Ante deformate"
+          ]
+        },
+        {
+          "nome": "Ispezione di cardini e finitura",
+          "descrizione": "Controllare l'ancoraggio dei cardini, lo stato della vernice, delle lamelle e delle chiusure.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Fissaggio delle ante"
+          ],
+          "anomalie": [
+            "Cardini allentati o corrosi",
+            "Degrado della vernice",
+            "Lamelle rotte o bloccate"
+          ]
+        },
+        {
+          "nome": "Controllo dopo il vento forte",
+          "descrizione": "Dopo una giornata di vento forte guardare che le ante siano al loro posto e che cardini e lamelle non siano danneggiati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Fissaggio delle ante"
+          ],
+          "anomalie": [
+            "Cardini allentati o corrosi",
+            "Lamelle rotte o bloccate"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Riverniciatura",
+          "descrizione": "Pulire, carteggiare e riverniciare le ante in legno o metallo.",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Pittore"
+        },
+        {
+          "nome": "Rifissaggio dei cardini",
+          "descrizione": "Rifissare i cardini nella muratura con malta o ancoranti chimici e sostituire quelli corrosi.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        },
+        {
+          "nome": "Riparazione di ante e fermi",
+          "descrizione": "Sostituire lamelle, fermi e chiusure rotte e regolare le ante.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; regolamento edilizio comunale; norme tecniche applicabili alle chiusure oscuranti.",
+      "parole": "scuretti; antoni oscuranti"
+    },
+    {
+      "id": "frangisole-schermature",
+      "nome": "Frangisole e schermature esterne",
+      "unita": "infissi-esterni",
+      "descrizione": "Sistemi che proteggono le vetrate dal sole: lamelle fisse o orientabili in alluminio o legno, veneziane esterne, tende da sole a bracci o a caduta, tende a rullo su guide. Possono essere a mano o motorizzati, con sensori di vento e sole.",
+      "uso": "Tende e veneziane esterne si chiudono con vento forte, pioggia battente, neve e quando nessuno è presente, se non c'è un sensore del vento. Il telo si riavvolge asciutto o si riapre appena possibile per farlo asciugare. Non ci si appende e non si appoggiano oggetti sui bracci.",
+      "requisiti": [
+        {
+          "nome": "Resistenza al vento",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La schermatura deve resistere al vento previsto e non deve staccarsi.",
+          "prestazioni": "Staffe e ancoraggi integri e serrati, chiusura automatica o manuale prima del vento forte.",
+          "livello_minimo": "Classe di resistenza al vento dichiarata dal costruttore; nessun ancoraggio allentato."
+        },
+        {
+          "nome": "Controllo della radiazione solare",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La schermatura deve ridurre il calore del sole entrante d'estate.",
+          "prestazioni": "Lamelle e teli integri, orientabili e manovrabili.",
+          "livello_minimo": "Fattore di riduzione della radiazione di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Ancoraggi allentati o corrosi",
+          "descrizione": "Staffe e tasselli che si muovono o arrugginiti."
+        },
+        {
+          "nome": "Lamelle deformate o bloccate",
+          "descrizione": "Lamelle piegate, staccate o che non si orientano."
+        },
+        {
+          "nome": "Telo strappato o macchiato",
+          "descrizione": "Teli rotti, scoloriti o con muffe."
+        },
+        {
+          "nome": "Meccanismi duri o rotti",
+          "descrizione": "Bracci, argani, cavi e guide che si muovono male."
+        },
+        {
+          "nome": "Sensore del vento inefficiente",
+          "descrizione": "La schermatura motorizzata non si ritira col vento forte."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della manovra",
+          "descrizione": "Aprire e chiudere tende e lamelle, controllare che si muovano bene e che il telo sia integro.",
+          "tipologia": "Controllo",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Manovrabilità e sicurezza d'uso",
+            "Controllo della radiazione solare"
+          ],
+          "anomalie": [
+            "Lamelle deformate o bloccate",
+            "Telo strappato o macchiato",
+            "Meccanismi duri o rotti"
+          ]
+        },
+        {
+          "nome": "Ispezione degli ancoraggi e dei meccanismi",
+          "descrizione": "Controllare staffe, tasselli, bracci, cavi, guide e provare il ritiro automatico simulando il vento sul sensore.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di schermature solari",
+          "requisiti": [
+            "Resistenza al vento"
+          ],
+          "anomalie": [
+            "Ancoraggi allentati o corrosi",
+            "Sensore del vento inefficiente",
+            "Meccanismi duri o rotti"
+          ]
+        },
+        {
+          "nome": "Controllo dopo il vento forte",
+          "descrizione": "Dopo una giornata di vento forte guardare che lamelle, bracci e teli siano integri e ben fissati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Resistenza al vento"
+          ],
+          "anomalie": [
+            "Ancoraggi allentati o corrosi",
+            "Lamelle deformate o bloccate"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia di teli e lamelle",
+          "descrizione": "Pulire lamelle e teli con acqua e detergenti delicati, lasciandoli asciugare aperti.",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Lubrificazione e regolazione",
+          "descrizione": "Lubrificare snodi e meccanismi, serrare gli ancoraggi, regolare le corse.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di schermature solari"
+        },
+        {
+          "nome": "Sostituzione di teli e lamelle",
+          "descrizione": "Sostituire i teli strappati e le lamelle deformate.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Installatore di schermature solari"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore; D.Lgs. 192/2005 e D.M. 26/06/2015 (requisiti minimi energetici); norme tecniche applicabili alle tende e chiusure oscuranti esterne.",
+      "parole": "frangisol; brise soleil; tenda da sole; tende da sole; veneziana estern; veneziane estern; schermatura solar; schermature solar"
+    },
+    {
+      "id": "zanzariere",
+      "nome": "Zanzariere",
+      "unita": "infissi-esterni",
+      "descrizione": "Reti sottili montate su telai fissi, ad anta, scorrevoli o avvolgibili con molla, davanti a finestre e porte finestre. Impediscono l'ingresso degli insetti lasciando passare l'aria.",
+      "uso": "Le zanzariere avvolgibili si accompagnano con la maniglia fino all'apertura completa, senza lasciarle risalire di colpo. La rete si pulisce con una spazzola morbida. In inverno conviene tenerle avvolte per proteggerle.",
+      "requisiti": [
+        {
+          "nome": "Integrità della rete",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La rete deve essere integra e ben tesa nel telaio.",
+          "prestazioni": "Rete senza strappi, spazzolini di tenuta al loro posto.",
+          "livello_minimo": "Nessuna apertura che lasci passare gli insetti."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Rete strappata o sfilata",
+          "descrizione": "Strappi o rete uscita dalle guide laterali."
+        },
+        {
+          "nome": "Molla di richiamo scarica",
+          "descrizione": "La zanzariera avvolgibile non risale o risale di colpo."
+        },
+        {
+          "nome": "Guide e spazzolini usurati",
+          "descrizione": "Guide deformate o spazzolini consumati che lasciano fessure."
+        },
+        {
+          "nome": "Telaio deformato",
+          "descrizione": "Telaio piegato che non chiude contro il serramento."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo della zanzariera",
+          "descrizione": "Aprire e chiudere la zanzariera e controllare che la rete sia integra e scorra nelle guide.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Integrità della rete",
+            "Manovrabilità e sicurezza d'uso"
+          ],
+          "anomalie": [
+            "Rete strappata o sfilata",
+            "Molla di richiamo scarica",
+            "Guide e spazzolini usurati",
+            "Telaio deformato"
+          ]
+        },
+        {
+          "nome": "Ispezione di guide e meccanismo",
+          "descrizione": "Controllare guide, spazzolini, rullo e molla di richiamo e la tensione della rete.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Integrità della rete"
+          ],
+          "anomalie": [
+            "Guide e spazzolini usurati",
+            "Molla di richiamo scarica"
+          ]
+        },
+        {
+          "nome": "Controllo del telaio",
+          "descrizione": "Controllare che il telaio sia dritto, ben fissato e chiuda contro il serramento.",
+          "tipologia": "Controllo",
+          "frequenza": "2 anni",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista",
+          "requisiti": [
+            "Manovrabilità e sicurezza d'uso"
+          ],
+          "anomalie": [
+            "Telaio deformato",
+            "Rete strappata o sfilata"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia della rete",
+          "descrizione": "Spazzolare la rete e pulire le guide.",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione della rete o della molla",
+          "descrizione": "Sostituire la rete strappata, gli spazzolini o il rullo a molla.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Serramentista"
+        }
+      ],
+      "riferimenti": "Istruzioni del costruttore.",
+      "parole": "zanzarier"
+    }
+  ]
+}

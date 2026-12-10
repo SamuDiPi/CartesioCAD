@@ -1,0 +1,3307 @@
+{
+  "unita": [
+    {
+      "id": "idrico-sanitario",
+      "nome": "Impianto idrico-sanitario",
+      "descrizione": "Comprende l'allacciamento all'acquedotto, le reti dell'acqua fredda e calda con il loro isolamento, gli apparecchi sanitari e la rubinetteria, la produzione e il ricircolo dell'acqua calda sanitaria, la pressurizzazione, il trattamento e l'accumulo dell'acqua. Porta acqua adatta al consumo umano a tutti i punti di utilizzo, con portata e pressione sufficienti.",
+      "requisiti": [
+        {
+          "nome": "Qualità dell'acqua erogata",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'acqua che arriva ai punti di utilizzo deve restare adatta al consumo umano, senza peggiorare lungo l'impianto interno.",
+          "prestazioni": "Materiali adatti al contatto con l'acqua potabile, reti senza tratti morti, temperature che limitano la crescita batterica, protezione dai ritorni di flusso; si verifica con controlli periodici e analisi dove previste.",
+          "livello_minimo": "Parametri dell'acqua entro i limiti del D.Lgs. 18/2023 ai punti di utilizzo."
+        },
+        {
+          "nome": "Portata e pressione ai punti di utilizzo",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Ogni punto di utilizzo deve ricevere la portata d'acqua prevista con una pressione adatta agli apparecchi.",
+          "prestazioni": "Reti dimensionate in progetto, organi di regolazione tarati, filtri puliti, pressurizzazione dove serve.",
+          "livello_minimo": "Portate e pressioni pari ai valori di progetto, senza colpi d'ariete e senza pressioni oltre quelle ammesse dagli apparecchi."
+        },
+        {
+          "nome": "Tenuta idraulica dell'impianto",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Reti, giunzioni e apparecchi non devono perdere acqua.",
+          "prestazioni": "Giunzioni eseguite a regola d'arte e provate a pressione al collaudo; controlli periodici dei tratti in vista e dei consumi.",
+          "livello_minimo": "Nessuna perdita visibile e nessun consumo a rubinetti chiusi."
+        }
+      ]
+    },
+    {
+      "id": "scarico",
+      "nome": "Impianto di scarico e smaltimento delle acque",
+      "descrizione": "Comprende le reti che raccolgono e allontanano le acque reflue domestiche e le acque meteoriche, con le ventilazioni, i pozzetti, le caditoie e i dispositivi di trattamento, separazione, sollevamento e recupero. Porta le acque al recapito finale senza ristagni, cattivi odori e inquinamento.",
+      "requisiti": [
+        {
+          "nome": "Smaltimento regolare delle acque",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le acque devono defluire senza rigurgiti, ristagni o tracimazioni anche nei momenti di massimo carico.",
+          "prestazioni": "Reti con diametri e pendenze di progetto, libere da depositi e ostruzioni, con ispezioni accessibili.",
+          "livello_minimo": "Deflusso libero con le portate di progetto e nessun rigurgito ai punti di raccolta."
+        },
+        {
+          "nome": "Assenza di esalazioni",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "I gas della rete di scarico non devono entrare negli ambienti.",
+          "prestazioni": "Sifoni sempre pieni d'acqua, ventilazioni libere, chiusini e tappi d'ispezione a tenuta.",
+          "livello_minimo": "Nessun odore di fognatura percepibile negli ambienti."
+        },
+        {
+          "nome": "Rispetto dei limiti allo scarico",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Le acque scaricate devono rispettare i limiti del recapito e delle autorizzazioni.",
+          "prestazioni": "Dispositivi di trattamento e separazione dimensionati in progetto, svuotati e puliti con regolarità, rifiuti smaltiti da ditte autorizzate.",
+          "livello_minimo": "Limiti del D.Lgs. 152/2006, del regolamento del gestore e dell'autorizzazione allo scarico."
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "nome": "Impianto di adduzione del gas",
+      "descrizione": "Comprende il punto di consegna con contatore e regolatore, la rete che porta il gas agli apparecchi, gli organi di intercettazione e sicurezza, gli apparecchi di cottura e le aperture di ventilazione e aerazione dei locali. Deve portare il gas agli apparecchi in sicurezza, senza fughe e con l'aria necessaria alla combustione.",
+      "requisiti": [
+        {
+          "nome": "Tenuta del gas",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "La rete e i suoi componenti non devono lasciare uscire gas.",
+          "prestazioni": "Materiali e giunzioni adatti al gas distribuito, posa protetta, prova di tenuta al collaudo e dopo ogni intervento.",
+          "livello_minimo": "Esito positivo della prova di tenuta secondo il D.M. 37/2008 e le norme tecniche applicabili, come la UNI 7129 per gli impianti domestici."
+        },
+        {
+          "nome": "Intercettazione rapida",
+          "classe_requisiti": "Sicurezza d'intervento",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il gas deve poter essere chiuso in modo rapido e sicuro in caso di necessità.",
+          "prestazioni": "Organi di intercettazione accessibili, segnalati e manovrabili a mano, in tutti i punti previsti dal progetto.",
+          "livello_minimo": "Chiusura completa con una sola manovra, senza attrezzi."
+        },
+        {
+          "nome": "Ventilazione dei locali con apparecchi a gas",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I locali con apparecchi a gas devono avere l'aria per la combustione e lo scarico dei prodotti della combustione.",
+          "prestazioni": "Aperture permanenti di ventilazione e aerazione con le sezioni e le posizioni di progetto, sempre libere.",
+          "livello_minimo": "Sezioni e posizioni delle aperture secondo il progetto e le norme tecniche applicabili."
+        }
+      ]
+    }
+  ],
+  "schede": [
+    {
+      "id": "h-allaccio-acqua",
+      "nome": "Allacciamento e contatore dell'acqua",
+      "unita": "idrico-sanitario",
+      "descrizione": "Tratto che collega l'acquedotto all'impianto interno: contatore del gestore, rubinetto o saracinesca generale, valvola di non ritorno, riduttore di pressione e filtro dove presenti, alloggiati in una nicchia o in un pozzetto.",
+      "uso": "Il contatore e la saracinesca generale devono restare accessibili e liberi da materiali. L'utente impara dove si trova la chiusura generale e la usa in caso di perdite. Il contatore appartiene al gestore: non si apre né si sposta. Leggere il contatore a rubinetti chiusi aiuta a scoprire perdite nascoste.",
+      "requisiti": [
+        {
+          "nome": "Accessibilità degli organi di intercettazione",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "La chiusura generale e il contatore devono poter essere raggiunti e manovrati in ogni momento.",
+          "prestazioni": "Nicchia o pozzetto sgombri, chiusino apribile a mano o con l'attrezzo in dotazione, organi segnalati.",
+          "livello_minimo": "Raggiungibili senza rimuovere materiali o arredi."
+        },
+        {
+          "nome": "Protezione dal gelo",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il contatore e le tubazioni nel pozzetto non devono gelare.",
+          "prestazioni": "Pozzetto coibentato o nicchia chiusa, tubazioni isolate nei tratti esposti.",
+          "livello_minimo": "Nessun danno da gelo con le temperature minime della zona."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Perdite al contatore o ai raccordi",
+          "descrizione": "Gocciolamenti o acqua nel pozzetto per guarnizioni usurate o raccordi allentati."
+        },
+        {
+          "nome": "Saracinesca generale bloccata",
+          "descrizione": "L'organo di chiusura non gira o non chiude del tutto per calcare e corrosione."
+        },
+        {
+          "nome": "Pozzetto allagato o ingombro",
+          "descrizione": "Acqua, terra o materiali che impediscono la lettura e la manovra."
+        },
+        {
+          "nome": "Rottura per gelo",
+          "descrizione": "Contatore o tubi spaccati dal ghiaccio nei periodi freddi."
+        },
+        {
+          "nome": "Consumi anomali",
+          "descrizione": "Il contatore gira con tutti i rubinetti chiusi, segno di una perdita nell'impianto."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Lettura del contatore a rubinetti chiusi",
+          "descrizione": "Con tutti i rubinetti e gli apparecchi fermi, guardare se il contatore avanza. Annotare le letture per confrontare i consumi nel tempo.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta idraulica dell'impianto"
+          ],
+          "anomalie": [
+            "Consumi anomali"
+          ]
+        },
+        {
+          "nome": "Ispezione della nicchia o del pozzetto",
+          "descrizione": "Guardare che il vano sia asciutto, pulito e accessibile, che non ci siano perdite ai raccordi e che la coibentazione sia al suo posto prima dell'inverno.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Accessibilità degli organi di intercettazione",
+            "Protezione dal gelo"
+          ],
+          "anomalie": [
+            "Perdite al contatore o ai raccordi",
+            "Pozzetto allagato o ingombro",
+            "Rottura per gelo"
+          ]
+        },
+        {
+          "nome": "Prova di manovra della saracinesca generale",
+          "descrizione": "Chiudere e riaprire la saracinesca generale per verificare che giri senza sforzo e chiuda del tutto, controllando che non perda dal premistoppa.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Accessibilità degli organi di intercettazione"
+          ],
+          "anomalie": [
+            "Saracinesca generale bloccata"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia del pozzetto",
+          "descrizione": "Togliere terra, acqua e materiali dal pozzetto e ripristinare la coibentazione.",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione di guarnizioni e organi di chiusura",
+          "descrizione": "Rifare le tenute dei raccordi a valle del contatore e sostituire la saracinesca bloccata. Gli interventi sul contatore si chiedono al gestore.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "Regolamento del gestore del servizio idrico; D.M. 37/2008; D.Lgs. 18/2023; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "contatore dell'acqua; contatore acqua; contatore idrico; misuratore idrico; allaccio idrico; allacciamento idrico; allaccio all'acquedotto; saracinesca general"
+    },
+    {
+      "id": "h-rete-acqua",
+      "nome": "Rete di distribuzione dell'acqua fredda e calda",
+      "unita": "idrico-sanitario",
+      "descrizione": "Insieme delle tubazioni, dei collettori di distribuzione, dei raccordi e degli organi di intercettazione che portano l'acqua fredda e calda dal punto di consegna o dalla centrale ai singoli apparecchi. Può essere in acciaio zincato, rame, multistrato o materiali plastici.",
+      "uso": "Ogni zona o bagno deve avere la sua chiusura, da conoscere e usare in caso di perdite. Non si appendono pesi alle tubazioni in vista e non si fanno forature nei muri senza conoscere il percorso dei tubi. Le utenze poco usate vanno fatte scorrere ogni settimana per evitare il ristagno dell'acqua.",
+      "requisiti": [
+        {
+          "nome": "Resistenza alla corrosione",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le tubazioni non devono corrodersi in modo da ridurre la sezione o rilasciare sostanze nell'acqua.",
+          "prestazioni": "Materiali adatti all'acqua distribuita e compatibili fra loro, giunti dielettrici dove si accoppiano metalli diversi.",
+          "livello_minimo": "Materiali conformi alle regole per il contatto con l'acqua destinata al consumo umano."
+        },
+        {
+          "nome": "Assenza di rumori e colpi d'ariete",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Benessere",
+          "descrizione": "La rete non deve produrre rumori o vibrazioni fastidiosi durante l'uso.",
+          "prestazioni": "Velocità dell'acqua contenute, staffaggi con materiali antivibranti, ammortizzatori di colpo d'ariete dove servono.",
+          "livello_minimo": "Nessun colpo d'ariete percepibile alla chiusura dei rubinetti."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Perdite dalle giunzioni",
+          "descrizione": "Gocciolamenti o macchie d'umidità su muri e soffitti in corrispondenza dei tubi."
+        },
+        {
+          "nome": "Corrosione delle tubazioni",
+          "descrizione": "Ruggine, incrostazioni o forature dovute a corrosione interna o esterna."
+        },
+        {
+          "nome": "Incrostazioni calcaree",
+          "descrizione": "Depositi che riducono la sezione e la portata, soprattutto sull'acqua calda."
+        },
+        {
+          "nome": "Colpi d'ariete e rumori",
+          "descrizione": "Battiti e vibrazioni alla chiusura dei rubinetti o all'avvio della pressurizzazione."
+        },
+        {
+          "nome": "Organi di intercettazione bloccati",
+          "descrizione": "Valvole di zona che non girano o non chiudono più."
+        },
+        {
+          "nome": "Ristagno dell'acqua",
+          "descrizione": "Tratti poco usati o ciechi dove l'acqua resta ferma e peggiora."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei tratti accessibili",
+          "descrizione": "Guardare tubazioni, raccordi e collettori in vista e i muri lungo i percorsi, cercando gocciolamenti, macchie d'umidità e ruggine.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta idraulica dell'impianto",
+            "Resistenza alla corrosione"
+          ],
+          "anomalie": [
+            "Perdite dalle giunzioni",
+            "Corrosione delle tubazioni"
+          ]
+        },
+        {
+          "nome": "Controllo di portata, pressione e rumorosità",
+          "descrizione": "Misurare la pressione nei punti più sfavoriti, verificare la portata ai rubinetti e ascoltare la rete all'apertura e alla chiusura rapida.",
+          "tipologia": "Misura",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Portata e pressione ai punti di utilizzo",
+            "Assenza di rumori e colpi d'ariete"
+          ],
+          "anomalie": [
+            "Incrostazioni calcaree",
+            "Colpi d'ariete e rumori"
+          ]
+        },
+        {
+          "nome": "Manovra delle valvole di zona",
+          "descrizione": "Chiudere e riaprire le valvole di intercettazione di zona e dei collettori, verificando che chiudano bene e non perdano.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Tenuta idraulica dell'impianto"
+          ],
+          "anomalie": [
+            "Organi di intercettazione bloccati"
+          ]
+        },
+        {
+          "nome": "Scorrimento delle utenze poco usate",
+          "descrizione": "Aprire i rubinetti dei locali poco frequentati e lasciare scorrere l'acqua fredda e calda per qualche minuto.",
+          "tipologia": "Controllo",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Qualità dell'acqua erogata"
+          ],
+          "anomalie": [
+            "Ristagno dell'acqua"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Riparazione delle perdite",
+          "descrizione": "Rifare le giunzioni che perdono o sostituire i tratti danneggiati, con prova di tenuta finale.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Lavaggio e disinfezione della rete",
+          "descrizione": "Lavare la rete e disinfettarla dopo lavori, lunghi periodi di fermo o analisi sfavorevoli, poi risciacquare.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Eliminazione dei tratti morti",
+          "descrizione": "Togliere le diramazioni non più usate collegandole o tagliandole il più vicino possibile alla rete principale.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; D.Lgs. 18/2023; D.M. 174/2004 sui materiali a contatto con l'acqua potabile; UNI EN 806 e UNI 9182; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "rete idrica; distribuzione idrica; rete dell'acqua; collettore idrico; collettore sanitario; montante idric; tubazione idrica; tubazioni idriche"
+    },
+    {
+      "id": "h-isolamento-idrico",
+      "nome": "Isolamento delle tubazioni idriche",
+      "unita": "idrico-sanitario",
+      "descrizione": "Rivestimento isolante delle tubazioni dell'acqua calda, del ricircolo e dell'acqua fredda, con la eventuale finitura esterna di protezione. Riduce le dispersioni di calore, evita la condensa sui tubi freddi e il riscaldamento dell'acqua fredda.",
+      "uso": "L'isolamento non va tolto né schiacciato. Dopo ogni lavoro sui tubi va rimesso al suo posto, con giunti chiusi. Nei tratti esterni la finitura protegge dal sole e dalla pioggia e va mantenuta integra.",
+      "requisiti": [
+        {
+          "nome": "Contenimento delle dispersioni",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "L'isolamento deve limitare la perdita di calore dell'acqua calda e il riscaldamento dell'acqua fredda.",
+          "prestazioni": "Spessori e conduttività dell'isolante di progetto, senza interruzioni lungo i percorsi.",
+          "livello_minimo": "Spessori non inferiori a quelli di progetto e delle regole sul contenimento dei consumi energetici."
+        },
+        {
+          "nome": "Assenza di condensa",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Sulle tubazioni fredde non si deve formare condensa.",
+          "prestazioni": "Isolante con barriera al vapore continua e giunti sigillati.",
+          "livello_minimo": "Nessun gocciolamento da condensa nelle condizioni di esercizio."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Isolante mancante o rimosso",
+          "descrizione": "Tratti scoperti dopo lavori o per distacco."
+        },
+        {
+          "nome": "Isolante bagnato o schiacciato",
+          "descrizione": "Materiale che ha perso spessore o è impregnato d'acqua e non isola più."
+        },
+        {
+          "nome": "Condensa sui tubi freddi",
+          "descrizione": "Gocce sulle tubazioni o sotto di esse per barriera al vapore interrotta."
+        },
+        {
+          "nome": "Finitura esterna danneggiata",
+          "descrizione": "Lamierino, guaina o vernice rotti nei tratti esterni, con degrado dell'isolante sotto."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dell'isolamento",
+          "descrizione": "Percorrere i tratti accessibili guardando che l'isolante sia continuo, asciutto e integro, e che non ci siano gocce di condensa.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Contenimento delle dispersioni",
+            "Assenza di condensa"
+          ],
+          "anomalie": [
+            "Isolante mancante o rimosso",
+            "Isolante bagnato o schiacciato",
+            "Condensa sui tubi freddi",
+            "Finitura esterna danneggiata"
+          ]
+        },
+        {
+          "nome": "Ispezione dei tratti in vista",
+          "descrizione": "Segnalare al manutentore i tratti di isolante strappati, bagnati o con gocce di condensa nei locali tecnici e nelle cantine.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Assenza di condensa"
+          ],
+          "anomalie": [
+            "Isolante mancante o rimosso",
+            "Condensa sui tubi freddi"
+          ]
+        },
+        {
+          "nome": "Controllo termografico delle dispersioni",
+          "descrizione": "Con la rete in funzione, rilevare con la termocamera i punti dove l'isolamento non lavora.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Termotecnico",
+          "requisiti": [
+            "Contenimento delle dispersioni"
+          ],
+          "anomalie": [
+            "Isolante bagnato o schiacciato"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino dell'isolamento",
+          "descrizione": "Sostituire i tratti mancanti o deteriorati con isolante dello stesso tipo e spessore, sigillando i giunti.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Coibentatore"
+        },
+        {
+          "nome": "Rifacimento della finitura esterna",
+          "descrizione": "Riparare o sostituire il rivestimento di protezione nei tratti esterni.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Coibentatore"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; regole sul contenimento dei consumi energetici degli edifici; istruzioni del costruttore dell'isolante; progetto dell'impianto.",
+      "parole": "isolamento delle tubazioni idriche; isolamento tubazioni idriche; coibentazione idrica; coibentazione delle tubazioni idriche; isolante anticondensa"
+    },
+    {
+      "id": "h-sanitari",
+      "nome": "Apparecchi sanitari",
+      "unita": "idrico-sanitario",
+      "descrizione": "Lavabi, vasi, bidet, piatti doccia, vasche, orinatoi, lavelli e lavatoi, in ceramica, acciaio, resina o altri materiali, con le cassette e le placche di risciacquo, i sifoni e i fissaggi. Comprende gli apparecchi per persone con disabilità e i maniglioni di sostegno.",
+      "uso": "Gli apparecchi si puliscono con prodotti non abrasivi adatti al materiale. Nei vasi non si gettano oggetti, salviette o grassi. Non ci si siede o appoggia su lavabi sospesi. Le perdite della cassetta di risciacquo vanno segnalate subito perché sprecano molta acqua.",
+      "requisiti": [
+        {
+          "nome": "Stabilità del fissaggio",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli apparecchi e i maniglioni devono restare saldamente fissati sotto i carichi d'uso.",
+          "prestazioni": "Staffe, telai e tasselli adatti al supporto e al carico, serrati e integri.",
+          "livello_minimo": "Nessun movimento dell'apparecchio sotto il carico d'uso previsto dal costruttore."
+        },
+        {
+          "nome": "Pulibilità e igiene delle superfici",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Fruibilità",
+          "descrizione": "Le superfici devono essere lisce e facili da pulire.",
+          "prestazioni": "Smalti e finiture integri, sigillature fra apparecchio e parete continue e prive di muffe.",
+          "livello_minimo": "Nessuna crepa, scheggiatura o sigillatura aperta nelle zone bagnate."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Rotture e scheggiature",
+          "descrizione": "Crepe o scheggiature della ceramica o della finitura, con rischio di tagli e perdite."
+        },
+        {
+          "nome": "Fissaggi allentati",
+          "descrizione": "Apparecchi o maniglioni che si muovono per tasselli o staffe cedute."
+        },
+        {
+          "nome": "Perdite della cassetta di risciacquo",
+          "descrizione": "Acqua che scorre di continuo nel vaso per galleggiante o guarnizione difettosi."
+        },
+        {
+          "nome": "Sigillature deteriorate",
+          "descrizione": "Silicone staccato, annerito o con muffe fra apparecchio e parete o pavimento."
+        },
+        {
+          "nome": "Sifone ostruito o che perde",
+          "descrizione": "Scarico lento, cattivi odori o gocce sotto l'apparecchio."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso degli apparecchi",
+          "descrizione": "Durante la pulizia guardare che gli apparecchi siano integri e fermi, che lo scarico sia veloce e che la cassetta non scorra a vuoto.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Stabilità del fissaggio",
+            "Pulibilità e igiene delle superfici"
+          ],
+          "anomalie": [
+            "Rotture e scheggiature",
+            "Perdite della cassetta di risciacquo",
+            "Sifone ostruito o che perde"
+          ]
+        },
+        {
+          "nome": "Verifica di fissaggi e sigillature",
+          "descrizione": "Controllare il serraggio di staffe e maniglioni sotto carico e lo stato delle sigillature perimetrali.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Stabilità del fissaggio",
+            "Pulibilità e igiene delle superfici"
+          ],
+          "anomalie": [
+            "Fissaggi allentati",
+            "Sigillature deteriorate"
+          ]
+        },
+        {
+          "nome": "Controllo di cassette e sifoni",
+          "descrizione": "Verificare il funzionamento dei meccanismi di risciacquo e la tenuta dei sifoni e dei raccordi di scarico.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Tenuta idraulica dell'impianto"
+          ],
+          "anomalie": [
+            "Perdite della cassetta di risciacquo",
+            "Sifone ostruito o che perde"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Rifacimento delle sigillature",
+          "descrizione": "Togliere il silicone vecchio, pulire e asciugare, stendere una nuova sigillatura antimuffa.",
+          "frequenza": "3 anni",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione dei meccanismi di risciacquo",
+          "descrizione": "Sostituire galleggianti, valvole e guarnizioni della cassetta.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione dell'apparecchio",
+          "descrizione": "Sostituire l'apparecchio rotto con uno equivalente, rifacendo i collegamenti e le sigillature.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; D.M. 236/1989 per gli apparecchi accessibili; istruzioni del costruttore; progetto.",
+      "parole": "apparecchi sanitari; apparecchio sanitario; vaso wc; vaso sospeso; piatto doccia; vasca da bagno; cassetta di risciacquo; maniglione di sostegno"
+    },
+    {
+      "id": "h-rubinetteria",
+      "nome": "Rubinetteria e miscelatori",
+      "unita": "idrico-sanitario",
+      "descrizione": "Rubinetti, miscelatori monocomando, miscelatori termostatici, gruppi doccia, flessibili, rompigetto e rubinetti di arresto sotto gli apparecchi. Regolano la portata e la temperatura dell'acqua erogata.",
+      "uso": "I rubinetti si chiudono senza forzare. I rompigetto e i soffioni si puliscono dal calcare con prodotti adatti. Nelle zone dove serve la protezione dalle scottature si usano i miscelatori termostatici senza modificarne il limite di temperatura.",
+      "requisiti": [
+        {
+          "nome": "Protezione dalle scottature",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'acqua calda erogata non deve poter ustionare, soprattutto nei locali per bambini, anziani e persone fragili.",
+          "prestazioni": "Miscelatori termostatici o limitatori di temperatura tarati, con blocco di sicurezza.",
+          "livello_minimo": "Temperatura all'erogatore non oltre quella fissata in progetto per l'uso del locale."
+        },
+        {
+          "nome": "Risparmio d'acqua",
+          "classe_requisiti": "Utilizzo razionale delle risorse",
+          "classe_esigenza": "Gestione",
+          "descrizione": "La rubinetteria deve limitare i consumi d'acqua senza ridurre il comfort.",
+          "prestazioni": "Rompigetto e limitatori di portata puliti, rubinetti senza gocciolamenti.",
+          "livello_minimo": "Portate entro i valori di progetto e nessun gocciolamento a rubinetto chiuso."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Gocciolamento a rubinetto chiuso",
+          "descrizione": "Cartuccia o guarnizione usurate che non chiudono più del tutto."
+        },
+        {
+          "nome": "Calcare su rompigetto e soffioni",
+          "descrizione": "Depositi che riducono e deviano il getto."
+        },
+        {
+          "nome": "Temperatura instabile o eccessiva",
+          "descrizione": "Miscelatore termostatico starato o bloccato, con rischio di scottature."
+        },
+        {
+          "nome": "Flessibili deteriorati",
+          "descrizione": "Flessibili rigonfi, ossidati o che perdono sotto l'apparecchio."
+        },
+        {
+          "nome": "Rubinetti di arresto bloccati",
+          "descrizione": "Rubinetti sotto lavabo che non si chiudono più."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso della rubinetteria",
+          "descrizione": "Guardare che i rubinetti non gocciolino, che il getto sia regolare e che sotto gli apparecchi non ci siano tracce d'acqua.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Risparmio d'acqua"
+          ],
+          "anomalie": [
+            "Gocciolamento a rubinetto chiuso",
+            "Calcare su rompigetto e soffioni",
+            "Flessibili deteriorati"
+          ]
+        },
+        {
+          "nome": "Misura della temperatura di erogazione",
+          "descrizione": "Misurare con un termometro la temperatura dell'acqua ai miscelatori termostatici e verificare il blocco di sicurezza.",
+          "tipologia": "Misura",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Protezione dalle scottature"
+          ],
+          "anomalie": [
+            "Temperatura instabile o eccessiva"
+          ]
+        },
+        {
+          "nome": "Verifica di flessibili e rubinetti di arresto",
+          "descrizione": "Controllare lo stato dei flessibili e manovrare i rubinetti di arresto verificando che chiudano.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Tenuta idraulica dell'impianto"
+          ],
+          "anomalie": [
+            "Flessibili deteriorati",
+            "Rubinetti di arresto bloccati"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei rompigetto e dei soffioni",
+          "descrizione": "Smontare e decalcificare rompigetto e soffioni.",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione di cartucce e guarnizioni",
+          "descrizione": "Sostituire le parti interne usurate e ritarare i miscelatori termostatici.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione dei flessibili",
+          "descrizione": "Sostituire i flessibili di collegamento in via preventiva.",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "rubinett; miscelator; miscelatore termostatic; gruppo doccia; soffione doccia; rompigett; flessibile idrico"
+    },
+    {
+      "id": "h-scaldacqua",
+      "nome": "Scaldacqua elettrici e bollitori",
+      "unita": "idrico-sanitario",
+      "descrizione": "Apparecchi ad accumulo che scaldano l'acqua sanitaria con una resistenza elettrica, con uno scambiatore alimentato dal generatore di calore o con una pompa di calore integrata. Comprendono il serbatoio, l'anodo di protezione, il termostato, il gruppo di sicurezza e il vaso d'espansione sanitario dove presente.",
+      "uso": "La temperatura si imposta secondo le istruzioni, senza tenerla bassa a lungo per non favorire la crescita batterica. Il gruppo di sicurezza non va mai escluso o tappato: un gocciolamento durante il riscaldamento è normale. Prima di lunghe assenze si può spegnere l'apparecchio, ma al ritorno va portato in temperatura prima dell'uso.",
+      "requisiti": [
+        {
+          "nome": "Sicurezza contro le sovrapressioni",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Il serbatoio non deve superare la pressione e la temperatura ammesse.",
+          "prestazioni": "Gruppo di sicurezza efficiente con scarico visibile e convogliato, termostato e limitatore di temperatura funzionanti.",
+          "livello_minimo": "Intervento del gruppo di sicurezza alla pressione di taratura indicata dal costruttore."
+        },
+        {
+          "nome": "Durata del serbatoio",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Il serbatoio deve resistere alla corrosione per la vita prevista.",
+          "prestazioni": "Anodo di protezione controllato e sostituito, calcare rimosso.",
+          "livello_minimo": "Anodo con consumo entro i limiti indicati dal costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Gruppo di sicurezza bloccato",
+          "descrizione": "Valvola incrostata che non scarica più o che scarica di continuo."
+        },
+        {
+          "nome": "Anodo consumato",
+          "descrizione": "Anodo esaurito che non protegge più il serbatoio dalla corrosione."
+        },
+        {
+          "nome": "Calcare nel serbatoio",
+          "descrizione": "Depositi sul fondo e sulla resistenza che riducono il rendimento e producono rumore."
+        },
+        {
+          "nome": "Perdite dal serbatoio o dai raccordi",
+          "descrizione": "Acqua sotto l'apparecchio per corrosione o raccordi allentati."
+        },
+        {
+          "nome": "Acqua non abbastanza calda",
+          "descrizione": "Resistenza, termostato o scambiatore difettosi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dell'apparecchio",
+          "descrizione": "Guardare che sotto e intorno all'apparecchio non ci sia acqua e che l'acqua esca calda come al solito.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Durata del serbatoio"
+          ],
+          "anomalie": [
+            "Perdite dal serbatoio o dai raccordi",
+            "Acqua non abbastanza calda"
+          ]
+        },
+        {
+          "nome": "Prova del gruppo di sicurezza",
+          "descrizione": "Azionare la leva di prova del gruppo di sicurezza e verificare che scarichi e richiuda.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Sicurezza contro le sovrapressioni"
+          ],
+          "anomalie": [
+            "Gruppo di sicurezza bloccato"
+          ]
+        },
+        {
+          "nome": "Controllo di anodo e calcare",
+          "descrizione": "Svuotare l'apparecchio, controllare il consumo dell'anodo, il calcare sul fondo e sulla resistenza, e la taratura del termostato.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Durata del serbatoio"
+          ],
+          "anomalie": [
+            "Anodo consumato",
+            "Calcare nel serbatoio",
+            "Acqua non abbastanza calda"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Decalcificazione e pulizia",
+          "descrizione": "Rimuovere il calcare dal serbatoio e dalla resistenza e sostituire la guarnizione della flangia.",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione dell'anodo",
+          "descrizione": "Sostituire l'anodo consumato con uno uguale.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione di componenti guasti",
+          "descrizione": "Sostituire resistenza, termostato o gruppo di sicurezza con ricambi originali.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; istruzioni del costruttore; Linee guida per la prevenzione e il controllo della legionellosi (Conferenza Stato-Regioni, 2015).",
+      "parole": "scaldacqua; scaldabagn; boiler; bollitore sanitario; bollitore elettric; termoaccumul; bollitore a pompa di calore"
+    },
+    {
+      "id": "h-acs-ricircolo",
+      "nome": "Produzione centralizzata e ricircolo dell'acqua calda sanitaria",
+      "unita": "idrico-sanitario",
+      "descrizione": "Sistema che produce e mantiene in temperatura l'acqua calda sanitaria di un edificio: accumuli o scambiatori istantanei, rete e pompa di ricircolo, valvole di bilanciamento, miscelatore centrale e dispositivi per la disinfezione termica o chimica. È il punto più delicato per il controllo della legionella.",
+      "uso": "Le temperature di produzione e di ricircolo non vanno abbassate per risparmiare oltre i valori fissati dal piano di controllo della legionella. Il gestore tiene un registro delle temperature, delle disinfezioni e delle analisi. Dopo lunghi periodi di fermo l'impianto va rimesso in esercizio con la procedura prevista prima dell'uso.",
+      "requisiti": [
+        {
+          "nome": "Controllo della proliferazione della legionella",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'impianto non deve favorire la crescita della legionella e degli altri batteri.",
+          "prestazioni": "Temperature di accumulo e ricircolo mantenute ai valori del piano di controllo, ricircolo bilanciato, assenza di ristagni, disinfezioni periodiche e analisi; si verifica con misure di temperatura e campionamenti.",
+          "livello_minimo": "Valori di temperatura e cariche batteriche entro quelli indicati dalle Linee guida nazionali sulla legionellosi e dalla valutazione del rischio."
+        },
+        {
+          "nome": "Temperatura costante ai punti di utilizzo",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Benessere",
+          "descrizione": "L'acqua calda deve arrivare ai rubinetti in temperatura in poco tempo.",
+          "prestazioni": "Ricircolo attivo e bilanciato, isolamento continuo della rete.",
+          "livello_minimo": "Tempo di attesa e temperatura al rubinetto più lontano pari ai valori di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Temperature di accumulo o ricircolo troppo basse",
+          "descrizione": "Acqua tenuta a temperature che favoriscono la crescita batterica."
+        },
+        {
+          "nome": "Contaminazione batterica",
+          "descrizione": "Analisi con presenza di legionella o cariche batteriche oltre i valori di riferimento."
+        },
+        {
+          "nome": "Ricircolo sbilanciato o fermo",
+          "descrizione": "Pompa guasta o valvole di bilanciamento starate, con rami freddi."
+        },
+        {
+          "nome": "Incrostazioni e sedimenti negli accumuli",
+          "descrizione": "Depositi sul fondo dei bollitori che ospitano batteri e riducono lo scambio."
+        },
+        {
+          "nome": "Scambiatore sporco o che perde",
+          "descrizione": "Scambiatore incrostato con resa ridotta o con passaggio fra i circuiti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Registrazione delle temperature",
+          "descrizione": "Leggere e annotare le temperature di mandata, di accumulo e di ritorno del ricircolo dai termometri dell'impianto.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Controllo della proliferazione della legionella"
+          ],
+          "anomalie": [
+            "Temperature di accumulo o ricircolo troppo basse",
+            "Ricircolo sbilanciato o fermo"
+          ]
+        },
+        {
+          "nome": "Misura delle temperature in rete",
+          "descrizione": "Misurare la temperatura dell'acqua calda ai rubinetti rappresentativi dopo lo scorrimento e sui rami di ritorno del ricircolo.",
+          "tipologia": "Misura",
+          "frequenza": "1 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Controllo della proliferazione della legionella",
+            "Temperatura costante ai punti di utilizzo"
+          ],
+          "anomalie": [
+            "Temperature di accumulo o ricircolo troppo basse",
+            "Ricircolo sbilanciato o fermo"
+          ]
+        },
+        {
+          "nome": "Campionamento per la ricerca della legionella",
+          "descrizione": "Prelevare campioni d'acqua nei punti stabiliti dalla valutazione del rischio e farli analizzare da un laboratorio.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Laboratorio di analisi",
+          "requisiti": [
+            "Controllo della proliferazione della legionella",
+            "Qualità dell'acqua erogata"
+          ],
+          "anomalie": [
+            "Contaminazione batterica"
+          ]
+        },
+        {
+          "nome": "Ispezione di accumuli e scambiatori",
+          "descrizione": "Svuotare il fondo degli accumuli, controllare sedimenti e incrostazioni, verificare la resa e la tenuta degli scambiatori.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Controllo della proliferazione della legionella"
+          ],
+          "anomalie": [
+            "Incrostazioni e sedimenti negli accumuli",
+            "Scambiatore sporco o che perde"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Spurgo del fondo degli accumuli",
+          "descrizione": "Scaricare dal fondo dei bollitori i sedimenti depositati.",
+          "frequenza": "3 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Disinfezione dell'impianto",
+          "descrizione": "Eseguire la disinfezione termica o chimica secondo la procedura del piano di controllo, facendo scorrere tutti i rubinetti, poi ripristinare l'esercizio.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Pulizia e disincrostazione di accumuli e scambiatori",
+          "descrizione": "Aprire e pulire gli accumuli, disincrostare gli scambiatori e ripristinare le guarnizioni.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Ribilanciamento del ricircolo",
+          "descrizione": "Ritarare le valvole di bilanciamento e sostituire la pompa di ricircolo se guasta.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "Linee guida per la prevenzione e il controllo della legionellosi (Conferenza Stato-Regioni, 7 maggio 2015); D.Lgs. 18/2023; D.M. 37/2008; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "acqua calda sanitaria; produzione acqua calda; ricircolo sanitario; ricircolo acqua calda; pompa di ricircolo; acs; legionell; produttore istantaneo; bollitore centralizzat"
+    },
+    {
+      "id": "h-autoclave",
+      "nome": "Gruppo di pressurizzazione idrica (autoclave)",
+      "unita": "idrico-sanitario",
+      "descrizione": "Gruppo che aumenta la pressione dell'acqua quando quella dell'acquedotto non basta: una o più elettropompe, vasi a membrana o autoclave, pressostati o inverter, quadro di comando, valvole di intercettazione e di non ritorno, collettori di aspirazione e mandata.",
+      "uso": "Il locale va tenuto pulito, asciutto, aerato e protetto dal gelo. Non si cambiano le tarature dei pressostati o dell'inverter. Se il gruppo si avvia e si ferma di continuo, fa rumori insoliti o la pressione cala, si chiama il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Mantenimento della pressione di esercizio",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il gruppo deve mantenere la pressione di progetto alle diverse richieste d'acqua.",
+          "prestazioni": "Pompe efficienti, vasi precaricati, pressostati o inverter tarati, alternanza delle pompe.",
+          "livello_minimo": "Pressioni di avvio e arresto pari ai valori di progetto."
+        },
+        {
+          "nome": "Continuità del servizio",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Il guasto di una pompa non deve lasciare l'edificio senza acqua.",
+          "prestazioni": "Pompa di riserva pronta, intercettazioni per smontare un componente con il gruppo in servizio.",
+          "livello_minimo": "Servizio garantito con una pompa ferma, se il progetto prevede la riserva."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Avvii troppo frequenti",
+          "descrizione": "Pompe che si accendono e spengono di continuo per vaso scarico o perdite."
+        },
+        {
+          "nome": "Precarica del vaso insufficiente",
+          "descrizione": "Membrana rotta o aria persa, con perdita della riserva di pressione."
+        },
+        {
+          "nome": "Perdite dalle tenute delle pompe",
+          "descrizione": "Gocciolamenti dalle tenute meccaniche o dai raccordi."
+        },
+        {
+          "nome": "Rumori e vibrazioni anomali",
+          "descrizione": "Cuscinetti usurati, cavitazione o giranti danneggiate."
+        },
+        {
+          "nome": "Pressione insufficiente",
+          "descrizione": "La pressione in rete resta sotto i valori di progetto."
+        },
+        {
+          "nome": "Mancanza di protezione contro la marcia a secco",
+          "descrizione": "Pompe non protette che girano senz'acqua e si danneggiano."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista del gruppo",
+          "descrizione": "Guardare il manometro, ascoltare il funzionamento e verificare che il locale sia asciutto e senza perdite.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Mantenimento della pressione di esercizio"
+          ],
+          "anomalie": [
+            "Avvii troppo frequenti",
+            "Perdite dalle tenute delle pompe",
+            "Rumori e vibrazioni anomali"
+          ]
+        },
+        {
+          "nome": "Verifica di tarature e precarica",
+          "descrizione": "Misurare la precarica dei vasi a gruppo fermo, verificare le pressioni di avvio e arresto, l'alternanza delle pompe e la protezione contro la marcia a secco.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Mantenimento della pressione di esercizio",
+            "Continuità del servizio"
+          ],
+          "anomalie": [
+            "Precarica del vaso insufficiente",
+            "Pressione insufficiente",
+            "Mancanza di protezione contro la marcia a secco"
+          ]
+        },
+        {
+          "nome": "Controllo elettrico e meccanico delle pompe",
+          "descrizione": "Misurare gli assorbimenti, controllare il quadro di comando, i cuscinetti e le tenute.",
+          "tipologia": "Controllo",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Continuità del servizio"
+          ],
+          "anomalie": [
+            "Rumori e vibrazioni anomali",
+            "Perdite dalle tenute delle pompe"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Ripristino della precarica",
+          "descrizione": "Riportare la precarica dei vasi al valore indicato e sostituire le membrane rotte.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione di tenute e cuscinetti",
+          "descrizione": "Sostituire tenute meccaniche e cuscinetti usurati.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Pulizia e sanificazione dei vasi",
+          "descrizione": "Svuotare, pulire e sanificare i serbatoi a contatto con l'acqua potabile.",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; D.Lgs. 18/2023; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "autoclav; pressurizzazione idrica; gruppo di pressurizzazione; gruppo di pressurizzazione idrica; surpressione idrica; vaso a membrana; elettropompa idrica"
+    },
+    {
+      "id": "h-trattamento-acqua",
+      "nome": "Trattamento dell'acqua sanitaria",
+      "unita": "idrico-sanitario",
+      "descrizione": "Apparecchi che migliorano l'acqua in ingresso all'impianto: filtri di sicurezza autopulenti o a cartuccia, addolcitori a resine con rigenerazione a sale, dosatori di prodotti anticalcare o anticorrosione, eventuali sistemi di disinfezione.",
+      "uso": "L'utente controlla il livello del sale dell'addolcitore e quello del prodotto del dosatore e li rabbocca con i prodotti indicati dal costruttore, adatti all'acqua potabile. Il filtro autopulente si lava con la manovra prevista. Gli apparecchi non si escludono senza motivo: se si escludono a lungo, prima di rimetterli in funzione va fatta la sanificazione.",
+      "requisiti": [
+        {
+          "nome": "Efficacia del trattamento",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il trattamento deve dare all'acqua le caratteristiche di progetto, come durezza o protezione dalla corrosione.",
+          "prestazioni": "Apparecchi tarati sull'acqua in ingresso, prodotti rabboccati, rigenerazioni regolari.",
+          "livello_minimo": "Durezza e dosaggi pari ai valori di progetto e consentiti per l'acqua destinata al consumo umano."
+        },
+        {
+          "nome": "Igiene degli apparecchi di trattamento",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Gli apparecchi non devono diventare una fonte di contaminazione.",
+          "prestazioni": "Sanificazione periodica delle resine e dei contenitori, cartucce sostituite, materiali adatti all'acqua potabile.",
+          "livello_minimo": "Apparecchi e prodotti conformi alle regole per il trattamento dell'acqua destinata al consumo umano."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Filtro intasato",
+          "descrizione": "Cartuccia o rete piena di sedimenti, con calo di pressione a valle."
+        },
+        {
+          "nome": "Sale o prodotto esaurito",
+          "descrizione": "Addolcitore senza sale o dosatore senza prodotto, con trattamento interrotto."
+        },
+        {
+          "nome": "Durezza fuori valore",
+          "descrizione": "Acqua troppo dura o troppo addolcita per taratura errata o resine esaurite."
+        },
+        {
+          "nome": "Contaminazione delle resine",
+          "descrizione": "Resine non sanificate dove possono crescere batteri."
+        },
+        {
+          "nome": "Perdite e guasti della valvola di comando",
+          "descrizione": "Valvola dell'addolcitore che perde o non avvia la rigenerazione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dei livelli di sale e prodotto",
+          "descrizione": "Guardare il livello del sale nel contenitore e del prodotto nel dosatore, e la pressione a monte e a valle del filtro.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Efficacia del trattamento"
+          ],
+          "anomalie": [
+            "Sale o prodotto esaurito",
+            "Filtro intasato"
+          ]
+        },
+        {
+          "nome": "Misura della durezza",
+          "descrizione": "Misurare la durezza dell'acqua a valle dell'addolcitore con un kit di analisi e regolare il miscelatore.",
+          "tipologia": "Misura",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico del trattamento acque",
+          "requisiti": [
+            "Efficacia del trattamento"
+          ],
+          "anomalie": [
+            "Durezza fuori valore"
+          ]
+        },
+        {
+          "nome": "Verifica generale degli apparecchi",
+          "descrizione": "Controllare la valvola di comando, il ciclo di rigenerazione, la tenuta e lo stato di pulizia di filtri e contenitori.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico del trattamento acque",
+          "requisiti": [
+            "Igiene degli apparecchi di trattamento",
+            "Efficacia del trattamento"
+          ],
+          "anomalie": [
+            "Contaminazione delle resine",
+            "Perdite e guasti della valvola di comando"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Lavaggio o sostituzione della cartuccia filtrante",
+          "descrizione": "Lavare il filtro autopulente o sostituire la cartuccia.",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Rabbocco di sale e prodotti",
+          "descrizione": "Aggiungere il sale e il prodotto di dosaggio indicati dal costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sanificazione dell'addolcitore",
+          "descrizione": "Sanificare le resine e il contenitore del sale con i prodotti previsti.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Tecnico del trattamento acque"
+        }
+      ],
+      "riferimenti": "D.M. 25/2012 sulle apparecchiature per il trattamento dell'acqua destinata al consumo umano; D.Lgs. 18/2023; D.M. 37/2008; istruzioni del costruttore.",
+      "parole": "addolcitor; filtro autopulent; filtro di sicurezza idric; filtro dissabbiator; dosatore di polifosfat; dosatore proporzional; trattamento acqua sanitaria; trattamento dell'acqua sanitaria"
+    },
+    {
+      "id": "h-disconnettore",
+      "nome": "Disconnettori e dispositivi contro il riflusso",
+      "unita": "idrico-sanitario",
+      "descrizione": "Dispositivi che impediscono all'acqua già usata o contaminata di tornare nella rete potabile: disconnettori a zona di pressione ridotta, valvole di non ritorno controllabili, interruzioni a pelo libero. Si installano dove la rete potabile alimenta circuiti tecnici, riempimenti, irrigazione o apparecchi a rischio.",
+      "uso": "Lo scarico del disconnettore deve restare libero e visibile: uno scarico continuo indica un guasto e va segnalato. Il dispositivo non si toglie e non si cortocircuita, neanche temporaneamente.",
+      "requisiti": [
+        {
+          "nome": "Protezione della rete potabile dal riflusso",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Nessuna acqua di qualità peggiore deve poter rientrare nella rete potabile.",
+          "prestazioni": "Dispositivo scelto secondo la categoria di rischio del fluido a valle e controllato periodicamente.",
+          "livello_minimo": "Tipo di protezione adeguato alla categoria del fluido secondo la UNI EN 1717 e funzionamento verificato."
+        },
+        {
+          "nome": "Controllabilità del dispositivo",
+          "classe_requisiti": "Controllabilità tecnologica",
+          "classe_esigenza": "Controllabilità",
+          "descrizione": "Il dispositivo deve poter essere provato senza smontarlo.",
+          "prestazioni": "Rubinetti di prova presenti e accessibili, filtro a monte e intercettazioni per la manutenzione, spazio libero intorno.",
+          "livello_minimo": "Prova di funzionamento eseguibile sul posto con lo strumento previsto dal costruttore."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Scarico continuo del disconnettore",
+          "descrizione": "Acqua che esce di continuo dalla zona intermedia per guarnizioni o ritegni difettosi."
+        },
+        {
+          "nome": "Ritegno che non chiude",
+          "descrizione": "Valvola di non ritorno bloccata aperta da sporcizia o usura."
+        },
+        {
+          "nome": "Scarico ostruito o collegato in modo errato",
+          "descrizione": "Scarico non visibile o tappato, che annulla la protezione."
+        },
+        {
+          "nome": "Dispositivo escluso o rimosso",
+          "descrizione": "Protezione bypassata o tolta durante lavori."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dello scarico",
+          "descrizione": "Guardare che il dispositivo sia al suo posto e che dallo scarico non esca acqua in continuo.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Protezione della rete potabile dal riflusso"
+          ],
+          "anomalie": [
+            "Scarico continuo del disconnettore",
+            "Dispositivo escluso o rimosso"
+          ]
+        },
+        {
+          "nome": "Prova di funzionamento del disconnettore",
+          "descrizione": "Con l'apposito strumento verificare le pressioni differenziali e la tenuta dei ritegni secondo le istruzioni del costruttore.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Protezione della rete potabile dal riflusso",
+            "Controllabilità del dispositivo"
+          ],
+          "anomalie": [
+            "Ritegno che non chiude",
+            "Scarico continuo del disconnettore",
+            "Scarico ostruito o collegato in modo errato"
+          ]
+        },
+        {
+          "nome": "Verifica delle valvole di non ritorno",
+          "descrizione": "Usare i rubinetti di prova per verificare che le valvole di non ritorno controllabili tengano.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Protezione della rete potabile dal riflusso"
+          ],
+          "anomalie": [
+            "Ritegno che non chiude"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Revisione del dispositivo",
+          "descrizione": "Pulire il filtro a monte e sostituire guarnizioni e ritegni con il kit del costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione del dispositivo",
+          "descrizione": "Sostituire il dispositivo non riparabile con uno dello stesso tipo e categoria.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "UNI EN 1717; D.Lgs. 18/2023; D.M. 37/2008; regolamento del gestore del servizio idrico; istruzioni del costruttore.",
+      "parole": "disconnettor; antiriflusso; valvola di non ritorno controllabil; valvola di ritegno idric; dispositivo antiriflusso"
+    },
+    {
+      "id": "h-accumulo-idrico",
+      "nome": "Serbatoi di accumulo dell'acqua potabile",
+      "unita": "idrico-sanitario",
+      "descrizione": "Vasche o serbatoi che conservano una riserva d'acqua potabile per l'edificio, in polietilene, acciaio, vetroresina o calcestruzzo rivestito, con coperchio, sfiato, troppopieno, galleggiante di riempimento, scarico di fondo e indicatore di livello.",
+      "uso": "Il coperchio resta chiuso e il locale pulito, senza prodotti chimici vicini. L'acqua deve essere rinnovata di continuo: una riserva troppo grande rispetto ai consumi ristagna. Ogni variazione di odore, colore o sapore dell'acqua va segnalata.",
+      "requisiti": [
+        {
+          "nome": "Protezione dell'acqua accumulata",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'acqua accumulata non deve essere contaminata da insetti, polvere, animali o infiltrazioni.",
+          "prestazioni": "Coperchio a tenuta, sfiato e troppopieno con retina, interno pulito e materiali adatti all'acqua potabile.",
+          "livello_minimo": "Nessuna apertura non protetta verso l'esterno."
+        },
+        {
+          "nome": "Ricambio dell'acqua",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'acqua non deve restare ferma a lungo nel serbatoio.",
+          "prestazioni": "Ingresso e prelievo disposti per far circolare l'acqua, volume adatto ai consumi.",
+          "livello_minimo": "Tempo di ricambio entro i valori di progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Sedimenti e biofilm",
+          "descrizione": "Depositi sul fondo e patine sulle pareti interne."
+        },
+        {
+          "nome": "Coperchio o retine danneggiati",
+          "descrizione": "Aperture da cui entrano insetti, polvere o piccoli animali."
+        },
+        {
+          "nome": "Galleggiante difettoso",
+          "descrizione": "Riempimento che non si ferma e scarica dal troppopieno, o che non riempie."
+        },
+        {
+          "nome": "Perdite e fessurazioni",
+          "descrizione": "Acqua che esce dalle pareti o dai raccordi."
+        },
+        {
+          "nome": "Variazioni di odore, colore o sapore",
+          "descrizione": "Segni di ristagno o contaminazione dell'acqua."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista del serbatoio",
+          "descrizione": "Guardare che il coperchio sia chiuso, il troppopieno non scarichi in continuo e il serbatoio non perda; segnalare cambi di odore o colore dell'acqua.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Protezione dell'acqua accumulata"
+          ],
+          "anomalie": [
+            "Coperchio o retine danneggiati",
+            "Galleggiante difettoso",
+            "Perdite e fessurazioni",
+            "Variazioni di odore, colore o sapore"
+          ]
+        },
+        {
+          "nome": "Ispezione interna",
+          "descrizione": "Aprire il serbatoio e controllare pareti, fondo, galleggiante, sfiati e retine.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Protezione dell'acqua accumulata",
+            "Ricambio dell'acqua"
+          ],
+          "anomalie": [
+            "Sedimenti e biofilm",
+            "Galleggiante difettoso",
+            "Coperchio o retine danneggiati"
+          ]
+        },
+        {
+          "nome": "Analisi dell'acqua accumulata",
+          "descrizione": "Prelevare un campione dall'uscita del serbatoio e farlo analizzare.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Laboratorio di analisi",
+          "requisiti": [
+            "Qualità dell'acqua erogata"
+          ],
+          "anomalie": [
+            "Variazioni di odore, colore o sapore",
+            "Sedimenti e biofilm"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Svuotamento, pulizia e disinfezione",
+          "descrizione": "Svuotare il serbatoio, togliere i depositi, lavare e disinfettare le pareti, risciacquare e riempire.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione del galleggiante e delle retine",
+          "descrizione": "Sostituire il galleggiante difettoso e le retine rotte.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "D.Lgs. 18/2023; D.M. 174/2004; D.M. 37/2008; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "accumulo idrico; serbatoio idrico; serbatoio di accumulo idrico; serbatoio dell'acqua potabile; riserva idrica potabile; vasca di accumulo potabil"
+    },
+    {
+      "id": "h-scarico-reflue",
+      "nome": "Rete di scarico delle acque reflue domestiche",
+      "unita": "scarico",
+      "descrizione": "Tubazioni di scarico degli apparecchi, diramazioni, colonne di scarico, collettori orizzontali e allacciamento alla fognatura, con i sifoni, le braghe d'ispezione e i tappi. Raccoglie le acque nere e grigie dell'edificio e le porta al recapito.",
+      "uso": "Negli scarichi non si gettano oli, grassi, salviette, assorbenti, mozziconi o residui di cantiere. Gli scarichi poco usati si fanno scorrere ogni tanto per non far seccare i sifoni. In caso di rigurgiti o scarichi lenti non si usano prodotti corrosivi: si chiama il manutentore.",
+      "requisiti": [
+        {
+          "nome": "Tenuta della rete di scarico",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Tubazioni e giunzioni non devono perdere liquidi né gas.",
+          "prestazioni": "Giunzioni a guarnizione o saldate integre, staffaggi che evitano flessioni e sfilamenti.",
+          "livello_minimo": "Nessuna perdita o macchia d'umidità lungo i percorsi."
+        },
+        {
+          "nome": "Silenziosità degli scarichi",
+          "classe_requisiti": "Acustici",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Il passaggio dell'acqua non deve disturbare gli ambienti vicini.",
+          "prestazioni": "Tubazioni fonoassorbenti o isolate, staffe con interposizione elastica.",
+          "livello_minimo": "Livelli di rumore entro i requisiti acustici passivi dell'edificio."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Ostruzioni e scarichi lenti",
+          "descrizione": "Depositi, calcare o oggetti che riducono la sezione e rallentano il deflusso."
+        },
+        {
+          "nome": "Perdite dalle giunzioni di scarico",
+          "descrizione": "Infiltrazioni nei muri o nei solai per guarnizioni o giunti difettosi."
+        },
+        {
+          "nome": "Sifoni asciutti",
+          "descrizione": "Sifoni senz'acqua che lasciano passare i cattivi odori."
+        },
+        {
+          "nome": "Rigurgiti",
+          "descrizione": "Ritorno di acqua dagli apparecchi più bassi per ostruzione o carico della fognatura."
+        },
+        {
+          "nome": "Rumori di scarico",
+          "descrizione": "Gorgoglii o rumori di caduta eccessivi."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del deflusso dagli apparecchi",
+          "descrizione": "Osservare che gli apparecchi si svuotino in fretta, senza gorgoglii né odori, e che sotto i lavelli non ci siano perdite.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Smaltimento regolare delle acque",
+            "Assenza di esalazioni"
+          ],
+          "anomalie": [
+            "Ostruzioni e scarichi lenti",
+            "Sifoni asciutti",
+            "Rumori di scarico"
+          ]
+        },
+        {
+          "nome": "Ispezione delle colonne e dei collettori",
+          "descrizione": "Ispezionare i tratti accessibili e le braghe d'ispezione cercando perdite, depositi e segni di rigurgito.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Tenuta della rete di scarico",
+            "Smaltimento regolare delle acque"
+          ],
+          "anomalie": [
+            "Perdite dalle giunzioni di scarico",
+            "Rigurgiti",
+            "Ostruzioni e scarichi lenti"
+          ]
+        },
+        {
+          "nome": "Videoispezione dei tratti non accessibili",
+          "descrizione": "Ispezionare con telecamera i collettori interrati o nascosti quando ci sono rigurgiti o perdite ripetute.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Tenuta della rete di scarico"
+          ],
+          "anomalie": [
+            "Perdite dalle giunzioni di scarico",
+            "Ostruzioni e scarichi lenti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Disostruzione e lavaggio",
+          "descrizione": "Pulire le tubazioni con sonde o lavaggio ad alta pressione, partendo dalle ispezioni.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Riparazione delle giunzioni",
+          "descrizione": "Sostituire guarnizioni e tratti danneggiati, rifacendo gli staffaggi.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "UNI EN 12056; D.M. 37/2008; D.Lgs. 152/2006; regolamento del gestore della fognatura; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "rete di scarico; acque reflue; acque nere; acque grigie; colonna di scarico; braga; sifone; collettore fognari; allaccio fognari; fognatura interna"
+    },
+    {
+      "id": "h-ventilazione-scarichi",
+      "nome": "Ventilazione della rete di scarico",
+      "unita": "scarico",
+      "descrizione": "Prolungamenti delle colonne oltre la copertura, colonne di ventilazione parallele o secondarie, valvole di aerazione a membrana e terminali di sfiato. Mantengono la pressione della rete vicina a quella atmosferica e impediscono lo svuotamento dei sifoni.",
+      "uso": "I terminali in copertura non vanno chiusi né coperti e devono stare lontani da finestre e prese d'aria. Le valvole di aerazione devono restare accessibili.",
+      "requisiti": [
+        {
+          "nome": "Equilibrio delle pressioni nella rete",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La ventilazione deve impedire aspirazioni e sovrapressioni che svuotano i sifoni.",
+          "prestazioni": "Ventilazioni libere e dimensionate in progetto, valvole di aerazione funzionanti.",
+          "livello_minimo": "Sifoni che restano pieni durante gli scarichi contemporanei di progetto."
+        },
+        {
+          "nome": "Posizione sicura dei terminali",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Benessere",
+          "descrizione": "Gli sbocchi delle ventilazioni non devono portare odori negli ambienti abitati.",
+          "prestazioni": "Terminali sopra la copertura, lontani da finestre, terrazzi praticabili e prese d'aria, protetti da retina.",
+          "livello_minimo": "Distanze dalle aperture secondo il progetto e le norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Terminale di sfiato ostruito",
+          "descrizione": "Nidi, foglie, ghiaccio o coperture che chiudono lo sfiato."
+        },
+        {
+          "nome": "Valvola di aerazione bloccata",
+          "descrizione": "Membrana incollata o sporca che non apre o non richiude."
+        },
+        {
+          "nome": "Odori in copertura vicino alle aperture",
+          "descrizione": "Sfiato troppo vicino a finestre o prese d'aria."
+        },
+        {
+          "nome": "Svuotamento dei sifoni",
+          "descrizione": "Gorgoglii e odori dagli apparecchi durante gli scarichi degli altri."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Segnalazione di gorgoglii e odori",
+          "descrizione": "Fare caso a gorgoglii o odori dagli apparecchi quando scaricano quelli vicini o dei piani superiori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Assenza di esalazioni"
+          ],
+          "anomalie": [
+            "Svuotamento dei sifoni"
+          ]
+        },
+        {
+          "nome": "Ispezione dei terminali in copertura",
+          "descrizione": "Controllare che i terminali siano liberi, integri, fissati e protetti da retina.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Equilibrio delle pressioni nella rete",
+            "Posizione sicura dei terminali"
+          ],
+          "anomalie": [
+            "Terminale di sfiato ostruito",
+            "Odori in copertura vicino alle aperture"
+          ]
+        },
+        {
+          "nome": "Verifica delle valvole di aerazione",
+          "descrizione": "Smontare il coperchio e verificare che la membrana apra e chiuda liberamente.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Equilibrio delle pressioni nella rete"
+          ],
+          "anomalie": [
+            "Valvola di aerazione bloccata",
+            "Svuotamento dei sifoni"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei terminali",
+          "descrizione": "Togliere ostruzioni e sostituire retine e cappelli danneggiati.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione delle valvole di aerazione",
+          "descrizione": "Sostituire la valvola difettosa con una dello stesso tipo e portata.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "UNI EN 12056; D.M. 37/2008; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "colonna di ventilazione; ventilazione primaria; ventilazione secondaria; esalatore di scarico; sfiato di scarico; valvola di aerazione; valvola di ventilazione degli scarichi"
+    },
+    {
+      "id": "h-acque-meteoriche",
+      "nome": "Rete delle acque meteoriche",
+      "unita": "scarico",
+      "descrizione": "Collettori orizzontali e interrati che raccolgono le acque dai pluviali, dalle coperture piane, dai cortili e dai piazzali e le portano alla fognatura bianca, al suolo, a un corpo idrico o a un sistema di recupero. Non comprende gronde e pluviali, che fanno parte della copertura.",
+      "uso": "Le acque meteoriche non vanno mescolate con le reflue dove il progetto le separa. Non si scaricano nella rete bianca lavaggi, oli o altri liquidi. Dopo temporali forti si guarda se ci sono ristagni o allagamenti.",
+      "requisiti": [
+        {
+          "nome": "Capacità di smaltimento delle piogge",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La rete deve smaltire le piogge di progetto senza allagare l'edificio o le aree esterne.",
+          "prestazioni": "Collettori puliti, pendenze mantenute, sbocchi liberi.",
+          "livello_minimo": "Nessun allagamento con le piogge di progetto."
+        },
+        {
+          "nome": "Separazione delle reti",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Le acque meteoriche e le reflue devono seguire i percorsi previsti.",
+          "prestazioni": "Nessun collegamento abusivo fra le reti, recapiti come da autorizzazione.",
+          "livello_minimo": "Schema delle reti corrispondente al progetto e all'autorizzazione."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Collettori intasati da foglie e terra",
+          "descrizione": "Depositi che riducono la portata della rete."
+        },
+        {
+          "nome": "Allagamenti e ristagni",
+          "descrizione": "Acqua che non defluisce da cortili, rampe o piazzali."
+        },
+        {
+          "nome": "Radici nelle tubazioni",
+          "descrizione": "Radici entrate dai giunti che ostruiscono e rompono i tubi."
+        },
+        {
+          "nome": "Collegamenti impropri",
+          "descrizione": "Scarichi di acque reflue nella rete bianca o viceversa."
+        },
+        {
+          "nome": "Cedimenti e rotture dei collettori",
+          "descrizione": "Tubi rotti o schiacciati, con avvallamenti in superficie."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dopo le piogge intense",
+          "descrizione": "Guardare se ci sono ristagni, allagamenti o acqua che esce dai pozzetti.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Capacità di smaltimento delle piogge"
+          ],
+          "anomalie": [
+            "Allagamenti e ristagni",
+            "Collettori intasati da foglie e terra"
+          ]
+        },
+        {
+          "nome": "Ispezione della rete dai pozzetti",
+          "descrizione": "Aprire i pozzetti e verificare il deflusso, i depositi, la presenza di radici e di scarichi non previsti.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Capacità di smaltimento delle piogge",
+            "Separazione delle reti"
+          ],
+          "anomalie": [
+            "Collettori intasati da foglie e terra",
+            "Radici nelle tubazioni",
+            "Collegamenti impropri"
+          ]
+        },
+        {
+          "nome": "Videoispezione dei collettori",
+          "descrizione": "Ispezionare con telecamera i tratti interrati in presenza di cedimenti o ostruzioni ripetute.",
+          "tipologia": "Ispezione strumentale",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Capacità di smaltimento delle piogge"
+          ],
+          "anomalie": [
+            "Cedimenti e rotture dei collettori",
+            "Radici nelle tubazioni"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia e lavaggio della rete",
+          "descrizione": "Lavare i collettori ad alta pressione e aspirare i depositi.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Riparazione dei tratti danneggiati",
+          "descrizione": "Sostituire o risanare i tratti rotti e ripristinare le pendenze.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "UNI EN 12056; D.Lgs. 152/2006; regolamento del gestore della fognatura e regolamenti regionali sulle acque meteoriche; progetto dell'impianto.",
+      "parole": "acque meteoriche; acque bianche; acque piovane; rete meteoric; fognatura bianca; collettore delle acque meteoriche"
+    },
+    {
+      "id": "h-pozzetti-ispezione",
+      "nome": "Pozzetti d'ispezione e sifonati",
+      "unita": "scarico",
+      "descrizione": "Pozzetti in calcestruzzo o materiale plastico posti lungo le reti di scarico interrate, nei cambi di direzione, nelle confluenze e prima dell'allaccio alla fognatura, compreso il pozzetto sifonato di allaccio (sifone Firenze), con i loro chiusini.",
+      "uso": "I chiusini devono restare visibili, accessibili e mai coperti da pavimentazioni o terra. Sopra i chiusini non si fanno passare carichi superiori alla loro classe. Un chiusino che si muove o fa rumore al passaggio va segnalato.",
+      "requisiti": [
+        {
+          "nome": "Ispezionabilità della rete",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Ogni pozzetto deve poter essere aperto e ispezionato.",
+          "prestazioni": "Chiusini liberi, apribili, con sedi pulite; posizioni riportate sulla planimetria della rete.",
+          "livello_minimo": "Tutti i pozzetti di progetto raggiungibili e apribili."
+        },
+        {
+          "nome": "Portata dei chiusini",
+          "classe_requisiti": "Di stabilità",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "I chiusini devono reggere i carichi del traffico previsto.",
+          "prestazioni": "Chiusini della classe di carico adatta alla zona, ben appoggiati sul telaio.",
+          "livello_minimo": "Classe di carico secondo la UNI EN 124 adeguata al luogo di posa."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Depositi sul fondo del pozzetto",
+          "descrizione": "Fanghi, sabbia e materiali che riducono il deflusso."
+        },
+        {
+          "nome": "Chiusino rotto, instabile o rumoroso",
+          "descrizione": "Chiusino incrinato o che balla nel telaio."
+        },
+        {
+          "nome": "Infiltrazioni o fessurazioni delle pareti",
+          "descrizione": "Pareti e giunti che lasciano entrare terra o uscire liquami."
+        },
+        {
+          "nome": "Sifone di allaccio intasato",
+          "descrizione": "Sifone con depositi che provoca rigurgiti a monte."
+        },
+        {
+          "nome": "Odori dai chiusini",
+          "descrizione": "Chiusini non a tenuta o sifoni vuoti che lasciano uscire odori."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dei chiusini",
+          "descrizione": "Guardare che i chiusini siano integri, al loro posto e non coperti, e segnalare odori o acqua in superficie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Ispezionabilità della rete",
+            "Portata dei chiusini"
+          ],
+          "anomalie": [
+            "Chiusino rotto, instabile o rumoroso",
+            "Odori dai chiusini"
+          ]
+        },
+        {
+          "nome": "Ispezione interna dei pozzetti",
+          "descrizione": "Aprire i pozzetti, controllare depositi, deflusso, stato delle pareti e del sifone di allaccio.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Ispezionabilità della rete",
+            "Smaltimento regolare delle acque"
+          ],
+          "anomalie": [
+            "Depositi sul fondo del pozzetto",
+            "Infiltrazioni o fessurazioni delle pareti",
+            "Sifone di allaccio intasato",
+            "Odori dai chiusini"
+          ]
+        },
+        {
+          "nome": "Verifica dei chiusini carrabili",
+          "descrizione": "Controllare l'appoggio dei chiusini sui telai, la classe di carico marcata e l'allineamento con la pavimentazione nelle zone di transito dei veicoli.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Portata dei chiusini"
+          ],
+          "anomalie": [
+            "Chiusino rotto, instabile o rumoroso"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Spurgo dei pozzetti",
+          "descrizione": "Aspirare i depositi e lavare il pozzetto e il sifone.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Sostituzione di chiusini e telai",
+          "descrizione": "Sostituire i chiusini rotti e riallineare i telai alla pavimentazione.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        },
+        {
+          "nome": "Sigillatura delle pareti",
+          "descrizione": "Sigillare fessure e giunti delle pareti del pozzetto.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "UNI EN 124 per i chiusini; UNI EN 12056; D.M. 37/2008; regolamento del gestore della fognatura; progetto.",
+      "parole": "pozzetto d'ispezione; pozzetto di ispezione; pozzetto sifonat; sifone firenze; pozzetto di allaccio fognari; pozzetto di raccordo; pozzetto fognari"
+    },
+    {
+      "id": "h-caditoie",
+      "nome": "Caditoie, pilette e canalette di drenaggio",
+      "unita": "scarico",
+      "descrizione": "Elementi che raccolgono le acque in superficie: caditoie stradali e da cortile, pilette a pavimento di bagni e locali tecnici, canalette prefabbricate con griglia lungo rampe, soglie e piazzali.",
+      "uso": "Le griglie vanno tenute libere da foglie, carte e terra, soprattutto prima dell'autunno e dei temporali. Le pilette dei locali poco usati si riempiono d'acqua periodicamente per non far uscire odori.",
+      "requisiti": [
+        {
+          "nome": "Raccolta delle acque superficiali",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Le acque di superficie devono essere raccolte senza formare pozzanghere.",
+          "prestazioni": "Griglie libere, cestelli puliti, pendenze delle superfici verso i punti di raccolta.",
+          "livello_minimo": "Nessun ristagno nelle zone servite dopo la pioggia."
+        },
+        {
+          "nome": "Sicurezza del transito sulle griglie",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le griglie non devono far inciampare né cedere sotto i carichi.",
+          "prestazioni": "Griglie bloccate, a filo della pavimentazione, della classe di carico adatta.",
+          "livello_minimo": "Nessun dislivello o griglia mancante nei percorsi."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Griglie e cestelli intasati",
+          "descrizione": "Foglie, terra e rifiuti che impediscono l'ingresso dell'acqua."
+        },
+        {
+          "nome": "Griglie rotte o mancanti",
+          "descrizione": "Pericolo di inciampo e caduta di oggetti nella rete."
+        },
+        {
+          "nome": "Canalette con depositi",
+          "descrizione": "Sabbia e fanghi sul fondo che riducono la capacità."
+        },
+        {
+          "nome": "Pilette asciutte",
+          "descrizione": "Pilette senz'acqua nel sifone, con odori nei locali."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo e pulizia delle griglie",
+          "descrizione": "Guardare che griglie e pilette siano libere e integre, togliendo foglie e rifiuti in superficie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Raccolta delle acque superficiali",
+            "Sicurezza del transito sulle griglie"
+          ],
+          "anomalie": [
+            "Griglie e cestelli intasati",
+            "Griglie rotte o mancanti",
+            "Pilette asciutte"
+          ]
+        },
+        {
+          "nome": "Ispezione di caditoie e canalette",
+          "descrizione": "Sollevare le griglie, controllare cestelli, sifoni e fondo delle canalette e il deflusso verso la rete.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Raccolta delle acque superficiali"
+          ],
+          "anomalie": [
+            "Canalette con depositi",
+            "Griglie e cestelli intasati"
+          ]
+        },
+        {
+          "nome": "Verifica delle griglie nei percorsi",
+          "descrizione": "Controllare che le griglie siano a filo della pavimentazione, bloccate nei telai e della classe di carico adatta al transito.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile",
+          "requisiti": [
+            "Sicurezza del transito sulle griglie"
+          ],
+          "anomalie": [
+            "Griglie rotte o mancanti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Svuotamento dei cestelli e spurgo",
+          "descrizione": "Svuotare i cestelli e aspirare i depositi da caditoie e canalette.",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Sostituzione delle griglie",
+          "descrizione": "Sostituire le griglie rotte con griglie della stessa classe di carico e bloccarle.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "UNI EN 124; UNI EN 1433 per le canalette di drenaggio; UNI EN 12056; progetto.",
+      "parole": "caditoi; canaletta di drenaggio; canalette di drenaggio; canaletta grigliat; canaletta di raccolta; pilett; chiusino grigliat"
+    },
+    {
+      "id": "h-degrassatore",
+      "nome": "Separatore di grassi (degrassatore)",
+      "unita": "scarico",
+      "descrizione": "Vasca che trattiene oli e grassi animali e vegetali e i residui solidi delle acque di cucina prima che entrino nella rete di scarico. È composta da un comparto di sedimentazione, un comparto di separazione dove i grassi galleggiano, deflettori, ispezioni e coperchi.",
+      "uso": "Negli scarichi della cucina non si versano oli di frittura, che vanno raccolti a parte. I coperchi restano chiusi. Gli odori forti o i rigurgiti dai lavelli indicano che il separatore è pieno e va svuotato. Il materiale estratto è un rifiuto e lo smaltisce una ditta autorizzata.",
+      "requisiti": [
+        {
+          "nome": "Efficacia della separazione dei grassi",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il separatore deve trattenere i grassi in modo che non arrivino alla fognatura.",
+          "prestazioni": "Volume adatto alle utenze, svuotamenti regolari prima che lo strato di grasso raggiunga l'uscita.",
+          "livello_minimo": "Strato di grasso e fanghi entro i limiti indicati dal costruttore; dimensionamento secondo la UNI EN 1825."
+        },
+        {
+          "nome": "Accessibilità per lo svuotamento",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Il separatore deve poter essere aperto e svuotato senza difficoltà.",
+          "prestazioni": "Coperchi raggiungibili e apribili, spazio per il mezzo di aspirazione, coperchi a tenuta di odori.",
+          "livello_minimo": "Tutte le ispezioni apribili e raggiungibili dal mezzo di spurgo."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Strato di grasso eccessivo",
+          "descrizione": "Grassi accumulati che rischiano di passare all'uscita."
+        },
+        {
+          "nome": "Fanghi sul fondo",
+          "descrizione": "Sedimenti che riducono il volume utile."
+        },
+        {
+          "nome": "Odori molesti",
+          "descrizione": "Fermentazioni per svuotamenti troppo radi o coperchi non a tenuta."
+        },
+        {
+          "nome": "Ingresso o uscita ostruiti",
+          "descrizione": "Tubazioni intasate dai grassi solidificati, con rigurgiti in cucina."
+        },
+        {
+          "nome": "Danni a pareti e deflettori",
+          "descrizione": "Corrosione o rottura delle parti interne."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo di odori e rigurgiti",
+          "descrizione": "Segnalare odori forti vicino al separatore o scarichi lenti nei lavelli della cucina.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Smaltimento regolare delle acque"
+          ],
+          "anomalie": [
+            "Odori molesti",
+            "Ingresso o uscita ostruiti"
+          ]
+        },
+        {
+          "nome": "Misura dello strato di grasso e dei fanghi",
+          "descrizione": "Aprire le ispezioni e misurare lo spessore dello strato di grasso e dei fanghi.",
+          "tipologia": "Misura",
+          "frequenza": "1 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Efficacia della separazione dei grassi"
+          ],
+          "anomalie": [
+            "Strato di grasso eccessivo",
+            "Fanghi sul fondo"
+          ]
+        },
+        {
+          "nome": "Ispezione della vasca vuota",
+          "descrizione": "Dopo lo svuotamento controllare pareti, deflettori, tubazioni di ingresso e uscita e coperchi.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Efficacia della separazione dei grassi",
+            "Accessibilità per lo svuotamento"
+          ],
+          "anomalie": [
+            "Danni a pareti e deflettori",
+            "Ingresso o uscita ostruiti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Svuotamento e pulizia",
+          "descrizione": "Aspirare grassi e fanghi, lavare la vasca e riempirla d'acqua pulita; smaltire il materiale come rifiuto.",
+          "frequenza": "3 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Riparazione delle parti interne",
+          "descrizione": "Riparare o sostituire deflettori, coperchi e guarnizioni.",
+          "frequenza": "a guasto",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "UNI EN 1825; D.Lgs. 152/2006 per scarichi e rifiuti; regolamento del gestore della fognatura; istruzioni del costruttore.",
+      "parole": "degrassator; separatore di grass; separatore grass; vasca condensagrass; pozzetto degrassator"
+    },
+    {
+      "id": "h-fossa-imhoff",
+      "nome": "Fossa settica, vasca Imhoff e trattamento dei reflui",
+      "unita": "scarico",
+      "descrizione": "Sistemi che trattano le acque reflue domestiche dove manca la fognatura o prima dello scarico: fosse settiche, vasche Imhoff con comparto di sedimentazione e di digestione, filtri percolatori, piccoli impianti a fanghi attivi, subirrigazione o fitodepurazione a valle.",
+      "uso": "Negli scarichi non si versano disinfettanti in grandi quantità, solventi, oli o rifiuti, che bloccano la digestione biologica. Il terreno sopra la subirrigazione non si pavimenta e non si percorre con mezzi pesanti. Gli svuotamenti si annotano con i formulari dei rifiuti.",
+      "requisiti": [
+        {
+          "nome": "Efficienza depurativa",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il sistema deve ridurre il carico inquinante fino ai limiti dello scarico autorizzato.",
+          "prestazioni": "Volumi adatti agli abitanti serviti, estrazione regolare dei fanghi, componenti elettromeccanici efficienti dove presenti.",
+          "livello_minimo": "Limiti dell'autorizzazione allo scarico e del D.Lgs. 152/2006."
+        },
+        {
+          "nome": "Tenuta delle vasche",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le vasche non devono disperdere liquami nel terreno né ricevere acqua di falda.",
+          "prestazioni": "Vasche integre, giunti e passaggi tubo sigillati.",
+          "livello_minimo": "Nessuna perdita o infiltrazione visibile."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Accumulo eccessivo di fanghi",
+          "descrizione": "Fanghi che occupano troppo volume e passano all'uscita."
+        },
+        {
+          "nome": "Crosta superficiale spessa",
+          "descrizione": "Strato galleggiante che ostacola il funzionamento."
+        },
+        {
+          "nome": "Scarico torbido o maleodorante",
+          "descrizione": "Effluente che non rispetta i limiti."
+        },
+        {
+          "nome": "Intasamento della subirrigazione",
+          "descrizione": "Terreno saturo e ristagni in superficie sopra le trincee."
+        },
+        {
+          "nome": "Guasto delle apparecchiature",
+          "descrizione": "Soffianti o pompe ferme negli impianti a fanghi attivi."
+        },
+        {
+          "nome": "Fessurazioni delle vasche",
+          "descrizione": "Pareti o coperture lesionate."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dell'area e degli odori",
+          "descrizione": "Guardare l'area sopra le vasche e la subirrigazione, segnalando ristagni, odori e allarmi delle apparecchiature.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Efficienza depurativa"
+          ],
+          "anomalie": [
+            "Intasamento della subirrigazione",
+            "Guasto delle apparecchiature",
+            "Scarico torbido o maleodorante"
+          ]
+        },
+        {
+          "nome": "Misura del livello dei fanghi",
+          "descrizione": "Aprire le ispezioni, misurare lo spessore dei fanghi e della crosta e controllare l'aspetto dell'effluente.",
+          "tipologia": "Misura",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Efficienza depurativa"
+          ],
+          "anomalie": [
+            "Accumulo eccessivo di fanghi",
+            "Crosta superficiale spessa",
+            "Scarico torbido o maleodorante"
+          ]
+        },
+        {
+          "nome": "Ispezione delle vasche",
+          "descrizione": "Con le vasche vuote, controllare pareti, setti, tubazioni e coperture.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Tenuta delle vasche"
+          ],
+          "anomalie": [
+            "Fessurazioni delle vasche"
+          ]
+        },
+        {
+          "nome": "Analisi dello scarico",
+          "descrizione": "Prelevare un campione dell'effluente e farlo analizzare se l'autorizzazione lo prevede.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Laboratorio di analisi",
+          "requisiti": [
+            "Rispetto dei limiti allo scarico"
+          ],
+          "anomalie": [
+            "Scarico torbido o maleodorante"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Estrazione dei fanghi",
+          "descrizione": "Aspirare fanghi e crosta lasciando un poco di fango per riavviare la digestione; smaltire come rifiuto.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Manutenzione delle apparecchiature",
+          "descrizione": "Pulire filtri e diffusori, sostituire membrane e parti usurate di soffianti e pompe.",
+          "frequenza": "6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Tecnico della depurazione"
+        },
+        {
+          "nome": "Ripristino della subirrigazione",
+          "descrizione": "Rifare le trincee disperdenti intasate.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Impresa edile"
+        }
+      ],
+      "riferimenti": "D.Lgs. 152/2006; Delibera del Comitato dei Ministri per la tutela delle acque dall'inquinamento del 4 febbraio 1977; regolamenti regionali e autorizzazione allo scarico; istruzioni del costruttore; progetto.",
+      "parole": "fossa settic; fossa imhoff; vasca imhoff; imhoff; depuratore domestic; impianto di depurazion; fitodepurazion; subirrigazion; filtro percolator; fanghi attivi"
+    },
+    {
+      "id": "h-sollevamento-reflue",
+      "nome": "Stazione di sollevamento delle acque reflue",
+      "unita": "scarico",
+      "descrizione": "Vasca con una o più elettropompe sommergibili o un sollevatore compatto che porta alla quota della fognatura le acque dei locali più bassi. Comprende i regolatori di livello, l'allarme di massimo livello, il quadro di comando, le valvole di ritegno e di intercettazione sulla mandata e lo sfiato.",
+      "uso": "Nei servizi collegati non si gettano stracci, salviette o materiali che bloccano le pompe. L'allarme di livello alto va preso sul serio: si riducono subito gli scarichi e si chiama il manutentore. In caso di mancanza di corrente si limitano gli scarichi dei locali serviti.",
+      "requisiti": [
+        {
+          "nome": "Affidabilità del sollevamento",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La stazione deve sollevare le portate di progetto anche con una pompa guasta, se è prevista la riserva.",
+          "prestazioni": "Pompe in alternanza, livelli tarati, allarme di massimo livello e segnalazione a distanza.",
+          "livello_minimo": "Funzionamento automatico senza allagamenti con le portate di progetto; dimensionamento secondo la UNI EN 12050."
+        },
+        {
+          "nome": "Protezione dal rigurgito",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Il liquame sollevato non deve tornare indietro e i locali serviti non devono allagarsi.",
+          "prestazioni": "Mandata con ansa sopra il livello di rigurgito della fognatura, valvola di ritegno efficiente, vasca a tenuta di odori con sfiato all'esterno.",
+          "livello_minimo": "Nessun ritorno di liquame a pompe ferme."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Pompa bloccata o intasata",
+          "descrizione": "Girante ostruita da corpi solidi o motore in protezione."
+        },
+        {
+          "nome": "Regolatori di livello difettosi",
+          "descrizione": "Galleggianti impigliati o sonde sporche che non avviano o non fermano le pompe."
+        },
+        {
+          "nome": "Allarme di livello non funzionante",
+          "descrizione": "Mancata segnalazione del livello alto."
+        },
+        {
+          "nome": "Valvola di ritegno che non chiude",
+          "descrizione": "Ritorno del liquame nella vasca a pompa ferma."
+        },
+        {
+          "nome": "Depositi e croste nella vasca",
+          "descrizione": "Fanghi e grassi che disturbano i livelli e producono odori."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del quadro e delle segnalazioni",
+          "descrizione": "Guardare le spie del quadro di comando, ascoltare il funzionamento delle pompe e segnalare allarmi e odori.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Affidabilità del sollevamento"
+          ],
+          "anomalie": [
+            "Pompa bloccata o intasata",
+            "Allarme di livello non funzionante"
+          ]
+        },
+        {
+          "nome": "Prova di funzionamento",
+          "descrizione": "Simulare i livelli e verificare avvio, arresto, alternanza delle pompe e intervento dell'allarme; misurare gli assorbimenti.",
+          "tipologia": "Prova",
+          "frequenza": "3 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Affidabilità del sollevamento"
+          ],
+          "anomalie": [
+            "Regolatori di livello difettosi",
+            "Allarme di livello non funzionante",
+            "Pompa bloccata o intasata"
+          ]
+        },
+        {
+          "nome": "Ispezione della vasca e della mandata",
+          "descrizione": "Controllare depositi nella vasca, tenuta delle valvole di ritegno e stato delle tubazioni di mandata.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Smaltimento regolare delle acque",
+            "Protezione dal rigurgito"
+          ],
+          "anomalie": [
+            "Depositi e croste nella vasca",
+            "Valvola di ritegno che non chiude"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia della vasca",
+          "descrizione": "Aspirare depositi e croste e lavare pompe e regolatori di livello.",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Revisione delle pompe",
+          "descrizione": "Controllare tenute, olio e giranti e sostituire le parti usurate secondo le istruzioni del costruttore.",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        },
+        {
+          "nome": "Sostituzione di regolatori e valvole",
+          "descrizione": "Sostituire galleggianti, sonde e valvole di ritegno guasti.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "UNI EN 12050; UNI EN 12056; D.M. 37/2008; istruzioni del costruttore; progetto dell'impianto.",
+      "parole": "sollevamento reflu; stazione di sollevament; impianto di sollevament; vasca di sollevament; pompa sommergibil; elettropompa sommergibil; sollevatore per acque reflue; trituratore wc"
+    },
+    {
+      "id": "h-disoleatore",
+      "nome": "Separatore di oli e idrocarburi (disoleatore)",
+      "unita": "scarico",
+      "descrizione": "Vasca che trattiene sabbie, fanghi e liquidi leggeri come oli minerali e carburanti nelle acque che arrivano da autorimesse, piazzali, officine e aree di rifornimento. Comprende il dissabbiatore, il comparto di separazione con eventuale filtro a coalescenza, l'otturatore automatico a galleggiante e l'allarme di livello dove previsto.",
+      "uso": "Nelle caditoie collegate non si versano oli, solventi o detergenti. Le perdite di carburante in autorimessa si assorbono con materiale assorbente invece di lavarle verso le caditoie. I rifiuti estratti si smaltiscono con ditta autorizzata conservando i formulari.",
+      "requisiti": [
+        {
+          "nome": "Trattenimento degli idrocarburi",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Il separatore deve impedire che oli e carburanti arrivino al recapito.",
+          "prestazioni": "Separatore della classe e della dimensione di progetto, svuotato prima del raggiungimento della capacità di accumulo, otturatore e filtro efficienti.",
+          "livello_minimo": "Limiti di scarico dell'autorizzazione; separatore conforme alla UNI EN 858."
+        },
+        {
+          "nome": "Chiusura automatica a separatore pieno",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Quando il comparto è pieno di olio l'uscita deve chiudersi da sola.",
+          "prestazioni": "Otturatore a galleggiante tarato sulla densità del liquido da trattenere, libero di muoversi; allarme di livello dove previsto.",
+          "livello_minimo": "Chiusura dell'uscita prima che l'olio arrivi allo scarico."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Strato di olio vicino al massimo",
+          "descrizione": "Idrocarburi accumulati che rischiano di uscire."
+        },
+        {
+          "nome": "Sabbie e fanghi nel dissabbiatore",
+          "descrizione": "Sedimenti che riducono il volume e intasano il separatore."
+        },
+        {
+          "nome": "Filtro a coalescenza intasato",
+          "descrizione": "Filtro sporco che rallenta il deflusso e riduce la separazione."
+        },
+        {
+          "nome": "Otturatore bloccato",
+          "descrizione": "Galleggiante di chiusura incollato che non interviene."
+        },
+        {
+          "nome": "Allarme di livello guasto",
+          "descrizione": "Sonda o centralina di allarme che non segnala lo strato di olio."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dell'allarme e delle caditoie",
+          "descrizione": "Guardare la centralina di allarme dove presente e segnalare odori di carburante o macchie d'olio vicino alle caditoie.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Trattenimento degli idrocarburi"
+          ],
+          "anomalie": [
+            "Allarme di livello guasto",
+            "Strato di olio vicino al massimo"
+          ]
+        },
+        {
+          "nome": "Misura degli strati di olio e fanghi",
+          "descrizione": "Misurare lo spessore dello strato di olio e dei sedimenti, controllare filtro e otturatore.",
+          "tipologia": "Misura",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Trattenimento degli idrocarburi",
+            "Chiusura automatica a separatore pieno"
+          ],
+          "anomalie": [
+            "Strato di olio vicino al massimo",
+            "Sabbie e fanghi nel dissabbiatore",
+            "Filtro a coalescenza intasato",
+            "Otturatore bloccato"
+          ]
+        },
+        {
+          "nome": "Ispezione generale a vasca vuota",
+          "descrizione": "Dopo lo svuotamento controllare pareti, rivestimenti, tenute, galleggiante e sonda di allarme.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Trattenimento degli idrocarburi",
+            "Chiusura automatica a separatore pieno"
+          ],
+          "anomalie": [
+            "Otturatore bloccato",
+            "Allarme di livello guasto"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Svuotamento e pulizia",
+          "descrizione": "Aspirare oli, acqua e fanghi, lavare il filtro e la vasca, riempire d'acqua pulita; smaltire come rifiuto.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Sostituzione del filtro a coalescenza",
+          "descrizione": "Sostituire il filtro non più lavabile.",
+          "frequenza": "quando occorre",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        }
+      ],
+      "riferimenti": "UNI EN 858; D.Lgs. 152/2006; autorizzazione allo scarico; istruzioni del costruttore.",
+      "parole": "disoleator; separatore di oli; separatore di idrocarbur; separatore oli; separatore idrocarbur; dissabbiatore disoleator; filtro a coalescenz"
+    },
+    {
+      "id": "h-prima-pioggia",
+      "nome": "Vasca di prima pioggia",
+      "unita": "scarico",
+      "descrizione": "Vasca che raccoglie i primi millimetri di pioggia caduti su piazzali e parcheggi, più carichi di inquinanti, e li invia al trattamento o alla fognatura dopo l'evento. Comprende il pozzetto scolmatore, la valvola o paratoia di chiusura, la pompa di svuotamento temporizzata, il sensore di pioggia e il quadro di comando.",
+      "uso": "Non si cambiano i tempi di svuotamento impostati secondo l'autorizzazione. Le aree drenate si puliscono regolarmente per ridurre i materiali trascinati in vasca. Gli allarmi del quadro si segnalano al manutentore.",
+      "requisiti": [
+        {
+          "nome": "Separazione e trattamento della prima pioggia",
+          "classe_requisiti": "Di salvaguardia dell'ambiente",
+          "classe_esigenza": "Salvaguardia dell'ambiente",
+          "descrizione": "Le acque di prima pioggia devono essere trattenute e trattate prima dello scarico.",
+          "prestazioni": "Volume di progetto disponibile all'inizio di ogni evento, chiusura automatica a vasca piena, svuotamento entro il tempo previsto.",
+          "livello_minimo": "Volume e tempi di svuotamento dell'autorizzazione e dei regolamenti regionali."
+        },
+        {
+          "nome": "Funzionamento automatico del ciclo",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "Raccolta, attesa e svuotamento devono avvenire senza intervento delle persone.",
+          "prestazioni": "Sensore di pioggia, chiusura a vasca piena, temporizzatore e pompa efficienti, allarmi riportati dove presidiati.",
+          "livello_minimo": "Ciclo completo eseguito a ogni evento come da progetto."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Vasca non svuotata fra gli eventi",
+          "descrizione": "Pompa o temporizzatore guasti, con volume non disponibile alla pioggia successiva."
+        },
+        {
+          "nome": "Chiusura a vasca piena non funzionante",
+          "descrizione": "Galleggiante o paratoia bloccati che lasciano passare la prima pioggia allo scarico diretto."
+        },
+        {
+          "nome": "Accumulo di sedimenti",
+          "descrizione": "Sabbie e fanghi sul fondo che riducono il volume."
+        },
+        {
+          "nome": "Sensore di pioggia guasto",
+          "descrizione": "Ciclo di svuotamento avviato nei tempi sbagliati."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del quadro dopo le piogge",
+          "descrizione": "Dopo una pioggia controllare sul quadro che il ciclo si sia avviato e che non ci siano allarmi.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Separazione e trattamento della prima pioggia",
+            "Funzionamento automatico del ciclo"
+          ],
+          "anomalie": [
+            "Vasca non svuotata fra gli eventi",
+            "Sensore di pioggia guasto"
+          ]
+        },
+        {
+          "nome": "Prova del ciclo di funzionamento",
+          "descrizione": "Simulare un evento e verificare chiusura, attesa, svuotamento, sensore di pioggia e allarmi.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Separazione e trattamento della prima pioggia",
+            "Funzionamento automatico del ciclo"
+          ],
+          "anomalie": [
+            "Chiusura a vasca piena non funzionante",
+            "Vasca non svuotata fra gli eventi",
+            "Sensore di pioggia guasto"
+          ]
+        },
+        {
+          "nome": "Misura dei sedimenti",
+          "descrizione": "Misurare lo spessore dei sedimenti sul fondo della vasca e del pozzetto scolmatore.",
+          "tipologia": "Misura",
+          "frequenza": "6 mesi",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi",
+          "requisiti": [
+            "Separazione e trattamento della prima pioggia"
+          ],
+          "anomalie": [
+            "Accumulo di sedimenti"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia della vasca",
+          "descrizione": "Aspirare sedimenti e lavare vasca, scolmatore e pompa; smaltire come rifiuto.",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Sostituzione di pompa, sensore o paratoia",
+          "descrizione": "Sostituire i componenti guasti e ritarare il ciclo.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "D.Lgs. 152/2006; regolamenti regionali sulle acque meteoriche di dilavamento; autorizzazione allo scarico; istruzioni del costruttore.",
+      "parole": "prima pioggia; vasca di prima pioggia; impianto di prima pioggia; scolmator; pozzetto scolmator; acque di dilavament"
+    },
+    {
+      "id": "h-recupero-piovana",
+      "nome": "Raccolta e riuso delle acque piovane",
+      "unita": "scarico",
+      "descrizione": "Impianto che raccoglie le acque delle coperture in una cisterna e le riusa per usi che non richiedono acqua potabile, come irrigazione, cassette dei vasi e lavaggi. Comprende il filtro in ingresso, la cisterna con troppopieno, la pompa, la centralina con reintegro dalla rete potabile tramite disconnessione e la rete duale con i punti di prelievo segnalati.",
+      "uso": "L'acqua recuperata non è potabile: i rubinetti che la erogano sono segnalati e non vanno usati per bere, cucinare o lavarsi. La rete duale non va mai collegata a quella potabile. Il filtro in ingresso si pulisce spesso nei periodi di caduta delle foglie.",
+      "requisiti": [
+        {
+          "nome": "Separazione dalla rete potabile",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "L'acqua recuperata non deve mai entrare nella rete potabile.",
+          "prestazioni": "Reintegro con interruzione a pelo libero o dispositivo equivalente, tubazioni e punti di prelievo distinti e segnalati.",
+          "livello_minimo": "Nessun collegamento diretto fra le due reti e protezione dal riflusso secondo la UNI EN 1717."
+        },
+        {
+          "nome": "Qualità dell'acqua recuperata",
+          "classe_requisiti": "Funzionalità d'uso",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "L'acqua deve essere pulita quanto basta per gli usi previsti.",
+          "prestazioni": "Filtrazione in ingresso, prelievo sotto il pelo libero, cisterna buia e pulita.",
+          "livello_minimo": "Acqua limpida e senza odori ai punti di prelievo."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Filtro in ingresso intasato",
+          "descrizione": "Foglie e sporcizia che mandano l'acqua al troppopieno senza raccoglierla."
+        },
+        {
+          "nome": "Sedimenti e odori nella cisterna",
+          "descrizione": "Fanghi sul fondo e acqua che ristagna."
+        },
+        {
+          "nome": "Reintegro non funzionante",
+          "descrizione": "Centralina o valvola di reintegro guaste, con utenze senz'acqua."
+        },
+        {
+          "nome": "Segnaletica dei punti di prelievo mancante",
+          "descrizione": "Rubinetti di acqua non potabile non riconoscibili."
+        },
+        {
+          "nome": "Pompa guasta",
+          "descrizione": "Pompa che non parte o non mantiene la pressione."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo del filtro e dei punti di prelievo",
+          "descrizione": "Guardare che il filtro in ingresso sia pulito e che i rubinetti di acqua non potabile siano segnalati.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Qualità dell'acqua recuperata",
+            "Separazione dalla rete potabile"
+          ],
+          "anomalie": [
+            "Filtro in ingresso intasato",
+            "Segnaletica dei punti di prelievo mancante"
+          ]
+        },
+        {
+          "nome": "Verifica della centralina e del reintegro",
+          "descrizione": "Verificare il funzionamento della pompa, della commutazione sul reintegro e della disconnessione dalla rete potabile.",
+          "tipologia": "Verifica",
+          "frequenza": "6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Separazione dalla rete potabile"
+          ],
+          "anomalie": [
+            "Reintegro non funzionante",
+            "Pompa guasta"
+          ]
+        },
+        {
+          "nome": "Ispezione della cisterna",
+          "descrizione": "Controllare sedimenti, odori, troppopieno, coperchio e stato delle pareti.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "manutentore",
+          "ditte": "Idraulico",
+          "requisiti": [
+            "Qualità dell'acqua recuperata"
+          ],
+          "anomalie": [
+            "Sedimenti e odori nella cisterna"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia del filtro in ingresso",
+          "descrizione": "Togliere foglie e sporcizia dal filtro e lavare la rete filtrante.",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Pulizia della cisterna",
+          "descrizione": "Svuotare la cisterna, aspirare i sedimenti e lavarla.",
+          "frequenza": "5 anni",
+          "esecutore": "manutentore",
+          "ditte": "Ditta di spurghi"
+        },
+        {
+          "nome": "Riparazione di pompa e centralina",
+          "descrizione": "Sostituire le parti guaste di pompa e centralina di gestione.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Idraulico"
+        }
+      ],
+      "riferimenti": "UNI EN 1717; D.M. 37/2008; regolamenti edilizi comunali sul recupero delle acque piovane; norme tecniche applicabili; istruzioni del costruttore; progetto.",
+      "parole": "recupero acque piovane; recupero delle acque piovane; riuso acque piovane; cisterna di raccolta; cisterna acqua piovana; cisterna delle acque piovane; rete duale; acqua non potabile"
+    },
+    {
+      "id": "h-contatore-gas",
+      "nome": "Contatore e regolatore del gas",
+      "unita": "gas",
+      "descrizione": "Punto di consegna del gas: rubinetto di intercettazione a monte, regolatore di pressione, contatore del distributore e giunto di uscita, alloggiati in un armadietto o in una nicchia areata sulla facciata o al confine della proprietà. Per il GPL comprende anche il serbatoio o le bombole con il loro regolatore.",
+      "uso": "L'armadietto resta chiuso ma apribile senza chiavi speciali, con le aperture di aerazione libere e senza oggetti dentro. L'utente sa dove si trova il rubinetto a monte del contatore e lo chiude in caso di odore di gas. Contatore e regolatore appartengono al distributore: per ogni intervento su di essi si chiama il distributore.",
+      "requisiti": [
+        {
+          "nome": "Aerazione dell'alloggiamento",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Eventuali fughe di gas nell'alloggiamento devono disperdersi all'esterno.",
+          "prestazioni": "Armadietto o nicchia con aperture di aerazione libere e non comunicanti con l'interno dell'edificio.",
+          "livello_minimo": "Aperture di aerazione con le sezioni di progetto e del distributore."
+        },
+        {
+          "nome": "Protezione del gruppo di misura",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Contatore e regolatore devono essere protetti da urti, intemperie e manomissioni.",
+          "prestazioni": "Armadietto integro e chiuso, protezione dagli urti dei veicoli dove serve.",
+          "livello_minimo": "Nessun danno all'alloggiamento e ai componenti."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Odore di gas presso il contatore",
+          "descrizione": "Perdite da raccordi, regolatore o rubinetto."
+        },
+        {
+          "nome": "Armadietto danneggiato o non aerato",
+          "descrizione": "Sportello rotto, aperture ostruite o alloggiamento usato come ripostiglio."
+        },
+        {
+          "nome": "Rubinetto a monte bloccato",
+          "descrizione": "Rubinetto che non si chiude per corrosione o mancato uso."
+        },
+        {
+          "nome": "Corrosione dei raccordi",
+          "descrizione": "Ruggine su raccordi e tubazioni all'uscita del contatore."
+        },
+        {
+          "nome": "Pressione di fornitura irregolare",
+          "descrizione": "Fiamme instabili o apparecchi che si spengono per regolatore difettoso."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista dell'alloggiamento",
+          "descrizione": "Guardare che l'armadietto sia integro, chiuso, aerato e sgombro e non si senta odore di gas.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Aerazione dell'alloggiamento",
+            "Protezione del gruppo di misura"
+          ],
+          "anomalie": [
+            "Odore di gas presso il contatore",
+            "Armadietto danneggiato o non aerato"
+          ]
+        },
+        {
+          "nome": "Verifica di tenuta e manovra del rubinetto",
+          "descrizione": "Verificare la tenuta dei raccordi a valle del contatore con un rivelatore o una soluzione schiumogena e manovrare il rubinetto di intercettazione.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Tenuta del gas",
+            "Intercettazione rapida"
+          ],
+          "anomalie": [
+            "Odore di gas presso il contatore",
+            "Rubinetto a monte bloccato",
+            "Corrosione dei raccordi"
+          ]
+        },
+        {
+          "nome": "Segnalazione di anomalie di pressione",
+          "descrizione": "Segnalare al distributore fiamme instabili o spegnimenti ripetuti degli apparecchi, che possono dipendere dal regolatore.",
+          "tipologia": "Controllo",
+          "frequenza": "quando occorre",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta del gas"
+          ],
+          "anomalie": [
+            "Pressione di fornitura irregolare"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dell'alloggiamento",
+          "descrizione": "Togliere sporcizia e oggetti e liberare le aperture di aerazione.",
+          "frequenza": "ogni anno",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Riparazione di raccordi e rubinetto",
+          "descrizione": "Rifare le tenute a valle del contatore, trattare la corrosione e sostituire il rubinetto bloccato, poi provare la tenuta.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; Legge 1083/1971; UNI 7129 per gli impianti domestici e similari; regole del distributore; istruzioni del costruttore.",
+      "parole": "contatore del gas; contatore gas; misuratore gas; gruppo di misura gas; regolatore gas; riduttore di pressione gas; armadietto gas; serbatoio gpl; bombola gpl"
+    },
+    {
+      "id": "h-rete-gas",
+      "nome": "Rete di distribuzione del gas",
+      "unita": "gas",
+      "descrizione": "Tubazioni in acciaio, rame, multistrato o polietilene interrato che portano il gas dal contatore agli apparecchi, con i raccordi, i giunti dielettrici, le guaine e i passaggi nei muri, i tubi flessibili di collegamento e i cartelli di identificazione.",
+      "uso": "Sulle tubazioni del gas non si appendono oggetti e non si usano come sostegno o come conduttore di terra. Non si fanno fori nei muri dove passano. Se si sente odore di gas: chiudere il rubinetto generale, aprire le finestre, non accendere né spegnere luci o apparecchi elettrici, non usare fiamme, uscire e chiamare il pronto intervento del distributore da fuori.",
+      "requisiti": [
+        {
+          "nome": "Protezione delle tubazioni",
+          "classe_requisiti": "Durabilità tecnologica",
+          "classe_esigenza": "Durabilità",
+          "descrizione": "Le tubazioni devono essere protette dalla corrosione e dai danni meccanici.",
+          "prestazioni": "Verniciatura o rivestimento integri, guaine negli attraversamenti, giunto dielettrico dove previsto.",
+          "livello_minimo": "Nessuna corrosione o danno sulle tubazioni in vista."
+        },
+        {
+          "nome": "Identificabilità della rete",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Le tubazioni del gas devono essere riconoscibili.",
+          "prestazioni": "Colore o fasce di identificazione e percorsi riportati nella documentazione dell'impianto.",
+          "livello_minimo": "Tubazioni in vista identificate lungo tutto il percorso."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Fughe di gas",
+          "descrizione": "Perdite da raccordi, giunti o tubazioni danneggiate."
+        },
+        {
+          "nome": "Corrosione delle tubazioni del gas",
+          "descrizione": "Ruggine o vernice staccata sui tratti metallici."
+        },
+        {
+          "nome": "Flessibili scaduti o danneggiati",
+          "descrizione": "Tubi flessibili oltre la data di scadenza, schiacciati o screpolati."
+        },
+        {
+          "nome": "Guaine e passaggi danneggiati",
+          "descrizione": "Attraversamenti senza guaina o con sigillature rotte."
+        },
+        {
+          "nome": "Identificazione mancante",
+          "descrizione": "Tubazioni non più riconoscibili dopo tinteggiature o lavori."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo a vista della rete e dei flessibili",
+          "descrizione": "Guardare i tratti in vista, controllare lo stato e la data di scadenza dei tubi flessibili e fare attenzione all'odore di gas.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Protezione delle tubazioni"
+          ],
+          "anomalie": [
+            "Fughe di gas",
+            "Flessibili scaduti o danneggiati",
+            "Corrosione delle tubazioni del gas"
+          ]
+        },
+        {
+          "nome": "Prova di tenuta della rete",
+          "descrizione": "Verificare la tenuta dell'impianto con strumento, secondo la procedura delle norme tecniche applicabili, e rilasciare l'esito.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Tenuta del gas"
+          ],
+          "anomalie": [
+            "Fughe di gas"
+          ]
+        },
+        {
+          "nome": "Ispezione di protezioni e passaggi",
+          "descrizione": "Controllare verniciature, giunti dielettrici, guaine, sigillature degli attraversamenti e identificazione delle tubazioni.",
+          "tipologia": "Ispezione a vista",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Protezione delle tubazioni",
+            "Identificabilità della rete"
+          ],
+          "anomalie": [
+            "Corrosione delle tubazioni del gas",
+            "Guaine e passaggi danneggiati",
+            "Identificazione mancante"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei tubi flessibili",
+          "descrizione": "Sostituire i flessibili prima della data di scadenza o se danneggiati, con tubi conformi al tipo di gas.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        },
+        {
+          "nome": "Ripristino della protezione dalla corrosione",
+          "descrizione": "Pulire e riverniciare i tratti corrosi e rifare le fasce di identificazione.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        },
+        {
+          "nome": "Riparazione delle perdite",
+          "descrizione": "Mettere fuori servizio il tratto, riparare o sostituire, eseguire la prova di tenuta e rilasciare la dichiarazione di conformità.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; Legge 1083/1971; UNI 7129 per gli impianti domestici e similari, UNI 11528 per gli impianti di portata termica maggiore di 35 kW; D.M. 12/04/1996 per gli impianti termici a gas; istruzioni del costruttore; progetto.",
+      "parole": "rete gas; rete del gas; distribuzione gas; tubazione gas; tubazione del gas; tubazioni gas; adduzione gas; adduzione del gas; flessibile gas; metanodott"
+    },
+    {
+      "id": "h-valvole-gas",
+      "nome": "Organi di intercettazione ed elettrovalvola di sicurezza del gas",
+      "unita": "gas",
+      "descrizione": "Rubinetti di intercettazione generale e di apparecchio, valvole di intercettazione esterne ai locali con apparecchi di maggiore potenza e elettrovalvole di sicurezza comandate da rivelatori di gas o dal sistema antincendio, con riarmo manuale.",
+      "uso": "I rubinetti devono essere accessibili e segnalati e chi usa i locali deve saperli chiudere. Dopo l'intervento dell'elettrovalvola non si riarma finché non si è trovata e tolta la causa. I rivelatori di gas collegati non si coprono e si sostituiscono alla scadenza indicata dal costruttore.",
+      "requisiti": [
+        {
+          "nome": "Chiusura automatica in caso di fuga",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Dove previsto, il gas deve essere chiuso automaticamente quando si rileva una fuga o un incendio.",
+          "prestazioni": "Elettrovalvola a riarmo manuale comandata da rivelatori di gas o dal sistema di rivelazione incendi, provata periodicamente.",
+          "livello_minimo": "Chiusura completa al segnale di comando, con tempi indicati dal costruttore."
+        },
+        {
+          "nome": "Riconoscibilità degli organi di chiusura",
+          "classe_requisiti": "Facilità d'intervento",
+          "classe_esigenza": "Gestione",
+          "descrizione": "Chiunque deve poter trovare e capire come chiudere il gas in emergenza.",
+          "prestazioni": "Cartelli che indicano posizione e senso di chiusura, organi non nascosti da arredi, istruzioni di emergenza esposte.",
+          "livello_minimo": "Ogni organo di chiusura segnalato e raggiungibile."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Rubinetto duro o bloccato",
+          "descrizione": "Organo di intercettazione che non gira o non chiude del tutto."
+        },
+        {
+          "nome": "Elettrovalvola che non chiude",
+          "descrizione": "Valvola che non interviene al comando o non tiene a valvola chiusa."
+        },
+        {
+          "nome": "Riarmo manomesso o escluso",
+          "descrizione": "Elettrovalvola bloccata aperta o bypassata."
+        },
+        {
+          "nome": "Rivelatore di gas scaduto o guasto",
+          "descrizione": "Rivelatore che ha superato la vita utile o in guasto, con chiusura automatica non più affidabile."
+        },
+        {
+          "nome": "Segnaletica degli organi di chiusura mancante",
+          "descrizione": "Rubinetti e valvole non riconoscibili in caso di emergenza."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo dell'accessibilità e delle segnalazioni",
+          "descrizione": "Guardare che rubinetti e valvole siano raggiungibili e segnalati e che i rivelatori di gas abbiano la spia di funzionamento accesa.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Intercettazione rapida",
+            "Riconoscibilità degli organi di chiusura"
+          ],
+          "anomalie": [
+            "Segnaletica degli organi di chiusura mancante",
+            "Rivelatore di gas scaduto o guasto"
+          ]
+        },
+        {
+          "nome": "Prova di chiusura dell'elettrovalvola",
+          "descrizione": "Simulare l'allarme con il gas di prova o il pulsante di prova del rivelatore e verificare la chiusura e il riarmo manuale dell'elettrovalvola.",
+          "tipologia": "Prova",
+          "frequenza": "6 mesi",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Chiusura automatica in caso di fuga"
+          ],
+          "anomalie": [
+            "Elettrovalvola che non chiude",
+            "Riarmo manomesso o escluso",
+            "Rivelatore di gas scaduto o guasto"
+          ]
+        },
+        {
+          "nome": "Manovra dei rubinetti",
+          "descrizione": "Manovrare i rubinetti generali e di apparecchio e verificarne la tenuta in chiusura.",
+          "tipologia": "Prova",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Intercettazione rapida",
+            "Tenuta del gas"
+          ],
+          "anomalie": [
+            "Rubinetto duro o bloccato"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Sostituzione dei rubinetti difettosi",
+          "descrizione": "Sostituire i rubinetti bloccati o che non tengono e provare la tenuta.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        },
+        {
+          "nome": "Sostituzione dei rivelatori di gas",
+          "descrizione": "Sostituire i rivelatori alla fine della vita utile indicata dal costruttore.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        },
+        {
+          "nome": "Revisione dell'elettrovalvola",
+          "descrizione": "Sostituire guarnizioni o bobina o l'intera elettrovalvola secondo le istruzioni del costruttore.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; Legge 1083/1971; UNI 7129; D.M. 12/04/1996 per gli impianti termici a gas di portata termica maggiore di 35 kW; istruzioni del costruttore.",
+      "parole": "elettrovalvola gas; elettrovalvola del gas; elettrovalvola di sicurezza gas; valvola di intercettazione gas; valvola di intercettazione del gas; rubinetto gas; rubinetto del gas; rivelatore di gas; rivelatore gas; rilevatore di gas; rilevatore gas; valvola di sicurezza gas"
+    },
+    {
+      "id": "h-cottura-gas",
+      "nome": "Apparecchi di cottura a gas",
+      "unita": "gas",
+      "descrizione": "Piani di cottura, cucine, forni e apparecchi professionali alimentati a gas, con bruciatori, dispositivi di sorveglianza di fiamma, rubinetti, accensioni e collegamento alla rete con tubo rigido o flessibile. Nelle cucine professionali comprende anche la cappa con il suo collegamento all'intercettazione del gas.",
+      "uso": "Mentre si cucina il locale va aerato e la cappa accesa. Non si lascia la fiamma accesa incustodita e non si mettono stoviglie che sporgono molto dai bruciatori. Se la fiamma si spegne il gas si chiude dal dispositivo di sicurezza: si attende prima di riaccendere. A fine uso si chiude il rubinetto dell'apparecchio.",
+      "requisiti": [
+        {
+          "nome": "Sorveglianza di fiamma",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Se la fiamma si spegne, il gas a quel bruciatore deve essere chiuso.",
+          "prestazioni": "Termocoppie o dispositivi equivalenti funzionanti su ogni bruciatore.",
+          "livello_minimo": "Chiusura del gas entro il tempo indicato dal costruttore."
+        },
+        {
+          "nome": "Combustione corretta",
+          "classe_requisiti": "Di funzionamento",
+          "classe_esigenza": "Funzionalità",
+          "descrizione": "La fiamma deve essere stabile, azzurra e senza fumo.",
+          "prestazioni": "Bruciatori puliti, ugelli adatti al gas distribuito, aria sufficiente nel locale.",
+          "livello_minimo": "Fiamma stabile senza punte gialle né distacchi."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Fiamma gialla o instabile",
+          "descrizione": "Bruciatori sporchi, ugelli sbagliati o aria insufficiente."
+        },
+        {
+          "nome": "Termocoppia difettosa",
+          "descrizione": "Il bruciatore non resta acceso o il gas non si chiude allo spegnimento della fiamma."
+        },
+        {
+          "nome": "Accensione difettosa",
+          "descrizione": "Scintilla debole o assente."
+        },
+        {
+          "nome": "Collegamento al gas deteriorato",
+          "descrizione": "Tubo flessibile scaduto, piegato o vicino a superfici calde."
+        },
+        {
+          "nome": "Rubinetti duri o con perdite",
+          "descrizione": "Manopole che girano a fatica o odore di gas a bruciatori spenti."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo d'uso dei bruciatori",
+          "descrizione": "Durante l'uso guardare il colore e la stabilità della fiamma e verificare che spegnendo la fiamma il gas si chiuda.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "1 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Combustione corretta",
+            "Sorveglianza di fiamma"
+          ],
+          "anomalie": [
+            "Fiamma gialla o instabile",
+            "Termocoppia difettosa",
+            "Accensione difettosa"
+          ]
+        },
+        {
+          "nome": "Controllo del collegamento al gas",
+          "descrizione": "Controllare tubo di collegamento, data di scadenza, posizione rispetto al forno e tenuta.",
+          "tipologia": "Controllo",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Tenuta del gas"
+          ],
+          "anomalie": [
+            "Collegamento al gas deteriorato"
+          ]
+        },
+        {
+          "nome": "Verifica dell'apparecchio",
+          "descrizione": "Controllare tenuta, rubinetti, dispositivi di sorveglianza di fiamma, ugelli e, nelle cucine professionali, l'interblocco fra cappa e gas.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Sorveglianza di fiamma",
+            "Tenuta del gas"
+          ],
+          "anomalie": [
+            "Termocoppia difettosa",
+            "Rubinetti duri o con perdite",
+            "Fiamma gialla o instabile"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia dei bruciatori",
+          "descrizione": "Pulire spartifiamma e bruciatori dai residui di cottura e asciugarli prima di rimontarli.",
+          "frequenza": "1 settimane",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Sostituzione di termocoppie, rubinetti e accensioni",
+          "descrizione": "Sostituire i componenti difettosi con ricambi originali.",
+          "frequenza": "a guasto",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        },
+        {
+          "nome": "Sostituzione del tubo di collegamento",
+          "descrizione": "Sostituire il tubo flessibile alla scadenza o se danneggiato.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; Legge 1083/1971; UNI 7129; D.M. 12/04/1996 per le cucine professionali di portata termica maggiore di 35 kW; istruzioni del costruttore.",
+      "parole": "piano cottura a gas; piano di cottura a gas; cucina a gas; fornelli a gas; forno a gas; apparecchio di cottura a gas; cucina professionale a gas; fuochi a gas"
+    },
+    {
+      "id": "h-aerazione-gas",
+      "nome": "Aperture di ventilazione e aerazione dei locali con apparecchi a gas",
+      "unita": "gas",
+      "descrizione": "Aperture permanenti verso l'esterno che portano nel locale l'aria per la combustione degli apparecchi a gas e permettono l'uscita dei prodotti della combustione e di eventuali fughe: aperture di ventilazione in basso, aperture di aerazione in alto, condotti, griglie e cappe collegate all'esterno.",
+      "uso": "Le aperture non vanno mai chiuse, coperte o ridotte, neanche d'inverno o con mobili e tende. Gli aspiratori e i caminetti nello stesso locale possono richiamare i fumi degli apparecchi: non si aggiungono senza sentire il tecnico. Le griglie esterne si tengono libere da foglie, nidi e neve.",
+      "requisiti": [
+        {
+          "nome": "Sezione libera delle aperture",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le aperture devono mantenere la sezione libera necessaria agli apparecchi installati.",
+          "prestazioni": "Griglie pulite e non ostruite, sezione utile verificata quando cambiano gli apparecchi.",
+          "livello_minimo": "Sezioni e posizioni secondo il progetto e le norme tecniche applicabili, come la UNI 7129."
+        },
+        {
+          "nome": "Posizione corretta delle aperture",
+          "classe_requisiti": "Sicurezza d'uso",
+          "classe_esigenza": "Sicurezza",
+          "descrizione": "Le aperture devono stare dove servono: in basso per l'aria comburente e i gas più pesanti dell'aria, in alto per i gas più leggeri.",
+          "prestazioni": "Aperture verso l'esterno, non verso locali chiusi o rimesse, a quote coerenti con il gas distribuito.",
+          "livello_minimo": "Posizioni secondo il progetto e le norme tecniche applicabili."
+        }
+      ],
+      "anomalie": [
+        {
+          "nome": "Aperture ostruite o chiuse",
+          "descrizione": "Griglie tappate, coperte da mobili o chiuse per evitare correnti d'aria."
+        },
+        {
+          "nome": "Griglie sporche o danneggiate",
+          "descrizione": "Polvere, nidi o rotture che riducono la sezione."
+        },
+        {
+          "nome": "Apparecchi aggiunti senza verifica",
+          "descrizione": "Nuovi apparecchi a gas o aspiratori che rendono insufficienti le aperture."
+        },
+        {
+          "nome": "Condensa e cattivi odori",
+          "descrizione": "Segni di aria insufficiente o di prodotti della combustione nel locale."
+        }
+      ],
+      "controlli": [
+        {
+          "nome": "Controllo delle aperture",
+          "descrizione": "Guardare che le aperture di ventilazione e aerazione siano libere, pulite e non coperte da mobili o tende.",
+          "tipologia": "Controllo a vista",
+          "frequenza": "3 mesi",
+          "esecutore": "utente",
+          "ditte": "",
+          "requisiti": [
+            "Sezione libera delle aperture",
+            "Ventilazione dei locali con apparecchi a gas"
+          ],
+          "anomalie": [
+            "Aperture ostruite o chiuse",
+            "Griglie sporche o danneggiate",
+            "Condensa e cattivi odori"
+          ]
+        },
+        {
+          "nome": "Verifica dell'adeguatezza delle aperture",
+          "descrizione": "Misurare la sezione libera e confrontarla con la portata termica degli apparecchi presenti e con gli aspiratori installati nel locale.",
+          "tipologia": "Verifica",
+          "frequenza": "ogni anno",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Sezione libera delle aperture",
+            "Ventilazione dei locali con apparecchi a gas",
+            "Posizione corretta delle aperture"
+          ],
+          "anomalie": [
+            "Apparecchi aggiunti senza verifica",
+            "Aperture ostruite o chiuse"
+          ]
+        },
+        {
+          "nome": "Prova di depressione del locale",
+          "descrizione": "Con apparecchi a gas, cappa e aspiratori accesi insieme, verificare che i prodotti della combustione non tornino nel locale e che l'aria entri dalle aperture.",
+          "tipologia": "Prova strumentale",
+          "frequenza": "2 anni",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas",
+          "requisiti": [
+            "Ventilazione dei locali con apparecchi a gas"
+          ],
+          "anomalie": [
+            "Apparecchi aggiunti senza verifica",
+            "Condensa e cattivi odori"
+          ]
+        }
+      ],
+      "interventi": [
+        {
+          "nome": "Pulizia delle griglie",
+          "descrizione": "Pulire le griglie interne ed esterne e togliere nidi e ostruzioni.",
+          "frequenza": "6 mesi",
+          "esecutore": "utente",
+          "ditte": ""
+        },
+        {
+          "nome": "Adeguamento delle aperture",
+          "descrizione": "Allargare o aggiungere aperture quando cambiano gli apparecchi, con le opere murarie necessarie.",
+          "frequenza": "quando occorre",
+          "esecutore": "impresa abilitata",
+          "ditte": "Installatore gas"
+        }
+      ],
+      "riferimenti": "D.M. 37/2008; Legge 1083/1971; UNI 7129 per gli impianti domestici e similari; D.M. 12/04/1996 per gli impianti di portata termica maggiore di 35 kW; progetto.",
+      "parole": "apertura di ventilazione; aperture di ventilazione; apertura di aerazione; aperture di aerazione; presa d'aria comburente; presa d'aria per apparecchi a gas; griglia di aerazione gas; foro di aerazione"
+    }
+  ]
+}

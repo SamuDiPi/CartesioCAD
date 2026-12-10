@@ -17,11 +17,17 @@ PERMISSION = ("Permesso aggiuntivo (sezione 7 della GNU GPL v3): i testi di ques
               "fogli di calcolo, anche se quei documenti non sono distribuiti con la GPL. Il permesso non riguarda "
               "la libreria in sé: distribuita come libreria, anche modificata, resta sotto la GPL-3.0-or-later.")
 
-# Ordine delle unità tecnologiche nel piano: dalla consegna dell'energia agli impianti speciali.
+# Ordine delle unità tecnologiche nel piano: strutture, chiusure e finiture dell'edificio, impianti meccanici, impianti
+# elettrici (dalla consegna dell'energia agli impianti speciali), antincendio ed elevatori.
 ORDER = [
+    "strutture-fondazione", "strutture-elevazione", "solai-scale", "chiusure-verticali", "infissi-esterni", "coperture",
+    "partizioni-interne", "pavimenti-rivestimenti", "finiture-protezioni", "sistemazioni-esterne",
+    "idrico-sanitario", "scarico", "gas", "generazione-calore", "distribuzione-terminali", "climatizzazione-ventilazione",
+    "solare-termico",
     "cabina-mt", "quadri-bt", "condutture", "utilizzatori", "illuminazione", "illuminazione-sicurezza", "sorgenti",
     "fotovoltaico", "ricarica-veicoli", "terra", "lps", "automazione", "rivelazione-incendi", "diffusione-sonora",
     "antintrusione", "controllo-accessi", "videosorveglianza", "fonia-dati", "citofonia", "tv-sat",
+    "antincendio", "elevatori",
 ]
 
 
@@ -48,12 +54,12 @@ def main():
     library = {
         "formato": "cartesiocad-manutenzione",
         "versione": 2,
-        "nome": "Impianti elettrici e speciali",
+        "nome": "Edifici e impianti",
         "fonte": "CartesioCAD",
         "autore": "CartesioCAD",
         "licenza": "GPL-3.0-or-later",
         "note": "Schede scritte per CartesioCAD come punto di partenza: le frequenze sono proposte da confermare con "
-                "le istruzioni dei costruttori degli apparecchi installati e con le regole applicabili all'opera. "
+                "le istruzioni dei costruttori dei materiali e degli apparecchi installati e con le regole applicabili all'opera. "
                 + PERMISSION,
         "unita": units,
         "schede": cards,
