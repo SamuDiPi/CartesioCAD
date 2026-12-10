@@ -65,6 +65,8 @@ void registerModifyCommands(CommandManager& manager);
 
 // Comandi di annotazione (TEXT, MTEXT, quote, HATCH) e dei blocchi (BLOCK, INSERT, EXPLODE).
 void registerAnnotateCommands(CommandManager& manager);
+// SPAZIAQUOTE, INTERROMPIQUOTE, QUOTAARCO, ZIGZAGQUOTA. Chiamata da registerAnnotateCommands.
+void registerQuoteCommands(CommandManager& manager);
 void registerBlockCommands(CommandManager& manager);
 void registerLayoutCommands(CommandManager& manager);
 // Variabili di sistema (SETVAR, CLAYER, OSMODE...), -LAYER e COLOR: usati soprattutto dagli script.

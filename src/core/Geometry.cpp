@@ -624,6 +624,10 @@ std::unique_ptr<Entity> gripEdit(const Entity& e, std::size_t index, Vec2 to)
             d.dimLine = c - u * r;
         } else if (d.kind == DimensionEntity::Ordinate) {
             (index == 0 ? d.p1 : d.p2) = to;
+        } else if (d.kind == DimensionEntity::ArcLength) {
+            if (index != 2)   // gli estremi stanno sull'arco quotato: si sposta solo l'arco di quota
+                return nullptr;
+            d.dimLine = to;
         }
         d.block.reset();   // la geometria si ricalcola
         d.blockName.clear();

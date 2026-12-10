@@ -39,6 +39,30 @@ Partono dall'ultima quota lineare (o da una scelta con `Seleziona`): *Continua* 
 
 Si selezionano gli oggetti, poi la posizione della linea di quota: quota tutti gli estremi in una volta. `[Continua/Linea di base]`; orizzontale o verticale secondo dove si mette la linea.
 
+## Quota della lunghezza d'arco (`QUOTAARCO`, `QARCO`)
+
+**Dove:** Testi e quote > Quote > Quota (nel menu: Lunghezza d'arco).
+
+Si sceglie un arco o un tratto curvo di una polilinea, poi la posizione dell'arco di quota: arco concentrico, linee di estensione radiali, testo con il simbolo ⌒ davanti alla misura. Nel DXF gli altri programmi la vedono come quota allineata con il suo disegno e il testo già scritto; CartesioCAD la riapre come lunghezza d'arco.
+
+## Distanziare le quote (`SPAZIAQUOTE`, `SPAZIAQ`)
+
+**Dove:** Testi e quote > Quote > Distanzia quote.
+
+Si sceglie la quota di base (lineare o allineata), poi le quote parallele da distanziare, Invio, e la distanza fra le linee di quota (`Auto`, o Invio: due volte l'altezza del testo; 0 le allinea tutte alla base). Le quote non parallele restano come sono.
+
+## Interrompere le quote sugli incroci (`INTERROMPIQUOTE`, `INTERQ`)
+
+**Dove:** Testi e quote > Quote > Interrompi quote.
+
+Si selezionano le quote, poi l'ampiezza del vuoto (Invio: una volta e mezza l'altezza del testo dello stile) oppure `Rimuovi`. Linee di estensione e di quota restano interrotte dove altri oggetti le attraversano anche quando si sposta la quota o l'oggetto che la incrocia; le altre quote, i testi e i tratteggi non le interrompono. L'impostazione resta nel file DXF.
+
+## Linea di quota spezzata (`ZIGZAGQUOTA`, `ZIGQ`)
+
+**Dove:** Testi e quote > Quote > Quota spezzata.
+
+Su una quota lineare o allineata, il simbolo a zig-zag nel punto indicato della linea di quota dice che la distanza è disegnata accorciata; `Rimuovi` lo toglie. Il testo sostitutivo di una quota si scrive con `DIMEDIT` > `Nuovo` (Invio a vuoto torna alla misura).
+
 ## Spostare il testo di una quota (`DIMTEDIT`, `DIMTED`, `MODTESTOQUOTA`)
 
 **Dove:** Testi e quote > Quote > Sposta testo di quota. Anche trascinando la maniglia del testo.

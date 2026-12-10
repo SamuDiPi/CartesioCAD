@@ -24,6 +24,7 @@ add_library(cartesio_core STATIC
     src/core/Prim.cpp
     src/core/Document.cpp
     src/core/Annotation.cpp
+    src/core/DimensionTools.cpp
     src/core/Compare.cpp
     src/core/Canalo.cpp
     src/core/Plant.cpp
@@ -69,6 +70,7 @@ add_library(cartesio_core STATIC
     src/core/commands/BuiltinCommands.cpp
     src/core/commands/ModifyCommands.cpp
     src/core/commands/AnnotateCommands.cpp
+    src/core/commands/QuoteCommands.cpp
     src/core/commands/BlockCommands.cpp
     src/core/commands/LayoutCommands.cpp
     src/core/commands/SystemCommands.cpp
@@ -471,6 +473,9 @@ if(CARTESIO_BUILD_TESTS)
     add_executable(cartesio_blocchi_tests tests/blocchi_tests.cpp)
     target_link_libraries(cartesio_blocchi_tests PRIVATE cartesio_core)
     add_test(NAME blocchi_tests COMMAND cartesio_blocchi_tests)
+    add_executable(cartesio_quote_tests tests/quote_tests.cpp)
+    target_link_libraries(cartesio_quote_tests PRIVATE cartesio_core)
+    add_test(NAME quote_tests COMMAND cartesio_quote_tests)
 
     # Motore di CanaloCAD: tavola DXF identica a quella della pagina (tests/canalo_dxf).
     if(TARGET cartesio_canalo_engine)

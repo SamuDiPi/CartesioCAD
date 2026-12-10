@@ -2173,6 +2173,7 @@ private:
 
 void registerAnnotateCommands(CommandManager& manager)
 {
+    registerQuoteCommands(manager);   // spaziatura, interruzioni, lunghezza d'arco, linea spezzata
     manager.add("CENTERMARK", {"CM", "SEGNOCENTRO"}, [] { return std::make_unique<CenterMarkCommand>(); });
     manager.add("MLEADERADD", {"AGGIUNGIDIRETTRICE"}, [] { return std::make_unique<LeaderAddCommand>(); });
     manager.add("MLEADERREMOVE", {"RIMUOVIDIRETTRICE"}, [] { return std::make_unique<LeaderRemoveCommand>(); });

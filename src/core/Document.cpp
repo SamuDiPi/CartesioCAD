@@ -1,6 +1,7 @@
 #include "core/Document.h"
 #include "core/QuickSelect.h"
 
+#include "core/DimensionTools.h"
 #include "core/Geometry.h"
 
 #include <algorithm>
@@ -644,8 +645,100 @@ void Document::prepareNew(Entity& e)
         e.setSpace(activeSpace_);
 }
 
-void Document::commit(std::vector<std::unique_ptr<Entity>> added, const std::vector<EntityId>& removed)
+namespace {
+
+bool boxesOverlap(const BBox& a, const BBox& b)
 {
+    return a.isValid() && b.isValid() && a.min.x <= b.max.x && b.min.x <= a.max.x && a.min.y <= b.max.y
+           && b.min.y <= a.max.y;
+}
+
+bool breaksActive(const Entity& e)
+{
+    return e.type() == EntityType::Dimension && static_cast<const DimensionEntity&>(e).breakSize > 0.0;
+}
+
+} // namespace
+
+// Le quote con le interruzioni le tengono aggiornate: quelle cambiate nel passo si ricalcolano sugli oggetti come
+// saranno dopo il passo, e quelle già nel disegno vicine a un oggetto aggiunto, tolto o modificato entrano nel passo
+// con i punti nuovi (così Annulla le riporta com'erano). Le quote non interrompono le altre quote: nessun effetto a
+// catena.
+void Document::refreshDimensionBreaks(std::vector<std::unique_ptr<Entity>>& added, std::vector<EntityId>& removed) const
+{
+    const bool inStep = std::any_of(added.begin(), added.end(), [](const auto& e) { return e && breaksActive(*e); });
+    const bool inDrawing = std::any_of(entities_.begin(), entities_.end(), [](const auto& e) { return breaksActive(*e); });
+    if (!inStep && !inDrawing)
+        return;
+    const std::unordered_set<EntityId> gone(removed.begin(), removed.end());
+    std::unordered_set<EntityId> changed;
+    std::vector<BBox> touched;   // dove gli oggetti (non quote) cambiano
+    for (const auto& e : added)
+        if (e) {
+            changed.insert(e->id());
+            if (e->type() != EntityType::Dimension)
+                touched.push_back(e->bounds());
+        }
+    for (const auto& e : entities_)
+        if (gone.count(e->id()) && e->type() != EntityType::Dimension)
+            touched.push_back(e->bounds());
+
+    // Oggetti come saranno dopo il passo, vicini alla quota e nello stesso spazio.
+    const auto othersNear = [&](const DimensionEntity& d) {
+        const BBox box = d.bounds();
+        std::vector<const Entity*> near;
+        const auto consider = [&](const Entity& e) {
+            if (e.space() == d.space() && isLayerVisible(e.layer()) && boxesOverlap(box, e.bounds()))
+                near.push_back(&e);
+        };
+        for (const auto& e : entities_)
+            if (!gone.count(e->id()) && !changed.count(e->id()))
+                consider(*e);
+        for (const auto& e : added)
+            if (e)
+                consider(*e);
+        return near;
+    };
+    const auto update = [&](DimensionEntity& d) {
+        auto points = quote::crossingPoints(d, othersNear(d));
+        if (points == d.breakPoints)
+            return false;
+        d.breakPoints = std::move(points);
+        d.block.reset();   // la grafica si ricalcola con i tagli nuovi
+        d.blockName.clear();
+        return true;
+    };
+
+    for (auto& e : added)
+        if (e && breaksActive(*e))
+            update(static_cast<DimensionEntity&>(*e));
+    if (touched.empty())
+        return;
+    std::vector<std::unique_ptr<Entity>> refreshed;
+    for (const auto& e : entities_) {
+        if (!breaksActive(*e) || gone.count(e->id()) || changed.count(e->id()))
+            continue;
+        const BBox box = e->bounds();
+        if (std::none_of(touched.begin(), touched.end(), [&](const BBox& t) { return boxesOverlap(box, t); }))
+            continue;
+        auto copy = e->clone();
+        if (update(static_cast<DimensionEntity&>(*copy))) {
+            removed.push_back(copy->id());
+            refreshed.push_back(std::move(copy));
+        }
+    }
+    for (auto& r : refreshed)
+        added.push_back(std::move(r));
+}
+
+void Document::commit(std::vector<std::unique_ptr<Entity>> added, const std::vector<EntityId>& removedIds)
+{
+    for (auto& e : added)
+        if (e)
+            prepareNew(*e);
+    std::vector<EntityId> removed = removedIds;
+    refreshDimensionBreaks(added, removed);
+
     Step step;
     if (!removed.empty()) {
         std::unordered_map<EntityId, std::size_t> at;

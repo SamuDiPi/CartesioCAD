@@ -739,7 +739,9 @@ public:
 // Quota (lineare, allineata, radiale, diametrale).
 class DimensionEntity final : public EntityBase<DimensionEntity, EntityType::Dimension> {
 public:
-    enum Kind { Linear = 0, Aligned = 1, Angular = 2, Diameter = 3, Radius = 4, Angular3 = 5, Ordinate = 6 };
+    // ArcLength (lunghezza di un arco) non ha un numero DXF nel formato scritto: nel file è una quota allineata
+    // con il suo blocco e i dati di CartesioCAD.
+    enum Kind { Linear = 0, Aligned = 1, Angular = 2, Diameter = 3, Radius = 4, Angular3 = 5, Ordinate = 6, ArcLength = 7 };
 
     DimensionEntity() = default;
     void decompose(std::vector<Prim>& out) const override;
@@ -764,7 +766,18 @@ public:
     double rotation = 0.0;          // quote lineari: direzione della misura
     // Angolare (Angular3, DXF tipo 5): p1 e p2 sui due lati, curvePoint il vertice, dimLine sull'arco di quota.
     // Coordinata (Ordinate, tipo 6): p1 il punto quotato, p2 la fine della direttrice, dimLine l'origine.
+    // Lunghezza d'arco (ArcLength): curvePoint il centro, p1 e p2 gli estremi dell'arco in senso antiorario,
+    // dimLine un punto sull'arco di quota (ne dà il raggio).
     bool ordinateX = false;         // coordinata X (altrimenti Y)
+    // Interruzioni: dove altri oggetti attraversano le linee della quota, un vuoto largo breakSize (misura dello
+    // stile, moltiplicata per DIMSCALE come le frecce); 0 = nessuna. I punti si ricalcolano dal disegno quando la
+    // quota o gli oggetti che la toccano cambiano (Document::commit).
+    double breakSize = 0.0;
+    std::vector<Vec2> breakPoints;
+    // Linea di quota spezzata (zig-zag) alla frazione indicata della linea, solo lineari e allineate.
+    std::optional<double> jogAt;
+    // Ampiezza dell'arco quotato (ArcLength), in senso antiorario da p1 a p2.
+    double arcSweep() const;
     // Angolare: l'angolo misurato e l'arco (da `startAngle` in senso antiorario).
     double angularSweep(double* startAngle = nullptr) const;
     std::string textOverride;       // "" = misura; "<>" nel testo = misura
@@ -782,6 +795,9 @@ public:
     // Stile di quota: nome e valori (copiati dallo stile del disegno quando la quota viene creata
     // o quando lo stile cambia).
     DimStyle style;
+
+private:
+    void applyBreaks(std::vector<std::unique_ptr<Entity>>& parts) const;
 };
 
 } // namespace cartesio

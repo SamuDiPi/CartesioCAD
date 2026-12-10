@@ -144,6 +144,7 @@ private:
     void spaceContent(int space, unsigned owner, bool paper, LayoutOut* layout);
     void viewport(const ViewportEntity* vp, const Layout& layout, unsigned owner, int id, LayoutOut* out);
     void leaderArrow(double size);
+    void dimensionXdata(const DimensionEntity& d);
     void objects();
     void layoutObject(const LayoutOut& l);
     void plotSettings(const PlotSettings& s, Vec2 imageOrigin);
@@ -832,8 +833,14 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
         pair(2, it->second);
         point(10, d.dimLine);
         point(11, d.textPos);
-        pair(70, d.kind | 32 | (d.kind == DimensionEntity::Ordinate && d.ordinateX ? 64 : 0) | (d.textMoved ? 128 : 0));
-        if (!d.textOverride.empty())
+        // La lunghezza d'arco non ha un tipo nel formato 2000: per gli altri programmi è una quota allineata che
+        // mostra il suo blocco, con il testo già scritto (se la ricalcolano, almeno il numero resta giusto).
+        const bool arcLength = d.kind == DimensionEntity::ArcLength;
+        const int dxfKind = arcLength ? static_cast<int>(DimensionEntity::Aligned) : d.kind;
+        pair(70, dxfKind | 32 | (d.kind == DimensionEntity::Ordinate && d.ordinateX ? 64 : 0) | (d.textMoved ? 128 : 0));
+        if (arcLength)
+            text(1, d.displayText());
+        else if (!d.textOverride.empty())
             text(1, d.textOverride);
         if (d.textRotation)
             pair(53, radToDeg(*d.textRotation));
@@ -883,6 +890,7 @@ unsigned Writer2000::entity(const Entity& e, unsigned owner, bool paper)
             point(14, d.p2);
             break;
         }
+        dimensionXdata(d);
         break;
     }
     case EntityType::Image: {
@@ -1201,6 +1209,39 @@ void Writer2000::fieldData(const Entity& e)
     if (e.id() != 0 && fieldTargets_.count(e.id())) {
         pair(1001, "CARTESIOCAD_RIF");
         pair(1000, std::to_string(e.id()));
+    }
+}
+
+// Dati di CartesioCAD sulla quota (gli altri programmi li ignorano e mostrano il blocco): lunghezza d'arco con il
+// centro e il testo vero, interruzioni con l'ampiezza e i punti, linea di quota spezzata.
+void Writer2000::dimensionXdata(const DimensionEntity& d)
+{
+    const bool arcLength = d.kind == DimensionEntity::ArcLength;
+    const bool breaks = d.breakSize > 0.0;
+    if (!arcLength && !breaks && !d.jogAt)
+        return;
+    pair(1001, "CARTESIOCAD");
+    pair(1000, "QUOTA");
+    if (arcLength) {
+        pair(1000, "ARCO");
+        point(1010, d.curvePoint);
+        if (!d.textOverride.empty()) {   // il codice 1 contiene il testo calcolato: quello scelto sta qui
+            pair(1000, "TESTO");
+            text(1000, d.textOverride);
+        }
+    }
+    if (breaks) {
+        // Al massimo 200 punti: i dati estesi di un oggetto hanno un limite di dimensione.
+        const std::size_t n = std::min<std::size_t>(d.breakPoints.size(), 200);
+        pair(1000, "INTERRUZIONI");
+        pair(1040, d.breakSize);
+        pair(1070, static_cast<int>(n));
+        for (std::size_t i = 0; i < n; ++i)
+            point(1010, d.breakPoints[i]);
+    }
+    if (d.jogAt) {
+        pair(1000, "ZIGZAG");
+        pair(1040, *d.jogAt);
     }
 }
 

@@ -2395,6 +2395,7 @@ private:
             case DimensionEntity::Diameter: return {"DIMDIAMETER"};
             case DimensionEntity::Radius: return {"DIMRADIUS"};
             case DimensionEntity::Ordinate: return {"DIMORDINATE"};
+            case DimensionEntity::ArcLength: return {"QUOTAARCO"};
             default: return {};
             }
         default: return {};

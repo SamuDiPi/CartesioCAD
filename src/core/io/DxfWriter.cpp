@@ -308,8 +308,12 @@ void Writer::entity(const Entity& e, int parentLayer)
         dxf_.pair(2, it->second);
         dxf_.point(10, d.dimLine);
         dxf_.point(11, d.textPos);
-        dxf_.pair(70, d.kind);
-        if (!d.textOverride.empty())
+        // Lunghezza d'arco: in R12 non esiste, resta una quota allineata con il suo blocco e il testo calcolato.
+        const bool arcLength = d.kind == DimensionEntity::ArcLength;
+        dxf_.pair(70, arcLength ? static_cast<int>(DimensionEntity::Aligned) : d.kind);
+        if (arcLength)
+            dxf_.pair(1, d.displayText());
+        else if (!d.textOverride.empty())
             dxf_.pair(1, d.textOverride);
         dxf_.point(13, d.p1);
         dxf_.point(14, d.p2);

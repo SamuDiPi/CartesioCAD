@@ -100,8 +100,9 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
 
     RibbonPanel* dimPanel = ribbon->addPanel(tr("Testi e quote"), tr("Quote"));
     QAction* dimAct = cmd(tr("Quota"), icon(Icon::DimLinear), "DIMLINEAR");
+    QAction* arcLengthAct = cmd(tr("Lunghezza d'arco"), icon(Icon::DimAligned), "QUOTAARCO");
     dimPanel->addLargeButton(withMenu(dimAct, {dimLinearAct_, dimAlignedAct_, dimAngularAct_, dimRadiusAct_, dimDiameterAct_,
-                                               dimOrdinateAct_}));
+                                               dimOrdinateAct_, arcLengthAct}));
     annoDimStyleCombo_ = new ComboModel(170, this);
     annoDimStyleCombo_->setToolTip(tr("Stile di quota corrente"));
     dimPanel->addComboColumn({annoDimStyleCombo_}, {{cmd(tr("Modifica quote"), icon(Icon::DimAligned), "DIMEDIT"),
@@ -120,6 +121,10 @@ void MainWindow::setupRibbonTabs(Ribbon* ribbon)
     dimPanel->addSmallColumn({withMenu(linear, {dimLinearAct_, dimAlignedAct_, dimAngularAct_, dimRadiusAct_, dimDiameterAct_,
                                                 dimOrdinateAct_}),
                               qdimAct_, withMenu(cont, {dimContinueAct_, dimBaselineAct_})});
+    // Ritocchi delle quote già fatte: distanza uniforme, interruzioni sugli incroci, linea di quota spezzata.
+    dimPanel->addSmallColumn({cmd(tr("Distanzia quote"), icon(Icon::DimLinear), "SPAZIAQUOTE"),
+                              cmd(tr("Interrompi quote"), icon(Icon::DimLinear), "INTERROMPIQUOTE"),
+                              cmd(tr("Quota spezzata"), icon(Icon::DimLinear), "ZIGZAGQUOTA")});
 
     RibbonPanel* centers = ribbon->addPanel(tr("Testi e quote"), tr("Assi"));
     centers->addLargeButton(cmd(tr("Centro"), icon(Icon::CenterMark), "CENTERMARK"));

@@ -240,6 +240,7 @@ private:
     std::unique_ptr<Entity> readHatch(const Record& r);
     std::unique_ptr<Entity> readInsert(const Record& r);
     std::unique_ptr<Entity> readDimension(const Record& r);
+    void readDimensionXdata(const Record& r, DimensionEntity& dim);
     std::unique_ptr<Entity> readAttDef(const Record& r);
     std::unique_ptr<Entity> readViewport(const Record& r);
     std::unique_ptr<Entity> readLeader(const Record& r);
@@ -1554,7 +1555,65 @@ std::unique_ptr<Entity> Reader::readDimension(const Record& r)
     dim->textOverride = r.text(1).value_or("");
     if (const DimStyle* s = doc_.findDimStyle(r.text(3).value_or("Standard")))
         dim->style = *s;
+    if (dim->kind == DimensionEntity::ArcLength)   // tipo 7 non esiste nel formato: solo dai nostri dati
+        dim->kind = DimensionEntity::Aligned;
+    readDimensionXdata(r, *dim);
     return dim;
+}
+
+// Dati di CartesioCAD sulla quota (vedi Writer2000::dimensionXdata). Valori fuori misura o mancanti: si ignorano.
+void Reader::readDimensionXdata(const Record& r, DimensionEntity& dim)
+{
+    std::vector<std::pair<int, std::string>> xdata;
+    bool ours = false;
+    for (const auto& [code, value] : r.values) {
+        if (code == 1001)
+            ours = value == "CARTESIOCAD";
+        else if (ours && code >= 1000)
+            xdata.emplace_back(code, value);
+    }
+    if (xdata.empty() || xdata.front().second != "QUOTA")
+        return;
+    std::size_t i = 1;
+    const auto number = [&](int code) -> std::optional<double> {
+        if (i >= xdata.size() || xdata[i].first != code)
+            return std::nullopt;
+        const auto v = toNumber(xdata[i++].second);
+        return v && std::isfinite(*v) ? v : std::nullopt;
+    };
+    const auto point = [&]() -> std::optional<Vec2> {
+        const auto x = number(1010);
+        const auto y = number(1020);
+        number(1030);
+        if (!x || !y)
+            return std::nullopt;
+        return Vec2{*x, *y};
+    };
+    while (i < xdata.size()) {
+        const auto [code, key] = xdata[i++];
+        if (code != 1000)
+            continue;
+        if (key == "ARCO") {
+            if (const auto c = point()) {
+                dim.kind = DimensionEntity::ArcLength;
+                dim.curvePoint = *c;
+                dim.textOverride.clear();   // il codice 1 è il testo calcolato per gli altri programmi
+            }
+        } else if (key == "TESTO" && i < xdata.size()) {
+            dim.textOverride = xdata[i++].second;
+        } else if (key == "INTERRUZIONI") {
+            const double size = number(1040).value_or(0.0);
+            const int n = std::clamp(static_cast<int>(number(1070).value_or(0.0)), 0, 1000);
+            dim.breakSize = size > 0.0 && size < 1e9 ? size : 0.0;
+            dim.breakPoints.clear();
+            for (int k = 0; k < n; ++k)
+                if (const auto p = point())
+                    dim.breakPoints.push_back(*p);
+        } else if (key == "ZIGZAG") {
+            if (const auto t = number(1040); t && *t >= 0.0 && *t <= 1.0)
+                dim.jogAt = *t;
+        }
+    }
 }
 
 std::unique_ptr<Entity> Reader::readAttDef(const Record& r)

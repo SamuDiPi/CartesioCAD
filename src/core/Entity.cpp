@@ -1,5 +1,7 @@
 #include "core/Entity.h"
 
+#include "core/DimensionTools.h"
+
 #include <atomic>
 
 #include <algorithm>
@@ -1329,9 +1331,19 @@ double DimensionEntity::measurement() const
         return angularSweep() * 180.0 / kPi;   // gradi
     case Ordinate:
         return std::abs(ordinateX ? p1.x - dimLine.x : p1.y - dimLine.y);
+    case ArcLength:
+        return distance(curvePoint, p1) * arcSweep();
     default:
         return 0.0;
     }
+}
+
+double DimensionEntity::arcSweep() const
+{
+    if (distance(curvePoint, p1) <= 0.0 || distance(curvePoint, p2) <= 0.0)
+        return 0.0;
+    const double sweep = normalizeAngle(angleOf(p2 - curvePoint) - angleOf(p1 - curvePoint));
+    return sweep > 0.0 ? sweep : 2.0 * kPi;
 }
 
 double DimensionEntity::angularSweep(double* startAngle) const
@@ -1372,6 +1384,8 @@ std::string DimensionEntity::displayText() const
         value = "Ø" + value;
     else if (angular)
         value += "°";
+    else if (kind == ArcLength)
+        value = "⌒" + value;   // simbolo dell'arco davanti alla misura
     // Prefisso e suffisso dello stile (DIMPOST).
     if (!style.post.empty()) {
         std::string post = style.post;
@@ -1457,10 +1471,42 @@ std::vector<std::unique_ptr<Entity>> DimensionEntity::geometry() const
             const Vec2 u = (to - from) / len;
             out.push_back(std::make_unique<LineEntity>(from + u * (style.extOffset * s), to + u * (style.extExtension * s)));
         }
-        out.push_back(std::make_unique<LineEntity>(q1, q2));
+        // Linea di quota, con il simbolo a zig-zag se la distanza è disegnata accorciata.
+        std::vector<Vec2> line = jogAt ? quote::jogPolyline(q1, q2, *jogAt, 1.5 * textHeight) : std::vector<Vec2>{};
+        if (line.empty())
+            line = {q1, q2};
+        for (std::size_t i = 1; i < line.size(); ++i)
+            out.push_back(std::make_unique<LineEntity>(line[i - 1], line[i]));
         arrow(q1, q2);
         arrow(q2, q1);
         label(q1, q2);
+        break;
+    }
+    case ArcLength: {
+        // Arco di quota concentrico, linee di estensione radiali, frecce tangenti, testo a metà arco.
+        const Vec2 c = curvePoint;
+        const double R = distance(c, p1);
+        const double r = distance(c, dimLine);
+        const double sweep = arcSweep();
+        if (R <= 0.0 || r <= 0.0 || sweep <= 0.0)
+            break;
+        const double start = angleOf(p1 - c), end = start + sweep;
+        out.push_back(std::make_unique<ArcEntity>(c, r, start, end));
+        const double away = r >= R ? 1.0 : -1.0;   // l'arco di quota fuori o dentro quello quotato
+        for (double angle : {start, end}) {
+            const Vec2 u = Vec2::polar(1.0, angle);
+            const Vec2 from = c + u * (R + away * style.extOffset * s);
+            const Vec2 to = c + u * (r + away * style.extExtension * s);
+            if ((to - from).dot(u) * away > 0.0)
+                out.push_back(std::make_unique<LineEntity>(from, to));
+        }
+        const Vec2 q1 = c + Vec2::polar(r, start), q2 = c + Vec2::polar(r, end);
+        arrow(q1, q1 + Vec2::polar(a, start + kPi / 2.0));
+        arrow(q2, q2 + Vec2::polar(a, end - kPi / 2.0));
+        const double mid = start + sweep / 2.0;
+        const Vec2 m = c + Vec2::polar(r, mid);
+        const Vec2 t = Vec2::polar(textHeight, mid + kPi / 2.0);
+        label(m - t, m + t);
         break;
     }
     case Radius:
@@ -1523,7 +1569,35 @@ std::vector<std::unique_ptr<Entity>> DimensionEntity::geometry() const
     default:
         break;
     }
+    applyBreaks(out);
     return out;
+}
+
+// Interruzioni: le linee e gli archi della quota (non il testo né le frecce piene) si tagliano nei punti dove
+// altri oggetti li attraversano.
+void DimensionEntity::applyBreaks(std::vector<std::unique_ptr<Entity>>& parts) const
+{
+    if (breakPoints.empty() || !(breakSize > 0.0))
+        return;
+    const double gap = breakSize * (style.scale > 0.0 ? style.scale : 1.0);
+    const double tolerance = 1e-6 * (1.0 + std::max(std::abs(dimLine.x), std::abs(dimLine.y)));
+    std::vector<std::unique_ptr<Entity>> result;
+    result.reserve(parts.size());
+    for (auto& part : parts) {
+        if (part->type() == EntityType::Line) {
+            const auto& l = static_cast<const LineEntity&>(*part);
+            for (const auto& [from, to] : quote::cutSegment(l.start, l.end, breakPoints, gap, tolerance))
+                result.push_back(std::make_unique<LineEntity>(from, to));
+        } else if (part->type() == EntityType::Arc) {
+            const auto& arc = static_cast<const ArcEntity&>(*part);
+            for (const auto& [from, sweep] :
+                 quote::cutArc(arc.center, arc.radius, arc.startAngle, arc.sweep(), breakPoints, gap, tolerance))
+                result.push_back(std::make_unique<ArcEntity>(arc.center, arc.radius, from, from + sweep));
+        } else {
+            result.push_back(std::move(part));
+        }
+    }
+    parts = std::move(result);
 }
 
 void DimensionEntity::decompose(std::vector<Prim>& out) const
@@ -1552,6 +1626,11 @@ std::vector<SnapPoint> DimensionEntity::snapPoints() const
         return {{p1, SnapKind::Node}, {p2, SnapKind::Node}, {curvePoint, SnapKind::Node}, {dimLine, SnapKind::Node}, text};
     if (kind == Ordinate)
         return {{p1, SnapKind::Node}, {p2, SnapKind::Node}};
+    if (kind == ArcLength) {   // estremi dell'arco quotato, punto a metà dell'arco di quota, testo
+        const double r = distance(curvePoint, dimLine);
+        const Vec2 mid = curvePoint + Vec2::polar(r, angleOf(p1 - curvePoint) + arcSweep() / 2.0);
+        return {{p1, SnapKind::Node}, {p2, SnapKind::Node}, {mid, SnapKind::Node}, text};
+    }
     if (kind == Radius || kind == Diameter)
         return {{curvePoint, SnapKind::Node}, text};
     return {};
@@ -1625,6 +1704,11 @@ void DimensionEntity::transform(const Affine& t)
     curvePoint = t.apply(curvePoint);
     rotation += rotationOf(t);
     blockTransform = t * blockTransform;
+    for (Vec2& b : breakPoints)   // poi Document::commit li ricalcola dagli oggetti del disegno
+        b = t.apply(b);
+    // Specchiata, la lunghezza d'arco va da p1 a p2 in senso orario: si scambiano per restare antioraria.
+    if (kind == ArcLength && t.determinant() < 0.0)
+        std::swap(p1, p2);
 }
 
 } // namespace cartesio

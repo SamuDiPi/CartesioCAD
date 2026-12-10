@@ -576,6 +576,8 @@ private:
     void linkEntity(Entity& e);
     void removeById(EntityId id);
     void prepareNew(Entity& e);
+    // Interruzioni delle quote ricalcolate per il passo che sta per essere fatto (vedi commit).
+    void refreshDimensionBreaks(std::vector<std::unique_ptr<Entity>>& added, std::vector<EntityId>& removed) const;
 
     std::vector<std::unique_ptr<Entity>> entities_;
     std::vector<Layer> layers_;
