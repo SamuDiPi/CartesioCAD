@@ -124,7 +124,7 @@ void MainWindow::saveAllDrawings()
         else
             print(tr("SALVATUTTO: %1 non salvato.").arg(d->displayName()));
     }
-    print(tr("SALVATUTTO: %1 disegni salvati, %2 senza modifiche.").arg(saved).arg(unchanged));
+    print((saved == 1 ? tr("SALVATUTTO: 1 disegno salvato, %2 senza modifiche.") : tr("SALVATUTTO: %1 disegni salvati, %2 senza modifiche.").arg(saved)).arg(unchanged));
 }
 
 bool MainWindow::closeAllDrawings()
@@ -138,12 +138,12 @@ bool MainWindow::closeAllDrawings()
         if (!d)
             continue;
         if (!closeDrawingAt(stack_->indexOf(d))) {   // Annulla alla domanda di salvataggio: ci si ferma
-            print(tr("CHIUDITUTTO interrotto: %1 disegni chiusi.").arg(closed));
+            print((closed == 1 ? tr("CHIUDITUTTO interrotto: 1 disegno chiuso.") : tr("CHIUDITUTTO interrotto: %1 disegni chiusi.").arg(closed)));
             return false;
         }
         ++closed;
     }
-    print(tr("CHIUDITUTTO: %1 disegni chiusi.").arg(closed));
+    print((closed == 1 ? tr("CHIUDITUTTO: 1 disegno chiuso.") : tr("CHIUDITUTTO: %1 disegni chiusi.").arg(closed)));
     return true;
 }
 
@@ -166,7 +166,7 @@ void MainWindow::saveAllInScript()
         else
             print(tr("SALVATUTTO: %1 non salvato: %2").arg(d->displayName(), error));
     }
-    print(tr("SALVATUTTO: %1 disegni salvati.").arg(saved));
+    print((saved == 1 ? tr("SALVATUTTO: 1 disegno salvato.") : tr("SALVATUTTO: %1 disegni salvati.").arg(saved)));
 }
 
 void MainWindow::closeAllInScript(bool saveModified)
@@ -187,7 +187,7 @@ void MainWindow::closeAllInScript(bool saveModified)
         ++closed;
     }
     onTabChanged(fileTabs_->currentIndex());
-    print(tr("CHIUDITUTTO: %1 disegni chiusi.").arg(closed));
+    print((closed == 1 ? tr("CHIUDITUTTO: 1 disegno chiuso.") : tr("CHIUDITUTTO: %1 disegni chiusi.").arg(closed)));
 }
 
 } // namespace cartesio
