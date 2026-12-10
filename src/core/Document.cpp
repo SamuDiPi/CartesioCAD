@@ -771,7 +771,7 @@ Document::TableState Document::currentTables() const
 {
     return {layers_,         currentLayer_,       blocks_,      textStyles_,     currentTextStyle_, dimStyles_,
             currentDimStyle_, mleaderStyles_, currentMLeaderStyle_, annoScales_, annotationScale_, annoAllVisible_,
-            canaloTrays_, schedule_, maintenance_};
+            canaloTrays_, schedule_, maintenance_, groups_};
 }
 
 void Document::restoreTables(const TableState& state)
@@ -794,6 +794,7 @@ void Document::restoreTables(const TableState& state)
     canaloTrays_ = state.canaloTrays;
     schedule_ = state.schedule;
     maintenance_ = state.maintenance;
+    groups_ = state.groups;
     ++revision_;
 }
 
@@ -1773,7 +1774,7 @@ std::string Document::addGroup(std::vector<EntityId> ids, std::string name, std:
             ++n;
         name = "*A" + std::to_string(n);
     }
-    groups_.push_back({name, std::move(description), std::move(ids), true});
+    groups_.push_back({name, std::move(description), std::move(ids), true, {}});
     ++revision_;
     return name;
 }

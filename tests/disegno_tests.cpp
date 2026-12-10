@@ -1,5 +1,6 @@
 // Prove dei comandi di disegno e di modifica (core/DrawTools e i comandi che lo usano): cerchi e archi con le
-// opzioni, taglio dei tratteggi, ritaglio di tutto il disegno con un contorno.
+// opzioni, taglio dei tratteggi, ritaglio con un contorno, serie lungo un percorso e serie modificabili (anche dopo
+// il salvataggio in DXF).
 #include "core/Document.h"
 #include "core/DrawTools.h"
 #include "core/Geometry.h"
@@ -232,6 +233,73 @@ void testSplitAndBoundary()
     CHECK(middle);
 }
 
+void testPathsAndSpecs()
+{
+    const LineEntity line({0, 0}, {10, 0});
+    ArraySpec spec;
+    spec.kind = ArraySpec::Kind::Path;
+    spec.path = pathOf(line);
+    spec.count = 3;
+    spec.base = {0, 0};
+    auto places = arrayPlacements(spec);
+    CHECK(places.size() == 3 && near(places[1].apply({0, 0}), {5, 0}) && near(places[2].apply({0, 0}), {10, 0}));
+    spec.bySpacing = true;
+    spec.spacing = 4.0;
+    CHECK(arrayPlacements(spec).size() == 3);   // 0, 4, 8
+
+    // Polilinea a L con allineamento: dopo lo spigolo gli elementi girano di 90°.
+    PolylineEntity l({{{0, 0}, 0.0}, {{10, 0}, 0.0}, {{10, 10}, 0.0}});
+    spec = ArraySpec{};
+    spec.kind = ArraySpec::Kind::Path;
+    spec.path = pathOf(l);
+    spec.count = 3;
+    spec.align = true;
+    places = arrayPlacements(spec);
+    CHECK(places.size() == 3 && near(places[2].apply({0, 0}), {10, 10}) && near(places[2].apply({1, 0}), {10, 11}));
+    // Cerchio (chiuso): 4 elementi su tutto il giro, l'ultimo non sopra il primo.
+    const CircleEntity c({0, 0}, 5);
+    spec.path = pathOf(c);
+    spec.pathClosed = pathIsClosed(c);
+    spec.count = 4;
+    spec.align = false;
+    places = arrayPlacements(spec);
+    CHECK(places.size() == 4 && near(places[0].apply({0, 0}), {5, 0}) && near(places[1].apply({0, 0}), {0, 5}));
+    // Polilinea con un arco orario: il percorso lo segue nel suo verso.
+    PolylineEntity bend({{{0, 0}, -1.0}, {{10, 0}, 0.0}});
+    const auto path = pathOf(bend);
+    CHECK(path.size() == 1 && path[0].arc && path[0].sweep < 0 && near(path[0].a, {0, 0}) && near(path[0].b, {10, 0}));
+    CHECK(near(pathPointAt(path, pathLength(path) / 2).first, {5, 5}));
+
+    // Testo dei parametri: andata e ritorno per i tre tipi; dati rovinati = nulla.
+    ArraySpec r;
+    r.rows = 3;
+    r.columns = 4;
+    r.rowGap = 12.5;
+    r.columnGap = -7;
+    r.sources = 2;
+    r.anchor = {1.25, -3};
+    auto back = parseArraySpec(arraySpecText(r));
+    CHECK(back && back->kind == ArraySpec::Kind::Rectangular && back->rows == 3 && back->columns == 4
+          && back->rowGap == 12.5 && back->columnGap == -7 && back->sources == 2 && near(back->anchor, {1.25, -3}));
+    ArraySpec p;
+    p.kind = ArraySpec::Kind::Polar;
+    p.count = 6;
+    p.fillAngle = -180;
+    p.center = {3, 4};
+    p.sources = 1;
+    back = parseArraySpec(arraySpecText(p));
+    CHECK(back && back->kind == ArraySpec::Kind::Polar && back->count == 6 && back->fillAngle == -180 && near(back->center, {3, 4}));
+    ArraySpec t = spec;
+    t.path = pathOf(bend);
+    t.sources = 1;
+    back = parseArraySpec(arraySpecText(t));
+    CHECK(back && back->kind == ArraySpec::Kind::Path && back->path.size() == 1 && back->path[0].arc
+          && near(back->path[0].sweep, t.path[0].sweep) && back->count == 4);
+    CHECK(!parseArraySpec("") && !parseArraySpec("tipo=R;righe=x;sorgenti=1;ancora=0,0"));
+    CHECK(!parseArraySpec("tipo=R;righe=3;colonne=99999999;dr=1;dc=1;sorgenti=1;ancora=0,0"));
+    CHECK(!parseArraySpec("tipo=T;n=3;passo=1;base=0,0;percorso=Q,1,2;sorgenti=1;ancora=0,0"));
+}
+
 // -------------------------------------------------------------------- comandi
 
 void testCircleCommand()
@@ -387,6 +455,142 @@ void testBoundaryTrimCommand()
     CHECK(f.count(EntityType::Line) == 2 && f.count(EntityType::Circle) == 1 && f.count(EntityType::Arc) == 4);
 }
 
+void testArrays()
+{
+    Fixture f;
+    const EntityId src = f.doc.add(std::make_unique<CircleEntity>(Vec2{0, 0}, 1));
+    f.step();
+    f.selection = {src};
+    f.commands.execute("AR", f.ctx);
+    f.commands.keyword(f.ctx, "R");
+    f.commands.value(f.ctx, 2);
+    f.commands.value(f.ctx, 3);
+    f.commands.value(f.ctx, 10);
+    f.commands.value(f.ctx, 5);
+    f.step();
+    CHECK(f.doc.entities().size() == 6 && f.doc.groups().size() == 1);
+    CHECK(!f.doc.groups().empty() && !f.doc.groups()[0].array.empty() && f.doc.groups()[0].ids.size() == 6);
+
+    // Modifica: 3 righe e 4 colonne, distanze tenute con Invio.
+    f.commands.execute("MODIFICASERIE", f.ctx);
+    f.commands.point(f.ctx, {5, 1});   // una copia
+    f.commands.value(f.ctx, 3);
+    f.commands.value(f.ctx, 4);
+    f.commands.enter(f.ctx);
+    f.commands.enter(f.ctx);
+    f.step();
+    CHECK(f.doc.entities().size() == 12 && f.doc.groups()[0].ids.size() == 12 && f.doc.groups()[0].ids[0] == src);
+    bool far = false;
+    for (const auto& e : f.doc.entities())
+        if (const auto* c = dynamic_cast<const CircleEntity*>(e.get()))
+            far = far || near(c->center, {15, 20});
+    CHECK(far);
+    // Annulla: di nuovo 2 x 3, e il gruppo torna com'era.
+    f.commands.execute("U", f.ctx);
+    CHECK(f.doc.entities().size() == 6 && f.doc.groups().size() == 1 && f.doc.groups()[0].ids.size() == 6);
+    CHECK(f.doc.groups()[0].description == "Serie rettangolare 2 x 3");
+    f.commands.execute("U", f.ctx);
+    CHECK(f.doc.entities().size() == 1 && f.doc.groups().empty());
+
+    // Polare spostata e poi modificata: il centro segue la serie.
+    Fixture p;
+    const EntityId pole = p.doc.add(std::make_unique<CircleEntity>(Vec2{10, 0}, 1));
+    p.step();
+    p.selection = {pole};
+    p.commands.execute("AR", p.ctx);
+    p.commands.keyword(p.ctx, "P");
+    p.commands.point(p.ctx, {0, 0});
+    p.commands.value(p.ctx, 4);
+    p.commands.enter(p.ctx);
+    p.step();
+    CHECK(p.doc.entities().size() == 4);
+    p.commands.execute("M", p.ctx);
+    p.commands.keyword(p.ctx, "T");
+    p.commands.enter(p.ctx);
+    p.commands.point(p.ctx, {0, 0});
+    p.commands.point(p.ctx, {100, 0});
+    p.step();
+    p.commands.execute("MSERIE", p.ctx);
+    p.commands.point(p.ctx, {110, 1});
+    p.commands.value(p.ctx, 8);
+    p.commands.enter(p.ctx);
+    p.step();
+    CHECK(p.doc.entities().size() == 8);
+    bool onCircle = true;
+    for (const auto& e : p.doc.entities())
+        if (const auto* c = dynamic_cast<const CircleEntity*>(e.get()))
+            onCircle = onCircle && near(distance(c->center, {100, 0}), 10.0);
+    CHECK(onCircle);
+
+    // Lungo un percorso, poi modificata a distanza fissa.
+    Fixture t;
+    t.doc.add(std::make_unique<LineEntity>(Vec2{0, 0}, Vec2{20, 0}));
+    const EntityId item = t.doc.add(std::make_unique<CircleEntity>(Vec2{0, 10}, 1));
+    t.step();
+    t.selection = {item};
+    t.commands.execute("SERIEPERCORSO", t.ctx);
+    t.commands.point(t.ctx, {10, 0});   // il percorso
+    t.commands.point(t.ctx, {0, 10});   // punto base: il centro del cerchio
+    t.commands.enter(t.ctx);            // Numero
+    t.commands.value(t.ctx, 5);
+    t.commands.keyword(t.ctx, "S");
+    t.step();
+    CHECK(t.count(EntityType::Circle) == 5);
+    const auto* moved = dynamic_cast<const CircleEntity*>(t.doc.find(item));
+    CHECK(moved && near(moved->center, {0, 0}));   // l'originale va all'inizio del percorso
+    t.commands.execute("MODSERIE", t.ctx);
+    t.commands.point(t.ctx, {5, 1});
+    t.commands.keyword(t.ctx, "D");
+    t.commands.value(t.ctx, 2);
+    t.commands.enter(t.ctx);
+    t.step();
+    CHECK(t.count(EntityType::Circle) == 11);
+}
+
+void testArrayDxfRoundTrip()
+{
+    Fixture f;
+    const EntityId src = f.doc.add(std::make_unique<CircleEntity>(Vec2{0, 0}, 1));
+    f.doc.add(std::make_unique<LineEntity>(Vec2{100, 0}, Vec2{120, 0}));   // non fa parte della serie
+    f.step();
+    f.selection = {src};
+    f.commands.execute("AR", f.ctx);
+    f.commands.keyword(f.ctx, "R");
+    f.commands.value(f.ctx, 1);
+    f.commands.value(f.ctx, 3);
+    f.commands.value(f.ctx, 10);
+    f.step();
+    CHECK(f.doc.entities().size() == 4);
+
+    const auto path = std::filesystem::temp_directory_path() / "cartesio_disegno_serie.dxf";
+    std::string error;
+    CHECK(writeDxf(f.doc, path, &error, nullptr, DxfVersion::R2000));
+    Fixture g;
+    const DxfReadResult read = readDxf(path, g.doc);
+    std::filesystem::remove(path);
+    if (!read.ok || g.doc.groups().size() != 1)
+        std::printf("lettura: ok=%d errore=%s oggetti=%zu gruppi=%zu\n", read.ok ? 1 : 0, read.error.c_str(),
+                    g.doc.entities().size(), g.doc.groups().size());
+    CHECK(read.ok && g.doc.entities().size() == 4 && g.doc.groups().size() == 1);
+    if (g.doc.groups().size() != 1)
+        return;
+    CHECK(g.doc.groups()[0].array == f.doc.groups()[0].array && g.doc.groups()[0].ids.size() == 3);
+    g.doc.resetCheckpoint();
+    g.commands.execute("MODIFICASERIE", g.ctx);
+    g.commands.point(g.ctx, {20, 1});
+    g.commands.enter(g.ctx);
+    g.commands.value(g.ctx, 5);
+    g.commands.value(g.ctx, 0);
+    g.commands.value(g.ctx, 7);
+    g.step();
+    CHECK(g.doc.entities().size() == 6 && g.doc.groups()[0].ids.size() == 5);
+    bool last = false;
+    for (const auto& e : g.doc.entities())
+        if (const auto* c = dynamic_cast<const CircleEntity*>(e.get()))
+            last = last || near(c->center, {28, 0});
+    CHECK(last);
+}
+
 } // namespace
 
 int main()
@@ -395,10 +599,13 @@ int main()
     testArcs();
     testClipRegion();
     testSplitAndBoundary();
+    testPathsAndSpecs();
     testCircleCommand();
     testArcCommand();
     testTrimHatch();
     testBoundaryTrimCommand();
+    testArrays();
+    testArrayDxfRoundTrip();
     if (failures == 0)
         std::printf("Prove di disegno: tutto bene.\n");
     return failures == 0 ? 0 : 1;

@@ -586,8 +586,11 @@ QWidget* MainWindow::buildTopArea()
     modify->addSmallColumn({withMenu(rotateAct_, {rotateAct_, alignAct}), mirrorAct_, scaleAct_});
     QAction* breakAtPointAct = makeCommand(tr("Spezza in un punto"), icon(Icon::Break), QStringLiteral("BREAKATPOINT"));
     QAction* boundaryTrimAct = makeCommand(tr("Ritaglia con contorno"), icon(Icon::Trim), QStringLiteral("RITAGLIACONTORNO"));
+    QAction* pathArrayAct = makeCommand(tr("Serie lungo un percorso"), icon(Icon::ArrayIcon), QStringLiteral("SERIEPERCORSO"));
+    QAction* editArrayAct = makeCommand(tr("Modifica serie"), icon(Icon::ArrayIcon), QStringLiteral("MODIFICASERIE"));
     modify->addSmallColumn({withMenu(trimAct_, {trimAct_, extendAct_, lengthenAct, boundaryTrimAct}),
-                            withMenu(filletAct_, {filletAct_, chamferAct_, joinAct_}), arrayAct_});
+                            withMenu(filletAct_, {filletAct_, chamferAct_, joinAct_}),
+                            withMenu(arrayAct_, {arrayAct_, pathArrayAct, editArrayAct})});
     modify->addSmallColumn({eraseAct_, explodeAct_, offsetAct_}, false);
     modify->addSmallColumn({withMenu(breakAct_, {breakAct_, breakAtPointAct}), withMenu(joinAct_, {joinAct_, peditAct_}), chamferAct_}, false);
 

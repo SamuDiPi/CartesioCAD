@@ -5,7 +5,10 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <locale>
+#include <map>
 #include <set>
+#include <sstream>
 #include <unordered_map>
 
 namespace cartesio {
@@ -262,6 +265,59 @@ std::optional<std::pair<Vec2, Vec2>> endpoints(const Entity& e)
     default:
         return std::nullopt;
     }
+}
+
+std::string number(double v)
+{
+    std::ostringstream out;
+    out.imbue(std::locale::classic());
+    out.precision(17);
+    out << v;
+    return out.str();
+}
+
+std::optional<double> parseNumber(const std::string& s)
+{
+    std::istringstream in(s);
+    in.imbue(std::locale::classic());
+    double v = 0.0;
+    in >> v;
+    if (in.fail() || !std::isfinite(v))
+        return std::nullopt;
+    in >> std::ws;
+    if (!in.eof())
+        return std::nullopt;
+    return v;
+}
+
+std::vector<std::string> splitText(const std::string& s, char sep)
+{
+    std::vector<std::string> out;
+    std::string cur;
+    for (char c : s) {
+        if (c == sep) {
+            out.push_back(cur);
+            cur.clear();
+        } else {
+            cur += c;
+        }
+    }
+    out.push_back(cur);
+    return out;
+}
+
+std::optional<std::vector<double>> parseNumbers(const std::string& s, std::size_t expected)
+{
+    std::vector<double> out;
+    for (const std::string& part : splitText(s, ',')) {
+        const auto v = parseNumber(part);
+        if (!v)
+            return std::nullopt;
+        out.push_back(*v);
+    }
+    if (out.size() != expected)
+        return std::nullopt;
+    return out;
 }
 
 } // namespace
@@ -818,6 +874,368 @@ BoundaryCut cutWithBoundary(const std::vector<const Entity*>& entities, const En
         }
     }
     return out;
+}
+
+// ------------------------------------------------------- percorsi e serie
+
+double PathPiece::length() const
+{
+    return arc ? radius * std::abs(sweep) : distance(a, b);
+}
+
+Vec2 PathPiece::pointAt(double s) const
+{
+    const double len = length();
+    const double f = len > 0.0 ? std::clamp(s / len, 0.0, 1.0) : 0.0;
+    if (!arc)
+        return a + (b - a) * f;
+    return center + Vec2::polar(radius, start + sweep * f);
+}
+
+Vec2 PathPiece::tangentAt(double s) const
+{
+    if (!arc) {
+        const Vec2 d = b - a;
+        const double len = d.length();
+        return len > 0.0 ? d / len : Vec2{1.0, 0.0};
+    }
+    const double len = length();
+    const double f = len > 0.0 ? std::clamp(s / len, 0.0, 1.0) : 0.0;
+    const double angle = start + sweep * f;
+    const Vec2 t{-std::sin(angle), std::cos(angle)};
+    return sweep >= 0.0 ? t : t * -1.0;
+}
+
+std::vector<PathPiece> pathOf(const Entity& e)
+{
+    switch (e.type()) {
+    case EntityType::Line:
+    case EntityType::Arc:
+    case EntityType::Circle:
+    case EntityType::Polyline:
+    case EntityType::Spline:
+    case EntityType::Ellipse:
+        break;
+    default:
+        return {};
+    }
+    std::vector<PathPiece> out;
+    for (const Prim& p : e.prims()) {
+        PathPiece piece;
+        if (p.kind == Prim::Kind::Segment) {
+            if (distance(p.a, p.b) <= 0.0)
+                continue;
+            piece.a = p.a;
+            piece.b = p.b;
+        } else {
+            piece.arc = true;
+            piece.center = p.center;
+            piece.radius = p.radius;
+            if (primGoesCcw(p)) {
+                piece.start = p.start;
+                piece.sweep = p.sweep;
+            } else {
+                piece.start = p.start + p.sweep;
+                piece.sweep = -p.sweep;
+            }
+            piece.a = piece.pointAt(0.0);
+            piece.b = piece.pointAt(piece.length());
+        }
+        out.push_back(piece);
+    }
+    return out;
+}
+
+bool pathIsClosed(const Entity& e)
+{
+    switch (e.type()) {
+    case EntityType::Circle:
+        return true;
+    case EntityType::Polyline:
+        return static_cast<const PolylineEntity&>(e).closed;
+    case EntityType::Spline:
+        return static_cast<const SplineEntity&>(e).closed;
+    case EntityType::Ellipse:
+        return static_cast<const EllipseEntity&>(e).isFull();
+    default:
+        return false;
+    }
+}
+
+double pathLength(const std::vector<PathPiece>& path)
+{
+    double total = 0.0;
+    for (const PathPiece& p : path)
+        total += p.length();
+    return total;
+}
+
+std::pair<Vec2, Vec2> pathPointAt(const std::vector<PathPiece>& path, double s)
+{
+    if (path.empty())
+        return {{}, {1.0, 0.0}};
+    double left = std::max(0.0, s);
+    for (const PathPiece& p : path) {
+        const double len = p.length();
+        if (left <= len)
+            return {p.pointAt(left), p.tangentAt(left)};
+        left -= len;
+    }
+    const PathPiece& last = path.back();
+    return {last.pointAt(last.length()), last.tangentAt(last.length())};
+}
+
+std::vector<Affine> arrayPlacements(const ArraySpec& spec)
+{
+    std::vector<Affine> out;
+    switch (spec.kind) {
+    case ArraySpec::Kind::Rectangular: {
+        if (spec.rows < 1 || spec.columns < 1 || static_cast<long long>(spec.rows) * spec.columns > kMaxArrayItems)
+            return {};
+        for (int r = 0; r < spec.rows; ++r)
+            for (int c = 0; c < spec.columns; ++c)
+                out.push_back(Affine::translation({c * spec.columnGap, r * spec.rowGap}));
+        return out;
+    }
+    case ArraySpec::Kind::Polar: {
+        if (spec.count < 2 || spec.count > kMaxArrayItems || std::abs(spec.fillAngle) < 1e-9
+            || std::abs(spec.fillAngle) > 360.0 + 1e-9)
+            return {};
+        // Con 360° gli elementi si distribuiscono su tutto il giro (l'ultimo non coincide col primo).
+        const bool full = std::abs(std::abs(spec.fillAngle) - 360.0) < 1e-9;
+        const double step = degToRad(spec.fillAngle) / (full ? spec.count : spec.count - 1);
+        for (int i = 0; i < spec.count; ++i)
+            out.push_back(Affine::rotation(spec.center, step * i));
+        return out;
+    }
+    case ArraySpec::Kind::Path: {
+        const double total = pathLength(spec.path);
+        if (spec.path.empty() || total <= 0.0)
+            return {};
+        std::vector<double> stations;
+        if (spec.bySpacing) {
+            if (!(spec.spacing > 0.0) || total / spec.spacing > kMaxArrayItems)
+                return {};
+            for (int i = 0; i * spec.spacing <= total * (1.0 + 1e-12); ++i) {
+                // Percorso chiuso: l'ultimo elemento non va sopra il primo.
+                if (spec.pathClosed && i > 0 && std::abs(i * spec.spacing - total) < 1e-9 * total)
+                    break;
+                stations.push_back(i * spec.spacing);
+            }
+        } else {
+            if (spec.count < 1 || spec.count > kMaxArrayItems)
+                return {};
+            const int gaps = spec.pathClosed ? spec.count : std::max(1, spec.count - 1);
+            for (int i = 0; i < spec.count; ++i)
+                stations.push_back(spec.count == 1 ? 0.0 : total * i / gaps);
+        }
+        const double startAngle = angleOf(pathPointAt(spec.path, 0.0).second);
+        for (double s : stations) {
+            const auto [p, t] = pathPointAt(spec.path, s);
+            Affine place = Affine::translation(p - spec.base);
+            if (spec.align)
+                place = Affine::rotation(p, angleOf(t) - startAngle) * place;
+            out.push_back(place);
+        }
+        return out;
+    }
+    }
+    return out;
+}
+
+Affine inverseOf(const Affine& t)
+{
+    const double det = t.determinant();
+    if (std::abs(det) < 1e-300)
+        return {};
+    Affine r;
+    // Matrice [m11 m21; m12 m22] (colonne = immagini degli assi).
+    r.m11 = t.m22 / det;
+    r.m21 = -t.m21 / det;
+    r.m12 = -t.m12 / det;
+    r.m22 = t.m11 / det;
+    r.dx = -(r.m11 * t.dx + r.m21 * t.dy);
+    r.dy = -(r.m12 * t.dx + r.m22 * t.dy);
+    return r;
+}
+
+std::vector<Affine> arrayCopyTransforms(const ArraySpec& spec)
+{
+    const auto places = arrayPlacements(spec);
+    std::vector<Affine> out;
+    if (places.empty())
+        return out;
+    const Affine back = inverseOf(places.front());
+    for (std::size_t i = 1; i < places.size(); ++i)
+        out.push_back(places[i] * back);
+    return out;
+}
+
+void moveArraySpec(ArraySpec& spec, Vec2 delta)
+{
+    spec.anchor = spec.anchor + delta;
+    spec.center = spec.center + delta;
+    spec.base = spec.base + delta;
+    for (PathPiece& p : spec.path) {
+        p.a = p.a + delta;
+        p.b = p.b + delta;
+        p.center = p.center + delta;
+    }
+}
+
+std::string arraySpecText(const ArraySpec& s)
+{
+    std::string out = "versione=1";
+    const auto put = [&out](const std::string& key, const std::string& value) { out += ";" + key + "=" + value; };
+    const auto point = [](Vec2 p) { return number(p.x) + "," + number(p.y); };
+    switch (s.kind) {
+    case ArraySpec::Kind::Rectangular:
+        put("tipo", "R");
+        put("righe", std::to_string(s.rows));
+        put("colonne", std::to_string(s.columns));
+        put("dr", number(s.rowGap));
+        put("dc", number(s.columnGap));
+        break;
+    case ArraySpec::Kind::Polar:
+        put("tipo", "P");
+        put("n", std::to_string(s.count));
+        put("angolo", number(s.fillAngle));
+        put("centro", point(s.center));
+        break;
+    case ArraySpec::Kind::Path: {
+        put("tipo", "T");
+        put("n", std::to_string(s.count));
+        put("passo", number(s.spacing));
+        put("modo", s.bySpacing ? "D" : "N");
+        put("allinea", s.align ? "1" : "0");
+        put("chiuso", s.pathClosed ? "1" : "0");
+        put("base", point(s.base));
+        std::string path;
+        for (const PathPiece& p : s.path) {
+            if (!path.empty())
+                path += "|";
+            if (p.arc)
+                path += "A," + point(p.center) + "," + number(p.radius) + "," + number(p.start) + "," + number(p.sweep);
+            else
+                path += "S," + point(p.a) + "," + point(p.b);
+        }
+        put("percorso", path);
+        break;
+    }
+    }
+    put("sorgenti", std::to_string(s.sources));
+    put("ancora", point(s.anchor));
+    return out;
+}
+
+std::optional<ArraySpec> parseArraySpec(const std::string& text)
+{
+    if (text.size() > 4'000'000)
+        return std::nullopt;
+    std::map<std::string, std::string> values;
+    for (const std::string& part : splitText(text, ';')) {
+        const auto eq = part.find('=');
+        if (eq != std::string::npos)
+            values[part.substr(0, eq)] = part.substr(eq + 1);
+    }
+    const auto integer = [&values](const std::string& key, int lo, int hi) -> std::optional<int> {
+        const auto v = parseNumber(values[key]);
+        if (!v || *v < lo || *v > hi || std::floor(*v) != *v)
+            return std::nullopt;
+        return static_cast<int>(*v);
+    };
+    const auto point = [&values](const std::string& key) -> std::optional<Vec2> {
+        const auto v = parseNumbers(values[key], 2);
+        if (!v)
+            return std::nullopt;
+        return Vec2{(*v)[0], (*v)[1]};
+    };
+    ArraySpec s;
+    const auto sources = integer("sorgenti", 1, 1'000'000);
+    const auto anchor = point("ancora");
+    if (!sources || !anchor)
+        return std::nullopt;
+    s.sources = *sources;
+    s.anchor = *anchor;
+    const std::string kind = values["tipo"];
+    if (kind == "R") {
+        const auto rows = integer("righe", 1, kMaxArrayItems), cols = integer("colonne", 1, kMaxArrayItems);
+        const auto dr = parseNumber(values["dr"]), dc = parseNumber(values["dc"]);
+        if (!rows || !cols || !dr || !dc)
+            return std::nullopt;
+        s.kind = ArraySpec::Kind::Rectangular;
+        s.rows = *rows;
+        s.columns = *cols;
+        s.rowGap = *dr;
+        s.columnGap = *dc;
+    } else if (kind == "P") {
+        const auto n = integer("n", 2, kMaxArrayItems);
+        const auto angle = parseNumber(values["angolo"]);
+        const auto center = point("centro");
+        if (!n || !angle || !center)
+            return std::nullopt;
+        s.kind = ArraySpec::Kind::Polar;
+        s.count = *n;
+        s.fillAngle = *angle;
+        s.center = *center;
+    } else if (kind == "T") {
+        const auto n = integer("n", 1, kMaxArrayItems);
+        const auto spacing = parseNumber(values["passo"]);
+        const auto base = point("base");
+        if (!n || !spacing || !base)
+            return std::nullopt;
+        s.kind = ArraySpec::Kind::Path;
+        s.count = *n;
+        s.spacing = *spacing;
+        s.bySpacing = values["modo"] == "D";
+        s.align = values["allinea"] != "0";
+        s.pathClosed = values["chiuso"] == "1";
+        s.base = *base;
+        for (const std::string& piece : splitText(values["percorso"], '|')) {
+            if (piece.size() < 2)
+                return std::nullopt;
+            PathPiece p;
+            if (piece.rfind("S,", 0) == 0) {
+                const auto v = parseNumbers(piece.substr(2), 4);
+                if (!v)
+                    return std::nullopt;
+                p.a = {(*v)[0], (*v)[1]};
+                p.b = {(*v)[2], (*v)[3]};
+            } else if (piece.rfind("A,", 0) == 0) {
+                const auto v = parseNumbers(piece.substr(2), 5);
+                if (!v || (*v)[2] <= 0.0 || std::abs((*v)[4]) > 2.0 * kPi + 1e-9)
+                    return std::nullopt;
+                p.arc = true;
+                p.center = {(*v)[0], (*v)[1]};
+                p.radius = (*v)[2];
+                p.start = (*v)[3];
+                p.sweep = (*v)[4];
+                p.a = p.pointAt(0.0);
+                p.b = p.pointAt(p.length());
+            } else {
+                return std::nullopt;
+            }
+            s.path.push_back(p);
+        }
+        if (s.path.empty())
+            return std::nullopt;
+    } else {
+        return std::nullopt;
+    }
+    return s;
+}
+
+std::string arrayDescription(const ArraySpec& s)
+{
+    switch (s.kind) {
+    case ArraySpec::Kind::Rectangular:
+        return "Serie rettangolare " + std::to_string(s.rows) + " x " + std::to_string(s.columns);
+    case ArraySpec::Kind::Polar:
+        return "Serie polare di " + std::to_string(s.count) + " elementi";
+    case ArraySpec::Kind::Path:
+        return "Serie lungo un percorso";
+    }
+    return "Serie";
 }
 
 } // namespace cartesio

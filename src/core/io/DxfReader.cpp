@@ -322,6 +322,7 @@ private:
         std::vector<std::string> members;
     };
     std::vector<GroupInfo> groups_;
+    std::map<std::string, std::string> arraySpecs_;   // serie modificabili: nome del gruppo -> parametri
     // Scale di annotazione: oggetti SCALE (handle -> scala, nell'ordine del file), proprietari dei dizionari e
     // dati di contesto degli oggetti annotativi (dizionario esteso -> AcDbContextDataManager ->
     // ACDB_ANNOTATIONSCALES -> un oggetto per scala, con la scala (340) e se è quella della geometria (290)).
@@ -737,6 +738,17 @@ void Reader::process(const Record& r, const std::string& section)
                 if (code == 1 || code == 3)   // 3: come lo riscrive LibreDWG dopo il DWG
                     json += value;
             doc_.setMaintenance(std::move(json));
+        }
+        // Serie modificabili: 2 nome del gruppo, poi i pezzi (1) dei parametri.
+        if (r.type == "XRECORD" && dictionaryNames_.count(r.text(5).value_or(""))
+            && dictionaryNames_[r.text(5).value_or("")] == "CARTESIO_SERIE") {
+            std::string name;
+            for (const auto& [code, value] : r.values) {
+                if (code == 2)
+                    name = value;
+                else if ((code == 1 || code == 3) && !name.empty() && arraySpecs_[name].size() < 4'000'000)
+                    arraySpecs_[name] += value;   // 3: come lo riscrive LibreDWG dopo il DWG
+            }
         }
         if (r.type == "XRECORD" && dictionaryNames_.count(r.text(5).value_or(""))
             && dictionaryNames_[r.text(5).value_or("")] == "CARTESIO_LAYOUTGROUPS") {
@@ -2048,6 +2060,8 @@ void Reader::finish()
         const auto name = dictionaryNames_.find(g.handle);
         doc_.addGroup(std::move(ids), name != dictionaryNames_.end() ? name->second : std::string(), g.description);
         doc_.groups().back().selectable = g.selectable;
+        if (const auto spec = arraySpecs_.find(doc_.groups().back().name); spec != arraySpecs_.end())
+            doc_.groups().back().array = spec->second;
     }
     // Blocchi con la grafica delle tabelle di CartesioCAD: le tabelle li rigenerano al salvataggio.
     for (const std::string& name : tableBlocks_)

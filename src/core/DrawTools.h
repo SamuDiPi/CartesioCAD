@@ -2,7 +2,7 @@
 
 // Costruzioni geometriche dei comandi di disegno e di modifica: cerchi e archi con le varie opzioni, ritaglio di
 // regioni (tratteggi) con una retta o un contorno chiuso, divisione degli oggetti nei punti di taglio, ritaglio di
-// tutto il disegno con un contorno. Solo calcoli: niente documento, niente Qt.
+// tutto il disegno con un contorno, percorsi e serie modificabili. Solo calcoli: niente documento, niente Qt.
 
 #include "core/Entity.h"
 
@@ -102,5 +102,69 @@ struct BoundaryCut {
     bool approximated = false;
 };
 BoundaryCut cutWithBoundary(const std::vector<const Entity*>& entities, const Entity& boundary, bool removeInside);
+
+// ------------------------------------------------------- percorsi e serie
+
+// Tratto di un percorso con il suo verso: segmento da a a b, oppure arco (sweep con segno: > 0 antiorario).
+struct PathPiece {
+    bool arc = false;
+    Vec2 a;
+    Vec2 b;
+    Vec2 center;
+    double radius = 0.0;
+    double start = 0.0;
+    double sweep = 0.0;
+
+    double length() const;
+    Vec2 pointAt(double s) const;     // s = distanza dall'inizio del tratto
+    Vec2 tangentAt(double s) const;   // versore nel verso del percorso
+};
+
+// Percorso lungo un oggetto: linea, arco, cerchio, polilinea, spline, ellisse. Vuoto se l'oggetto non va bene.
+std::vector<PathPiece> pathOf(const Entity& e);
+bool pathIsClosed(const Entity& e);
+double pathLength(const std::vector<PathPiece>& path);
+// Punto e direzione alla distanza s dall'inizio (limitata al percorso).
+std::pair<Vec2, Vec2> pathPointAt(const std::vector<PathPiece>& path, double s);
+
+// Serie modificabile: i parametri che bastano a rifare le copie a partire dagli oggetti originali. Si salva nel
+// gruppo della serie (Document::Group::array) come testo.
+struct ArraySpec {
+    enum class Kind { Rectangular, Polar, Path };
+    Kind kind = Kind::Rectangular;
+    int sources = 0;      // i primi `sources` oggetti del gruppo sono gli originali
+    Vec2 anchor;          // punto di riferimento degli originali (se la serie si sposta, si sposta tutto con lei)
+    // Rettangolare
+    int rows = 1;
+    int columns = 1;
+    double rowGap = 0.0;
+    double columnGap = 0.0;
+    // Polare
+    int count = 2;
+    double fillAngle = 360.0;   // gradi
+    Vec2 center;
+    // Lungo un percorso: numero di elementi o distanza fissa; gli elementi seguono la direzione se `align`.
+    std::vector<PathPiece> path;
+    bool pathClosed = false;
+    bool bySpacing = false;
+    double spacing = 0.0;
+    bool align = true;
+    Vec2 base;   // punto base degli originali com'erano prima di andare sul percorso
+};
+
+// Posizioni degli elementi: una trasformazione per elemento, la prima è quella degli originali. Vuoto se i
+// parametri non vanno bene. Al massimo `kMaxArrayItems` elementi.
+constexpr int kMaxArrayItems = 10000;
+std::vector<Affine> arrayPlacements(const ArraySpec& spec);
+// Trasformazioni da applicare agli originali (che sono al primo elemento) per ottenere le copie.
+std::vector<Affine> arrayCopyTransforms(const ArraySpec& spec);
+// La serie è stata spostata di `delta`: centro, percorso e riferimenti la seguono.
+void moveArraySpec(ArraySpec& spec, Vec2 delta);
+std::string arraySpecText(const ArraySpec& spec);
+std::optional<ArraySpec> parseArraySpec(const std::string& text);
+// Descrizione per l'elenco dei gruppi, es. "Serie rettangolare 3 x 4".
+std::string arrayDescription(const ArraySpec& spec);
+// Inversa di una trasformazione (identità se non è invertibile).
+Affine inverseOf(const Affine& t);
 
 } // namespace cartesio

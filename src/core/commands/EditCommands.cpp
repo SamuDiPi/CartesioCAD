@@ -2,6 +2,7 @@
 // MATCHPROP, DIST, AREA, ID, LIST, COPYCLIP, PASTECLIP e la modifica con le maniglie.
 #include "core/commands/CommandManager.h"
 
+#include "core/DrawTools.h"
 #include "core/Geometry.h"
 #include "core/Import.h"
 
@@ -11,6 +12,7 @@
 #include <locale>
 #include <set>
 #include <sstream>
+#include <unordered_set>
 
 namespace cartesio {
 
@@ -27,6 +29,61 @@ std::string fmt(double v, int decimals = 4)
 std::string pointText(Vec2 p)
 {
     return "X = " + fmt(p.x) + "  Y = " + fmt(p.y) + "  Z = " + fmt(0.0);
+}
+
+// ------------------------------------------------- serie modificabili (aiuti)
+
+// Aggiunge e toglie oggetti in un solo passo e restituisce gli id degli oggetti nuovi.
+std::vector<EntityId> commitCollect(Document& doc, std::vector<std::unique_ptr<Entity>> items,
+                                    const std::vector<EntityId>& removed = {})
+{
+    std::unordered_set<EntityId> before;
+    for (const auto& e : doc.entities())
+        before.insert(e->id());
+    doc.commit(std::move(items), removed);
+    std::vector<EntityId> ids;
+    for (const auto& e : doc.entities())
+        if (!before.count(e->id()))
+            ids.push_back(e->id());
+    return ids;
+}
+
+// Punto di riferimento degli originali di una serie: il primo punto di snap del primo oggetto. Se la serie viene
+// spostata, la differenza dice di quanto spostare centro e percorso.
+Vec2 arrayAnchor(const Document& doc, const std::vector<EntityId>& sources)
+{
+    for (EntityId id : sources)
+        if (const Entity* e = doc.find(id)) {
+            const auto snaps = e->snapPoints();
+            if (!snaps.empty())
+                return snaps.front().position;
+            const BBox b = e->bounds();
+            if (b.isValid())
+                return b.min;
+        }
+    return {};
+}
+
+// Gruppo della serie: prima gli originali, poi le copie, con i parametri per rifarle.
+void makeArrayGroup(Document& doc, ArraySpec spec, const std::vector<EntityId>& sources,
+                    const std::vector<EntityId>& copies)
+{
+    spec.sources = static_cast<int>(sources.size());
+    spec.anchor = arrayAnchor(doc, sources);
+    std::vector<EntityId> ids = sources;
+    ids.insert(ids.end(), copies.begin(), copies.end());
+    doc.addGroup(std::move(ids), {}, arrayDescription(spec));
+    doc.groups().back().array = arraySpecText(spec);
+}
+
+bool isYes(const std::string& w)
+{
+    return w == "S" || w == "SI" || w == "SÌ" || w == "Y" || w == "YES";
+}
+
+bool isNo(const std::string& w)
+{
+    return w == "N" || w == "NO";
 }
 
 // ------------------------------------------------- comandi con trasformazione
@@ -313,39 +370,50 @@ protected:
 private:
     enum class Stage { Type, Rows, Columns, RowGap, ColumnGap, Center, Count, Angle };
 
-    CommandStatus add(CommandContext& ctx, const std::vector<Affine>& placements)
+    // Copie e gruppo della serie (modificabile poi con MODIFICASERIE).
+    CommandStatus add(CommandContext& ctx, const ArraySpec& spec)
     {
+        ctx.selection.clear();
+        if (arrayPlacements(spec).empty()) {
+            ctx.message("Serie non valida (al massimo " + std::to_string(kMaxArrayItems) + " elementi, angolo fino a 360°).");
+            return CommandStatus::Finished;
+        }
+        const auto transforms = arrayCopyTransforms(spec);
+        if (transforms.empty()) {
+            ctx.message("Nessuna copia da creare.");
+            return CommandStatus::Finished;
+        }
         std::vector<std::unique_ptr<Entity>> copies;
-        for (const Affine& t : placements)
+        for (const Affine& t : transforms)
             for (auto& e : transformed(t)) {
                 e->setId(0);
                 copies.push_back(std::move(e));
             }
-        ctx.message(std::to_string(placements.size()) + " copie create.");
-        ctx.document.commit(std::move(copies));
-        ctx.selection.clear();
+        ctx.message(std::to_string(transforms.size()) + " copie create (serie modificabile con MODIFICASERIE).");
+        const auto added = commitCollect(ctx.document, std::move(copies));
+        makeArrayGroup(ctx.document, spec, ids_, added);
         return CommandStatus::Finished;
     }
 
     CommandStatus rectangular(CommandContext& ctx)
     {
-        std::vector<Affine> placements;
-        for (int r = 0; r < rows_; ++r)
-            for (int c = 0; c < columns_; ++c)
-                if (r != 0 || c != 0)
-                    placements.push_back(Affine::translation({c * columnGap_, r * rowGap_}));
-        return add(ctx, placements);
+        ArraySpec spec;
+        spec.kind = ArraySpec::Kind::Rectangular;
+        spec.rows = rows_;
+        spec.columns = columns_;
+        spec.rowGap = rowGap_;
+        spec.columnGap = columnGap_;
+        return add(ctx, spec);
     }
 
     CommandStatus polar(CommandContext& ctx, double fillDeg)
     {
-        std::vector<Affine> placements;
-        // Con 360° gli elementi si distribuiscono su tutto il giro (l'ultimo non coincide col primo).
-        const bool full = std::abs(std::abs(fillDeg) - 360.0) < 1e-9;
-        const double step = degToRad(fillDeg) / (full ? count_ : count_ - 1);
-        for (int i = 1; i < count_; ++i)
-            placements.push_back(Affine::rotation(center_, step * i));
-        return add(ctx, placements);
+        ArraySpec spec;
+        spec.kind = ArraySpec::Kind::Polar;
+        spec.count = count_;
+        spec.fillAngle = fillDeg;
+        spec.center = center_;
+        return add(ctx, spec);
     }
 
     Stage stage_ = Stage::Type;
@@ -355,6 +423,384 @@ private:
     double columnGap_ = 10.0;
     Vec2 center_;
     int count_ = 6;
+};
+
+// ---------------------------------------------------------- SERIEPERCORSO
+
+// Serie lungo un percorso (linea, polilinea, arco, cerchio, spline, ellisse): gli oggetti vanno all'inizio del
+// percorso e le copie si distribuiscono lungo di esso, per numero o a distanza fissa, girate secondo la direzione
+// se richiesto. Il risultato è una serie modificabile (MODIFICASERIE).
+class PathArrayCommand final : public TransformCommand {
+protected:
+    std::string actionPrompt() const override
+    {
+        switch (stage_) {
+        case Stage::Path: return "Percorso (linea, polilinea, arco, cerchio, spline o ellisse):";
+        case Stage::Base: return "Punto base degli oggetti <centro degli oggetti>:";
+        case Stage::Method: return "Elementi lungo il percorso [Numero/Distanza] <Numero>:";
+        case Stage::Count: return "Numero di elementi <" + std::to_string(count_) + ">:";
+        case Stage::Spacing: return "Distanza tra gli elementi <" + fmt(spacing_) + ">:";
+        case Stage::Align: return "Allineare gli elementi alla direzione del percorso? [Sì/No] <Sì>:";
+        }
+        return {};
+    }
+
+    CommandStatus actionPoint(CommandContext& ctx, Vec2 p) override
+    {
+        if (stage_ == Stage::Path) {
+            const Entity* e = ctx.document.pick(p, ctx.pickTolerance);
+            if (!e) {
+                ctx.message("Nessun oggetto trovato.");
+                return CommandStatus::Continue;
+            }
+            if (std::find(ids_.begin(), ids_.end(), e->id()) != ids_.end()) {
+                ctx.message("Il percorso non può essere uno degli oggetti della serie.");
+                return CommandStatus::Continue;
+            }
+            path_ = pathOf(*e);
+            if (path_.empty() || pathLength(path_) <= 0.0) {
+                ctx.message("Serve una linea, una polilinea, un arco, un cerchio, una spline o un'ellisse.");
+                return CommandStatus::Continue;
+            }
+            closed_ = pathIsClosed(*e);
+            spacing_ = pathLength(path_) / 4.0;
+            stage_ = Stage::Base;
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Base) {
+            base_ = p;
+            ctx.lastPoint = p;
+            stage_ = Stage::Method;
+            return CommandStatus::Continue;
+        }
+        return Command::onPoint(ctx, p);
+    }
+
+    CommandStatus actionEnter(CommandContext& ctx) override
+    {
+        switch (stage_) {
+        case Stage::Path:
+            return CommandStatus::Finished;
+        case Stage::Base: {
+            BBox box;
+            for (const auto& e : originals_)
+                box.expand(e->bounds());
+            base_ = box.isValid() ? box.center() : Vec2{};
+            stage_ = Stage::Method;
+            return CommandStatus::Continue;
+        }
+        case Stage::Method:
+            stage_ = Stage::Count;
+            return CommandStatus::Continue;
+        case Stage::Count:
+        case Stage::Spacing:
+            stage_ = Stage::Align;
+            return CommandStatus::Continue;
+        case Stage::Align:
+            return create(ctx, true);
+        }
+        return CommandStatus::Finished;
+    }
+
+    CommandStatus actionKeyword(CommandContext& ctx, const std::string& w) override
+    {
+        if (stage_ == Stage::Method && (w == "N" || w == "NUMERO")) {
+            stage_ = Stage::Count;
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Method && (w == "D" || w == "DISTANZA")) {
+            bySpacing_ = true;
+            stage_ = Stage::Spacing;
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Align && isYes(w))
+            return create(ctx, true);
+        if (stage_ == Stage::Align && isNo(w))
+            return create(ctx, false);
+        return Command::onKeyword(ctx, w);
+    }
+
+    CommandStatus actionValue(CommandContext& ctx, double v) override
+    {
+        if (stage_ == Stage::Count) {
+            if (v < 1.0 || v > kMaxArrayItems) {
+                ctx.message("Il numero di elementi va da 1 a " + std::to_string(kMaxArrayItems) + ".");
+                return CommandStatus::Continue;
+            }
+            count_ = static_cast<int>(v);
+            stage_ = Stage::Align;
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Spacing) {
+            if (!(v > 0.0)) {
+                ctx.message("La distanza deve essere maggiore di zero.");
+                return CommandStatus::Continue;
+            }
+            spacing_ = v;
+            stage_ = Stage::Align;
+            return CommandStatus::Continue;
+        }
+        return Command::onValue(ctx, v);
+    }
+
+private:
+    enum class Stage { Path, Base, Method, Count, Spacing, Align };
+
+    CommandStatus create(CommandContext& ctx, bool align)
+    {
+        ctx.selection.clear();
+        ArraySpec spec;
+        spec.kind = ArraySpec::Kind::Path;
+        spec.path = path_;
+        spec.pathClosed = closed_;
+        spec.bySpacing = bySpacing_;
+        spec.spacing = spacing_;
+        spec.count = count_;
+        spec.align = align;
+        spec.base = base_;
+        const auto places = arrayPlacements(spec);
+        if (places.empty()) {
+            ctx.message("Serie non valida (al massimo " + std::to_string(kMaxArrayItems) + " elementi).");
+            return CommandStatus::Finished;
+        }
+        // Gli originali vanno sul primo elemento (stessi id: si spostano), le copie sugli altri.
+        std::vector<std::unique_ptr<Entity>> items = transformed(places.front(), true);
+        for (std::size_t i = 1; i < places.size(); ++i)
+            for (auto& e : transformed(places[i], true)) {
+                e->setId(0);
+                items.push_back(std::move(e));
+            }
+        const auto added = commitCollect(ctx.document, std::move(items), ids_);
+        makeArrayGroup(ctx.document, spec, ids_, added);
+        ctx.message(std::to_string(places.size()) + " elementi lungo il percorso (serie modificabile con MODIFICASERIE).");
+        return CommandStatus::Finished;
+    }
+
+    Stage stage_ = Stage::Path;
+    std::vector<PathPiece> path_;
+    bool closed_ = false;
+    Vec2 base_;
+    bool bySpacing_ = false;
+    int count_ = 5;
+    double spacing_ = 10.0;
+};
+
+// ---------------------------------------------------------- MODIFICASERIE
+
+// Cambia una serie creata con ARRAY o SERIEPERCORSO: righe, colonne e distanze, numero di elementi e angolo,
+// numero o distanza lungo il percorso. Le copie si rifanno dagli originali (anche se nel frattempo sono stati
+// modificati o la serie è stata spostata). Invio tiene il valore proposto.
+class ArrayEditCommand final : public Command {
+public:
+    std::string prompt() const override
+    {
+        switch (stage_) {
+        case Stage::Pick: return "Serie da modificare:";
+        case Stage::Rows: return "Numero di righe <" + std::to_string(spec_.rows) + ">:";
+        case Stage::Columns: return "Numero di colonne <" + std::to_string(spec_.columns) + ">:";
+        case Stage::RowGap: return "Distanza tra le righe <" + fmt(spec_.rowGap) + ">:";
+        case Stage::ColumnGap: return "Distanza tra le colonne <" + fmt(spec_.columnGap) + ">:";
+        case Stage::Count: return "Numero di elementi <" + std::to_string(spec_.count) + ">:";
+        case Stage::Angle: return "Angolo da riempire (+ antiorario, - orario) <" + fmt(spec_.fillAngle) + ">:";
+        case Stage::Method:
+            return std::string("Elementi lungo il percorso [Numero/Distanza] <") + (spec_.bySpacing ? "Distanza" : "Numero")
+                   + ">:";
+        case Stage::Spacing: return "Distanza tra gli elementi <" + fmt(spec_.spacing) + ">:";
+        case Stage::Align:
+            return std::string("Allineare gli elementi alla direzione del percorso? [Sì/No] <") + (spec_.align ? "Sì" : "No")
+                   + ">:";
+        }
+        return {};
+    }
+
+    bool wantsSelection() const override { return stage_ == Stage::Pick; }
+
+    CommandStatus onPoint(CommandContext& ctx, Vec2 p) override
+    {
+        if (stage_ != Stage::Pick)
+            return Command::onPoint(ctx, p);
+        const Entity* e = ctx.document.pick(p, ctx.pickTolerance);
+        if (!e) {
+            ctx.message("Nessun oggetto trovato.");
+            return CommandStatus::Continue;
+        }
+        for (const auto& g : ctx.document.groups()) {
+            if (g.array.empty() || std::find(g.ids.begin(), g.ids.end(), e->id()) == g.ids.end())
+                continue;
+            const auto spec = parseArraySpec(g.array);
+            if (!spec) {
+                ctx.message("I dati di questa serie sono rovinati: non si può modificare.");
+                return CommandStatus::Continue;
+            }
+            spec_ = *spec;
+            group_ = g.name;
+            ctx.selection.clear();
+            for (EntityId id : g.ids)
+                if (ctx.document.find(id))
+                    ctx.selection.push_back(id);
+            stage_ = spec_.kind == ArraySpec::Kind::Rectangular ? Stage::Rows
+                     : spec_.kind == ArraySpec::Kind::Polar     ? Stage::Count
+                                                                : Stage::Method;
+            return CommandStatus::Continue;
+        }
+        ctx.message("L'oggetto non fa parte di una serie modificabile.");
+        return CommandStatus::Continue;
+    }
+
+    CommandStatus onValue(CommandContext& ctx, double v) override
+    {
+        const auto count = [&](int& target, int low) {
+            if (v < low || v > kMaxArrayItems || std::floor(v) != v) {
+                ctx.message("Scrivi un numero intero da " + std::to_string(low) + " a " + std::to_string(kMaxArrayItems) + ".");
+                return false;
+            }
+            target = static_cast<int>(v);
+            return true;
+        };
+        switch (stage_) {
+        case Stage::Rows:
+            if (count(spec_.rows, 1))
+                stage_ = Stage::Columns;
+            return CommandStatus::Continue;
+        case Stage::Columns:
+            if (count(spec_.columns, 1))
+                stage_ = Stage::RowGap;
+            return CommandStatus::Continue;
+        case Stage::RowGap:
+            spec_.rowGap = v;
+            stage_ = Stage::ColumnGap;
+            return CommandStatus::Continue;
+        case Stage::ColumnGap:
+            spec_.columnGap = v;
+            return regenerate(ctx);
+        case Stage::Count:
+            if (count(spec_.count, spec_.kind == ArraySpec::Kind::Polar ? 2 : 1))
+                stage_ = spec_.kind == ArraySpec::Kind::Polar ? Stage::Angle : Stage::Align;
+            return CommandStatus::Continue;
+        case Stage::Angle:
+            if (std::abs(v) < 1e-9 || std::abs(v) > 360.0) {
+                ctx.message("L'angolo va da -360 a 360 (non zero).");
+                return CommandStatus::Continue;
+            }
+            spec_.fillAngle = v;
+            return regenerate(ctx);
+        case Stage::Spacing:
+            if (!(v > 0.0)) {
+                ctx.message("La distanza deve essere maggiore di zero.");
+                return CommandStatus::Continue;
+            }
+            spec_.spacing = v;
+            stage_ = Stage::Align;
+            return CommandStatus::Continue;
+        default:
+            return Command::onValue(ctx, v);
+        }
+    }
+
+    CommandStatus onKeyword(CommandContext& ctx, const std::string& w) override
+    {
+        if (stage_ == Stage::Method && (w == "N" || w == "NUMERO")) {
+            spec_.bySpacing = false;
+            stage_ = Stage::Count;
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Method && (w == "D" || w == "DISTANZA")) {
+            spec_.bySpacing = true;
+            stage_ = Stage::Spacing;
+            return CommandStatus::Continue;
+        }
+        if (stage_ == Stage::Align && (isYes(w) || isNo(w))) {
+            spec_.align = isYes(w);
+            return regenerate(ctx);
+        }
+        return Command::onKeyword(ctx, w);
+    }
+
+    CommandStatus onEnter(CommandContext& ctx) override
+    {
+        switch (stage_) {
+        case Stage::Pick: return CommandStatus::Finished;
+        case Stage::Rows: stage_ = Stage::Columns; break;
+        case Stage::Columns: stage_ = Stage::RowGap; break;
+        case Stage::RowGap: stage_ = Stage::ColumnGap; break;
+        case Stage::ColumnGap: return regenerate(ctx);
+        case Stage::Count:
+            stage_ = spec_.kind == ArraySpec::Kind::Polar ? Stage::Angle : Stage::Align;
+            break;
+        case Stage::Angle: return regenerate(ctx);
+        case Stage::Method: stage_ = spec_.bySpacing ? Stage::Spacing : Stage::Count; break;
+        case Stage::Spacing: stage_ = Stage::Align; break;
+        case Stage::Align: return regenerate(ctx);
+        }
+        return CommandStatus::Continue;
+    }
+
+    void cancel(CommandContext& ctx) override { ctx.selection.clear(); }
+
+private:
+    enum class Stage { Pick, Rows, Columns, RowGap, ColumnGap, Count, Angle, Method, Spacing, Align };
+
+    Document::Group* findGroup(Document& doc) const
+    {
+        for (auto& g : doc.groups())
+            if (g.name == group_ && !g.array.empty())
+                return &g;
+        return nullptr;
+    }
+
+    CommandStatus regenerate(CommandContext& ctx)
+    {
+        ctx.selection.clear();
+        Document& doc = ctx.document;
+        Document::Group* group = findGroup(doc);
+        if (!group)
+            return CommandStatus::Finished;
+        std::vector<EntityId> sources, oldCopies;
+        for (std::size_t i = 0; i < group->ids.size(); ++i) {
+            const EntityId id = group->ids[i];
+            if (!doc.find(id))
+                continue;
+            (static_cast<int>(i) < spec_.sources ? sources : oldCopies).push_back(id);
+        }
+        if (sources.empty()) {
+            ctx.message("Gli oggetti originali della serie non ci sono più: non si può rifare.");
+            return CommandStatus::Finished;
+        }
+        // Se la serie è stata spostata, centro e percorso la seguono.
+        moveArraySpec(spec_, arrayAnchor(doc, sources) - spec_.anchor);
+        if (arrayPlacements(spec_).empty()) {
+            ctx.message("Serie non valida (al massimo " + std::to_string(kMaxArrayItems) + " elementi).");
+            return CommandStatus::Finished;
+        }
+        std::vector<std::unique_ptr<Entity>> copies;
+        for (const Affine& t : arrayCopyTransforms(spec_))
+            for (EntityId id : sources)
+                if (const Entity* e = doc.find(id)) {
+                    auto copy = e->clone();
+                    copy->transform(t);
+                    if (spec_.kind == ArraySpec::Kind::Path)
+                        keepTextReadable(*copy);
+                    copy->setId(0);
+                    copies.push_back(std::move(copy));
+                }
+        const std::size_t made = copies.size();
+        const auto added = commitCollect(doc, std::move(copies), oldCopies);
+        group = findGroup(doc);
+        if (!group)
+            return CommandStatus::Finished;
+        spec_.sources = static_cast<int>(sources.size());
+        group->ids = sources;
+        group->ids.insert(group->ids.end(), added.begin(), added.end());
+        group->array = arraySpecText(spec_);
+        group->description = arrayDescription(spec_);
+        doc.touch();
+        ctx.message("Serie rifatta: " + std::to_string(made / sources.size() + 1) + " elementi.");
+        return CommandStatus::Finished;
+    }
+
+    Stage stage_ = Stage::Pick;
+    ArraySpec spec_;
+    std::string group_;
 };
 
 // ------------------------------------------------------- EXTEND e FILLET
@@ -2022,6 +2468,8 @@ void registerEditCommands(CommandManager& manager)
     manager.add("SCALE", {"SC", "SCALA"}, [] { return std::make_unique<ScaleCommand>(); });
     manager.add("MIRROR", {"MI", "SPECCHIO"}, [] { return std::make_unique<MirrorCommand>(); });
     manager.add("ARRAY", {"AR", "SERIE"}, [] { return std::make_unique<ArrayCommand>(); });
+    manager.add("SERIEPERCORSO", {"SERIEP", "SPERCORSO"}, [] { return std::make_unique<PathArrayCommand>(); });
+    manager.add("MODIFICASERIE", {"MODSERIE", "MSERIE"}, [] { return std::make_unique<ArrayEditCommand>(); });
     manager.add("EXTEND", {"EX", "ESTENDI"}, [] { return std::make_unique<ExtendCommand>(); });
     manager.add("FILLET", {"F", "RACCORDO"}, [] { return std::make_unique<FilletCommand>(); });
     manager.add("CHAMFER", {"CHA", "CIMA", "SMUSSO"}, [] { return std::make_unique<ChamferCommand>(); });

@@ -52,6 +52,26 @@ Copia parallela a una distanza: si dà la distanza, si sceglie l'oggetto (linea,
 
 Copie disposte in modo regolare: `[Rettangolare/Polare]`. Rettangolare: righe, colonne e distanze. Polare: centro, numero di elementi e angolo da coprire.
 
+Il risultato è una **serie modificabile**: originali e copie formano un gruppo (cliccandone uno si seleziona tutta la serie; `UNGROUP` la scioglie e le copie diventano oggetti normali) che ricorda i parametri, anche nel file DXF. Per cambiarla si usa `MODIFICASERIE`.
+
+## Serie lungo un percorso (`SERIEPERCORSO`, `SERIEP`, `SPERCORSO`)
+
+**Dove:** Disegno > Modifica > menu di Serie.
+
+1. Selezionare gli oggetti, Invio.
+2. Cliccare il percorso: linea, polilinea, arco, cerchio, spline o ellisse (il verso è quello dell'oggetto).
+3. Punto base degli oggetti (Invio = centro degli oggetti): è il punto che va sul percorso.
+4. `[Numero/Distanza]`: un numero di elementi distribuiti su tutto il percorso, oppure una distanza fissa fra gli elementi a partire dall'inizio.
+5. Allineare gli elementi alla direzione del percorso? `[Sì/No]`: con Sì ogni elemento gira come il percorso in quel punto (il primo resta com'è).
+
+Gli originali vanno sul primo elemento, all'inizio del percorso. Anche questa è una serie modificabile.
+
+## Modifica serie (`MODIFICASERIE`, `MODSERIE`, `MSERIE`)
+
+**Dove:** Disegno > Modifica > menu di Serie.
+
+Si clicca un oggetto di una serie fatta con `ARRAY` o `SERIEPERCORSO` e si cambiano i valori proposti (Invio tiene quello tra `< >`): righe, colonne e distanze per la rettangolare; numero di elementi e angolo per la polare; numero o distanza e allineamento per quella lungo un percorso. Le copie si rifanno dagli originali: se gli originali sono stati modificati, le copie nuove li seguono; se la serie è stata spostata, il centro e il percorso la seguono (le rotazioni della serie intera invece no). Un solo Annulla torna alla serie di prima.
+
 ## Taglia (`TRIM`, `TR`, `TAGLIA`)
 
 **Dove:** Disegno > Modifica > Taglia.

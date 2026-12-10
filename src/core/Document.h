@@ -140,6 +140,10 @@ public:
         std::string description;
         std::vector<EntityId> ids;
         bool selectable = true;
+        // Serie modificabile (ARRAY, SERIEPERCORSO): i parametri per rifare le copie (vedi core/DrawTools.h,
+        // ArraySpec); vuoto = gruppo normale. Nel DXF va nell'XRECORD CARTESIO_SERIE.
+        std::string array;
+        bool operator==(const Group&) const = default;
     };
     const std::vector<Group>& groups() const { return groups_; }
     std::vector<Group>& groups() { return groups_; }
@@ -521,6 +525,8 @@ private:
         std::map<std::string, std::string> canaloTrays;
         std::string schedule;
         std::string maintenance;
+        // Gruppi: si annullano con il comando che li crea o li cambia (anche le serie modificabili).
+        std::vector<Group> groups;
         // Stili e scale uguali (i layer e i blocchi si confrontano a parte).
         bool sameStyles(const TableState& o) const
         {
@@ -528,7 +534,8 @@ private:
                    && currentDimStyle == o.currentDimStyle && mleaderStyles == o.mleaderStyles
                    && currentMLeaderStyle == o.currentMLeaderStyle && annoScales == o.annoScales
                    && annotationScale == o.annotationScale && annoAllVisible == o.annoAllVisible
-                   && canaloTrays == o.canaloTrays && schedule == o.schedule && maintenance == o.maintenance;
+                   && canaloTrays == o.canaloTrays && schedule == o.schedule && maintenance == o.maintenance
+                   && groups == o.groups;
         }
     };
     struct Step {

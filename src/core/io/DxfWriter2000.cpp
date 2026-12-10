@@ -1527,6 +1527,13 @@ void Writer2000::objects()
     const unsigned maintenanceRecord = doc_.maintenance().empty() ? 0 : next();
     if (maintenanceRecord)
         rootEntries.emplace_back("CARTESIO_MANUTENZIONE", maintenanceRecord);
+    // Serie modificabili: per ogni gruppo-serie 2 nome del gruppo e i parametri in pezzi da 250 caratteri (1).
+    bool anyArray = false;
+    for (const auto& g : doc_.groups())
+        anyArray = anyArray || !g.array.empty();
+    const unsigned arrayRecord = anyArray ? next() : 0;
+    if (arrayRecord)
+        rootEntries.emplace_back("CARTESIO_SERIE", arrayRecord);
     dictionary(kRootDict, 0, rootEntries);
     // Testo lungo (JSON su una riga) in pezzi di caratteri interi lunghi al massimo 250 una volta scritti (un
     // carattere non ASCII diventa \U+XXXX, 7 caratteri): le righe dei DXF non superano i 255.
@@ -1573,6 +1580,21 @@ void Writer2000::objects()
         pair(100, "AcDbXrecord");
         pair(280, 1);
         chunks(doc_.maintenance());
+    }
+    if (arrayRecord) {
+        pair(0, "XRECORD");
+        pair(5, hex(arrayRecord));
+        pair(102, "{ACAD_REACTORS");
+        pair(330, hex(kRootDict));
+        pair(102, "}");
+        pair(330, hex(kRootDict));
+        pair(100, "AcDbXrecord");
+        pair(280, 1);
+        for (const auto& g : doc_.groups())
+            if (!g.array.empty()) {
+                text(2, g.name);
+                chunks(g.array);
+            }
     }
     if (canaloRecord) {
         pair(0, "XRECORD");
