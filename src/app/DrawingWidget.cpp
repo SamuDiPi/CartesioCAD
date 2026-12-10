@@ -206,6 +206,7 @@ void DrawingWidget::submit(const QString& text)
 
     // Testo libero (contenuto di un testo, nome di un blocco...): passato così com'è.
     if (wantsText()) {
+        ctx_.metersPerUnit = plantMetersPerUnit(doc_);   // per CALCOLA
         ctx_.cursor = view_->cursorWorld();
         if (text.isEmpty())
             commands_.enter(ctx_);
@@ -215,9 +216,18 @@ void DrawingWidget::submit(const QString& text)
         return;
     }
 
-    const auto parsed = parseInput(text.toStdString(), ctx_.lastPoint);
+    // Calcoli con mm/cm/m: le unità vere del disegno (quelle dell'impianto se impostate, poi $INSUNITS, poi le
+    // predefinite delle Opzioni), come per le lunghezze dell'impianto.
+    ctx_.metersPerUnit = plantMetersPerUnit(doc_);
+    ExpressionOptions calc;
+    calc.metersPerUnit = ctx_.metersPerUnit;
+    std::string why;
+    const auto parsed = parseInput(text.toStdString(), ctx_.lastPoint, calc, &why);
     if (!parsed) {
-        emit message(tr("Input non valido: \"%1\".").arg(text.trimmed()));
+        if (why.empty())
+            emit message(tr("Input non valido: \"%1\".").arg(text.trimmed()));
+        else
+            emit message(tr("Input non valido: \"%1\". %2").arg(text.trimmed(), QString::fromStdString(why)));
         afterStep();
         return;
     }

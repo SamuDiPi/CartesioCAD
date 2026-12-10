@@ -21,6 +21,7 @@ struct CommandContext {
     std::optional<Vec2> lastPoint;     // ultimo punto inserito, base per le coordinate relative "@"
     double pickTolerance = 0.5;        // tolleranza di selezione, in unità mondo
     bool shiftPressed = false;         // Maiusc premuto: i clic di selezione tolgono invece di aggiungere
+    double metersPerUnit = 0.0;        // metri per unità del disegno, per i calcoli con mm/cm/m (0 = non note)
     std::function<void(const std::string&)> print;   // scrive nella cronologia della riga di comando
     std::function<void()> zoomExtents;
     std::function<void(const BBox&)> zoomWindow;

@@ -2512,6 +2512,8 @@ void MainWindow::showHelp()
     print(tr("Vista e file: ZOOM (Z)  LAYER (LA)  PROPERTIES (PR, Ctrl+1)  NEW  OPEN  QSAVE  SAVEAS  CLOSE"));
     print(tr("Coordinate: 10,20  @5,0  @50<30   Tasti: F2 cronologia  F3 osnap  F7 griglia  F8 orto  "
              "F9 snap  F10 polare  F12 input dinamico"));
+    print(tr("Calcoli al posto dei numeri: 1200/3  @1000/4,2*50  @2*500<45  sqrt(2)*100  1.5m  "
+             "CALCOLA (CALC, calcolatrice)"));
 }
 
 bool MainWindow::eventFilter(QObject* watched, QEvent* event)

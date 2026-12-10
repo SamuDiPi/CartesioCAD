@@ -50,6 +50,26 @@ Nelle finestre con i campi da compilare, **Tab** passa da un elemento all'altro 
 - **Distanza diretta**: un numero da solo vale come distanza nella direzione in cui punta il cursore (comodo con l'orto o il puntamento polare).
 - Gli angoli sono in gradi, positivi in senso antiorario.
 
+### Calcoli al posto dei numeri
+
+Dove si scrive un numero (distanza, raggio, angolo, valore, e ciascun numero di una coordinata) si può scrivere un
+calcolo: `1200/3`, `@1000/4,2*50`, `100+50,200`, `@2*500<45`, `sqrt(2)*100`.
+
+- Operatori `+ - * / ^` e parentesi; il meno davanti vale come in matematica (`-2^2` fa -4).
+- Il separatore decimale è il **punto**: la virgola separa le coordinate (dentro le parentesi separa i valori di una
+  funzione, quindi `max(1,2),3` è il punto 2,3).
+- Funzioni: `sqrt`, `abs`, `round(x)` o con i decimali `round(x,2)`, `min(a,b,...)`, `max(a,b,...)`;
+  `sin`, `cos`, `tan` con l'angolo in gradi; `asin`, `acos`, `atan(y)` o `atan(y,x)` con il risultato in gradi;
+  la costante `pi`.
+- Unità: `mm`, `cm`, `m` dopo un numero o una parentesi (`1.5m`, `(2+3)cm`) sono convertite nelle unità del
+  disegno; servono unità impostate (INSUNITS o le unità dell'impianto).
+- Una parola di sole lettere resta un'opzione: per il numero π scrivere `(pi)` o `2*pi`.
+- Gli spazi nella riga di comando valgono come Invio: i calcoli si scrivono senza spazi (o con `CALCOLA`).
+- Un calcolo sbagliato (divisione per zero, radice di un negativo...) non viene usato e il messaggio spiega perché.
+
+`CALCOLA` (alias `CALC`) è una calcolatrice: chiede un calcolo, anche con gli spazi, e ne scrive il risultato
+nella riga di comando. Se il calcolo è sbagliato lo si corregge; Invio a vuoto o Esc per uscire.
+
 ## Tasti funzione e scorciatoie
 
 | Tasto | Funzione |

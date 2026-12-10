@@ -1,11 +1,14 @@
 // Comandi "da riga di comando" pensati soprattutto per gli script (.scr):
-// variabili di sistema (SETVAR e i loro nomi), -LAYER e COLOR.
+// variabili di sistema (SETVAR e i loro nomi), -LAYER, COLOR e la calcolatrice CALCOLA.
 #include "core/commands/CommandManager.h"
+
+#include "core/Expression.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cctype>
 #include <charconv>
+#include <cstdio>
 #include <map>
 #include <set>
 #include <sstream>
@@ -1047,10 +1050,48 @@ private:
     Stage stage_ = Stage::Option;
 };
 
+// ---------------------------------------------------------------- CALCOLA
+
+// Calcolatrice nella riga di comando: chiede un calcolo (stessa sintassi accettata al posto dei numeri) e ne
+// scrive il risultato. Il testo è una riga intera, così si possono usare gli spazi ("(1200 + 300) / 4").
+// Un calcolo sbagliato non chiude il comando: si corregge e si riprova, Invio a vuoto o Esc per uscire.
+class CalculatorCommand final : public Command {
+public:
+    std::string prompt() const override { return "Calcolo (es. sqrt(2)*100, 1200/3, 2.5m), Invio per finire:"; }
+    bool wantsText() const override { return true; }
+
+    CommandStatus onText(CommandContext& ctx, const std::string& text) override
+    {
+        const std::string expression = trimmed(text);
+        if (expression.empty())
+            return CommandStatus::Finished;
+        ExpressionOptions options;
+        options.metersPerUnit = ctx.metersPerUnit;
+        const auto r = evaluateExpression(expression, options);
+        if (!r.value) {
+            ctx.message(r.error);
+            return CommandStatus::Continue;
+        }
+        ctx.message(expression + " = " + formatResult(*r.value));
+        return CommandStatus::Finished;
+    }
+
+    // 12 cifre significative, senza zeri inutili: 141.421356237, non 141.42135623730951.
+    static std::string formatResult(double v)
+    {
+        if (v == 0.0)
+            v = 0.0;   // niente "-0"
+        char buffer[40];
+        std::snprintf(buffer, sizeof buffer, "%.12g", v);
+        return buffer;
+    }
+};
+
 } // namespace
 
 void registerSystemCommands(CommandManager& manager)
 {
+    manager.add("CALCOLA", {"CALC"}, [] { return std::make_unique<CalculatorCommand>(); });
     manager.add("OBJECTSCALE", {"SCALAOGGETTO", "-OBJECTSCALE"}, [] { return std::make_unique<ObjectScaleCommand>(); });
     manager.add("SCALELISTEDIT", {"-SCALELISTEDIT", "MODIFICAELENCOSCALE"}, [] { return std::make_unique<ScaleListCommand>(); });
     manager.add("SETVAR", {"SET", "IMPOSTAVAR"}, [] { return std::make_unique<SetvarCommand>(); });
