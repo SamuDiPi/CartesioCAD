@@ -29,6 +29,7 @@ add_library(cartesio_core STATIC
     src/core/Plant.cpp
     src/core/Ampacity.cpp
     src/core/Geometry.cpp
+    src/core/DrawTools.cpp
     src/core/Osnap.cpp
     src/core/TitleBlock.cpp
     src/core/Version.cpp
@@ -459,6 +460,9 @@ if(CARTESIO_BUILD_TESTS)
     add_executable(cartesio_testi_tests tests/testi_tests.cpp)
     target_link_libraries(cartesio_testi_tests PRIVATE cartesio_core)
     add_test(NAME testi_tests COMMAND cartesio_testi_tests)
+    add_executable(cartesio_disegno_tests tests/disegno_tests.cpp)
+    target_link_libraries(cartesio_disegno_tests PRIVATE cartesio_core)
+    add_test(NAME disegno_tests COMMAND cartesio_disegno_tests)
 
     # Motore di CanaloCAD: tavola DXF identica a quella della pagina (tests/canalo_dxf).
     if(TARGET cartesio_canalo_engine)

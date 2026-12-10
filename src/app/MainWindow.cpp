@@ -585,7 +585,8 @@ QWidget* MainWindow::buildTopArea()
     modify->addSmallColumn({moveAct_, copyAct_, stretchAct_});
     modify->addSmallColumn({withMenu(rotateAct_, {rotateAct_, alignAct}), mirrorAct_, scaleAct_});
     QAction* breakAtPointAct = makeCommand(tr("Spezza in un punto"), icon(Icon::Break), QStringLiteral("BREAKATPOINT"));
-    modify->addSmallColumn({withMenu(trimAct_, {trimAct_, extendAct_, lengthenAct}),
+    QAction* boundaryTrimAct = makeCommand(tr("Ritaglia con contorno"), icon(Icon::Trim), QStringLiteral("RITAGLIACONTORNO"));
+    modify->addSmallColumn({withMenu(trimAct_, {trimAct_, extendAct_, lengthenAct, boundaryTrimAct}),
                             withMenu(filletAct_, {filletAct_, chamferAct_, joinAct_}), arrayAct_});
     modify->addSmallColumn({eraseAct_, explodeAct_, offsetAct_}, false);
     modify->addSmallColumn({withMenu(breakAct_, {breakAct_, breakAtPointAct}), withMenu(joinAct_, {joinAct_, peditAct_}), chamferAct_}, false);

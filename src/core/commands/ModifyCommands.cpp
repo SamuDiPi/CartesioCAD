@@ -1,9 +1,12 @@
 #include <cctype>
 #include <optional>
-// Comandi di modifica: ERASE, MOVE, COPY, OFFSET, TRIM.
+// Comandi di modifica: ERASE, MOVE, COPY, OFFSET, TRIM, RITAGLIACONTORNO.
 #include "core/commands/CommandManager.h"
 
+#include "core/DrawTools.h"
 #include "core/Geometry.h"
+
+#include <algorithm>
 
 #include <locale>
 #include <sstream>
@@ -311,6 +314,98 @@ public:
     }
 
     bool wantsSelection() const override { return true; }
+
+};
+
+// ------------------------------------------------------- RITAGLIACONTORNO
+
+// Ritaglia tutto con un contorno chiuso: dalla parte scelta (dentro o fuori) linee, archi, cerchi e polilinee che lo
+// attraversano si tagliano, i tratteggi si ritagliano e gli oggetti che ci stanno per intero si cancellano. Vale
+// per gli oggetti visibili e non bloccati dello spazio del contorno; un solo Annulla.
+class BoundaryTrimCommand final : public Command {
+public:
+    std::string prompt() const override
+    {
+        if (!boundary_)
+            return "Contorno chiuso (polilinea chiusa, cerchio, ellisse o spline chiusa):";
+        return "Parte da togliere [Dentro/Fuori] o un punto in quella parte <Fuori>:";
+    }
+
+    bool wantsSelection() const override { return !boundary_; }
+
+    CommandStatus onPoint(CommandContext& ctx, Vec2 p) override
+    {
+        if (!boundary_) {
+            const Entity* e = ctx.document.pick(p, ctx.pickTolerance);
+            if (!e) {
+                ctx.message("Nessun oggetto trovato.");
+                return CommandStatus::Continue;
+            }
+            if (outlinePolygon(*e).empty()) {
+                ctx.message("Serve un contorno chiuso: polilinea chiusa, cerchio, ellisse intera o spline chiusa.");
+                return CommandStatus::Continue;
+            }
+            boundary_ = e->id();
+            ctx.selection = {e->id()};
+            return CommandStatus::Continue;
+        }
+        const Entity* b = ctx.document.find(*boundary_);
+        if (!b)
+            return CommandStatus::Finished;
+        return apply(ctx, insideLoops({outlinePolygon(*b)}, p));
+    }
+
+    CommandStatus onKeyword(CommandContext& ctx, const std::string& w) override
+    {
+        if (boundary_ && (w == "D" || w == "DENTRO" || w == "I" || w == "INSIDE"))
+            return apply(ctx, true);
+        if (boundary_ && (w == "F" || w == "FUORI" || w == "O" || w == "OUTSIDE"))
+            return apply(ctx, false);
+        return Command::onKeyword(ctx, w);
+    }
+
+    CommandStatus onEnter(CommandContext& ctx) override
+    {
+        if (boundary_)
+            return apply(ctx, false);
+        return CommandStatus::Finished;
+    }
+
+    void cancel(CommandContext& ctx) override { ctx.selection.clear(); }
+
+private:
+    CommandStatus apply(CommandContext& ctx, bool inside)
+    {
+        ctx.selection.clear();
+        Document& doc = ctx.document;
+        const Entity* boundary = doc.find(*boundary_);
+        if (!boundary)
+            return CommandStatus::Finished;
+        const int space = doc.resolveSpace(boundary->space());
+        std::vector<const Entity*> targets;
+        for (const auto& e : doc.entities())
+            if (e->id() != *boundary_ && doc.resolveSpace(e->space()) == space && doc.isSelectable(*e)
+                && e->type() != EntityType::Viewport)
+                targets.push_back(e.get());
+        BoundaryCut cut = cutWithBoundary(targets, *boundary, inside);
+        if (cut.removed.empty() && cut.added.empty()) {
+            ctx.message(std::string("Nessun oggetto ") + (inside ? "dentro" : "fuori dal") + " contorno da togliere.");
+            return CommandStatus::Finished;
+        }
+        doc.commit(std::move(cut.added), cut.removed);
+        std::string text = std::to_string(cut.trimmed) + (cut.trimmed == 1 ? " oggetto tagliato, " : " oggetti tagliati, ")
+                           + std::to_string(cut.erased) + (cut.erased == 1 ? " cancellato." : " cancellati.");
+        if (cut.untouched > 0)
+            text += " " + std::to_string(cut.untouched)
+                    + (cut.untouched == 1 ? " oggetto attraversa il contorno ma non si può tagliare (testo, blocco, quota...): è rimasto."
+                                          : " oggetti attraversano il contorno ma non si possono tagliare (testi, blocchi, quote...): sono rimasti.");
+        if (cut.approximated)
+            text += " I contorni curvi dei tratteggi tagliati ora sono spezzate.";
+        ctx.message(text);
+        return CommandStatus::Finished;
+    }
+
+    std::optional<EntityId> boundary_;
 };
 
 // ----------------------------------------------------------- DRAWORDER
@@ -424,6 +519,7 @@ void registerModifyCommands(CommandManager& manager)
     manager.add("COPY",   {"CO", "CP", "COPIA"},    [] { return std::make_unique<DisplaceCommand>(true); });
     manager.add("OFFSET", {"O"},                    [] { return std::make_unique<OffsetCommand>(); });
     manager.add("TRIM",   {"TR", "TAGLIA"},         [] { return std::make_unique<TrimCommand>(); });
+    manager.add("RITAGLIACONTORNO", {"RITCONT", "TAGLIACONTORNO"}, [] { return std::make_unique<BoundaryTrimCommand>(); });
 }
 
 } // namespace cartesio

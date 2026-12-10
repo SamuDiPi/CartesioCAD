@@ -1,7 +1,8 @@
-// Comandi di disegno (LINE, CIRCLE, ARC) e di visualizzazione (UNDO, REDO, ZOOM).
+// Comandi di disegno (LINE, CIRCLE e ARC con le loro opzioni, PLINE...) e di visualizzazione (UNDO, REDO, ZOOM).
 // I comandi di modifica sono in ModifyCommands.cpp.
 #include "core/commands/CommandManager.h"
 
+#include "core/DrawTools.h"
 #include "core/Geometry.h"
 #include <sstream>
 #include <locale>
@@ -83,75 +84,408 @@ private:
 
 // ----------------------------------------------------------------- CIRCLE
 
+std::string numberText(double v);
+double gTangentRadius = 0.0;   // ultimo raggio usato con l'opzione Ttr: Invio lo ripropone
+
+// Cerchio: centro e raggio (o diametro), per i due estremi di un diametro, per tre punti, oppure tangente a due
+// oggetti (linee, archi, cerchi, polilinee) con il raggio dato.
 class CircleCommand final : public Command {
 public:
     std::string prompt() const override
     {
-        return center_ ? "Raggio del cerchio:" : "Centro del cerchio:";
+        switch (mode_) {
+        case Mode::Center:
+            if (!center_)
+                return "Centro del cerchio o [3P/2P/Ttr (tangente tangente raggio)]:";
+            return diameter_ ? "Diametro del cerchio:" : "Raggio del cerchio o [Diametro]:";
+        case Mode::TwoPoints:
+            return points_.empty() ? "Primo estremo del diametro:" : "Secondo estremo del diametro:";
+        case Mode::ThreePoints:
+            if (points_.empty())
+                return "Primo punto sul cerchio:";
+            return points_.size() == 1 ? "Secondo punto sul cerchio:" : "Terzo punto sul cerchio:";
+        case Mode::Tangents:
+            if (tangents_.empty())
+                return "Oggetto per la prima tangente:";
+            if (tangents_.size() == 1)
+                return "Oggetto per la seconda tangente:";
+            return "Raggio del cerchio" + (gTangentRadius > 0.0 ? " <" + numberText(gTangentRadius) + ">" : std::string())
+                   + ":";
+        }
+        return {};
+    }
+
+    CommandStatus onKeyword(CommandContext& ctx, const std::string& w) override
+    {
+        if (mode_ == Mode::Center && !center_) {
+            if (w == "3P") {
+                mode_ = Mode::ThreePoints;
+                return CommandStatus::Continue;
+            }
+            if (w == "2P") {
+                mode_ = Mode::TwoPoints;
+                return CommandStatus::Continue;
+            }
+            if (w == "T" || w == "TTR") {
+                mode_ = Mode::Tangents;
+                return CommandStatus::Continue;
+            }
+        }
+        if (mode_ == Mode::Center && center_ && !diameter_ && (w == "D" || w == "DIAMETRO" || w == "DIAMETER")) {
+            diameter_ = true;
+            return CommandStatus::Continue;
+        }
+        return Command::onKeyword(ctx, w);
     }
 
     CommandStatus onPoint(CommandContext& ctx, Vec2 p) override
     {
-        if (!center_) {
-            center_ = p;
+        switch (mode_) {
+        case Mode::Center:
+            if (!center_) {
+                center_ = p;
+                ctx.lastPoint = p;
+                return CommandStatus::Continue;
+            }
+            return create(ctx, *center_, diameter_ ? distance(*center_, p) / 2.0 : distance(*center_, p));
+        case Mode::TwoPoints:
+            if (points_.empty()) {
+                points_.push_back(p);
+                ctx.lastPoint = p;
+                return CommandStatus::Continue;
+            }
+            return create(ctx, (points_[0] + p) / 2.0, distance(points_[0], p) / 2.0);
+        case Mode::ThreePoints: {
+            if (!points_.empty() && distance(points_.back(), p) <= 0.0) {
+                ctx.message("Il punto coincide con il precedente.");
+                return CommandStatus::Continue;
+            }
             ctx.lastPoint = p;
+            if (points_.size() < 2) {
+                points_.push_back(p);
+                return CommandStatus::Continue;
+            }
+            const auto fit = circleThrough3(points_[0], points_[1], p);
+            if (!fit) {
+                ctx.message("I tre punti sono allineati: impossibile creare il cerchio.");
+                return CommandStatus::Continue;
+            }
+            return create(ctx, fit->center, fit->radius);
+        }
+        case Mode::Tangents: {
+            if (tangents_.size() >= 2) {
+                ctx.message("Scrivi il raggio.");
+                return CommandStatus::Continue;
+            }
+            const Entity* e = ctx.document.pick(p, ctx.pickTolerance);
+            const auto prim = e ? primNear(*e, p) : std::nullopt;
+            if (!prim) {
+                ctx.message(e ? "Serve una linea, un arco, un cerchio o una polilinea." : "Nessun oggetto trovato.");
+                return CommandStatus::Continue;
+            }
+            tangents_.push_back({*prim, p});
+            ctx.selection.push_back(e->id());
             return CommandStatus::Continue;
         }
-        return create(ctx, distance(*center_, p));
+        }
+        return CommandStatus::Continue;
     }
 
     CommandStatus onValue(CommandContext& ctx, double v) override
     {
-        if (!center_) {
-            ctx.message("Indica un punto.");
+        if (mode_ == Mode::Center && center_)
+            return create(ctx, *center_, diameter_ ? v / 2.0 : v);
+        if (mode_ == Mode::Tangents && tangents_.size() == 2)
+            return tangentCircle(ctx, v);
+        ctx.message("Indica un punto.");
+        return CommandStatus::Continue;
+    }
+
+    CommandStatus onEnter(CommandContext& ctx) override
+    {
+        if (mode_ == Mode::Tangents && tangents_.size() == 2 && gTangentRadius > 0.0)
+            return tangentCircle(ctx, gTangentRadius);
+        ctx.selection.clear();
+        return CommandStatus::Finished;
+    }
+
+    void cancel(CommandContext& ctx) override
+    {
+        if (mode_ == Mode::Tangents)
+            ctx.selection.clear();
+    }
+
+    bool wantsSelection() const override { return mode_ == Mode::Tangents && tangents_.size() < 2; }
+
+    std::vector<std::unique_ptr<Entity>> preview(Vec2 cursor) const override
+    {
+        std::vector<std::unique_ptr<Entity>> result;
+        const auto circle = [&result](Vec2 c, double r) {
+            if (r > 0.0)
+                result.push_back(std::make_unique<CircleEntity>(c, r));
+        };
+        switch (mode_) {
+        case Mode::Center:
+            if (center_) {
+                const double d = distance(*center_, cursor);
+                circle(*center_, diameter_ ? d / 2.0 : d);
+                result.push_back(std::make_unique<LineEntity>(*center_, cursor));
+            }
+            break;
+        case Mode::TwoPoints:
+            if (!points_.empty()) {
+                circle((points_[0] + cursor) / 2.0, distance(points_[0], cursor) / 2.0);
+                result.push_back(std::make_unique<LineEntity>(points_[0], cursor));
+            }
+            break;
+        case Mode::ThreePoints:
+            if (points_.size() == 2) {
+                if (const auto fit = circleThrough3(points_[0], points_[1], cursor))
+                    circle(fit->center, fit->radius);
+            } else if (points_.size() == 1) {
+                result.push_back(std::make_unique<LineEntity>(points_[0], cursor));
+            }
+            break;
+        case Mode::Tangents:
+            break;
+        }
+        return result;
+    }
+
+    std::optional<Vec2> basePoint() const override
+    {
+        if (mode_ == Mode::Center)
+            return center_;
+        if (mode_ == Mode::Tangents || points_.empty())
+            return std::nullopt;
+        return points_.back();
+    }
+
+private:
+    enum class Mode { Center, TwoPoints, ThreePoints, Tangents };
+    struct Tangent {
+        Prim prim;
+        Vec2 pick;
+    };
+
+    CommandStatus create(CommandContext& ctx, Vec2 center, double radius)
+    {
+        if (!(radius > 0.0)) {
+            ctx.message("Il raggio deve essere maggiore di zero.");
             return CommandStatus::Continue;
         }
-        return create(ctx, v);
+        ctx.document.add(std::make_unique<CircleEntity>(center, radius));
+        return CommandStatus::Finished;
+    }
+
+    CommandStatus tangentCircle(CommandContext& ctx, double radius)
+    {
+        if (!(radius > 0.0)) {
+            ctx.message("Il raggio deve essere maggiore di zero.");
+            return CommandStatus::Continue;
+        }
+        const auto fit = circleTangentTangentRadius(tangents_[0].prim, tangents_[0].pick, tangents_[1].prim,
+                                                    tangents_[1].pick, radius);
+        if (!fit) {
+            ctx.message("Nessun cerchio di questo raggio è tangente ai due oggetti.");
+            return CommandStatus::Continue;
+        }
+        gTangentRadius = radius;
+        ctx.selection.clear();
+        return create(ctx, fit->center, fit->radius);
+    }
+
+    Mode mode_ = Mode::Center;
+    bool diameter_ = false;
+    std::optional<Vec2> center_;
+    std::vector<Vec2> points_;
+    std::vector<Tangent> tangents_;
+};
+
+// -------------------------------------------------------------------- ARC
+
+// Arco: per tre punti (il modo predefinito), inizio-centro-fine, inizio-centro-angolo, inizio-fine-raggio,
+// centro-inizio-fine, oppure tangente alla fine dell'ultima linea o dell'ultimo arco (Invio alla prima richiesta).
+class ArcCommand final : public Command {
+public:
+    std::string prompt() const override
+    {
+        switch (mode_) {
+        case Mode::ThreePoints:
+            switch (points_.size()) {
+            case 0: return "Punto iniziale dell'arco o [Centro/COntinua] (Invio = continua dall'ultima linea o arco):";
+            case 1: return "Secondo punto dell'arco o [Centro/Fine]:";
+            default: return "Punto finale dell'arco:";
+            }
+        case Mode::StartCenter:
+        case Mode::CenterStart:
+            if (!center_)
+                return "Centro dell'arco:";
+            if (!start_)
+                return "Punto iniziale dell'arco:";
+            return angle_ ? "Angolo incluso (+ antiorario, - orario):" : "Punto finale dell'arco o [Angolo]:";
+        case Mode::StartEnd:
+            return end_ ? "Raggio dell'arco (negativo = arco maggiore):" : "Punto finale dell'arco:";
+        case Mode::Continue:
+            return "Punto finale dell'arco (tangente):";
+        }
+        return {};
+    }
+
+    CommandStatus onKeyword(CommandContext& ctx, const std::string& w) override
+    {
+        const bool center = w == "C" || w == "CENTRO" || w == "CENTER";
+        if (mode_ == Mode::ThreePoints && points_.empty()) {
+            if (center) {
+                mode_ = Mode::CenterStart;
+                return CommandStatus::Continue;
+            }
+            if (w == "CO" || w == "CONTINUA" || w == "CONTINUE")
+                return startContinue(ctx);
+        }
+        if (mode_ == Mode::ThreePoints && points_.size() == 1) {
+            if (center) {
+                start_ = points_[0];
+                mode_ = Mode::StartCenter;
+                return CommandStatus::Continue;
+            }
+            if (w == "F" || w == "FINE" || w == "E" || w == "END") {
+                start_ = points_[0];
+                mode_ = Mode::StartEnd;
+                return CommandStatus::Continue;
+            }
+        }
+        if ((mode_ == Mode::StartCenter || mode_ == Mode::CenterStart) && center_ && start_ && !angle_
+            && (w == "A" || w == "ANGOLO" || w == "ANGLE")) {
+            angle_ = true;
+            return CommandStatus::Continue;
+        }
+        return Command::onKeyword(ctx, w);
+    }
+
+    CommandStatus onEnter(CommandContext& ctx) override
+    {
+        if (mode_ == Mode::ThreePoints && points_.empty())
+            return startContinue(ctx);
+        return CommandStatus::Finished;
+    }
+
+    CommandStatus onPoint(CommandContext& ctx, Vec2 p) override
+    {
+        switch (mode_) {
+        case Mode::ThreePoints:
+            return threePoints(ctx, p);
+        case Mode::StartCenter:
+        case Mode::CenterStart:
+            if (!center_) {
+                if (start_ && distance(*start_, p) <= 0.0) {
+                    ctx.message("Il centro coincide con il punto iniziale.");
+                    return CommandStatus::Continue;
+                }
+                center_ = p;
+                ctx.lastPoint = p;
+                return CommandStatus::Continue;
+            }
+            if (!start_) {
+                if (distance(*center_, p) <= 0.0) {
+                    ctx.message("Il punto iniziale coincide con il centro.");
+                    return CommandStatus::Continue;
+                }
+                start_ = p;
+                ctx.lastPoint = p;
+                return CommandStatus::Continue;
+            }
+            if (angle_)
+                return finish(ctx, arcStartCenterAngle(*start_, *center_, pointedSweep(p)), p);
+            return finish(ctx, arcStartCenterEnd(*start_, *center_, p), p);
+        case Mode::StartEnd:
+            if (!end_) {
+                if (distance(*start_, p) <= 0.0) {
+                    ctx.message("Il punto coincide con il precedente.");
+                    return CommandStatus::Continue;
+                }
+                end_ = p;
+                ctx.lastPoint = p;
+                return CommandStatus::Continue;
+            }
+            return finish(ctx, arcStartEndRadius(*start_, *end_, distance(*end_, p)), *end_);
+        case Mode::Continue:
+            return finish(ctx, arcTangentFrom(*start_, direction_, p), p);
+        }
+        return CommandStatus::Continue;
+    }
+
+    CommandStatus onValue(CommandContext& ctx, double v) override
+    {
+        if ((mode_ == Mode::StartCenter || mode_ == Mode::CenterStart) && center_ && start_ && angle_)
+            return finish(ctx, arcStartCenterAngle(*start_, *center_, degToRad(v)), *start_);
+        if (mode_ == Mode::StartEnd && end_)
+            return finish(ctx, arcStartEndRadius(*start_, *end_, v), *end_);
+        ctx.message("Indica un punto.");
+        return CommandStatus::Continue;
     }
 
     std::vector<std::unique_ptr<Entity>> preview(Vec2 cursor) const override
     {
         std::vector<std::unique_ptr<Entity>> result;
-        if (center_) {
-            const double r = distance(*center_, cursor);
-            if (r > 0.0)
-                result.push_back(std::make_unique<CircleEntity>(*center_, r));
-            result.push_back(std::make_unique<LineEntity>(*center_, cursor));
+        const auto add = [&result](std::unique_ptr<ArcEntity> arc) {
+            if (arc)
+                result.push_back(std::move(arc));
+        };
+        switch (mode_) {
+        case Mode::ThreePoints:
+            if (points_.size() == 2) {
+                if (auto arc = arcThroughPoints(points_[0], points_[1], cursor)) {
+                    result.push_back(std::move(arc));
+                    return result;
+                }
+            }
+            if (!points_.empty())
+                result.push_back(std::make_unique<LineEntity>(points_.back(), cursor));
+            break;
+        case Mode::StartCenter:
+        case Mode::CenterStart:
+            if (center_ && start_)
+                add(angle_ ? arcStartCenterAngle(*start_, *center_, pointedSweep(cursor))
+                           : arcStartCenterEnd(*start_, *center_, cursor));
+            if (center_ || start_)
+                result.push_back(std::make_unique<LineEntity>(center_ ? *center_ : *start_, cursor));
+            break;
+        case Mode::StartEnd:
+            if (end_) {
+                add(arcStartEndRadius(*start_, *end_, distance(*end_, cursor)));
+                result.push_back(std::make_unique<LineEntity>(*end_, cursor));
+            } else {
+                result.push_back(std::make_unique<LineEntity>(*start_, cursor));
+            }
+            break;
+        case Mode::Continue:
+            add(arcTangentFrom(*start_, direction_, cursor));
+            break;
         }
         return result;
     }
 
-    std::optional<Vec2> basePoint() const override { return center_; }
+    std::optional<Vec2> basePoint() const override
+    {
+        switch (mode_) {
+        case Mode::ThreePoints:
+            return points_.empty() ? std::nullopt : std::optional<Vec2>(points_.back());
+        case Mode::StartCenter:
+        case Mode::CenterStart:
+            return center_ ? center_ : start_;
+        case Mode::StartEnd:
+            return end_ ? end_ : start_;
+        case Mode::Continue:
+            return start_;
+        }
+        return std::nullopt;
+    }
 
 private:
-    CommandStatus create(CommandContext& ctx, double radius)
-    {
-        if (radius <= 0.0) {
-            ctx.message("Il raggio deve essere maggiore di zero.");
-            return CommandStatus::Continue;
-        }
-        ctx.document.add(std::make_unique<CircleEntity>(*center_, radius));
-        return CommandStatus::Finished;
-    }
+    enum class Mode { ThreePoints, StartCenter, StartEnd, CenterStart, Continue };
 
-    std::optional<Vec2> center_;
-};
-
-// -------------------------------------------------------------------- ARC
-
-// Arco per tre punti: iniziale, un punto intermedio, finale.
-class ArcCommand final : public Command {
-public:
-    std::string prompt() const override
-    {
-        switch (points_.size()) {
-        case 0: return "Punto iniziale dell'arco:";
-        case 1: return "Secondo punto dell'arco:";
-        default: return "Punto finale dell'arco:";
-        }
-    }
-
-    CommandStatus onPoint(CommandContext& ctx, Vec2 p) override
+    CommandStatus threePoints(CommandContext& ctx, Vec2 p)
     {
         if (!points_.empty() && p == points_.back()) {
             ctx.message("Il punto coincide con il precedente.");
@@ -167,34 +501,53 @@ public:
             ctx.message("I tre punti sono allineati: impossibile creare l'arco.");
             return CommandStatus::Continue;
         }
+        return finish(ctx, std::move(arc), p);
+    }
+
+    // Angolo antiorario dal punto iniziale alla direzione del punto indicato (attorno al centro).
+    double pointedSweep(Vec2 p) const { return normalizeAngle(angleOf(p - *center_) - angleOf(*start_ - *center_)); }
+
+    // Prosegue dalla fine dell'ultima linea, arco o polilinea aperta dello spazio corrente.
+    CommandStatus startContinue(CommandContext& ctx)
+    {
+        const Document& doc = ctx.document;
+        const auto& all = doc.entities();
+        for (auto it = all.rbegin(); it != all.rend(); ++it) {
+            const Entity& e = **it;
+            if (doc.resolveSpace(e.space()) != doc.activeSpace() || !doc.isShown(e))
+                continue;
+            if (const auto end = curveEndTangent(e)) {
+                start_ = end->first;
+                direction_ = end->second;
+                mode_ = Mode::Continue;
+                ctx.lastPoint = start_;
+                return CommandStatus::Continue;
+            }
+            if (e.type() == EntityType::Line || e.type() == EntityType::Arc || e.type() == EntityType::Polyline)
+                break;
+        }
+        ctx.message("Nessuna linea o arco da cui proseguire: indica il punto iniziale.");
+        return CommandStatus::Continue;
+    }
+
+    CommandStatus finish(CommandContext& ctx, std::unique_ptr<ArcEntity> arc, Vec2 last)
+    {
+        if (!arc) {
+            ctx.message("Con questi dati l'arco non si può costruire.");
+            return CommandStatus::Continue;
+        }
         ctx.document.add(std::move(arc));
-        ctx.lastPoint = p;
+        ctx.lastPoint = last;
         return CommandStatus::Finished;
     }
 
-    std::vector<std::unique_ptr<Entity>> preview(Vec2 cursor) const override
-    {
-        std::vector<std::unique_ptr<Entity>> result;
-        if (points_.size() == 2) {
-            if (auto arc = arcThroughPoints(points_[0], points_[1], cursor)) {
-                result.push_back(std::move(arc));
-                return result;
-            }
-        }
-        if (!points_.empty())
-            result.push_back(std::make_unique<LineEntity>(points_.back(), cursor));
-        return result;
-    }
-
-    std::optional<Vec2> basePoint() const override
-    {
-        if (points_.empty())
-            return std::nullopt;
-        return points_.back();
-    }
-
-private:
+    Mode mode_ = Mode::ThreePoints;
     std::vector<Vec2> points_;
+    std::optional<Vec2> start_;
+    std::optional<Vec2> center_;
+    std::optional<Vec2> end_;
+    bool angle_ = false;
+    Vec2 direction_;
 };
 
 // ------------------------------------------------------------------ PLINE

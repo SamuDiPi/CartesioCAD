@@ -58,6 +58,15 @@ Copie disposte in modo regolare: `[Rettangolare/Polare]`. Rettangolare: righe, c
 
 Taglio rapido: si clicca la parte di oggetto da togliere, che viene tagliata alle intersezioni con gli altri oggetti (anche polilinee). Invio per finire.
 
+## Ritaglia con un contorno (`RITAGLIACONTORNO`, `RITCONT`, `TAGLIACONTORNO`)
+
+**Dove:** Disegno > Modifica > menu di Taglia > Ritaglia con contorno.
+
+1. Cliccare un contorno chiuso: polilinea chiusa, cerchio, ellisse intera o spline chiusa.
+2. Scegliere la parte da togliere: `D` (dentro), `F` (fuori, anche con Invio) oppure cliccare un punto in quella parte.
+
+Tutti gli oggetti visibili e non bloccati dello stesso spazio vengono ripuliti in un colpo: linee, archi, cerchi e polilinee che attraversano il contorno si tagliano sul contorno, i tratteggi si ritagliano, e gli oggetti che stanno per intero dalla parte da togliere si cancellano. Testi, blocchi e quote che stanno a cavallo del contorno restano (il messaggio dice quanti). Il contorno resta. Un solo Annulla rimette tutto com'era.
+
 ## Estendi (`EXTEND`, `EX`, `ESTENDI`)
 
 **Dove:** Disegno > Modifica > menu di Taglia > Estendi.

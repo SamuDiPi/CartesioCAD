@@ -30,13 +30,25 @@ Un solo oggetto fatto di tratti rettilinei e ad arco, anche con spessore.
 **Dove:** Disegno > Linee e forme > Cerchio.
 
 1. Indicare il centro.
-2. Indicare il raggio (un punto sulla circonferenza o un numero).
+2. Indicare il raggio (un punto sulla circonferenza o un numero), oppure `D` e il diametro.
+
+**Opzioni alla prima richiesta:** `[3P/2P/Ttr]`.
+- `2P`: i due estremi di un diametro.
+- `3P`: tre punti sulla circonferenza (non allineati).
+- `Ttr` (tangente, tangente, raggio): si clicca il primo oggetto vicino al punto di tangenza voluto, poi il secondo (linee, archi, cerchi, tratti di polilinea), poi si scrive il raggio; Invio ripropone l'ultimo raggio usato. Le linee valgono anche sul loro prolungamento; fra le soluzioni possibili si sceglie quella che tocca gli oggetti più vicino ai punti cliccati.
 
 ## Arco (`ARC`, `A`, `ARCO`)
 
 **Dove:** Disegno > Linee e forme > Arco.
 
-Arco per tre punti: iniziale, un punto intermedio, finale. Se i tre punti sono allineati l'arco non si può fare.
+Per tre punti (il modo normale): iniziale, un punto intermedio, finale. Se i tre punti sono allineati l'arco non si può fare.
+
+Altri modi, con le opzioni:
+- **Inizio, centro, fine:** punto iniziale, `C` e il centro, poi il punto finale (l'arco gira in senso antiorario fino alla direzione del punto).
+- **Inizio, centro, angolo:** come sopra, poi `A` e l'angolo incluso in gradi (positivo antiorario, negativo orario).
+- **Inizio, fine, raggio:** punto iniziale, `F` e il punto finale, poi il raggio: positivo per l'arco minore, negativo per il maggiore (antiorario dall'inizio alla fine).
+- **Centro, inizio, fine:** `C` alla prima richiesta, poi centro, punto iniziale e punto finale (o `A` e l'angolo).
+- **Prosecuzione:** Invio (o `CO`) alla prima richiesta: l'arco parte dalla fine dell'ultima linea, arco o polilinea aperta disegnata, tangente a essa; basta indicare il punto finale.
 
 ## Rettangolo (`RECTANG`, `REC`, `RECTANGLE`, `RETTANGOLO`)
 
