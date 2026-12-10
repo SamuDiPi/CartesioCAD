@@ -418,6 +418,17 @@ double CadView::pickTolerance() const
     return appOptions().pickboxSize / effectiveScale();
 }
 
+// Mezzo spessore, in pixel, con cui l'oggetto è disegnato a schermo: conta solo con gli spessori di linea visibili
+// (LWDISPLAY), con lo stesso conto di entityPen. Serve al clic per prendere una linea grossa su tutto l'inchiostro.
+double CadView::inkHalfWidthPx(const Entity* e) const
+{
+    if (!settings_.lwDisplay)
+        return 0.0;
+    const int lw = e ? lineweightOf(*e, Style{}) : 211;   // 2,11 mm: lo spessore più grande
+    const double width = std::max(1.0, std::round(lw / 100.0 * 96.0 / 25.4));
+    return width > 1.0 ? width / 2.0 : 0.0;
+}
+
 // Zona in cui si prende una maniglia: il quadratino disegnato più 3 pixel per lato. Il quadratino da solo era
 // difficile da centrare; più larga di così ruberebbe i clic di selezione fatti vicino a una maniglia.
 double CadView::gripTolerance() const
@@ -2608,30 +2619,41 @@ const ViewportEntity* CadView::activeViewportEntity() const
 
 void CadView::wheelEvent(QWheelEvent* event)
 {
-    const QPointF pos = event->position();
+    // Rotellina, oppure due dita sul touchpad (angoli piccoli o solo pixel): lo zoom segue il gesto.
+    const double steps = pointer::wheelSteps(event->angleDelta().y(), event->pixelDelta().y());
+    if (steps != 0.0)
+        zoomAround(event->position(), std::pow(1.2, steps));
+    event->accept();
+}
+
+// Pizzico sul touchpad (gesto nativo): zoom intorno al punto fra le dita.
+void CadView::pinchZoom(QPointF pos, double delta)
+{
+    if (delta != 0.0)
+        zoomAround(pos, pointer::pinchFactor(delta));
+}
+
+void CadView::zoomAround(QPointF pos, double factor)
+{
     // Finestra attiva: lo zoom agisce sulla vista del modello, con il punto sotto il mouse fermo.
     // Finestra bloccata: lo zoom agisce sul foglio.
     if (const ViewportEntity* vp = activeViewportEntity(); vp && !vp->locked) {
-        const double factor = std::pow(1.2, event->angleDelta().y() / 120.0);
         const Vec2 paper = toPaper(pos);
         const Vec2 model = vp->viewCenter + (paper - vp->center) / vp->scale();
         const double newHeight = vp->viewHeight / factor;
         const double newScale = vp->height / newHeight;
         emit viewportViewChanged(vp->id(), model - (paper - vp->center) / newScale, newHeight);
-        event->accept();
         return;
     }
     beginInteraction();
     rememberView(true);
     const Vec2 before = toPaper(pos);
-    const double factor = std::pow(1.2, event->angleDelta().y() / 120.0);
     scale_ = std::clamp(scale_ * factor, kMinScale, kMaxScale);
     const Vec2 after = toPaper(pos);
     center_ = center_ + (before - after);   // il punto sotto il mouse resta fermo
 
     updateCursor(pos);
     update();
-    event->accept();
 }
 
 void CadView::enterEvent(QEnterEvent* event)

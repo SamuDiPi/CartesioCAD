@@ -58,6 +58,12 @@ public:
     // Tutte le entità selezionabili entro la tolleranza, nell'ordine in cui pick() le preferisce (la prima è
     // quella di pick): per il ciclo di selezione sugli oggetti sovrapposti.
     std::vector<const Entity*> pickAll(Vec2 p, double tolerance) const;
+    // Inchiostro visibile: mezzo spessore con cui un oggetto è disegnato, in frazioni della tolleranza del clic
+    // (0 = linea sottile); chiamata con nullptr dà il massimo possibile. Con questa pick() prende una linea grossa
+    // per tutto il suo spessore: chi clicca sull'inchiostro prende quell'oggetto. La imposta la vista (spessori di
+    // linea a schermo); senza, contano solo le distanze dall'asse.
+    using PickInk = std::function<double(const Entity*)>;
+    void setPickInk(PickInk ink) { pickInk_ = std::move(ink); }
     // Selezione a rettangolo. Finestra: solo oggetti interamente dentro.
     // Intersezione (crossing): anche gli oggetti che toccano il rettangolo.
     std::vector<EntityId> selectInRect(const BBox& rect, bool crossing) const;
@@ -603,6 +609,7 @@ private:
     // Senza, find() scorreva tutto il disegno: con 16.000 oggetti selezionati un clic costava secondi.
     mutable std::unordered_map<EntityId, std::size_t> idIndex_;
     mutable std::uint64_t idRevision_ = ~std::uint64_t{0};
+    PickInk pickInk_;
     void rebuildIdIndex() const;
     void ensureBounds() const;
 };

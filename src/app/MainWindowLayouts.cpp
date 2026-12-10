@@ -5,6 +5,8 @@
 #include "app/GuidePanel.h"
 #include "app/Ribbon.h"
 #include <map>
+#include <QPointingDevice>
+#include <QNativeGestureEvent>
 #include <QQuickItem>
 #include <QCursor>
 #include "app/MainView.h"
@@ -1420,18 +1422,40 @@ bool MainWindow::runScript(const QString& path)
                 print(tr("-GRIPMENU %1: %2").arg(item).arg(d->commands().active() ? d->prompt() : tr("nessun comando")));
                 continue;
             }
-            // Diagnosi: -WHEEL n = n scatti della rotellina (avanti se positivo) al centro della vista.
+            // Diagnosi: -WHEEL n = n scatti della rotellina (avanti se positivo) al centro della vista;
+            // -WHEEL PIXEL p = scorrimento a due dita di un touchpad che manda solo i pixel; -WHEEL ANGOLO a = un
+            // evento con quell'angolo (touchpad: frazioni di 120); -WHEEL PIZZICO d = pizzico (0.1 = 10% più grande).
+            // Scrive quanto vale un pixel dopo lo zoom.
             if (d && word == QLatin1String("-WHEEL")) {
-                const int n = nextToken().toInt();
+                const QString first = nextToken();
                 CadView* v = d->view();
                 const QPointF p(v->width() * 0.4, v->height() * 0.6);
-                for (int i = 0; i < std::abs(n); ++i) {
-                    QWheelEvent e(p, v->mapToGlobal(p), QPoint(), QPoint(0, n > 0 ? 120 : -120), Qt::NoButton,
-                                  Qt::NoModifier, Qt::NoScrollPhase, false);
+                const auto wheel = [&](QPoint pixel, QPoint angle) {
+                    QWheelEvent e(p, v->mapToGlobal(p), pixel, angle, Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
                     QCoreApplication::sendEvent(v, &e);
                     QCoreApplication::processEvents();
+                };
+                const QString mode = first.toUpper();
+                if (mode == QLatin1String("PIXEL")) {
+                    wheel(QPoint(0, nextToken().toInt()), QPoint());
+                } else if (mode == QLatin1String("ANGOLO")) {
+                    wheel(QPoint(), QPoint(0, nextToken().toInt()));
+                } else if (mode == QLatin1String("PIZZICO")) {
+                    const double delta = nextToken().toDouble();
+                    if (CadCanvas* c = v->canvas()) {   // dalla vista QML, come il gesto vero
+                        QNativeGestureEvent e(Qt::ZoomNativeGesture, QPointingDevice::primaryPointingDevice(), 2, p, p,
+                                              v->mapToGlobal(p), delta, QPointF());
+                        QCoreApplication::sendEvent(c, &e);
+                    } else {
+                        v->pinchZoom(p, delta);
+                    }
+                    QCoreApplication::processEvents();
+                } else {
+                    const int n = first.toInt();
+                    for (int i = 0; i < std::abs(n); ++i)
+                        wheel(QPoint(), QPoint(0, n > 0 ? 120 : -120));
                 }
-                print(tr("-WHEEL %1").arg(n));
+                print(QStringLiteral("-WHEEL %1: pixel %2").arg(first).arg(v->pixelsToWorld(1.0), 0, 'g', 12));
                 continue;
             }
             if (d && word == QLatin1String("-CLICK")) {

@@ -21,7 +21,7 @@ def check(cond, label):
         failures += 1
 
 
-def dxf_text(short):
+def dxf_text(short, gap=20.0):
     e = []
 
     def line(x1, y1, x2, y2):
@@ -36,12 +36,14 @@ def dxf_text(short):
     line(0, 500, 1000, 500)
     e.extend(["0", "LWPOLYLINE", "8", "0", "90", "3", "70", "0", "10", "100", "20", "380", "10", "250", "20", "380",
               "10", "250", "20", "450"])                                                              # 8: polilinea
+    e.extend(["0", "LINE", "8", "0", "370", "200", "10", "600", "20", "400", "11", "900", "21", "400"])   # 9: grossa (2 mm)
+    line(600, 400 + gap, 900, 400 + gap)                                                                  # 10: sottile accanto
     return "\n".join(["0", "SECTION", "2", "ENTITIES"] + e + ["0", "ENDSEC", "0", "EOF"]) + "\n"
 
 
-def run(name, short, commands):
+def run(name, short, commands, gap=20.0):
     dxf = work / f"{name}.dxf"
-    dxf.write_text(dxf_text(short), encoding="utf-8")
+    dxf.write_text(dxf_text(short, gap), encoding="utf-8")
     log = work / f"{name}.txt"
     script = work / f"{name}.scr"
     script.write_text(f'LOGFILEON "{log}"\nOPEN "{dxf}"\nZOOM E\n' + "\n".join(commands) + "\nQUIT\nN\n", encoding="utf-8")
@@ -105,7 +107,14 @@ try:
         ("", "-ESC"),
         # 9c. doppio clic su una polilinea: parte la modifica della polilinea con l'oggetto già scelto
         ("doppio-clic-polilinea", f"-DBLCLICK {pt(180, 380)}"),
-        ("", "-ESC"),
+        ("", "-ESC"), ("", "-ESC"),   # il primo chiude il comando, il secondo toglie la selezione
+        # 9d. linea grossa (2 mm = 8 pixel con gli spessori a schermo) e sottile a 5 pixel: a 3 pixel dall'asse della
+        # grossa (2 dalla sottile) senza spessori vince la sottile, con gli spessori la grossa (si è sull'inchiostro)
+        ("", "LWDISPLAY"), ("", "0"),
+        ("inchiostro-spento", f"-CLICK {pt(750, 400, 0, 3)}"), ("", "-ESC"),
+        ("", "LWDISPLAY"), ("", "1"),
+        ("inchiostro-acceso", f"-CLICK {pt(750, 400, 0, 3)}"), ("", "-ESC"),
+        ("", "LWDISPLAY"), ("", "0"),
         # 10. snap durante LINEA: priorità, tenuta e Tab
         ("", "OSMODE"), ("", "3"), ("", "ORTHOMODE"), ("", "0"), ("", "SNAPMODE"), ("", "0"),
         ("", "LINE"), ("", f"{pt(800, 150)}"),
@@ -116,6 +125,11 @@ try:
         ("snap-tab", "-SNAPTAB"),
         ("snap-lontano", f"-HOVER {pt(1000, 0, 0, -(aperture - 2))}"),
         ("", "-ESC"),
+        # 11. zoom (per ultimo: cambia la scala): rotellina, touchpad (angoli piccoli, soli pixel) e pizzico
+        ("zoom-scatto", "-WHEEL 1"),
+        ("zoom-angolo", "-WHEEL ANGOLO 30"),
+        ("zoom-pixel", "-WHEEL PIXEL -40"),
+        ("zoom-pizzico", "-WHEEL PIZZICO 0.1"),
     ]
     marks = []
     commands = []
@@ -124,7 +138,7 @@ try:
             commands.append("-PIXEL")   # segnalibro nel registro prima di ogni passo con un nome
             marks.append(name)
         commands.append(command)
-    out = run("prova", short, commands)
+    out = run("prova", short, commands, 5 * u)
     parts = re.split(r"-PIXEL: [^\n]*\n", out)
     result = {name: parts[i + 1] if i + 1 < len(parts) else "" for i, name in enumerate(marks)}
 
@@ -150,6 +164,19 @@ try:
     check(has("anteprima-finestra", "anteprima della finestra: 1 oggetti"), "anteprima della finestra: il cerchio")
     check(has("anteprima-intersezione", "anteprima della finestra: 1 oggetti"), "anteprima dell'intersezione: la linea toccata")
     check(has("doppio-clic-polilinea", "comando attivo: Opzione [Chiudi"), "doppio clic su una polilinea: modifica polilinea")
+    check(has("inchiostro-spento", "selezione: 10;"), "linea grossa senza spessori a schermo: vince la sottile più vicina")
+    check(has("inchiostro-acceso", "selezione: 9;"), "linea grossa con gli spessori a schermo: si prende sull'inchiostro")
+
+    def pixel_after(name):
+        m = re.search(r"-WHEEL [^:]*: pixel (\S+)", result.get(name, ""))
+        return float(m.group(1).replace(",", ".")) if m else 0.0
+
+    z1, z2, z3, z4 = (pixel_after(n) for n in ("zoom-scatto", "zoom-angolo", "zoom-pixel", "zoom-pizzico"))
+    near = lambda a, b: b > 0 and abs(a / b - 1.0) < 1e-6
+    check(near(u / z1, 1.2), "rotellina: uno scatto ingrandisce di 1,2")
+    check(near(z1 / z2, 1.2 ** 0.25), "touchpad con angoli piccoli: un quarto di scatto")
+    check(near(z3 / z2, 1.2 ** 0.5), "touchpad con i soli pixel: 40 pixel indietro = mezzo scatto")
+    check(near(z3 / z4, 1.1), "pizzico: 10% più grande")
     check(has("snap-pari", "snap: Punto finale"), "snap quasi alla stessa distanza: vince Fine")
     check(has("snap-medio", "snap: Punto medio"), "snap sul punto medio")
     check(has("snap-tenuto", "snap: Punto medio"), "snap tenuto: resta Medio finché Fine non è nettamente più vicino")

@@ -5,6 +5,7 @@
 #include "app/GpuView.h"
 
 #include <QCursor>
+#include <QNativeGestureEvent>
 #include <QPainter>
 #include <QQuickWindow>
 #include <QSGRendererInterface>
@@ -229,6 +230,19 @@ void CadCanvas::dropEvent(QDropEvent* event)
     }
     event->acceptProposedAction();
     view_->dropBlock(QString::fromUtf8(event->mimeData()->data(CadView::blockMimeType())), event->position());
+}
+
+bool CadCanvas::event(QEvent* event)
+{
+    if (event->type() == QEvent::NativeGesture && view_) {
+        auto* gesture = static_cast<QNativeGestureEvent*>(event);
+        if (gesture->gestureType() == Qt::ZoomNativeGesture) {
+            view_->pinchZoom(gesture->position(), gesture->value());
+            event->accept();
+            return true;
+        }
+    }
+    return QQuickItem::event(event);
 }
 
 void CadCanvas::wheelEvent(QWheelEvent* event)

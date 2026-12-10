@@ -131,6 +131,7 @@ signals:
 
 private:
     void onPointPicked(Vec2 world);
+    void installPickInk();
     bool startGripEdit(Vec2 p);
     bool startCommandWord(const std::string& word);
     void afterStep();

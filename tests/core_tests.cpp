@@ -4667,6 +4667,34 @@ void testPointerFeel()
         CHECK(s && s->kind == SnapKind::Endpoint);
         CHECK(!chooseSnap({}, cursor));
     }
+    // Zoom: rotellina a scatti, touchpad con angoli piccoli o con i soli pixel, pizzico; mai salti enormi.
+    CHECK(wheelSteps(120, 0) == 1.0 && wheelSteps(-240, 0) == -2.0 && wheelSteps(30, 0) == 0.25);
+    CHECK(wheelSteps(0, 40) == 0.5 && wheelSteps(0, -80) == -1.0 && wheelSteps(0, 0) == 0.0);
+    CHECK(wheelSteps(120, 999) == 1.0);   // con l'angolo i pixel non si sommano
+    CHECK(wheelSteps(12000, 0) == 8.0 && wheelSteps(0, -100000) == -8.0);
+    CHECK(std::abs(pinchFactor(0.05) - 1.05) < 1e-12 && pinchFactor(9.0) == 1.5 && pinchFactor(-9.0) == 0.5);
+    // Clic sull'inchiostro: una linea disegnata grossa si prende per tutto lo spessore e vince su una sottile
+    // che le passa accanto più vicina all'asse.
+    {
+        Document doc;
+        const EntityId thick = doc.add(std::make_unique<LineEntity>(Vec2{0, 0}, Vec2{10, 0}));
+        const EntityId thin = doc.add(std::make_unique<LineEntity>(Vec2{0, 0.7}, Vec2{10, 0.7}));
+        const double tol = 0.6;
+        // Senza spessori: a 0,45 dall'asse della grossa e a 0,25 dalla sottile vince la sottile.
+        const Entity* e = doc.pick({5, 0.45}, tol);
+        CHECK(e && e->id() == thin);
+        // Grossa disegnata con mezzo spessore 0,5 (in frazioni della tolleranza: 0,5/0,6).
+        doc.setPickInk([&](const Entity* x) { return !x || x->id() == thick ? 0.5 / 0.6 : 0.0; });
+        e = doc.pick({5, 0.45}, tol);
+        CHECK(e && e->id() == thick);                 // dentro l'inchiostro: distanza zero
+        e = doc.pick({5, -1.0}, tol);
+        CHECK(e && e->id() == thick);                 // a 1,0 dall'asse: 0,5 dal bordo, entro la tolleranza
+        CHECK(doc.pick({5, -1.2}, tol) == nullptr);   // 0,7 dal bordo: fuori
+        e = doc.pick({5, 0.69}, tol);
+        CHECK(e && e->id() == thin);                  // sull'asse della sottile, fuori dall'inchiostro della grossa
+        doc.setPickInk({});
+        CHECK(doc.pick({5, -1.0}, tol) == nullptr);
+    }
 }
 
 int main()

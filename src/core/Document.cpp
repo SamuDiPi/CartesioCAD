@@ -177,7 +177,8 @@ std::vector<const Entity*> Document::pickAll(Vec2 p, double tolerance) const
     std::vector<Candidate> found;
     std::size_t order = 0;
     double nearest = tolerance;
-    for (const Entity* e : entitiesNear(p, tolerance)) {
+    const double maxInk = pickInk_ ? std::max(0.0, pickInk_(nullptr)) : 0.0;
+    for (const Entity* e : entitiesNear(p, tolerance * (1.0 + maxInk))) {
         ++order;
         if (!isSelectable(*e))
             continue;
@@ -194,10 +195,13 @@ std::vector<const Entity*> Document::pickAll(Vec2 p, double tolerance) const
             continue;
         }
         double d = e->distanceTo(p);
+        // Linea disegnata con spessore: la distanza è dal bordo dell'inchiostro, non dall'asse.
+        if (maxInk > 0.0 && d > 0.0 && type != EntityType::Insert)
+            d = std::max(0.0, d - std::max(0.0, pickInk_(e)) * tolerance);
+        else if (d <= 0.0 && (type == EntityType::Text || type == EntityType::MText || type == EntityType::Solid))
+            d = 0.5 * tolerance;
         if (d > tolerance)
             continue;
-        if (d <= 0.0 && (type == EntityType::Text || type == EntityType::MText || type == EntityType::Solid))
-            d = 0.5 * tolerance;
         found.push_back({e, 0, d, order});
         nearest = std::min(nearest, d);
     }

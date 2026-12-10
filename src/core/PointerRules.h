@@ -46,4 +46,21 @@ inline bool strokeIsStraight(const std::vector<Px>& stroke)
     return true;
 }
 
+// Zoom: scatti di rotellina di un evento. I mouse e i touchpad di Windows mandano l'angolo (120 = uno scatto, i
+// touchpad anche frazioni); altri touchpad mandano solo i pixel di scorrimento. Mai più di 8 scatti per evento: un
+// gesto brusco non deve far saltare la vista.
+inline constexpr double kPixelsPerNotch = 80.0;
+
+inline double wheelSteps(int angleDeltaY, int pixelDeltaY)
+{
+    const double steps = angleDeltaY != 0 ? angleDeltaY / 120.0 : pixelDeltaY / kPixelsPerNotch;
+    return std::clamp(steps, -8.0, 8.0);
+}
+
+// Pizzico sul touchpad: il gesto dà la variazione di scala (0,05 = 5% più grande); limitata per evento.
+inline double pinchFactor(double delta)
+{
+    return 1.0 + std::clamp(delta, -0.5, 0.5);
+}
+
 } // namespace cartesio::pointer

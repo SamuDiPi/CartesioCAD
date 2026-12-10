@@ -173,6 +173,7 @@ public:
     // Tolleranza di selezione (mirino) in unità del disegno su cui si lavora: la stessa per l'evidenziazione e
     // per il clic, così si seleziona sempre l'oggetto evidenziato.
     double pickTolerance() const;
+    double inkHalfWidthPx(const Entity* e) const;   // mezzo spessore disegnato a schermo (nullptr = il massimo)
     double gripTolerance() const;   // zona in cui si prende una maniglia, in unità del disegno
     // Ciclo di selezione: con più oggetti sovrapposti sotto il mirino, Maiusc+Spazio evidenzia il successivo.
     void cycleHover();
@@ -200,6 +201,8 @@ public:
     void zoomWindow(const BBox& box);
     bool zoomPrevious();
     void zoomBy(double factor);
+    void zoomAround(QPointF pos, double factor);   // zoom con il punto sotto il mouse fermo
+    void pinchZoom(QPointF pos, double delta);     // pizzico sul touchpad
     // Testo digitato nella riga di comando, mostrato dall'input dinamico.
     void setTypedText(const QString& text);
     // Ultime righe della cronologia dei comandi, disegnate sopra la barra della riga di comando (`bar`,

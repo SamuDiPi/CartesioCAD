@@ -42,6 +42,7 @@ DrawingWidget::DrawingWidget(const DraftSettings& settings, const QString& untit
 
     settings_ = &settings;
     view_ = new CadView(doc_, commands_, selection_, idlePicker_, settings, this);
+    installPickInk();
     views_.push_back(view_);
     auto* layout = new QGridLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -477,6 +478,7 @@ void DrawingWidget::adopt(Document&& document, const QString& path, const DxfRea
 {
     commands_.cancel(ctx_);
     doc_ = std::move(document);
+    installPickInk();   // il documento nuovo non ha l'aggancio con la vista
     view_->resetSpaces();
     selection_.clear();
     ctx_.lastPoint.reset();
@@ -579,6 +581,14 @@ bool DrawingWidget::saveTo(const QString& path, QString* error, DxfVersion versi
 } // namespace cartesio
 
 namespace cartesio {
+
+// Clic sull'inchiostro: con gli spessori di linea a schermo una linea grossa si prende per tutto lo spessore.
+void DrawingWidget::installPickInk()
+{
+    doc_.setPickInk([this](const Entity* e) {
+        return view_ ? view_->inkHalfWidthPx(e) / std::max(1, appOptions().pickboxSize) : 0.0;
+    });
+}
 
 // Clic su una maniglia di un oggetto selezionato: parte la modifica con le maniglie.
 bool DrawingWidget::startGripEdit(Vec2 p)
