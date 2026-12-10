@@ -403,6 +403,7 @@ void MainWindow::exportSvgDialog()
                                                       tr("Immagine vettoriale SVG (*.svg)"));
     if (path.isEmpty())
         return;
+    d->refreshBlockCounts();   // tabelle del conteggio dei blocchi aggiornate, come per la stampa
     QString error;
     const std::optional<PlotJob> job = svgJob(*d, r, &error);
     if (!job || !plotJobToSvg(*d, path, *job, r.textAsPaths, &error)) {
@@ -452,6 +453,7 @@ bool MainWindow::exportSvgFromOptions(DrawingWidget* d, const QString& line, QSt
         return fail(tr("manca FILE=uscita.svg."));
     if (r.space == 0 && r.area == PlotType::Layout)
         r.area = PlotType::Extents;
+    d->refreshBlockCounts();
     QString message;
     const auto job = svgJob(*d, r, &message);
     if (!job || !plotJobToSvg(*d, file, *job, r.textAsPaths, &message))
