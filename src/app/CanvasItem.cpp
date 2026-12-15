@@ -218,6 +218,7 @@ void CadCanvas::itemChange(ItemChange change, const ItemChangeData& data)
 
 void CadCanvas::mousePressEvent(QMouseEvent* event)
 {
+    lastHover_.reset();   // dopo un clic il primo movimento si valuta sempre
     event->accept();
     if (view_)
         view_->mousePressEvent(event);
@@ -247,6 +248,7 @@ void CadCanvas::hoverEnterEvent(QHoverEvent* event)
 {
     if (!view_)
         return;
+    lastHover_.reset();
     QEnterEvent enter(event->position(), mapToScene(event->position()), mapToGlobal(event->position()));
     view_->enterEvent(&enter);
 }
@@ -255,8 +257,15 @@ void CadCanvas::hoverMoveEvent(QHoverEvent* event)
 {
     if (!view_)
         return;
+    // Qt Quick rimanda il movimento nella stessa posizione dopo i fotogrammi (al più ogni 100 ms): per la vista non è
+    // cambiato niente (pan, zoom e modifiche aggiornano già il mirino), e ridisegnare chiederebbe solo un altro fotogramma.
+    if (lastHover_ && *lastHover_ == event->position() && lastHoverModifiers_ == event->modifiers())
+        return;
+    lastHover_ = event->position();
+    lastHoverModifiers_ = event->modifiers();
     QMouseEvent move(QEvent::MouseMove, event->position(), mapToGlobal(event->position()), Qt::NoButton, Qt::NoButton,
                      event->modifiers());
+    move.setTimestamp(event->timestamp());
     view_->mouseMoveEvent(&move);
 }
 
@@ -264,6 +273,7 @@ void CadCanvas::hoverLeaveEvent(QHoverEvent*)
 {
     if (!view_)
         return;
+    lastHover_.reset();
     QEvent leave(QEvent::Leave);
     view_->leaveEvent(&leave);
 }

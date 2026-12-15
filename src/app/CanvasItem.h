@@ -13,6 +13,7 @@
 #include <QQuickItem>
 #include <QQuickPaintedItem>
 
+#include <optional>
 #include <vector>
 
 namespace cartesio {
@@ -91,6 +92,8 @@ private:
     std::vector<CanvasOverlay*> overlays_;   // parti del livello sopra, dal basso in alto
     bool software_ = false;
     CadView::GpuItemsSync gpu_;
+    std::optional<QPointF> lastHover_;   // ultimo movimento passato alla vista (senza tasti premuti)
+    Qt::KeyboardModifiers lastHoverModifiers_;
     DrawingItem* selectionItem_ = nullptr;   // selezione sopra la texture del disegno
 };
 
