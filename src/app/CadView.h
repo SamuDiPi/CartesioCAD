@@ -236,8 +236,6 @@ public:
     // Layout mostrato (0 = modello) e finestra attraverso cui si lavora sul modello (0 = nessuna).
     void setShownSpace(int space) { shownSpace_ = space; }
     int shownSpace() const { return shownSpace_; }
-    // Colore di fondo della vista (modello o layout): anche attorno al disegno spostato durante pan e zoom.
-    QColor viewBackground() const;
     void setActiveViewport(EntityId id) { activeViewport_ = id; refresh(); }
     // Da chiamare dopo aver cambiato lo spazio attivo: salva lo zoom del precedente e ripristina
     // quello del nuovo (o inquadra tutto la prima volta).

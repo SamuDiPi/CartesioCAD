@@ -9,7 +9,6 @@
 #include <QPainter>
 #include <QPicture>
 #include <QQuickWindow>
-#include <QSGRectangleNode>
 #include <QSGRendererInterface>
 
 #include <algorithm>
@@ -90,7 +89,7 @@ CadCanvas::CadCanvas(QQuickItem* parent) : QQuickItem(parent)
     setAcceptedMouseButtons(Qt::AllButtons);
     setAcceptHoverEvents(true);
     setFlag(ItemAcceptsDrops, true);   // simboli dalla tavolozza Blocchi
-    setFlag(ItemHasContents, true);   // il fondo (updatePaintNode)
+    setFlag(ItemHasContents, false);
     setClip(true);
     // Livello sopra: tutto in un item (senza GPU, o CARTESIO_OVERLAY_FULL=1) oppure in tre parti, dal basso in alto.
     overlays_ = {new CanvasOverlay(*this, CadView::OverlayPart::All), new CanvasOverlay(*this, CadView::OverlayPart::Grips),
@@ -186,10 +185,6 @@ void CadCanvas::requestUpdate()
     // di layout attiva la selezione sta nel disegno.
     if (drawing_)
         view_->syncGpuItems(drawing_, selectionItem_, gpu_);
-    if (const QColor bg = view_->viewBackground(); bg != background_) {
-        background_ = bg;
-        update();
-    }
     static const bool full = qEnvironmentVariableIsSet("CARTESIO_OVERLAY_FULL");
     const bool parts = !software_ && !full;
     overlays_.front()->setVisible(!parts);
@@ -209,22 +204,7 @@ void CadCanvas::geometryChange(const QRectF& newGeometry, const QRectF& oldGeome
     if (newGeometry.size() != oldGeometry.size()) {
         syncSize();
         requestUpdate();
-        update();   // il fondo
     }
-}
-
-QSGNode* CadCanvas::updatePaintNode(QSGNode* old, UpdatePaintNodeData*)
-{
-    if (!window() || software_) {
-        delete old;
-        return nullptr;
-    }
-    auto* node = static_cast<QSGRectangleNode*>(old);
-    if (!node)
-        node = window()->createRectangleNode();
-    node->setRect(boundingRect());
-    node->setColor(background_.isValid() ? background_ : QColor(Qt::black));
-    return node;
 }
 
 void CadCanvas::itemChange(ItemChange change, const ItemChangeData& data)
