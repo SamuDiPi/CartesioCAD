@@ -927,17 +927,20 @@ void CadView::paintSoftware(QPainter& p)
 // Elementi dinamici sopra il disegno: evidenziazione, anteprima, mirino, pulsanti di navigazione...
 // Le trasformazioni si combinano con quella del pittore (mai sostituirla): Qt Quick ci mette il ridimensionamento
 // dello schermo (125%, 150%...), e senza di esso evidenziazione e anteprime cadono lontano dal disegno.
-void CadView::drawOverlays(QPainter& p)
+void CadView::drawOverlays(QPainter& p, OverlayPart part)
 {
+    // Parti del livello (paintOverlayPart): quelle fisse cambiano di rado, quelle vive a ogni movimento del mouse.
+    const bool fixed = part == OverlayPart::All || part == OverlayPart::Fixed;
+    const bool live = part == OverlayPart::All || part == OverlayPart::Live;
     p.setRenderHint(QPainter::Antialiasing, true);
-    if (tiled_ && shownSpace_ == 0) {   // finestre del modello affiancate: bordo, azzurro e spesso sulla vista attiva
+    if (fixed && tiled_ && shownSpace_ == 0) {   // finestre del modello affiancate: bordo, azzurro e spesso sulla vista attiva
         p.save();
         p.setPen(QPen(tileActive_ ? QColor(61, 139, 253) : QColor(90, 98, 112), tileActive_ ? 3.0 : 1.0));
         p.setBrush(Qt::NoBrush);
         p.drawRect(QRectF(1.5, 1.5, width() - 3.0, height() - 3.0));
         p.restore();
     }
-    if (compare_ && shownSpace_ == 0) {
+    if (fixed && compare_ && shownSpace_ == 0) {
         p.save();
         p.setTransform(worldTransform(), true);
         if (compare_->showThere) {
@@ -957,7 +960,7 @@ void CadView::drawOverlays(QPainter& p)
             p.drawRect(r);
         }
     }
-    if (hover_ != 0) {
+    if (live && hover_ != 0) {
         if (const Entity* e = doc_.find(hover_)) {
             p.save();
             p.setTransform(worldTransform(), true);
@@ -970,7 +973,7 @@ void CadView::drawOverlays(QPainter& p)
         }
     }
 
-    if (!windowPreview_.empty()) {
+    if (live && !windowPreview_.empty()) {
         p.save();
         p.setTransform(worldTransform(), true);
         for (EntityId id : windowPreview_)
@@ -985,7 +988,7 @@ void CadView::drawOverlays(QPainter& p)
     }
 
     // Bordo evidenziato della finestra di layout attiva.
-    if (const ViewportEntity* vp = activeViewportEntity()) {
+    if (const ViewportEntity* vp = fixed ? activeViewportEntity() : nullptr) {
         QPolygonF outline;
         for (Vec2 v : vp->outline())
             outline << paperTransform().map(QPointF(v.x, v.y));
@@ -993,6 +996,16 @@ void CadView::drawOverlays(QPainter& p)
         p.setBrush(Qt::NoBrush);
         p.drawPolygon(outline);
     }
+
+    if (fixed) {
+        if (appOptions().showUcsIcon)
+            drawUcsIcon(p);
+        if (appOptions().showNavigationBar)
+            drawNavigationBar(p);
+        drawCommandHistory(p);
+    }
+    if (!live)
+        return;
 
     if (textEditor_)
         textEditor_->paintInView(p);   // il testo che si sta modificando, con selezione e cursore
@@ -1012,12 +1025,7 @@ void CadView::drawOverlays(QPainter& p)
     drawSelectionWindow(p);
     drawPolarTracking(p);
     drawObjectTracking(p);
-    if (appOptions().showUcsIcon)
-        drawUcsIcon(p);
-    if (appOptions().showNavigationBar)
-        drawNavigationBar(p);
     drawSnapMarker(p);
-    drawCommandHistory(p);
 
     if (mouseInside_ && !panning_ && !panMode_ && !overNavigation(mouseScreen_) && !overGripMenu(mouseScreen_)) {
         drawCrosshair(p);
@@ -3038,11 +3046,20 @@ QPoint CadView::overlayOffset() const
 
 void CadView::paintOverlay(QPainter& p)
 {
-    if (selection_.size() <= kGripObjectLimit)   // GRIPOBJLIMIT
-        for (EntityId id : selection_)
-            if (const Entity* e = doc_.find(id))
-                drawGrips(p, *e);
-    drawOverlays(p);
+    paintOverlayPart(p, OverlayPart::All);
+}
+
+void CadView::paintOverlayPart(QPainter& p, OverlayPart part)
+{
+    if (part == OverlayPart::All || part == OverlayPart::Grips) {
+        if (selection_.size() <= kGripObjectLimit)   // GRIPOBJLIMIT
+            for (EntityId id : selection_)
+                if (const Entity* e = doc_.find(id))
+                    drawGrips(p, *e);
+        if (part == OverlayPart::Grips)
+            return;
+    }
+    drawOverlays(p, part);
 }
 
 } // namespace cartesio

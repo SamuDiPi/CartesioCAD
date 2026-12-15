@@ -132,6 +132,12 @@ public:
     // Disegno con QPainter: tutto (senza GPU) o solo il livello sopra (mirino, maniglie, anteprime).
     void paintSoftware(QPainter& p);
     void paintOverlay(QPainter& p);
+    // Il livello sopra diviso in parti, ognuna in un item a sé che si ridisegna solo quando cambia e grande solo
+    // quanto il suo contenuto: muovendo il mouse non si ridipinge e non si ricarica sulla GPU un'immagine grande
+    // quanto la vista. Fixed = icona degli assi, pulsanti di navigazione, storico dei comandi, bordi; Grips =
+    // maniglie della selezione; Live = il resto (mirino, snap, anteprime, evidenziazione...).
+    enum class OverlayPart { All, Fixed, Grips, Live };
+    void paintOverlayPart(QPainter& p, OverlayPart part);
 
     // Disegno su GPU (Qt Quick) attivo; false con CARTESIO_RENDER=software o senza GPU utilizzabile.
     bool gpuRendering() const { return item_ != nullptr; }
@@ -329,7 +335,7 @@ private:
     std::uint64_t tableKey() const;
     // Pan e zoom veloci: durante il movimento si sposta e scala l'immagine già pronta, poi si ridisegna.
     void beginInteraction();
-    void drawOverlays(QPainter& p);
+    void drawOverlays(QPainter& p, OverlayPart part = OverlayPart::All);
     QTimer* settleTimer_ = nullptr;
     bool interacting_ = false;
     int fastViewMoves_ = 0;

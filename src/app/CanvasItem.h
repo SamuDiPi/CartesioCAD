@@ -13,21 +13,32 @@
 #include <QQuickItem>
 #include <QQuickPaintedItem>
 
+#include <vector>
+
 namespace cartesio {
 
 class CadView;
 class DrawingItem;
 class CadCanvas;
 
+// Una parte del livello sopra il disegno (CadView::OverlayPart). Con una parte sola l'item è grande quanto il suo
+// contenuto e si ridipinge solo se il contenuto è cambiato: muovere il mouse non ricarica sulla GPU un'immagine
+// grande quanto la vista. Con All (CARTESIO_OVERLAY_FULL=1, come prima) copre tutta la vista e si ridipinge sempre.
 class CanvasOverlay : public QQuickPaintedItem {
     Q_OBJECT
 
 public:
-    explicit CanvasOverlay(CadCanvas& canvas);
+    CanvasOverlay(CadCanvas& canvas, CadView::OverlayPart part);
     void paint(QPainter* painter) override;
+    // Dalla vista: qualcosa può essere cambiato.
+    void refresh();
+    // La vista ha cambiato dimensione: si ridisegna comunque.
+    void forget() { recorded_.clear(); }
 
 private:
     CadCanvas& canvas_;
+    CadView::OverlayPart part_;
+    QByteArray recorded_;   // comandi di disegno dell'ultima volta (QPicture), per sapere se è cambiato qualcosa
 };
 
 class CadCanvas : public QQuickItem {
@@ -77,7 +88,7 @@ public:
     DrawingItem* drawingItem() const { return drawing_; }
 
 private:
-    CanvasOverlay* overlay_ = nullptr;
+    std::vector<CanvasOverlay*> overlays_;   // parti del livello sopra, dal basso in alto
     bool software_ = false;
     CadView::GpuItemsSync gpu_;
     DrawingItem* selectionItem_ = nullptr;   // selezione sopra la texture del disegno

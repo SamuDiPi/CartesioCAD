@@ -7,14 +7,19 @@
 #include <QCursor>
 #include <QNativeGestureEvent>
 #include <QPainter>
+#include <QPicture>
 #include <QQuickWindow>
 #include <QSGRendererInterface>
+
+#include <algorithm>
+#include <cmath>
 
 namespace cartesio {
 
 // ============================================================ livello sopra
 
-CanvasOverlay::CanvasOverlay(CadCanvas& canvas) : QQuickPaintedItem(&canvas), canvas_(canvas)
+CanvasOverlay::CanvasOverlay(CadCanvas& canvas, CadView::OverlayPart part)
+    : QQuickPaintedItem(&canvas), canvas_(canvas), part_(part)
 {
     setAntialiasing(true);
     setFillColor(Qt::transparent);
@@ -25,10 +30,56 @@ void CanvasOverlay::paint(QPainter* painter)
     CadView* view = canvas_.view();
     if (!view)
         return;
-    if (canvas_.software())
-        view->paintSoftware(*painter);   // senza GPU: tutto il disegno
-    else
-        view->paintOverlay(*painter);    // con la GPU: solo mirino, maniglie, anteprime...
+    if (part_ == CadView::OverlayPart::All) {
+        if (canvas_.software())
+            view->paintSoftware(*painter);   // senza GPU: tutto il disegno
+        else
+            view->paintOverlay(*painter);    // con la GPU: solo mirino, maniglie, anteprime...
+        return;
+    }
+    // L'item comincia in (x, y) della vista: si disegna come se fosse grande quanto la vista.
+    painter->translate(-x(), -y());
+    view->paintOverlayPart(*painter, part_);
+}
+
+void CanvasOverlay::refresh()
+{
+    CadView* view = canvas_.view();
+    if (part_ == CadView::OverlayPart::All || !view) {
+        update();
+        return;
+    }
+    // Si registra cosa si disegnerebbe (costa poco: niente pixel). Uguale a prima: niente da fare.
+    QPicture picture;
+    {
+        QPainter p(&picture);
+        view->paintOverlayPart(p, part_);
+    }
+    QByteArray data(picture.data(), static_cast<qsizetype>(picture.size()));
+    if (data == recorded_ && !recorded_.isEmpty())
+        return;
+    recorded_ = std::move(data);
+    const QRect bounds = picture.boundingRect();
+    if (!bounds.isValid() || bounds.isEmpty()) {
+        setVisible(false);
+        return;
+    }
+    // Contenuto con un margine (antialias, punte delle linee), dentro la vista, a passi di 32 pixel: muovendo il mouse
+    // l'immagine cambia dimensione di rado.
+    constexpr int margin = 4, step = 32;
+    const QRect area(0, 0, static_cast<int>(std::ceil(canvas_.width())), static_cast<int>(std::ceil(canvas_.height())));
+    const QRect r = bounds.adjusted(-margin, -margin, margin, margin) & area;
+    if (r.isEmpty()) {
+        setVisible(false);
+        return;
+    }
+    const auto down = [](int v) { return v >= 0 ? v / step * step : -((-v + step - 1) / step) * step; };
+    const int left = std::max(0, down(r.left())), top = std::max(0, down(r.top()));
+    const int right = std::min(area.right() + 1, down(r.right() + step)), bottom = std::min(area.bottom() + 1, down(r.bottom() + step));
+    setVisible(true);
+    setPosition(QPointF(left, top));
+    setSize(QSizeF(right - left, bottom - top));
+    update();
 }
 
 // ============================================================ canvas
@@ -40,8 +91,11 @@ CadCanvas::CadCanvas(QQuickItem* parent) : QQuickItem(parent)
     setFlag(ItemAcceptsDrops, true);   // simboli dalla tavolozza Blocchi
     setFlag(ItemHasContents, false);
     setClip(true);
-    overlay_ = new CanvasOverlay(*this);
-    overlay_->setZ(1);
+    // Livello sopra: tutto in un item (senza GPU, o CARTESIO_OVERLAY_FULL=1) oppure in tre parti, dal basso in alto.
+    overlays_ = {new CanvasOverlay(*this, CadView::OverlayPart::All), new CanvasOverlay(*this, CadView::OverlayPart::Grips),
+                 new CanvasOverlay(*this, CadView::OverlayPart::Fixed), new CanvasOverlay(*this, CadView::OverlayPart::Live)};
+    for (std::size_t i = 0; i < overlays_.size(); ++i)
+        overlays_[i]->setZ(1.0 + 0.1 * static_cast<double>(i));
 }
 
 CadCanvas::~CadCanvas()
@@ -118,7 +172,9 @@ void CadCanvas::syncSize()
         drawing_->setViewSize(s, selectionItem_ ? CadView::sceneMargin() : 0.0);
     if (selectionItem_)
         selectionItem_->setSize(s);
-    overlay_->setSize(s);
+    overlays_.front()->setSize(s);
+    for (CanvasOverlay* o : overlays_)
+        o->forget();
 }
 
 void CadCanvas::requestUpdate()
@@ -129,7 +185,17 @@ void CadCanvas::requestUpdate()
     // di layout attiva la selezione sta nel disegno.
     if (drawing_)
         view_->syncGpuItems(drawing_, selectionItem_, gpu_);
-    overlay_->update();
+    static const bool full = qEnvironmentVariableIsSet("CARTESIO_OVERLAY_FULL");
+    const bool parts = !software_ && !full;
+    overlays_.front()->setVisible(!parts);
+    if (!parts) {
+        for (std::size_t i = 1; i < overlays_.size(); ++i)
+            overlays_[i]->setVisible(false);
+        overlays_.front()->update();
+        return;
+    }
+    for (std::size_t i = 1; i < overlays_.size(); ++i)
+        overlays_[i]->refresh();
 }
 
 void CadCanvas::geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry)
