@@ -512,4 +512,11 @@ private:
     std::map<int, std::pair<Vec2, double>> savedViews_;   // spazio -> (centro, scala)
 };
 
+// Diagnosi dei clic (CARTESIO_CLIC=file): ogni clic seguito dalla finestra alla tela e alla selezione, una riga per
+// passaggio con l'ora in ms. Spenta (nessun costo) senza la variabile.
+bool clickLogging();
+void logClick(const QString& line);
+// Pressioni arrivate alla tela del disegno (per sapere se un clic sulla finestra ci è arrivato).
+extern int canvasPressCount;
+
 } // namespace cartesio

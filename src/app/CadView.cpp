@@ -2356,6 +2356,12 @@ void CadView::mousePressEvent(QMouseEvent* event)
         prevLeftPressHit_ = lastLeftPressHit_;
         const Entity* hit = doc_.pick(toWorld(pos), pickTolerance());
         lastLeftPressHit_ = hit ? hit->id() : 0;
+        if (clickLogging())
+            logClick(QStringLiteral("vista: comando %1, oggetto sotto %2, maniglia %3, menu maniglia %4, navigazione %5, pan %6")
+                         .arg(commands_.active() ? QString::fromStdString(commands_.activeName()) : QStringLiteral("nessuno"))
+                         .arg(lastLeftPressHit_)
+                         .arg(hotGrip_ ? QStringLiteral("sì") : QStringLiteral("no"), gripMenuOpen() ? QStringLiteral("aperto") : QStringLiteral("no"),
+                              overNavigation(pos) ? QStringLiteral("sì") : QStringLiteral("no"), panMode_ ? QStringLiteral("sì") : QStringLiteral("no")));
     }
 
     if (event->button() == Qt::LeftButton && overNavigation(pos)) {
@@ -3305,6 +3311,32 @@ QString CadView::simulateTracking(const std::vector<Vec2>& acquired, Vec2 at)
     if (!track_)
         return QStringLiteral("nessun allineamento; cursore %1, %2").arg(cursor_.x).arg(cursor_.y);
     return QStringLiteral("%1 linee; cursore %2, %3").arg(track_->lines.size()).arg(cursor_.x).arg(cursor_.y);
+}
+
+} // namespace cartesio
+
+namespace cartesio {
+
+int canvasPressCount = 0;
+
+bool clickLogging()
+{
+    static const bool on = qEnvironmentVariableIsSet("CARTESIO_CLIC");
+    return on;
+}
+
+void logClick(const QString& line)
+{
+    if (!clickLogging())
+        return;
+    static QElapsedTimer clock = [] {
+        QElapsedTimer t;
+        t.start();
+        return t;
+    }();
+    QFile out(qEnvironmentVariable("CARTESIO_CLIC"));
+    if (out.open(QIODevice::Append | QIODevice::Text))
+        out.write(QStringLiteral("%1 %2\n").arg(clock.elapsed(), 8).arg(line).toUtf8());
 }
 
 } // namespace cartesio

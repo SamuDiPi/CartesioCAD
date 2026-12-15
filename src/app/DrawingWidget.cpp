@@ -329,11 +329,21 @@ void DrawingWidget::onPointPicked(Vec2 world)
 
     ctx_.pickHint = view_->pickHint();   // oggetto scelto col ciclo di selezione (Maiusc+Spazio)
 
+    const std::size_t before = selection_.size();
+    QString step;
     if (const Command* command = commands_.active()) {
         commands_.point(ctx_, command->wantsSelection() ? view_->rawCursorWorld() : world);
+        step = QStringLiteral("punto al comando");
     } else if (!startGripEdit(view_->rawCursorWorld())) {
         idlePicker_.click(ctx_, view_->rawCursorWorld());   // selezione con clic o finestra
+        step = QStringLiteral("selezione");
+    } else {
+        step = QStringLiteral("maniglia");
     }
+    if (clickLogging())
+        logClick(QStringLiteral("disegno: %1; selezionati prima %2, dopo %3; comando ora %4")
+                     .arg(step).arg(before).arg(selection_.size())
+                     .arg(commands_.isActive() ? QString::fromStdString(commands_.activeName()) : QStringLiteral("nessuno")));
 
     ctx_.shiftPressed = false;
     ctx_.pickHint = 0;

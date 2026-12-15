@@ -106,6 +106,11 @@ signals:
     void panelVisibilityChanged(int panel, bool visible);
     void focusCommandLineRequested();
 
+protected:
+    // Solo per la diagnosi dei clic (CARTESIO_CLIC): ogni pressione sulla finestra, e se è arrivata alla tela.
+    void mousePressEvent(QMouseEvent* event) override;
+    void mouseReleaseEvent(QMouseEvent* event) override;
+
 private:
     QPointer<CadView> view_;
     QVariantList views_;

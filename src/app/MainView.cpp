@@ -8,6 +8,7 @@
 #include <QDataStream>
 #include <QIODevice>
 #include <QQmlContext>
+#include <QMouseEvent>
 #include <QQuickWindow>
 
 #include <algorithm>
@@ -283,6 +284,36 @@ QImage MainView::renderOffscreenGpu(QSize size, QString* error, const std::funct
         }
     }
     return image;
+}
+
+} // namespace cartesio
+
+namespace cartesio {
+
+void MainView::mousePressEvent(QMouseEvent* event)
+{
+    if (!clickLogging()) {
+        QQuickWidget::mousePressEvent(event);
+        return;
+    }
+    const QQuickItem* focus = quickWindow()->activeFocusItem();
+    const QString focusName = focus ? QString::fromLatin1(focus->metaObject()->className()) + u' ' + focus->objectName()
+                                    : QStringLiteral("nessuno");
+    const int before = canvasPressCount;
+    QQuickWidget::mousePressEvent(event);
+    logClick(QStringLiteral("finestra: premuto %1 in %2,%3; fuoco prima: %4; arrivato alla tela: %5; accettato: %6")
+                 .arg(int(event->button()))
+                 .arg(event->position().x(), 0, 'f', 1)
+                 .arg(event->position().y(), 0, 'f', 1)
+                 .arg(focusName, canvasPressCount != before ? QStringLiteral("sì") : QStringLiteral("NO"),
+                      event->isAccepted() ? QStringLiteral("sì") : QStringLiteral("no")));
+}
+
+void MainView::mouseReleaseEvent(QMouseEvent* event)
+{
+    QQuickWidget::mouseReleaseEvent(event);
+    if (clickLogging())
+        logClick(QStringLiteral("finestra: rilasciato %1").arg(int(event->button())));
 }
 
 } // namespace cartesio

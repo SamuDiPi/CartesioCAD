@@ -238,6 +238,9 @@ void CadCanvas::itemChange(ItemChange change, const ItemChangeData& data)
 
 void CadCanvas::mousePressEvent(QMouseEvent* event)
 {
+    ++canvasPressCount;
+    if (clickLogging())
+        logClick(QStringLiteral("tela: premuto %1 in %2,%3").arg(int(event->button())).arg(event->position().x(), 0, 'f', 1).arg(event->position().y(), 0, 'f', 1));
     lastHover_.reset();   // dopo un clic il primo movimento si valuta sempre
     event->accept();
     if (view_)
@@ -253,6 +256,8 @@ void CadCanvas::mouseMoveEvent(QMouseEvent* event)
 
 void CadCanvas::mouseReleaseEvent(QMouseEvent* event)
 {
+    if (clickLogging())
+        logClick(QStringLiteral("tela: rilasciato %1 in %2,%3").arg(int(event->button())).arg(event->position().x(), 0, 'f', 1).arg(event->position().y(), 0, 'f', 1));
     if (view_)
         view_->mouseReleaseEvent(event);
 }
