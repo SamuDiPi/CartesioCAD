@@ -1,3 +1,3 @@
 CanaloCAD V1.0 - https://github.com/SamuDiPi/Canalo
-Commit: 733deea Tubi con i cavi appoggiati come nella realtà e fascia occupabile della canalina
+Commit: feb47ac Unipolari aggiunti insieme con una sigla: conduttori L1 L2 L3 N PE invece di -1 -2 -3
 Copiato da scripts/update-canalo.sh: Canalo.html è generato, non si modifica qui.

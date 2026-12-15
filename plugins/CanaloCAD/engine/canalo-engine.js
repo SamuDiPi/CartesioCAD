@@ -2147,12 +2147,16 @@
       const item = CABLE_CATALOG.find(c => c.id === id) || CABLE_CATALOG[0];
       const effectiveQty = (trefoil && qty === 1 && isUnipolarCable(item)) ? 3 : qty;
       const batchId = Date.now();
+      // Unipolari aggiunti insieme (fino a 5): sono i conduttori di un circuito, si chiamano come tali così restano
+      // insieme (stesso tubo, stesso circuito): 2 = L1 N, 3 = L1 L2 L3, 4 = + N, 5 = + PE. Oltre: numerati.
+      const conductorLabels = { 2: ["L1", "N"], 3: ["L1", "L2", "L3"], 4: ["L1", "L2", "L3", "N"], 5: ["L1", "L2", "L3", "N", "PE"] };
+      const circuitLabels = !trefoil && isUnipolarCable(item) ? conductorLabels[effectiveQty] : null;
 
       for (let q = 0; q < effectiveQty; q++) {
         const idx = state.cables.length + 1;
         const baseCode = customCode ? customCode : item.code;
         const phaseLabels = ["L1", "L2", "L3"];
-        const suffix = trefoil ? phaseLabels[q % 3] : `${q + 1}`;
+        const suffix = trefoil ? phaseLabels[q % 3] : circuitLabels ? circuitLabels[q] : `${q + 1}`;
         const code = (customCode && effectiveQty > 1) || trefoil ? `${baseCode}-${suffix}` : baseCode;
         const trefoilGroupId = trefoil ? `TRF_${batchId}_${Math.floor(q / 3)}` : null;
         
