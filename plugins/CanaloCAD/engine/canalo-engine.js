@@ -765,6 +765,7 @@
         safeVal("inpWidth", state.width);
         safeVal("inpHeight", state.height);
       }
+      safeVal("inpSpareReserve", spareReservePct());
       safeVal("inpThk", (+state.thk || 1.5).toFixed(1)); // le option sono "1.5", "2.0", "2.5"
       safeVal("inpLength", state.lengthM);
       safeVal("inpTrayType", state.trayType);
@@ -805,6 +806,25 @@
       if (typeof updateConduitUI === "function") updateConduitUI();
 
       recalculateAll();
+    }
+
+    // Riserva richiesta (campo Riserva del pannello Sezione, %).
+    // Sta nello stato (state.spareReserve), così la fascia si ridisegna e si salva con il progetto.
+    function spareReservePct() {
+      const v = state.spareReserve === undefined || state.spareReserve === null || state.spareReserve === "" ? NaN : +state.spareReserve;
+      return Number.isFinite(v) ? Math.max(0, Math.min(80, v)) : 30;   // progetti di prima: 30 %
+    }
+    function setSpareReserve(value) {
+      const v = parseFloat(value);
+      if (!Number.isFinite(v)) return;
+      state.spareReserve = Math.max(0, Math.min(80, v));
+      recalculateAll();
+    }
+
+    // Fascia occupabile della canalina: dal fondo fino a questa altezza (mm). Sopra resta libera la riserva, sulla
+    // stessa sezione su cui si calcola il riempimento (larghezza × altezza).
+    function trayUsableHeight() {
+      return +(state.height * (1 - spareReservePct() / 100)).toFixed(1);
     }
 
     function getSeptumXList() {
@@ -1487,6 +1507,56 @@
       return { D, pos: out };
     }
 
+    // Cavi lasciati cadere nel tubo, come quando si infilano: ognuno nel punto più basso in cui si appoggia (sul fondo
+    // del tubo, sulla parete o su altri cavi). Prima i circuiti più grandi, i cavi di un circuito uno dopo l'altro
+    // così restano vicini. Solo il disegno: la verifica usa il fascio (conduitBundleDiameter).
+    // `list`: cavi del tubo; `R`: raggio interno. Posizioni rispetto al centro del tubo, null se non stanno.
+    function conduitDropLayout(list, R, st) {
+      const gap = 0.3;   // gioco tra i cavi nel disegno
+      const units = new Map();
+      list.forEach((c, k) => {
+        const key = conduitCircuitKey(c, (st || state).cables.indexOf(c));
+        if (!units.has(key)) units.set(key, { area: 0, items: [] });
+        const u = units.get(key);
+        u.area += c.d * c.d;
+        u.items.push(k);
+      });
+      const order = [];
+      Array.from(units.values()).sort((a, b) => b.area - a.area)
+        .forEach(u => u.items.sort((a, b) => list[b].d - list[a].d).forEach(k => order.push(k)));
+      const placed = [];
+      const out = list.map(() => null);
+      for (const k of order) {
+        const r = list[k].d / 2;
+        if (r > R) return null;
+        let best = null;
+        const consider = (x, y) => {
+          if (Math.hypot(x, y) > R - r + 1e-6) return;
+          for (const p of placed) if (Math.hypot(x - p.x, y - p.y) < p.r + r + gap - 1e-6) return;
+          if (!best || y < best.y - 1e-6 || (Math.abs(y - best.y) <= 1e-6 && Math.abs(x) < Math.abs(best.x))) best = { x, y };
+        };
+        const intersect = (x1, y1, a, x2, y2, b) => {
+          const dx = x2 - x1, dy = y2 - y1;
+          const d = Math.hypot(dx, dy);
+          if (d < 1e-9 || d > a + b + 1e-9 || d < Math.abs(a - b) - 1e-9) return;
+          const l = (a * a - b * b + d * d) / (2 * d);
+          const h = Math.sqrt(Math.max(0, a * a - l * l));
+          const mx = x1 + l * dx / d, my = y1 + l * dy / d;
+          consider(mx + h * dy / d, my - h * dx / d);
+          consider(mx - h * dy / d, my + h * dx / d);
+        };
+        consider(0, -(R - r));                                                    // sul fondo
+        for (const p of placed) intersect(0, 0, R - r, p.x, p.y, p.r + r + gap);  // parete e un cavo
+        for (let i = 0; i < placed.length; i++)                                   // tra due cavi
+          for (let j = i + 1; j < placed.length; j++)
+            intersect(placed[i].x, placed[i].y, placed[i].r + r + gap, placed[j].x, placed[j].y, placed[j].r + r + gap);
+        if (!best) return null;
+        placed.push({ x: best.x, y: best.y, r });
+        out[k] = best;
+      }
+      return out;
+    }
+
     // Coefficiente di riduzione per più circuiti raggruppati in tubo (IEC 60364-5-52:2009 tab. B.52.17, riga 1;
     // CEI 64-8:2024 Cap. 52; CEI-UNEL 35024/1), come groupingFactor del modulo Impianto.
     function conduitGroupingFactor(circuits) {
@@ -1632,7 +1702,8 @@
       return { geometry: g, type, tubes, ductK, kPosa: type.kPosa };
     }
 
-    // Cavi nella posizione del disegno: fascio di ogni tubo appoggiato sul fondo del tubo.
+    // Cavi nella posizione del disegno: lasciati cadere nel tubo (conduitDropLayout); se così non stanno, il fascio
+    // compatto appoggiato sul fondo (o centrato se è più grande del tubo: la verifica lo segnala).
     function conduitPlaceCables(st) {
       st = st || state;
       const g = conduitGeometry(st);
@@ -1647,8 +1718,15 @@
       groups.forEach((list, t) => {
         if (!list.length) return;
         const tube = g.tubes[t];
+        const drop = conduitDropLayout(list, tube.Di / 2, st);
+        if (drop) {
+          list.forEach((c, k) => {
+            c.x = +(tube.cx + drop[k].x).toFixed(1);
+            c.y = +(tube.cy + drop[k].y).toFixed(1);
+          });
+          return;
+        }
         const lay = conduitBundleLayout(list.map(c => c.d));
-        // Il fascio tocca il fondo del tubo (se è più grande del tubo resta centrato: la verifica lo segnala).
         const dy = lay.D <= tube.Di ? -(tube.Di / 2 - lay.D / 2) : 0;
         list.forEach((c, k) => {
           c.x = +(tube.cx + lay.pos[k].x).toFixed(1);
@@ -2148,17 +2226,18 @@
 
     function autoSizeTray() {
       if (!state.cables.length) return;
-      const reservePct = parseFloat(document.getElementById("inpSpareReserve").value) || 30;
+      const reservePct = spareReservePct();
       const targetFillFactor = (100 - reservePct) / 100;
       
       const used = state.cables.reduce((s, c) => s + Math.PI * Math.pow(c.d / 2, 2), 0);
       const widths = [50, 75, 100, 150, 200, 300, 400, 500, 600, 800, 1000];
       // La più stretta che: non è più stretta che alta, lascia la riserva e tiene i cavi (disposti come nel
-      // progetto) dentro l'altezza della canalina.
+      // progetto) dentro la fascia occupabile (sotto la linea della riserva).
       const fitsHeight = w => {
         state.width = w;
         recalculateAll();
-        return state.cables.every(c => c.y + c.d / 2 <= state.height + 0.01);
+        const limit = trayUsableHeight();
+        return state.cables.every(c => c.y + c.d / 2 <= limit + 0.05);
       };
       state.width = widths.find(w => w >= state.height && w * state.height >= used / targetFillFactor && fitsHeight(w))
         || widths[widths.length - 1];
@@ -4352,6 +4431,24 @@
         }
       }
 
+      // Fascia occupabile: dal fondo alla linea della riserva (sopra resta libero il volume richiesto). Linea
+      // tratteggiata da sponda a sponda e quota sul fianco destro, tra la sponda e la quota dell'altezza.
+      const reserve = spareReservePct();
+      if (reserve > 0 && W > 0 && H > 0) {
+        const yLim = trayUsableHeight();
+        const over = state.cables.some(c => c.y + c.d / 2 > yLim + 0.05);
+        const colLim = over ? "#f87171" : "#4ade80";
+        for (let x = 0; x < W; x += 6) line("Riserva", x, yLim, Math.min(W, x + 3.5), yLim, colLim, 0.45);
+        const qx = W + thk + 3;
+        line("Riserva", qx, 0, qx, yLim, colLim, 0.35);
+        line("Riserva", qx - 1.5, yLim, qx + 1.5, yLim, colLim, 0.35);
+        line("Riserva", qx - 1.5, 0, qx + 1.5, 0, colLim, 0.35);
+        // Scritte accanto alla linea, spostate se cadono sulla quota dell'altezza (a metà).
+        const ty = Math.abs(yLim - H / 2) < 9 ? (yLim > H / 2 ? H / 2 + 6 : H / 2 - 8) : yLim;
+        text("Riserva", W + 12, ty - 3.5, 2.0, `Occupabile ${Math.round(100 - reserve)} %`, colLim, "left");
+        text("Riserva", W + 12, ty + 1.2, 2.0, `Riserva ${Math.round(reserve)} %`, "#94a3b8", "left");
+      }
+
       // Staffaggi (Disegnati sul layer STAFFAGGI solo se configurato un supporto)
       if (state.support && state.support !== "none") {
         if (state.support.startsWith("wall_")) {
@@ -5927,6 +6024,7 @@
       "Bandierine":         { aci: 40,  tc: 0xfbbf24, lw: 20, desc: "Linee richiamo e direttrici" },
       "Testi":              { aci: 7,   tc: 0xf8fafc, lw: 25, desc: "Testi tecnici e sigle" },
       "QUOTE":              { aci: 40,  tc: 0xfbbf24, lw: 25, desc: "Linee di quota e valori" },
+      "Riserva":            { aci: 3,   tc: 0x4ade80, lw: 25, desc: "Fascia occupabile e riserva della canalina" },
       "TABELLA":            { aci: 140, tc: 0x38bdf8, lw: 30, desc: "Tabelle distinta cavi e BOM" },
       "CURVA_CARICO":       { aci: 90,  tc: 0x22c55e, lw: 35, desc: "Diagramma di carico EN 61537" },
       "ETICHETTA_PIANTA":   { aci: 80,  tc: 0x4ade80, lw: 35, desc: "Cartellino planimetrico" },
