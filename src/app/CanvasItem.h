@@ -76,6 +76,8 @@ protected:
     void dragMoveEvent(QDragMoveEvent* event) override;
     void dropEvent(QDropEvent* event) override;
     void itemChange(ItemChange change, const ItemChangeData& data) override;
+    // Fondo della vista sotto il disegno: si vede attorno alla texture spostata durante pan e zoom.
+    QSGNode* updatePaintNode(QSGNode* old, UpdatePaintNodeData* data) override;
 
 private:
     void rebuild();
@@ -94,6 +96,7 @@ private:
     CadView::GpuItemsSync gpu_;
     std::optional<QPointF> lastHover_;   // ultimo movimento passato alla vista (senza tasti premuti)
     Qt::KeyboardModifiers lastHoverModifiers_;
+    QColor background_;
     DrawingItem* selectionItem_ = nullptr;   // selezione sopra la texture del disegno
 };
 

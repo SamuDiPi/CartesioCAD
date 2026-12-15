@@ -1361,6 +1361,11 @@ QColor CadView::visibleOnScreen(QColor c) const
     return c;
 }
 
+QColor CadView::viewBackground() const
+{
+    return shownSpace_ != 0 ? layoutBackground() : appOptions().modelBackground;
+}
+
 QColor CadView::screenBackground() const
 {
     return paperMode_ ? appOptions().paperColor : appOptions().modelBackground;
@@ -2850,26 +2855,34 @@ void CadView::syncGpuItems(DrawingItem* scene, DrawingItem* selection, GpuItemsS
         item->setPosition(item->baseOffset() * t.m11() + QPointF(t.dx(), t.dy()));
     };
 
-    // Pan e zoom (rotellina, tasto centrale): sui disegni grandi ridisegnare tutto nella texture costa decine di
-    // ms (scatti). Se è cambiata solo la vista e l'ultimo ridisegno vero è costato più di 25 ms, la texture pronta
-    // si sposta e si scala (costa niente) e il ridisegno vero arriva quando ci si ferma. Sotto i 25 ms si
-    // ridisegna sempre davvero: zoom nitido.
+    // Pan e zoom (rotellina, tasto centrale): sui disegni grandi ridisegnare tutto nella texture costa decine o
+    // centinaia di ms (scatti). Se è cambiata solo la vista e l'ultimo ridisegno vero è costato più di 25 ms, la
+    // texture pronta si sposta e si scala (costa niente) e il ridisegno vero arriva quando ci si ferma. Sotto i 25 ms
+    // si ridisegna sempre davvero: zoom nitido.
     static const bool fastView = !qEnvironmentVariableIsSet("CARTESIO_NOFASTVIEW");   // prova: ridisegno vero
     const bool slow = scene && scene->lastRenderMs() > 25.0;
     if (fastView && slow && interacting_ && sync.sceneContent == content && (!selection || sync.selectionContent == selContent)
         && key != sync.sceneKey && sync.sceneKey != 0) {
         const QTransform d = sync.sceneView.inverted() * now;
         const QTransform ds = sync.selectionView.inverted() * now;
-        // Oltre 2 volte avanti la texture sarebbe troppo sgranata; se copre meno del 70% della vista (zoom indietro,
-        // pan lungo: il margine attorno alla vista copre i primi scatti) resterebbe vuoto: si ridisegna davvero.
+        // Durante il gesto non si ridisegna a metà (era lo scatto): attorno alla texture spostata si vede il fondo
+        // della vista finché ci si ferma. Si ridisegna lo stesso solo se si vedrebbe troppo poco: texture ingrandita
+        // più di 4 volte (sgranata) o che copre meno di metà della vista (zoom indietro di molti scatti, pan lungo).
+        // CARTESIO_FASTVIEW_COVER=0.98 torna alla regola di prima (texture quasi sempre a schermo intero, al più 2x).
+        static const double minCover = [] {
+            bool ok = false;
+            const double v = qEnvironmentVariable("CARTESIO_FASTVIEW_COVER").toDouble(&ok);
+            return ok ? std::clamp(v, 0.0, 1.0) : 0.5;
+        }();
+        const double maxZoom = minCover >= 0.9 ? 2.0 : 4.0;
         const double w = width(), h = height();
         const double k = d.m11();
         const QPointF at = scene->baseOffset() * k + QPointF(d.dx(), d.dy());
         const double tw = scene->width() * k, th = scene->height() * k;
         const double coverX = std::max(0.0, std::min(w, at.x() + tw) - std::max(0.0, at.x()));
         const double coverY = std::max(0.0, std::min(h, at.y() + th) - std::max(0.0, at.y()));
-        const bool covered = w > 0.0 && h > 0.0 && coverX * coverY >= 0.98 * w * h;
-        if (std::abs(d.m12()) < 1e-9 && std::abs(d.m21()) < 1e-9 && k > 0.0 && k <= 2.0 && covered
+        const bool covered = w > 0.0 && h > 0.0 && coverX * coverY >= minCover * w * h;
+        if (std::abs(d.m12()) < 1e-9 && std::abs(d.m21()) < 1e-9 && k > 0.0 && k <= maxZoom && covered
             && std::abs(d.m11() - d.m22()) < 1e-9 * std::max(1.0, d.m11())) {
             place(scene, d);
             place(selection, ds);
