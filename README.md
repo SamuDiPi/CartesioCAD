@@ -263,7 +263,7 @@ La chiave privata non va mai nel repository (`.gitignore` esclude `*.pem`): senz
    ```sh
    pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake \
                       mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-qt6-base \
-                      mingw-w64-ucrt-x86_64-qt6-declarative \
+                      mingw-w64-ucrt-x86_64-qt6-declarative mingw-w64-ucrt-x86_64-qt6-shadertools \
                       mingw-w64-ucrt-x86_64-poppler   # facoltativo: schemi unifilari in PDF
    ```
 2. Per il supporto DWG compila i convertitori di LibreDWG dai sorgenti ufficiali (impronta SHA-256 verificata) con le
@@ -297,7 +297,7 @@ Il disegno usa la scheda video tramite Qt Quick (Direct3D 11 su Windows). Senza 
 CartesioCAD torna da solo al disegno con QPainter; lo si può forzare con la variabile
 `CARTESIO_RENDER=software`.
 
-Su Linux: `sudo apt install build-essential cmake ninja-build qt6-base-dev qt6-base-private-dev qt6-declarative-dev`,
+Su Linux: `sudo apt install build-essential cmake ninja-build qt6-base-dev qt6-base-private-dev qt6-declarative-dev qt6-shadertools-dev`,
 poi gli stessi comandi
 (per il DWG servono `dwg2dxf` e `dxf2dwg` di LibreDWG, indicati con la variabile `CARTESIO_LIBREDWG_DIR`).
 

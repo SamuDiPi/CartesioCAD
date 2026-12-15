@@ -33,11 +33,14 @@
 #include <atomic>
 #include <functional>
 #include <memory>
+#include <unordered_map>
 #include <vector>
 
 namespace cartesio {
 
 class CadView;
+class EngineNode;
+struct EngineMesh;
 
 using GpuVertex = QSGGeometry::ColoredPoint2D;
 
@@ -163,6 +166,10 @@ protected:
 
 private:
     bool selectionHere() const;
+    // Motore di disegno: lettere fini per i testi grandi sullo schermo (`center`: centro della vista, coordinate
+    // locali della scena), rifatte solo quando la vista esce dall'area già fatta o la scala cambia di livello.
+    void updateEngineFineText(EngineNode* engine, double w, double h, double scale, Vec2 center);
+    void pushEngineMeshes(EngineNode* engine);
 
     CadView& view_;
     Part part_ = Part::Full;
@@ -176,6 +183,15 @@ private:
     bool fallbackSent_ = false;
     double lastBuildMs_ = 0.0;
     int lastChunksBuilt_ = 0;   // blocchi ricostruiti nell'ultima costruzione (diagnosi)
+    // Motore di disegno (GpuEngine): mesh di ogni blocco della scena, rifatte solo per i blocchi nuovi.
+    std::unordered_map<const GpuChunk*, std::pair<std::shared_ptr<const GpuChunk>, std::shared_ptr<const EngineMesh>>> engineMeshes_;
+    // Pagine del motore: blocchi che la compongono e mesh unita.
+    std::vector<std::pair<std::vector<std::shared_ptr<const EngineMesh>>, std::shared_ptr<const EngineMesh>>> enginePages_;
+    // Lettere fini dei testi grandi sullo schermo: mesh, area coperta (coordinate locali) e livello di scala.
+    std::shared_ptr<const EngineMesh> engineFine_;
+    QRectF engineFineArea_;
+    int engineFineLevel_ = 0;
+    double engineMaxTextHeight_ = 0.0;   // altezza del gruppo di testi più alto (0: nessun testo TrueType)
     QPointF base_;
     double margin_ = 0.0;
     std::atomic<bool> measureNext_{false};   // il prossimo fotogramma ridisegna la scena: si misura

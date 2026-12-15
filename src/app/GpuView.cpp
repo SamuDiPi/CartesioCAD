@@ -1,4 +1,5 @@
 #include "app/GpuView.h"
+#include "app/GpuEngine.h"
 
 #include "app/AppOptions.h"
 #include "app/CadView.h"
@@ -1213,6 +1214,9 @@ public:
     };
     std::vector<ChunkNode> chunks;
     std::vector<QSGNode*> viewportClips;   // nodi delle finestre del layout (si rifanno a ogni cambiamento)
+    // Motore di disegno (GpuEngine): un nodo per tutti i blocchi, con sotto le immagini raster dei blocchi.
+    EngineNode* engine = nullptr;
+    std::vector<QSGNode*> engineImages;
 };
 
 
@@ -1491,6 +1495,45 @@ void DrawingItem::updatePolish()
     }
 }
 
+void DrawingItem::pushEngineMeshes(EngineNode* engine)
+{
+    std::vector<std::shared_ptr<const EngineMesh>> meshes;
+    meshes.reserve(enginePages_.size() + 1);
+    for (const auto& page : enginePages_)
+        meshes.push_back(page.second);
+    if (engineFine_)
+        meshes.push_back(engineFine_);   // sopra il resto, come le lettere che sostituisce (testi sopra il disegno)
+    engine->setMeshes(std::move(meshes));
+}
+
+void DrawingItem::updateEngineFineText(EngineNode* engine, double w, double h, double scale, Vec2 center)
+{
+    if (engineMaxTextHeight_ * scale < kEngineFineTextPx || scale <= 0.0) {
+        if (engineFine_) {   // nessun testo così grande sullo schermo: via le lettere fini
+            engineFine_.reset();
+            engineFineArea_ = QRectF();
+            pushEngineMeshes(engine);
+        }
+        return;
+    }
+    // Livello di scala (ottave): dentro un livello le lettere fini vanno bene per tutta la sua gamma.
+    const int level = static_cast<int>(std::floor(std::log2(scale)));
+    const double hw = w / 2.0 / scale, hh = h / 2.0 / scale;
+    const QRectF visible(center.x - hw, center.y - hh, 2.0 * hw, 2.0 * hh);
+    if (engineFine_ && level == engineFineLevel_ && engineFineArea_.contains(visible))
+        return;
+    // Un'altra schermata di margine per lato: piccoli pan non rifanno niente.
+    engineFineArea_ = visible.adjusted(-hw, -hh, hw, hh);
+    engineFineLevel_ = level;
+    std::vector<std::pair<const GpuContent*, const EngineMesh*>> chunks;
+    chunks.reserve(scene_.chunks.size());
+    for (const auto& chunk : scene_.chunks)
+        if (const auto it = engineMeshes_.find(chunk.get()); it != engineMeshes_.end())
+            chunks.emplace_back(&chunk->content, it->second.second.get());
+    engineFine_ = buildEngineFineText(chunks, engineFineArea_, std::ldexp(1.0, level + 1));
+    pushEngineMeshes(engine);
+}
+
 double DrawingItem::rebuildNow()
 {
     sceneKey_ = 0;
@@ -1605,6 +1648,69 @@ QSGNode* DrawingItem::updatePaintNode(QSGNode* old, UpdatePaintNodeData*)
             root->viewportClips.push_back(clip);
             root->viewportNodes.emplace_back(vp.id, inner);
         }
+        if (gpuEngineEnabled()) {
+            // Motore di disegno: un nodo solo per tutti i blocchi. Le mesh dei blocchi già visti si riusano (restano
+            // anche sulla GPU): dopo una modifica si costruisce e si carica solo il blocco cambiato.
+            std::unordered_map<const GpuChunk*, std::pair<std::shared_ptr<const GpuChunk>, std::shared_ptr<const EngineMesh>>> meshes;
+            std::vector<std::shared_ptr<const EngineMesh>> chunkMeshes;
+            chunkMeshes.reserve(scene_.chunks.size());
+            for (const auto& chunk : scene_.chunks) {
+                std::shared_ptr<const EngineMesh> mesh;
+                if (const auto it = engineMeshes_.find(chunk.get()); it != engineMeshes_.end() && it->second.first == chunk)
+                    mesh = it->second.second;
+                else
+                    mesh = buildEngineMesh(chunk->content, 1.0);
+                meshes[chunk.get()] = {chunk, mesh};
+                chunkMeshes.push_back(mesh);
+            }
+            engineMeshes_ = std::move(meshes);
+            // Pagine di blocchi consecutivi (poche chiamate di disegno); si rifà solo quella con un blocco cambiato.
+            constexpr std::size_t kPageChunks = 8;
+            std::unordered_map<const EngineMesh*, std::size_t> oldPages;
+            for (std::size_t k = 0; k < enginePages_.size(); ++k)
+                oldPages.emplace(enginePages_[k].first.front().get(), k);
+            std::vector<std::pair<std::vector<std::shared_ptr<const EngineMesh>>, std::shared_ptr<const EngineMesh>>> pages;
+            for (std::size_t start = 0; start < chunkMeshes.size(); start += kPageChunks) {
+                std::vector<std::shared_ptr<const EngineMesh>> key(chunkMeshes.begin() + static_cast<std::ptrdiff_t>(start),
+                    chunkMeshes.begin() + static_cast<std::ptrdiff_t>(std::min(chunkMeshes.size(), start + kPageChunks)));
+                std::shared_ptr<const EngineMesh> page;
+                if (const auto it = oldPages.find(key.front().get()); it != oldPages.end() && enginePages_[it->second].first == key)
+                    page = enginePages_[it->second].second;
+                else
+                    page = buildEnginePage(key);
+                pages.emplace_back(std::move(key), std::move(page));
+            }
+            enginePages_ = std::move(pages);
+            engineFine_.reset();   // le lettere fini si rifanno sulla scena nuova (sotto, con la vista)
+            engineFineArea_ = QRectF();
+            engineMaxTextHeight_ = 0.0;
+            for (const auto& mesh : chunkMeshes)
+                for (const EngineTextRef& ref : mesh->texts)
+                    engineMaxTextHeight_ = std::max(engineMaxTextHeight_, static_cast<double>(ref.h));
+            for (QSGNode* n : root->engineImages) {
+                root->content->removeChildNode(n);
+                delete n;
+            }
+            root->engineImages.clear();
+            if (!root->engine)
+                root->engine = new EngineNode(win);
+            else if (root->engine->parent())
+                root->content->removeChildNode(root->engine);
+            pushEngineMeshes(root->engine);
+            // Finestre del layout in testa, poi le immagini raster (sotto il disegno), poi il disegno.
+            for (auto it = root->viewportClips.rbegin(); it != root->viewportClips.rend(); ++it)
+                root->content->prependChildNode(*it);
+            for (const auto& chunk : scene_.chunks)
+                for (const GpuBatch& b : chunk->content.batches)
+                    if (!b.imageFile.isEmpty())
+                        if (QSGNode* node = imageNode(win, root->textures, b)) {
+                            root->content->appendChildNode(node);
+                            root->engineImages.push_back(node);
+                        }
+            root->content->appendChildNode(root->engine);
+            sceneChanged_ = false;
+            selectionChanged_ = true;
+        } else {
         // Blocchi: quelli uguali tengono i loro nodi AL LORO POSTO (staccarli e riattaccarli fa ricostruire a Qt
         // tutte le liste di disegno e ricaricare tutti i vertici: 20-45 ms a ogni modifica su una pianta grande di prova); si
         // staccano solo i blocchi cambiati e i nuovi si inseriscono nella posizione giusta.
@@ -1693,6 +1799,7 @@ QSGNode* DrawingItem::updatePaintNode(QSGNode* old, UpdatePaintNodeData*)
         }
         sceneChanged_ = false;
         selectionChanged_ = true;
+        }   // motore vecchio
     }
 
     // Selezione: sopra il disegno (dentro la finestra attiva, se si lavora attraverso una finestra).
@@ -1825,6 +1932,10 @@ QSGNode* DrawingItem::updatePaintNode(QSGNode* old, UpdatePaintNodeData*)
     for (SceneRoot::ChunkNode& n : root->chunks)
         updateBuckets(n.buckets, scale);
     updateBuckets(root->selectionBuckets, scale);
+    if (root->engine) {   // livelli di dettaglio del motore: tratti scelti con la scala della vista
+        root->engine->setScale(scale);
+        updateEngineFineText(root->engine, w, h, scale, center - root->origin);
+    }
     // Oggetti PUNTO: una crocetta di 6 pixel.
     lines.clear();
     for (const auto& [p, c] : root->points) {

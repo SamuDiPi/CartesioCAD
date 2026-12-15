@@ -244,7 +244,10 @@ QImage MainView::renderOffscreenGpu(QSize size, QString* error, const std::funct
         part.restart();
         control.render();
         QRhiReadbackResult result;
-        if (last) {
+        // CARTESIO_BENCH_GPU: si legge l'immagine a ogni fotogramma, così il tempo comprende il lavoro della GPU (se no
+        // la GPU resta indietro e si paga tutto all'ultimo fotogramma).
+        static const bool waitGpu = qEnvironmentVariableIsSet("CARTESIO_BENCH_GPU");
+        if (last || waitGpu) {
             QRhiResourceUpdateBatch* readback = rhi->nextResourceUpdateBatch();
             readback->readBackTexture(QRhiReadbackDescription(texture.get()), &result);
             control.commandBuffer()->resourceUpdate(readback);
@@ -279,8 +282,15 @@ QImage MainView::renderOffscreenGpu(QSize size, QString* error, const std::funct
                           .arg(phase[2] / frames, 0, 'f', 1)
                           .arg(phase[3] / frames, 0, 'f', 1);
         if (!each.empty()) {
+            // Quali fotogrammi superano 16 ms (uno scatto visibile a 60 Hz), nell'ordine.
+            QStringList slow;
+            for (std::size_t i = 0; i < each.size(); ++i)
+                if (each[i] > 16.0)
+                    slow << QStringLiteral("%1:%2").arg(i).arg(each[i], 0, 'f', 0);
             std::sort(each.begin(), each.end());
-            *error += QStringLiteral("; mediana %1, minimo %2 ms").arg(each[each.size() / 2], 0, 'f', 1).arg(each.front(), 0, 'f', 1);
+            *error += QStringLiteral("; mediana %1, minimo %2, massimo %3 ms").arg(each[each.size() / 2], 0, 'f', 1).arg(each.front(), 0, 'f', 1).arg(each.back(), 0, 'f', 1);
+            if (!slow.isEmpty())
+                *error += QStringLiteral("; lenti %1").arg(slow.join(u' '));
         }
     }
     return image;

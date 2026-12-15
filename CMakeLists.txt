@@ -137,7 +137,7 @@ endif()
 if(CARTESIO_BUILD_APP)
     # Qt Quick: il disegno su GPU (scene graph con Direct3D/Vulkan/OpenGL tramite RHI).
     set(QT_NO_PRIVATE_MODULE_WARNING ON)   # QtGui privato: il triangolatore dei riempimenti
-    find_package(Qt6 6.7 REQUIRED COMPONENTS Widgets PrintSupport Qml Quick QuickWidgets GuiPrivate Network)
+    find_package(Qt6 6.7 REQUIRED COMPONENTS Widgets PrintSupport Qml Quick QuickWidgets GuiPrivate Network ShaderTools)
     find_package(OpenSSL 3 REQUIRED COMPONENTS Crypto)
     qt_standard_project_setup()
 
@@ -248,6 +248,7 @@ if(CARTESIO_BUILD_APP)
         src/app/CadView.cpp
         src/app/GpuView.h
         src/app/GpuView.cpp
+        src/app/GpuEngine.cpp
         src/app/TextRender.h
         src/app/TextRender.cpp
         src/app/TextEditInPlace.h
@@ -284,6 +285,9 @@ if(CARTESIO_BUILD_APP)
     file(GLOB manual_pages CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/docs/manuale/*.md")
     qt_add_resources(CartesioCAD "manuale" PREFIX "/manuale" BASE docs/manuale FILES ${manual_pages})
     qt_add_resources(CartesioCAD "percorsi" PREFIX "/guide" BASE src/app/guide FILES src/app/guide/percorsi.json)
+    # Shader del motore di disegno (GpuEngine), compilati con qsb per Direct3D, Vulkan, Metal e OpenGL.
+    qt_add_shaders(CartesioCAD "shader_motore" PREFIX "/shaders" BASE src/app/shaders
+        FILES src/app/shaders/scena.vert src/app/shaders/scena.frag)
     # Interfaccia in QML (barra multifunzione, schede, barra di stato, riga di comando), compilata nelle risorse.
     qt_add_resources(CartesioCAD "interfaccia_qml" PREFIX "/qml" BASE src/app/qml
         FILES src/app/qml/Theme.qml src/app/qml/Ribbon.qml src/app/qml/CommandLine.qml src/app/qml/FileTabs.qml
