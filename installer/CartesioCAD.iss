@@ -60,6 +60,24 @@ Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 [Tasks]
 Name: "desktop"; Description: "Collegamento sul desktop"; Flags: unchecked
 
+[InstallDelete]
+; Installando sopra una versione vecchia: via i file del programma che la nuova potrebbe non avere più (per esempio
+; le DLL di una libreria che ha cambiato nome), con la stessa regola prudente dell'aggiornamento dal programma: DLL
+; accanto a CartesioCAD.exe e cartelle che sono solo del programma. Gli eseguibili, la cartella "fonts" con i font
+; dell'utente e gli altri file dell'utente restano. Via anche l'elenco dei file scritto dall'aggiornamento dal
+; programma, che dopo questa installazione non sarebbe più giusto.
+Type: files; Name: "{app}\*.dll"
+Type: files; Name: "{app}\FILE-DEL-PROGRAMMA.txt"
+Type: filesandordirs; Name: "{app}\libredwg"
+Type: filesandordirs; Name: "{app}\licenze"
+Type: filesandordirs; Name: "{app}\platforms"
+Type: filesandordirs; Name: "{app}\tls"
+Type: filesandordirs; Name: "{app}\styles"
+Type: filesandordirs; Name: "{app}\imageformats"
+Type: filesandordirs; Name: "{app}\iconengines"
+Type: filesandordirs; Name: "{app}\qml"
+Type: filesandordirs; Name: "{app}\plugins\CanaloCAD"
+
 [Files]
 Source: "{#Cartella}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 

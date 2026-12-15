@@ -11,8 +11,10 @@
 //
 // L'installazione è sul posto: i file nuovi prendono il posto di quelli vecchi nella cartella del programma; i
 // vecchi vanno in "versione-precedente" (una sola), da cui si può tornare indietro. Se qualcosa va storto durante la
-// sostituzione, si rimette tutto com'era. I file che l'archivio non contiene (per esempio la cartella "fonts" con i
-// font aggiunti dall'utente) non si toccano.
+// sostituzione, si rimette tutto com'era. I file della versione installata che la nuova non ha più vanno anch'essi in
+// "versione-precedente": quali sono lo dice FILE-DEL-PROGRAMMA.txt, scritto a ogni aggiornamento; senza quell'elenco
+// si prendono solo DLL ed eseguibili accanto al programma e i file delle cartelle che la nuova versione riempie. La
+// cartella "fonts" con i font aggiunti dall'utente e gli altri file dell'utente non si toccano.
 
 #include "core/Version.h"
 

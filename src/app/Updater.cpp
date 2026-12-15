@@ -15,6 +15,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QSaveFile>
+#include <QSet>
 #include <QSslSocket>
 #include <QStandardPaths>
 #include <QUrl>
@@ -49,7 +50,12 @@ const char* const kStaging = ".aggiornamento-nuovo";
 const char* const kDiscarded = ".aggiornamento-scartato";
 const char* const kReplacedList = "FILE-SOSTITUITI.txt";
 const char* const kAddedList = "FILE-AGGIUNTI.txt";
+const char* const kRemovedList = "FILE-TOLTI.txt";
 const char* const kPreviousVersion = "VERSIONE.txt";
+// Nella cartella del programma: i file della versione installata dall'ultimo aggiornamento.
+const char* const kProgramList = "FILE-DEL-PROGRAMMA.txt";
+// Cartella dei font dell'utente accanto al programma: mai toccata.
+const char* const kUserFonts = "fonts";
 
 // Solo HTTPS e solo GitHub (anche dopo i reindirizzamenti dei download).
 bool trustedUrl(const QUrl& url)
@@ -105,6 +111,58 @@ bool moveFile(const QString& from, const QString& to)
     if (QFileInfo::exists(to) && !QFile::remove(to))
         return false;
     return QFile::rename(from, to);
+}
+
+// Cartelle vuote rimaste dopo aver tolto `rel`, risalendo fino alla cartella del programma (esclusa).
+void removeEmptyParents(const QDir& app, const QString& rel)
+{
+    for (QString dir = QFileInfo(rel).path(); dir != QLatin1String(".") && !dir.isEmpty(); dir = QFileInfo(dir).path())
+        if (!app.rmdir(dir))   // si ferma alla prima cartella non vuota
+            break;
+}
+
+// File della versione installata che la nuova non ha più (per esempio le DLL di una libreria che ha cambiato
+// nome): se restassero, la cartella si riempirebbe di file vecchi a ogni aggiornamento. Con l'elenco scritto
+// dall'ultimo aggiornamento sono esattamente quelli; senza (programma scompattato a mano o messo dall'installatore)
+// si prendono solo i file che di sicuro sono del programma: DLL ed eseguibili accanto a CartesioCAD.exe e i file
+// nelle cartelle che anche la nuova versione riempie. La cartella "fonts" e gli altri file dell'utente restano.
+QStringList obsoleteFiles(const QDir& app, const QStringList& files)
+{
+    QSet<QString> fresh, freshDirs;   // in minuscolo: su Windows i nomi non distinguono maiuscole e minuscole
+    for (const QString& rel : files) {
+        fresh.insert(rel.toLower());
+        freshDirs.insert(QFileInfo(rel).path().toLower());
+    }
+    const QStringList reserved{QString::fromLatin1(kPrevious), QString::fromLatin1(kStaging),
+                               QString::fromLatin1(kDiscarded), QString::fromLatin1(kUserFonts)};
+    const auto ours = [&](const QString& rel) {
+        const QString first = rel.section(u'/', 0, 0);
+        for (const QString& r : reserved)
+            if (first.compare(r, Qt::CaseInsensitive) == 0)
+                return false;
+        return !fresh.contains(rel.toLower()) && rel.compare(QLatin1String(kProgramList), Qt::CaseInsensitive) != 0
+               && QFileInfo(app.filePath(rel)).isFile();
+    };
+
+    QStringList found;
+    const QStringList listed = readList(app.filePath(QString::fromLatin1(kProgramList)));
+    if (!listed.isEmpty()) {
+        for (const QString& rel : listed)
+            if (ours(rel))
+                found << rel;
+        return found;
+    }
+    QDirIterator it(app.absolutePath(), QDir::Files | QDir::Hidden | QDir::NoSymLinks, QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+        const QString rel = app.relativeFilePath(it.next());
+        const QString dir = QFileInfo(rel).path().toLower();
+        const QString suffix = QFileInfo(rel).suffix().toLower();
+        const bool program = dir == QLatin1String(".") ? suffix == QLatin1String("dll") || suffix == QLatin1String("exe")
+                                                       : freshDirs.contains(dir);
+        if (program && ours(rel))
+            found << rel;
+    }
+    return found;
 }
 
 } // namespace
@@ -488,8 +546,22 @@ bool Updater::install(const QString& archive, const UpdateManifest& manifest, co
             return fail(QObject::tr("impossibile installare %1: aggiornamento annullato, nulla è cambiato").arg(rel));
         }
     }
+    // 3. File che la nuova versione non ha più: anche loro in "versione-precedente", così il ripristino li rimette.
+    // Uno che non si riesce a spostare resta dov'è: non vale la pena di annullare l'aggiornamento.
+    QStringList removed;
+    for (const QString& rel : obsoleteFiles(app, files))
+        if (moveFile(app.filePath(rel), previous + u'/' + rel)) {
+            removed << rel;
+            removeEmptyParents(app, rel);
+        }
+    const QString programList = app.filePath(QString::fromLatin1(kProgramList));
+    if (QFileInfo::exists(programList))
+        moveFile(programList, previous + u'/' + QString::fromLatin1(kProgramList));
+    writeList(programList, files);
+
     writeList(previous + u'/' + QString::fromLatin1(kReplacedList), replaced);
     writeList(previous + u'/' + QString::fromLatin1(kAddedList), added);
+    writeList(previous + u'/' + QString::fromLatin1(kRemovedList), removed);
     writeList(previous + u'/' + QString::fromLatin1(kPreviousVersion), {QString::fromStdString(currentVersion().text())});
     QDir(staging).removeRecursively();
     return true;
@@ -528,6 +600,15 @@ bool Updater::rollback(const QString& appDir, QString* error)
                 *error = QObject::tr("impossibile ripristinare %1").arg(rel);
             return false;
         }
+    // File che l'aggiornamento aveva tolto perché la versione nuova non li aveva più.
+    for (const QString& rel : readList(previous + u'/' + QString::fromLatin1(kRemovedList)))
+        if (QFileInfo::exists(previous + u'/' + rel))
+            moveFile(previous + u'/' + rel, app.filePath(rel));
+    // Elenco dei file del programma: quello della versione ripristinata, o nessuno se non c'era.
+    const QString programList = app.filePath(QString::fromLatin1(kProgramList));
+    QFile::remove(programList);
+    if (QFileInfo::exists(previous + u'/' + QString::fromLatin1(kProgramList)))
+        moveFile(previous + u'/' + QString::fromLatin1(kProgramList), programList);
     QDir(previous).removeRecursively();
     return true;
 }
